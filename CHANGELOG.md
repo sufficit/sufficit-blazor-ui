@@ -23,6 +23,23 @@ definem a numeração das próximas publicações.
 - `SUIVariant.Glass` and `SUICard.VariantValue`: a translucent, blurred card
   surface for cards placed over `SUIArtwork`.
 
+### Fixed
+- Rail flyouts no longer coordinate through a process-wide static event. On
+  Blazor Server one user opening a rail group closed the flyout of every other
+  user and touched their components outside their dispatcher. Coordination is
+  now scoped to the session.
+- `SUIChip` with `OnClick` is announced by its visible text. The default
+  `ActionLabel` ("Selecionar") replaced that text for assistive technology;
+  the parameter is now optional and empty by default.
+- Icon markup: `url()` outside the fragment is rejected in every attribute
+  (it was only checked in `style`), and character references are rejected so
+  they cannot rebuild a blocked token.
+- `SUILoadingButton` rendered as a link: `Rel` parameter with
+  `noopener noreferrer` by default for another browsing context, no `href`
+  while disabled, and `aria-disabled="true"` instead of an empty attribute.
+- `SUIArtwork` lead line read the undeclared `--sui-primary`; it now reads
+  `--sui-color-primary`.
+
 ### Changed
 - `.sui-field__helper` is no longer italic. Helper text reads as secondary
   copy through size and colour only; italic was the one place the library

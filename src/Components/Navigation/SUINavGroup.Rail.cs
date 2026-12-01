@@ -39,8 +39,7 @@ namespace Sufficit.Blazor.UI.Components
         // fixed rail and the floating panel, including diagonal movement.
         private const int FlyoutCloseDelayMilliseconds = 900;
 
-        private static event Action<SUINavGroup>? RailFlyoutOpened;
-        private bool _railCoordinatorSubscribed;
+        private SUIRailFlyoutCoordinator? _railCoordinator;
 
         /// <summary>Navigation context cascaded into the flyout: this group's state with Expanded forced to true so the children render open.</summary>
         protected SUINavigationContext RailFlyoutContext
@@ -51,7 +50,7 @@ namespace Sufficit.Blazor.UI.Components
         {
             _flyoutCloseCts?.Cancel();
             _flyoutOpen = true;
-            RailFlyoutOpened?.Invoke(this);
+            _railCoordinator?.NotifyOpened(this);
         }
 
         /// <summary>Pointer entered the rail trigger: opens the flyout.</summary>

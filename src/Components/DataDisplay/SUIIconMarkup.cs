@@ -227,8 +227,11 @@ public static class SUIIconMarkup
 
     private static bool IsSafeAttributeValue(string name, string value)
     {
+        // An ampersand starts a character reference, which the browser decodes
+        // after this check ran: "&#117;rl(" would rebuild a blocked token. No
+        // drawing attribute needs one.
         foreach (var character in value)
-            if (character is '<' or '>' || char.IsControl(character)) return false;
+            if (character is '<' or '>' or '&' || char.IsControl(character)) return false;
 
         // A reference may only point inside the same fragment. An absolute URL
         // here would both leak that the page rendered and, with a data: or
@@ -246,8 +249,27 @@ public static class SUIIconMarkup
             if (value.Contains("/*", StringComparison.Ordinal)) return false;
         }
 
+        // Paint and effect attributes (fill, stroke, mask, filter, clip-path,
+        // marker-*) take url() references. Only a reference into the same
+        // fragment is accepted; anything else would make the browser fetch.
+        if (!HasOnlyLocalUrlReferences(value)) return false;
+
         // No attribute on a drawing element legitimately carries a scheme.
         return !value.Contains("javascript:", StringComparison.OrdinalIgnoreCase)
             && !value.Contains("data:", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static bool HasOnlyLocalUrlReferences(string value)
+    {
+        var position = 0;
+        while (true)
+        {
+            position = value.IndexOf("url(", position, StringComparison.OrdinalIgnoreCase);
+            if (position < 0) return true;
+
+            position += 4;
+            while (position < value.Length && (value[position] is ' ' or '\'' or '"')) position++;
+            if (position >= value.Length || value[position] != '#') return false;
+        }
     }
 }

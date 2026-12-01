@@ -775,6 +775,14 @@
         "deprecated": false
       },
       {
+        "description": "Link relationship. When unset, a link that opens another browsing context gets noopener noreferrer.",
+        "name": "Rel",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
         "description": "Legacy alias for SUIComponentBase.AdditionalAttributes.",
         "name": "UserAttributes",
         "type": "Dictionary<string, object?>",
@@ -1036,10 +1044,10 @@
         "deprecated": false
       },
       {
-        "description": "Accessible label and tooltip for the primary action.",
+        "description": "Optional accessible label and tooltip for the primary action. Leave it unset so the chip is announced by its own visible text; set it only when that text alone does not describe the action, and keep the visible text inside the label.",
         "name": "ActionLabel",
-        "type": "string",
-        "default": "\"Selecionar\"",
+        "type": "string?",
+        "default": "Padrão do tipo",
         "required": false,
         "deprecated": false
       },

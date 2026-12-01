@@ -6,8 +6,8 @@
     {
         <button type="button"
                 class="sui-chip__action"
-                aria-label="@ActionLabel"
-                title="@ActionLabel"
+                aria-label="@EffectiveActionLabel"
+                title="@EffectiveActionLabel"
                 @onclick="ClickAsync">
             @if (!string.IsNullOrWhiteSpace(Icon))
             {
@@ -59,9 +59,14 @@
     [Parameter]
     public EventCallback OnClick { get; set; }
 
-    /// <summary>Accessible label and tooltip for the primary action.</summary>
+    /// <summary>
+    /// Optional accessible label and tooltip for the primary action. Leave it
+    /// unset so the chip is announced by its own visible text; set it only when
+    /// that text alone does not describe the action, and keep the visible text
+    /// inside the label.
+    /// </summary>
     [Parameter]
-    public string ActionLabel { get; set; } = "Selecionar";
+    public string? ActionLabel { get; set; }
 
     /// <summary>Optional action that renders a compact, accessible remove control.</summary>
     [Parameter]
@@ -70,6 +75,9 @@
     /// <summary>Accessible label and tooltip for the remove action.</summary>
     [Parameter]
     public string RemoveLabel { get; set; } = "Remover";
+
+    private string? EffectiveActionLabel
+        => string.IsNullOrWhiteSpace(ActionLabel) ? null : ActionLabel;
 
     private string Classname
         => SUIClassBuilder.Default("sui-chip")

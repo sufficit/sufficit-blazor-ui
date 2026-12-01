@@ -23,8 +23,9 @@
 
 @if (isAnchor)
 {
-    <a @ref="_element" class="@cls" style="@Style" href="@Href" target="@Target"
-       aria-disabled="@IsAriaDisabled" aria-busy="@(IsLoading ? "true" : null)"
+    <a @ref="_element" class="@cls" style="@Style" href="@(Disabled ? null : Href)" target="@Target" rel="@EffectiveRel"
+       role="@(Disabled ? "link" : null)" tabindex="@(Disabled ? "-1" : null)"
+       aria-disabled="@(IsAriaDisabled ? "true" : null)" aria-busy="@(IsLoading ? "true" : null)"
        data-sui-instant-busy="@(InstantFeedback ? "" : null)"
        @onclick="HandleClickAsync" @onclick:preventDefault="@IsAriaDisabled"
        @attributes="AdditionalAttributes">
@@ -34,7 +35,7 @@
 else
 {
     <button @ref="_element" type="@SUIClassBuilder.Slug(EffectiveButtonType)" class="@cls" style="@Style"
-            disabled="@(Disabled || IsLoading)" aria-disabled="@IsAriaDisabled"
+            disabled="@(Disabled || IsLoading)" aria-disabled="@(IsAriaDisabled ? "true" : null)"
             aria-busy="@(IsLoading ? "true" : null)"
             data-sui-instant-busy="@(InstantFeedback ? "" : null)"
             @onclick="HandleClickAsync" @attributes="AdditionalAttributes">
@@ -140,6 +141,15 @@ else
 
     [Parameter]
     public string? Target { get; set; }
+
+    /// <summary>Link relationship. When unset, a link that opens another browsing context gets <c>noopener noreferrer</c>.</summary>
+    [Parameter]
+    public string? Rel { get; set; }
+
+    private string? EffectiveRel
+        => !string.IsNullOrWhiteSpace(Rel) ? Rel
+            : !string.IsNullOrWhiteSpace(Target) && Target != "_self" ? "noopener noreferrer"
+            : null;
 
     /// <summary>Legacy alias for <see cref="SUIComponentBase.AdditionalAttributes"/>.</summary>
     [Parameter, Obsolete("Use AdditionalAttributes instead; this alias will be removed in the next breaking release.")]

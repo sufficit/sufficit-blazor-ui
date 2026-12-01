@@ -28,8 +28,8 @@ namespace Sufficit.Blazor.UI.Components
         {
             UpdateNavigationContext();
 
-            RailFlyoutOpened += OnAnotherRailFlyoutOpened;
-            _railCoordinatorSubscribed = true;
+            _railCoordinator = SUIRailFlyoutCoordinator.For(Navigation);
+            _railCoordinator.Opened += OnAnotherRailFlyoutOpened;
 
             Navigation.LocationChanged += OnLocationChanged;
             _navigationSubscribed = true;
@@ -78,10 +78,10 @@ namespace Sufficit.Blazor.UI.Components
         /// <summary>Unsubscribes from the coordinator, navigation and accordion scope, cancels a pending flyout close and releases the browser module.</summary>
         public async ValueTask DisposeAsync()
         {
-            if (_railCoordinatorSubscribed)
+            if (_railCoordinator is not null)
             {
-                RailFlyoutOpened -= OnAnotherRailFlyoutOpened;
-                _railCoordinatorSubscribed = false;
+                _railCoordinator.Opened -= OnAnotherRailFlyoutOpened;
+                _railCoordinator = null;
             }
 
             if (_navigationSubscribed)

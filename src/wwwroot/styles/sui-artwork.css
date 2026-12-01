@@ -26,7 +26,7 @@
 }
 
 /* Lines take the host's text colour; the lead line takes the brand accent. */
-.sui-artwork__lead { stop-color: var(--sui-primary); }
+.sui-artwork__lead { stop-color: var(--sui-color-primary); }
 
 /* Calm side: a mask keeps the drawing off the host's copy. Adaptive is
    Start from 1200px up and Top below. */
