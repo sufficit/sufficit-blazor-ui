@@ -18,6 +18,9 @@ public sealed class TooltipContentOnHoverBrowserTests : PageTest
     public async Task OpenCatalogAsync()
     {
         await Page.GotoAsync($"{BaseUrl}/", new PageGotoOptions { WaitUntil = WaitUntilState.NetworkIdle });
+        // The circuit re-renders once it connects and replaces the prerendered
+        // elements; acting before that detaches the anchor under WebKit.
+        await Page.WaitForInteractiveCatalogAsync();
         var anchor = Page.Locator("[data-testid='tooltip']");
         await anchor.ScrollIntoViewIfNeededAsync();
         await Page.WaitForTimeoutAsync(100);
