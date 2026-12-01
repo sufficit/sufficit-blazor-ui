@@ -55,6 +55,17 @@ definem a numeração das próximas publicações.
   sliding tabs, table, drawer and numeric modules ignore a null element
   instead of raising a script error that ended the circuit.
 
+- `SUISelect` shows the item whose text value (`Value="2"`) matches a typed
+  model value instead of falling back to the placeholder.
+- `SUITextField` bound to a nullable number is cleared by an emptied box
+  instead of reporting an invalid value.
+- `SUIDataTable` with local items clamps an out-of-range `PageIndex` to the
+  last page, as its pager already did.
+- Snackbars and toasts raised while no host is rendered are kept (up to 8) and
+  shown when a host appears, instead of being dropped. A warning names the
+  missing host. A dialog still waiting for a host after 5 s is logged as an
+  error, and an unknown `SUIIcon` name is logged once.
+
 ### Changed
 - `.sui-field__helper` is no longer italic. Helper text reads as secondary
   copy through size and colour only; italic was the one place the library

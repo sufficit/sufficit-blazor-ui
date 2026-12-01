@@ -8,8 +8,21 @@ namespace Sufficit.Blazor.UI.Services;
 /// </summary>
 public sealed class SUIToastService : ISUIToast
 {
+    private readonly SUIHostChannel<SUIToastEntry> _channel;
+
+    /// <summary>Creates the service without diagnostics.</summary>
+    public SUIToastService() : this(null) { }
+
+    /// <summary>Creates the service; <paramref name="logger"/> reports a toast raised with no host on the page.</summary>
+    public SUIToastService(Microsoft.Extensions.Logging.ILogger<SUIToastService>? logger)
+        => _channel = new("SUIToastHost", entry => entry.ExpiresAt, logger);
+
     /// <inheritdoc />
-    public event Action<SUIToastEntry>? OnEnqueue;
+    public event Action<SUIToastEntry>? OnEnqueue
+    {
+        add => _channel.Subscribe(value);
+        remove => _channel.Unsubscribe(value);
+    }
 
     /// <inheritdoc />
     /// <remarks>The tone slug comes from the shared <c>SUIToneNormalizer</c> (never "error" or "neutral").</remarks>
@@ -22,6 +35,6 @@ public sealed class SUIToastService : ISUIToast
             DateTime.UtcNow.AddMilliseconds(durationMs),
             string.IsNullOrWhiteSpace(actionLabel) ? null : actionLabel,
             onAction);
-        OnEnqueue?.Invoke(entry);
+        _channel.Publish(entry);
     }
 }

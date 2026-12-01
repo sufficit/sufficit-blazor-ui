@@ -156,9 +156,16 @@ public partial class SUISelect<TValue>
 
     private bool ShowPlaceholder => !string.IsNullOrWhiteSpace(Placeholder);
 
+    // Item values are objects, and markup usually writes them as text
+    // (Value="1") while the model is typed. Selecting converts the text; the
+    // display has to match it the same way, or the trigger shows the
+    // placeholder for a value that is in the list.
     private SUISelectItem? SelectedItem
         => _items.FirstOrDefault(item => Equals(item.Value, Value))
-            ?? (Value is null ? _items.FirstOrDefault(item => item.Selected) : null);
+            ?? (Value is null
+                ? _items.FirstOrDefault(item => item.Selected)
+                : _items.FirstOrDefault(item => item.Value is string text
+                    && string.Equals(text, SUIFormValue.Format(Value, ToFormValueFunc), StringComparison.Ordinal)));
 
     private string Classname
         => SUIClassBuilder.Default("sui-field sui-select")

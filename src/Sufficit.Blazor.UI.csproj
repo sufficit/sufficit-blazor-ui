@@ -59,7 +59,7 @@
          green. Pointing it at the last published version makes pack download
          that package and fail on a binary break. Bump it when a release goes
          out; leaving it behind only widens the comparison window. -->
-    <PackageValidationBaselineVersion Condition=" '$(PackageValidationBaselineVersion)' == '' ">2.26.918.1935</PackageValidationBaselineVersion>
+    <PackageValidationBaselineVersion Condition=" '$(PackageValidationBaselineVersion)' == '' ">2.26.1123.1457</PackageValidationBaselineVersion>
     <!-- Consumer tooling: XML docs feed IntelliSense, the .snupkg and Source
          Link let a consumer step into component code. Every public member
          carries a summary; with warnings as errors, CS1591 keeps it that way. -->

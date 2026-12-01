@@ -100,7 +100,10 @@ O caminho canônico é a sobrecarga tipada `Add(message, SUITone, …)`.
    **pelo mecanismo oficial** (`ApiCompatGenerateSuppressionFile` via
    `dotnet pack`) — registro manual já produziu nome errado
    (`.AdditionalAttributes.get` vs `get_AdditionalAttributes`, ver
-   `src/CompatibilitySuppressions.xml`).
+   `src/CompatibilitySuppressions.xml`; esse arquivo foi removido em
+   2026-12-01, quando a baseline passou para `2.26.1123.1457` e as nove
+   supressões ficaram desnecessárias — o `dotnet pack` o recria se a janela
+   introduzir quebras).
 4. **Defaults tipográficos** (decisão 1): migrar, recapturar baselines visuais
    pelo canal do workflow_dispatch e revisar o PR de PNGs.
 5. **Bump de `PackageValidationBaselineVersion`** quando a release da janela

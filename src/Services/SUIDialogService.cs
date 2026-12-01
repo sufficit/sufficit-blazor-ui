@@ -15,6 +15,22 @@ public sealed class SUIDialogService : ISUIDialogService
     private readonly object _sync = new();
     private readonly Queue<SUIDialogRequest> _pendingRequests = new();
     private Action<SUIDialogRequest>? _onShow;
+    private readonly Microsoft.Extensions.Logging.ILogger? _logger;
+    private readonly TimeSpan _hostGracePeriod;
+
+    /// <summary>Creates the service without diagnostics.</summary>
+    public SUIDialogService() : this(null) { }
+
+    /// <summary>Creates the service; <paramref name="logger"/> reports a dialog requested with no host on the page.</summary>
+    public SUIDialogService(Microsoft.Extensions.Logging.ILogger<SUIDialogService>? logger)
+        : this(logger, TimeSpan.FromSeconds(5)) { }
+
+    /// <summary>Creates the service with an explicit wait before a dialog without host is reported.</summary>
+    public SUIDialogService(Microsoft.Extensions.Logging.ILogger<SUIDialogService>? logger, TimeSpan hostGracePeriod)
+    {
+        _logger = logger;
+        _hostGracePeriod = hostGracePeriod;
+    }
 
     /// <summary>
     /// Raised when a dialog is requested; <c>SUIDialogHost</c> subscribes. Requests made
@@ -73,8 +89,31 @@ public sealed class SUIDialogService : ISUIDialogService
                 _pendingRequests.Enqueue(request);
         }
 
-        handler?.Invoke(request);
+        if (handler is null)
+            _ = ReportMissingHostAsync(request);
+        else
+            handler(request);
         return Task.FromResult(reference);
+    }
+
+    // A request can legitimately wait for a moment (see the OnShow accessor).
+    // One that is still waiting after the grace period has no host to render
+    // it, and its caller would otherwise await forever in silence.
+    private async Task ReportMissingHostAsync(SUIDialogRequest request)
+    {
+        if (_logger is null) return;
+
+        await Task.Delay(_hostGracePeriod).ConfigureAwait(false);
+        bool stillPending;
+        lock (_sync)
+            stillPending = _pendingRequests.Contains(request);
+
+        if (stillPending)
+            Microsoft.Extensions.Logging.LoggerExtensions.LogError(
+                _logger,
+                "The dialog '{Title}' was requested {Seconds:0.#} s ago but no SUIDialogHost is rendered in this session, "
+                + "so it cannot open and its caller is still waiting. Add <SUIDialogHost /> to the layout.",
+                request.Title, _hostGracePeriod.TotalSeconds);
     }
 
     /// <inheritdoc />

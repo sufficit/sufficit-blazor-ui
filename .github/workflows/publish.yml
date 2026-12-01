@@ -83,10 +83,23 @@ jobs:
       contents: write
       pull-requests: write
 
+  showcase:
+    name: Showcase gates
+    # The static showcase suite (ShowcaseBrowserTests) is skipped by build.yml:
+    # it needs the published site. It gates the release from here.
+    if: startsWith(github.ref, 'refs/tags/v')
+    uses: ./.github/workflows/pages.yml
+    permissions:
+      # Ceiling for the called workflow's deploy job, which never runs on a
+      # tag (it requires refs/heads/main) but has to be grantable.
+      contents: read
+      pages: write
+      id-token: write
+
   publish:
     name: Publish tagged package
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: gates
+    needs: [gates, showcase]
     runs-on: ubuntu-latest
     environment: production
     timeout-minutes: 20

@@ -112,7 +112,7 @@ else
             case "fact-check": <path d="M4 4h16v16H4zM8 9l1.5 1.5L12 8M14 9h3M8 15l1.5 1.5L12 14M14 15h3" /> break;
             case "sensors": <path d="M8.5 8.5a5 5 0 0 0 0 7M5.5 5.5a9 9 0 0 0 0 13M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /><circle cx="12" cy="12" r="2" /> break;
             case "sensors-off": <path d="m3 3 18 18M8.5 8.5a5 5 0 0 0 0 7M5.5 5.5a9 9 0 0 0 0 13M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /> break;
-            default: <circle cx="12" cy="12" r="9" /> break;
+            default: ReportUnknownName(); <circle cx="12" cy="12" r="9" /> break;
         }
     </svg>
 }
@@ -154,4 +154,25 @@ else
     }
 
     private bool IsMarkup => SUIIconMarkup.IsMarkup(Name);
+
+    [Inject]
+    private IServiceProvider Services { get; set; } = default!;
+
+    // An unknown name draws the fallback circle, which looks like a deliberate
+    // icon on screen. The log names the value once so the mistake is findable.
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, byte> ReportedNames = new(StringComparer.Ordinal);
+
+    private void ReportUnknownName()
+    {
+        if (string.IsNullOrWhiteSpace(Name) || Name.Length > 64 || ReportedNames.Count >= 256 || !ReportedNames.TryAdd(Name, 0))
+            return;
+
+        var factory = Services.GetService(typeof(Microsoft.Extensions.Logging.ILoggerFactory)) as Microsoft.Extensions.Logging.ILoggerFactory;
+        if (factory is null) return;
+
+        Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(
+            factory.CreateLogger(typeof(SUIIcon).FullName!),
+            "SUIIcon does not know the icon name '{Name}' and drew the fallback circle. Use a name from the SUIIcon list or a SUIIcons constant.",
+            Name);
+    }
 }

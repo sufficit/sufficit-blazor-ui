@@ -77,7 +77,10 @@ public partial class SUIDataTable<TItem>
     public int TotalItems { get; private set; }
     private bool Pending => LoadPage != null && (_loading || !_hasResult && _error == null);
     private IEnumerable<TItem> VisibleItems => LoadPage != null ? _rows
-        : ShowPagination ? (Items ?? []).Skip(PageIndex * PageSize).Take(PageSize) : Items ?? [];
+        : ShowPagination ? (Items ?? []).Skip(LocalPageIndex * PageSize).Take(PageSize) : Items ?? [];
+    // The pager clamps an out-of-range index to the last page; the rows have
+    // to follow, or the table is empty under a pager that shows records.
+    private int LocalPageIndex => Math.Min(PageIndex, Math.Max(0, (TotalItems - 1) / Math.Max(1, PageSize)));
 
     /// <inheritdoc />
     protected override async Task OnParametersSetAsync()

@@ -8,8 +8,21 @@ namespace Sufficit.Blazor.UI.Services;
 /// </summary>
 public sealed class SUISnackbarService : ISUISnackbar
 {
+    private readonly SUIHostChannel<SUISnackbarEntry> _channel;
+
+    /// <summary>Creates the service without diagnostics.</summary>
+    public SUISnackbarService() : this(null) { }
+
+    /// <summary>Creates the service; <paramref name="logger"/> reports a snackbar raised with no host on the page.</summary>
+    public SUISnackbarService(Microsoft.Extensions.Logging.ILogger<SUISnackbarService>? logger)
+        => _channel = new("SUISnackbarHost", entry => entry.ExpiresAt, logger);
+
     /// <inheritdoc />
-    public event Action<SUISnackbarEntry>? OnEnqueue;
+    public event Action<SUISnackbarEntry>? OnEnqueue
+    {
+        add => _channel.Subscribe(value);
+        remove => _channel.Unsubscribe(value);
+    }
 
     /// <inheritdoc />
     /// <remarks>The tone slug comes from the shared <c>SUIToneNormalizer</c>; entries expire <paramref name="durationMs"/> after being added.</remarks>
@@ -20,6 +33,6 @@ public sealed class SUISnackbarService : ISUISnackbar
             message,
             SUIToneNormalizer.Slug(tone),
             DateTime.UtcNow.AddMilliseconds(durationMs));
-        OnEnqueue?.Invoke(entry);
+        _channel.Publish(entry);
     }
 }

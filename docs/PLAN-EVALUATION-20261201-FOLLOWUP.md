@@ -32,8 +32,8 @@ released by a tag from this plan; releases keep following
 |---|---|---|
 | 2.1 | S1: ruleset restricting creation of `v*` tags | Pending, needs the owner's decision on who may tag |
 | 2.2 | S1: required reviewers on the `production` environment | Pending, same decision |
-| 2.3 | T1: `publish.yml` gated on the showcase browser suite as well | Pending |
-| 2.4 | S6: `PackageValidationBaselineVersion` bumped by the release script | Pending |
+| 2.3 | T1: `publish.yml` gated on the showcase browser suite as well (`pages.yml` callable, `publish` needs `gates` and `showcase`) | Done in the files; first tag will be the real proof |
+| 2.4 | S6: `PackageValidationBaselineVersion` moved to `2.26.1123.1457`; the nine suppressions written against `2.26.918.1935` became unnecessary and the file was removed | Done; the bump per release is still manual |
 | 2.5 | Promote or retire `v2.26.1127.2159-rc.3` (three consumers pinned to it) | Pending, owner decision |
 
 ## Step 3 — contracts and agent surface
@@ -41,9 +41,10 @@ released by a tag from this plan; releases keep following
 | # | Item | State |
 |---|---|---|
 | 3.1 | I5: accessible-name contract over every interactive component of the catalog | Pending |
-| 3.2 | I8 / C5: loud setup failures (dialog, snackbar and toast without a host; unknown icon name) | Pending |
+| 3.2 | I8 / C5: setup failures are logged (dialog without host after 5 s, snackbar and toast without host, unknown icon name); snackbars and toasts raised without a host are kept (up to 8) and shown when one appears | Done |
 | 3.3 | I9: `llms.txt` and component manifest generated from the catalog and API baseline, published with the showcase | Pending |
-| 3.4 | C2, C6, C7, C8, C9, C10: correctness defects in autocomplete, select, text field, tabs, data table and date field | Pending |
+| 3.4a | C6 select shows an item whose text value matches a typed model; C7 nullable numeric text field can be cleared; C9 local data table clamps an out-of-range page like its pager | Done |
+| 3.4b | C2 autocomplete value while typing, C7 `datetime-local`, C8 components writing their own parameters, C10 browser clock in the date field | Pending (C2 and C8 change observable behaviour; C10 belongs to 4.4) |
 | 3.5 | C4: dialog stacking, backdrop drag and scroll lock | Pending (part of I4 if the native `<dialog>` move is taken first) |
 
 ## Step 4 — major 3 window
@@ -73,8 +74,15 @@ not before the window opens.
   CSS transfer budget by 209 B; two scoped-CSS comments were shortened instead
   of raising it.
 
+- 2026-12-01, items 2.3, 2.4, 3.2, 3.4a: unit suite 1,345 passed; local
+  Chromium browser suite 76 passed, 76 skipped; `dotnet pack` against baseline
+  `2.26.1123.1457` with no suppression file exits 0 and
+  `scripts/validate-package.sh` validates the package in a generated app.
+
 ## Limits
 
+- 2.3 cannot be exercised without pushing a tag. The workflow files parse and the job graph is `publish` needs `gates` and `showcase`.
+- 3.2 logs; it does not throw. A caller awaiting a dialog with no host still waits.
 - Firefox and WebKit run in CI only; locally the browser suite ran on Chromium.
 - 1.9 guards are covered by source contracts, not by a reproduced navigation race.
 - 1.11 makes the tooltip receive pointer events while visible, so it can cover a neighbouring control until the pointer leaves it or a key or click dismisses it.

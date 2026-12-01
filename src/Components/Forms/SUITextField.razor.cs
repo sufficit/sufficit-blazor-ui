@@ -292,6 +292,13 @@ public partial class SUITextField<TValue>
         }
         if (IsNumericInput)
         {
+            // An emptied box is "no value" for a nullable model, not an error.
+            if (string.IsNullOrWhiteSpace(raw?.ToString()) && default(TValue) is null)
+            {
+                await ValueChanged.InvokeAsync(default);
+                _field.Notify();
+                return;
+            }
             if (!TryParseNumeric(raw?.ToString(), out var numeric))
             {
                 _field.Notify("Informe um valor válido.");
