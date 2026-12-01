@@ -95,6 +95,21 @@ not before the window opens.
   located the chip by the label removed from the example; the selector now
   uses the chip action. Local showcase suite after the fix: 77 passed.
 
+- 2026-12-01, CI on `743a1e0`: Component showcase green and deployed
+  (`llms.txt`, `llms-full.txt` and `components.json` answer 200 on the
+  published site), CodeQL green, Build green after one rerun of the WebKit leg.
+
+## Open: WebKit axe contrast flake
+
+Two of the four WebKit runs of the day failed one axe `color-contrast` check
+and passed on rerun, each time a different test (`Axe_MobileLight` at 4.41:1 on
+`#6b727f` over `#f1f5f9`, then `Axe_DesktopDark` on the theme-toggle label).
+Chromium and Firefox never failed. The colours are intermediate values, which
+points at axe sampling during a colour transition 400 ms after the viewport or
+theme change, not at a palette defect. Not investigated further; whether the
+rate rose with today's changes is unknown. Every browser job gates the
+release, so this needs a deterministic wait before the next tag.
+
 ## Limits
 
 - 2.3 cannot be exercised without pushing a tag. The workflow files parse and the job graph is `publish` needs `gates` and `showcase`.
