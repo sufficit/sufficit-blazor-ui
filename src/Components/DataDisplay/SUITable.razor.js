@@ -1,4 +1,6 @@
 export function initialize(root) {
+  // Blazor can remove the render tree before this queued interop call arrives.
+  if (!(root instanceof HTMLElement)) return { dispose() {} };
   const onKeyDown = e => {
     const row = e.target;
     if (!(row instanceof HTMLTableRowElement) || !row.classList.contains('sui-table__row--interactive')

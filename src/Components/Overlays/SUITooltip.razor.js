@@ -31,6 +31,8 @@ function ensureTooltip() {
     tooltipElement.className = 'sui-tooltip';
     tooltipElement.setAttribute('role', 'tooltip');
     tooltipElement.setAttribute('aria-hidden', 'true');
+    tooltipElement.addEventListener('pointerenter', () => window.clearTimeout(hideTimer)); // WCAG 1.4.13: hoverable
+    tooltipElement.addEventListener('pointerleave', () => hideTooltip());
     document.body.appendChild(tooltipElement);
     return tooltipElement;
 }
@@ -129,6 +131,7 @@ function connectViewportListeners() {
     }
 
     document.addEventListener('pointerdown', dismissImmediately, { passive: true });
+    document.addEventListener('keydown', dismissOnEscape, true);
     window.addEventListener('resize', dismissImmediately, { passive: true });
     window.addEventListener('scroll', dismissImmediately, { passive: true, capture: true });
     viewportListenersConnected = true;
@@ -140,6 +143,7 @@ function disconnectViewportListeners() {
     }
 
     document.removeEventListener('pointerdown', dismissImmediately);
+    document.removeEventListener('keydown', dismissOnEscape, true);
     window.removeEventListener('resize', dismissImmediately);
     window.removeEventListener('scroll', dismissImmediately, true);
     viewportListenersConnected = false;
@@ -159,6 +163,7 @@ function conceal() {
 function dismissImmediately() {
     hideTooltip(true);
 }
+const dismissOnEscape = event => { if (event.key === 'Escape') hideTooltip(true); }; // WCAG 1.4.13; the key still propagates
 
 function showTooltip(anchor, immediate = false) {
     const label = anchor?.dataset?.suiTooltip?.trim();
@@ -202,7 +207,7 @@ function showTooltip(anchor, immediate = false) {
 function hideTooltip(immediate = false) {
     window.clearTimeout(showTimer);
     window.clearTimeout(hideTimer);
-    const delay = parseNumber(activeAnchor?.dataset?.suiTooltipHideDelay, 70, 0, 5000);
+    const delay = parseNumber(activeAnchor?.dataset?.suiTooltipHideDelay, 120, 0, 5000);
     hideTimer = window.setTimeout(conceal, immediate ? 0 : delay);
 }
 

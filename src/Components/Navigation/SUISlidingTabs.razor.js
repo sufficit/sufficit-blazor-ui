@@ -4,6 +4,8 @@
 // resizes and font swaps reposition instantly.
 
 const position = (root, instant) => {
+  // Blazor can remove the render tree before a queued interop call arrives.
+  if (!(root instanceof HTMLElement) || !root.isConnected) return;
   const track = root.querySelector('[role="tablist"]');
   if (!track) return;
   const indicator = track.querySelector('.sui-sliding-tabs__indicator');
@@ -25,6 +27,7 @@ const position = (root, instant) => {
 };
 
 export function initialize(root) {
+  if (!(root instanceof HTMLElement)) return { dispose() {} };
   position(root, true);
 
   const observer = new ResizeObserver(() => position(root, true));

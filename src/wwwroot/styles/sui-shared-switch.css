@@ -31,7 +31,13 @@
   box-shadow: var(--sui-shadow-1);
   transition: transform var(--sui-transition);
 }
-.sui-switch--on .sui-switch__track { background: var(--sui-color-primary); }
-.sui-switch--on.sui-switch--success .sui-switch__track { background: var(--sui-color-success); }
-.sui-switch--on .sui-switch__track::after { transform: translateX(20px); }
+/* Driven by :checked so the thumb answers the click itself. The modifier
+   class alone would wait for a re-render, which never comes under static
+   server rendering. */
+.sui-switch--on .sui-switch__track,
+.sui-switch__input:checked + .sui-switch__track { background: var(--sui-color-primary); }
+.sui-switch--on.sui-switch--success .sui-switch__track,
+.sui-switch--success .sui-switch__input:checked + .sui-switch__track { background: var(--sui-color-success); }
+.sui-switch--on .sui-switch__track::after,
+.sui-switch__input:checked + .sui-switch__track::after { transform: translateX(20px); }
 .sui-switch__label { font-size: var(--sui-fs-body2); color: var(--sui-text-primary); }

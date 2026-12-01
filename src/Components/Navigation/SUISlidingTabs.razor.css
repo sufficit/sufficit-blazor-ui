@@ -122,8 +122,8 @@
 }
 
 @media (max-width: 599.98px), (pointer: coarse) {
-  /* Touch and narrow screens collapse to icon-only tabs with a 44px target;
-     the full label stays available as each button's aria-label. */
-  .sui-sliding-tab__label { display: none; }
+  /* Touch and narrow screens collapse tabs with an icon to the icon alone
+     (44px target, label kept as aria-label); a tab without icon keeps text. */
+  .sui-sliding-tab--icon .sui-sliding-tab__label { display: none; }
   .sui-sliding-tab { min-height: 44px; padding-inline: var(--sui-space-3); }
 }

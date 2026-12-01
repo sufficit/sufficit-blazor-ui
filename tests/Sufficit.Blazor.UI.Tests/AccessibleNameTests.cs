@@ -65,4 +65,63 @@ public sealed class AccessibleNameTests
         Assert.Equal("link", anchor.GetAttribute("role"));
         Assert.Equal("true", anchor.GetAttribute("aria-disabled"));
     }
+
+    [Fact]
+    public void DateField_WithLabel_IsNamedByLabelAndSelectedDate()
+    {
+        using var context = new BunitContext();
+        context.JSInterop.Mode = JSRuntimeMode.Loose;
+        var cut = context.Render<SUIDateField>(parameters => parameters
+            .Add(field => field.Id, "due")
+            .Add(field => field.Label, "Vencimento")
+            .Add(field => field.Culture, System.Globalization.CultureInfo.GetCultureInfo("pt-BR"))
+            .Add(field => field.Value, new DateOnly(2026, 12, 1)));
+
+        var trigger = cut.Find("button.sui-date-field__trigger");
+        var ids = trigger.GetAttribute("aria-labelledby")!.Split(' ');
+
+        Assert.Equal(2, ids.Length);
+        Assert.Equal("Vencimento", cut.Find("#" + ids[0]).TextContent.Trim());
+        Assert.Equal("01/12/2026", cut.Find("#" + ids[1]).TextContent.Trim());
+        Assert.False(trigger.HasAttribute("aria-label"));
+    }
+
+    [Fact]
+    public void DateField_WithoutLabel_CarriesTheSelectedDateInItsName()
+    {
+        using var context = new BunitContext();
+        context.JSInterop.Mode = JSRuntimeMode.Loose;
+        var cut = context.Render<SUIDateField>(parameters => parameters
+            .Add(field => field.AriaLabel, "Vencimento")
+            .Add(field => field.Culture, System.Globalization.CultureInfo.GetCultureInfo("pt-BR"))
+            .Add(field => field.Value, new DateOnly(2026, 12, 1)));
+
+        Assert.Equal("Vencimento: 01/12/2026",
+            cut.Find("button.sui-date-field__trigger").GetAttribute("aria-label"));
+    }
+
+    [Fact]
+    public void SlidingTabs_OnlyCollapseTheLabelOfTabsThatHaveAnIcon()
+    {
+        var css = File.ReadAllText(Path.Combine(
+            RepositoryLayout.Src, "Components", "Navigation", "SUISlidingTabs.razor.css"));
+
+        Assert.Contains(".sui-sliding-tab--icon .sui-sliding-tab__label { display: none; }", css, StringComparison.Ordinal);
+        Assert.DoesNotMatch(@"(?m)^\s*\.sui-sliding-tab__label\s*\{\s*display:\s*none", css);
+    }
+
+    [Fact]
+    public void SlidingTabs_MarkOnlyTabsWithAnIcon()
+    {
+        using var context = new BunitContext();
+        context.JSInterop.Mode = JSRuntimeMode.Loose;
+        var cut = context.Render<SUISlidingTabs>(parameters => parameters
+            .AddChildContent<SUISlidingTabPanel>(panel => panel.Add(p => p.Text, "Resumo").Add(p => p.Icon, "clock"))
+            .AddChildContent<SUISlidingTabPanel>(panel => panel.Add(p => p.Text, "Histórico")));
+
+        var tabs = cut.FindAll("[role=tab]");
+
+        Assert.Contains("sui-sliding-tab--icon", tabs[0].ClassList);
+        Assert.DoesNotContain("sui-sliding-tab--icon", tabs[1].ClassList);
+    }
 }

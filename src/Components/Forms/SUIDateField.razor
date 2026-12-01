@@ -28,7 +28,7 @@
                 @onclick="Toggle"
                 @onkeydown="OnTriggerKeyDown"
                 @attributes="AdditionalAttributes">
-            <span class="@(Value is null ? "sui-date-field__value sui-date-field__placeholder" : "sui-date-field__value")">
+            <span id="@ValueId" class="@(Value is null ? "sui-date-field__value sui-date-field__placeholder" : "sui-date-field__value")">
                 @(Value is { } value ? FormatDate(value) : EffectivePlaceholder)
             </span>
             <SUIIcon Name="calendar" Size="18" CssClass="sui-date-field__icon" />

@@ -6,6 +6,7 @@ export function disconnect(input) {
 }
 
 export function configure(input, enabled, wheelStep = null, arrowKeysEnabled = true, arrowKeyStep = null, spinnerStep = null) {
+    if (!(input instanceof HTMLElement)) return;
     if (!enabled && wheelStep == null && arrowKeysEnabled && arrowKeyStep == null && spinnerStep == null) { disconnect(input); return; }
     const existing = controllers.get(input);
     if (existing) {

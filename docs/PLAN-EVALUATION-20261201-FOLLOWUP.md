@@ -18,12 +18,13 @@ released by a tag from this plan; releases keep following
 | 1.3 | S3: icon validator rejects non-local `url()` in every attribute and any character reference | Done |
 | 1.4 | S5: `SUILoadingButton` link gets `Rel` (default `noopener noreferrer` for another context), no `href` while disabled, `aria-disabled="true"` instead of an empty attribute | Done |
 | 1.5 | C11: `--sui-primary` replaced by `--sui-color-primary` in the artwork; contract test for tokens read without fallback and declared nowhere | Done |
-| 1.6 | A2: `SUIDateField` trigger exposes the selected date in its accessible name | Pending |
-| 1.7 | A3: `SUISlidingTabs` keeps the label of a tab without icon on touch and narrow screens | Pending |
-| 1.8 | C3: switch thumb driven by `:checked` so it works without a re-render | Pending |
-| 1.9 | S4: guarded JS interop in the nine unguarded `OnAfterRenderAsync` paths and null-safe roots in `SUISlidingTabs.razor.js` and `SUITable.razor.js` | Pending |
-| 1.10 | A4 / A6: control border and choice-card focus ring at 3:1 (visual change, baselines recaptured through the sanctioned workflow) | Pending |
-| 1.11 | A5: tooltip dismissable with Escape and hoverable (WCAG 1.4.13) | Pending |
+| 1.6 | A2: `SUIDateField` trigger exposes the selected date in its accessible name | Done |
+| 1.7 | A3: `SUISlidingTabs` keeps the label of a tab without icon on touch and narrow screens | Done |
+| 1.8 | C3: switch thumb driven by `:checked` so it works without a re-render | Done |
+| 1.9 | S4: guarded JS interop in the nine unguarded `OnAfterRenderAsync` paths and null-safe roots in `SUISlidingTabs.razor.js` and `SUITable.razor.js` | Done |
+| 1.10 | A6: choice-card focus ring at full accent strength | Done |
+| 1.10b | A4: control border at 3:1. `border-strong` (`#cbd5e1`, 1.48:1) is a value approved in `DESIGN.md` and overridden by consumer themes; darkening it changes every input of every application | Blocked on the owner's visual decision |
+| 1.11 | A5: tooltip dismissable with Escape and hoverable (WCAG 1.4.13) | Done |
 
 ## Step 2 — owner action (repository settings)
 
@@ -65,9 +66,18 @@ not before the window opens.
   `check:css` and `check-catalog-examples.py` green, public API baseline
   regenerated for `SUILoadingButton.Rel` and the nullable `SUIChip.ActionLabel`.
 
+- 2026-12-01, items 1.6 to 1.11: unit suite 1,331 passed; browser suite on
+  local Chromium 76 passed, 76 skipped (showcase suite needs
+  `SUI_SHOWCASE_URL`), including the visual baselines, the CSS transfer budget
+  and two new tests for tooltip Escape and hover. The first run exceeded the
+  CSS transfer budget by 209 B; two scoped-CSS comments were shortened instead
+  of raising it.
+
 ## Limits
 
-- Browser suites run in CI only; they were not run locally for this plan.
+- Firefox and WebKit run in CI only; locally the browser suite ran on Chromium.
+- 1.9 guards are covered by source contracts, not by a reproduced navigation race.
+- 1.11 makes the tooltip receive pointer events while visible, so it can cover a neighbouring control until the pointer leaves it or a key or click dismisses it.
 - 1.1 replaces a process-wide event by a table keyed weakly on the session's
   `NavigationManager`. The cross-session isolation is covered by bUnit with two
   service providers, not by a two-circuit browser test.

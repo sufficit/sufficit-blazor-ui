@@ -175,9 +175,13 @@ public partial class SUITable<TItem>
         if (_interopInitialized || !OnRowClick.HasDelegate)
             return;
         _interopInitialized = true;
-        _module = await JS.InvokeAsync<IJSObjectReference>(
-            "import", "./_content/Sufficit.Blazor.UI/Components/DataDisplay/SUITable.razor.js");
-        _interop = await _module.InvokeAsync<IJSObjectReference>("initialize", _wrapperElement);
+        try
+        {
+            _module = await JS.InvokeAsync<IJSObjectReference>(
+                "import", "./_content/Sufficit.Blazor.UI/Components/DataDisplay/SUITable.razor.js");
+            _interop = await _module.InvokeAsync<IJSObjectReference>("initialize", _wrapperElement);
+        }
+        catch (Exception ex) when (SUIInterop.IsBrowserGone(ex)) { }
     }
 
     /// <summary>Detaches the keyboard module and disposes the JS import.</summary>

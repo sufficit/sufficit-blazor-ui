@@ -40,6 +40,21 @@ definem a numeração das próximas publicações.
 - `SUIArtwork` lead line read the undeclared `--sui-primary`; it now reads
   `--sui-color-primary`.
 
+- `SUIDateField`: the selected date is part of the trigger's accessible name
+  (it was named by the label alone).
+- `SUISlidingTabs`: on touch and narrow screens only tabs that have an icon
+  collapse to the icon; a tab without icon keeps its text instead of
+  rendering blank.
+- `SUISwitch` follows the native `:checked` state, so the thumb moves without
+  a re-render (static server rendering).
+- `SUITooltip` can be dismissed with Escape and stays while the pointer rests
+  on it (WCAG 1.4.13). `HideDelay` default is now 120 ms (was 70).
+- `SUIChoiceCard` focus ring uses the full accent (the 30% tint was 1.55:1).
+- Lifecycle browser calls in `SUITooltip`, `SUIDialogHost`, `SUIDrawer`,
+  `SUISlidingTabs` and `SUITable` tolerate a disconnected circuit, and the
+  sliding tabs, table, drawer and numeric modules ignore a null element
+  instead of raising a script error that ended the circuit.
+
 ### Changed
 - `.sui-field__helper` is no longer italic. Helper text reads as secondary
   copy through size and colour only; italic was the one place the library

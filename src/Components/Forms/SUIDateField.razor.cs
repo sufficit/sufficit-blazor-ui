@@ -119,10 +119,16 @@ public partial class SUIDateField
     private string ErrorId => $"{EffectiveId}-error";
     private string PopoverId => $"{EffectiveId}-calendar";
     private string MonthId => $"{EffectiveId}-month";
-    private string? TriggerLabelledBy => string.IsNullOrWhiteSpace(Label) ? null : LabelId;
-    private string? TriggerAriaLabel => string.IsNullOrWhiteSpace(Label)
-        ? AriaLabel ?? ChooseDateText
-        : null;
+    private string ValueId => $"{EffectiveId}-value";
+    // The name has to carry the current value: the trigger is a button, so
+    // assistive technology reads its name and nothing else. Naming it by the
+    // label alone hides the selected date.
+    private string? TriggerLabelledBy => string.IsNullOrWhiteSpace(Label) ? null : $"{LabelId} {ValueId}";
+    private string? TriggerAriaLabel => !string.IsNullOrWhiteSpace(Label)
+        ? null
+        : Value is { } value
+            ? $"{AriaLabel ?? ChooseDateText}: {FormatDate(value)}"
+            : AriaLabel ?? ChooseDateText;
     private bool HasError => Invalid || !string.IsNullOrWhiteSpace(EffectiveErrorText);
     private string? DescribedBy
     {

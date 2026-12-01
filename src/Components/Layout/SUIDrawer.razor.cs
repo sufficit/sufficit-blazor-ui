@@ -82,17 +82,21 @@ public partial class SUIDrawer
         if (_disposed || (!IsResponsive && !IsTemporary))
             return;
 
-        if (firstRender)
+        try
         {
-            _module = await JS.InvokeAsync<IJSObjectReference>(
-                "import", "./_content/Sufficit.Blazor.UI/Components/Layout/SUIDrawer.razor.js");
-            _dotNetReference = DotNetObjectReference.Create(this);
-            _interop = await _module.InvokeAsync<IJSObjectReference>(
-                "initialize", _drawerElement, _dotNetReference, ResponsiveBreakpoint, NormalizedVariant);
-        }
+            if (firstRender)
+            {
+                _module = await JS.InvokeAsync<IJSObjectReference>(
+                    "import", "./_content/Sufficit.Blazor.UI/Components/Layout/SUIDrawer.razor.js");
+                _dotNetReference = DotNetObjectReference.Create(this);
+                _interop = await _module.InvokeAsync<IJSObjectReference>(
+                    "initialize", _drawerElement, _dotNetReference, ResponsiveBreakpoint, NormalizedVariant);
+            }
 
-        if (_interop is not null)
-            await _interop.InvokeVoidAsync("setOpen", Open, _isCompact, FullScreenOnCompact);
+            if (_interop is not null)
+                await _interop.InvokeVoidAsync("setOpen", Open, _isCompact, FullScreenOnCompact);
+        }
+        catch (Exception ex) when (SUIInterop.IsBrowserGone(ex)) { }
     }
 
     /// <summary>Called from JS when the viewport crosses the breakpoint; raises <see cref="CompactChanged"/> and, with <see cref="AutoManageResponsiveOpen"/>, opens or closes the drawer.</summary>

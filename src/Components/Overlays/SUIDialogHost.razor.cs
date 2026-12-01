@@ -50,23 +50,27 @@ public partial class SUIDialogHost
             return;
         }
 
-        _module ??= await JS.InvokeAsync<IJSObjectReference>(
-            "import",
-            "./_content/Sufficit.Blazor.UI/Components/Overlays/SUIDialogHost.razor.js");
-        _dotNetReference ??= DotNetObjectReference.Create(this);
-        if (!_hostInteropConnected)
+        try
         {
-            await _module.InvokeVoidAsync("connectDialogHost");
-            _hostInteropConnected = true;
-        }
+            _module ??= await JS.InvokeAsync<IJSObjectReference>(
+                "import",
+                "./_content/Sufficit.Blazor.UI/Components/Overlays/SUIDialogHost.razor.js");
+            _dotNetReference ??= DotNetObjectReference.Create(this);
+            if (!_hostInteropConnected)
+            {
+                await _module.InvokeVoidAsync("connectDialogHost");
+                _hostInteropConnected = true;
+            }
 
-        if (_current is null || _openedRequestId == _current.Id)
-        {
-            return;
-        }
+            if (_current is null || _openedRequestId == _current.Id)
+            {
+                return;
+            }
 
-        await _module.InvokeVoidAsync("openDialog", _dialogElement, _dotNetReference);
-        _openedRequestId = _current.Id;
+            await _module.InvokeVoidAsync("openDialog", _dialogElement, _dotNetReference);
+            _openedRequestId = _current.Id;
+        }
+        catch (Exception ex) when (SUIInterop.IsBrowserGone(ex)) { }
     }
 
     private void OnShow(SUIDialogRequest request)

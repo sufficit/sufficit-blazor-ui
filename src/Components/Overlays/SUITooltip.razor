@@ -100,7 +100,7 @@
 
     /// <summary>Delay in milliseconds before the tooltip disappears.</summary>
     [Parameter]
-    public int HideDelay { get; set; } = 70;
+    public int HideDelay { get; set; } = 120;
 
     /// <summary>Whether the directional arrow is rendered.</summary>
     [Parameter]
@@ -184,11 +184,15 @@
             return;
         }
 
-        _module = await JS.InvokeAsync<IJSObjectReference>(
-            "import",
-            "./_content/Sufficit.Blazor.UI/Components/Overlays/SUITooltip.razor.js");
-        await _module.InvokeVoidAsync("connectTooltip", _anchorElement);
-        _connected = true;
+        try
+        {
+            _module = await JS.InvokeAsync<IJSObjectReference>(
+                "import",
+                "./_content/Sufficit.Blazor.UI/Components/Overlays/SUITooltip.razor.js");
+            await _module.InvokeVoidAsync("connectTooltip", _anchorElement);
+            _connected = true;
+        }
+        catch (Exception ex) when (SUIInterop.IsBrowserGone(ex)) { }
     }
 
     public async ValueTask DisposeAsync()

@@ -1,12 +1,17 @@
 export function initialize(d, r, b, v) {
+  // Blazor can remove the render tree before this queued interop call arrives.
+  if (!(d instanceof HTMLElement)) return { setOpen() {}, dispose() {} };
+  // The circuit can end without disposing this handle; a rejected call must
+  // not surface as an unhandled rejection on every key press.
+  const call = (...a) => r.invokeMethodAsync(...a).catch(() => {});
   const m = v === 'responsive' ? matchMedia(`(max-width:${b - .02}px)`) : null;
   let c = v === 'temporary' || !!m?.matches, o = false, p;
   const s = () => {
     c = v === 'temporary' || !!m?.matches;
-    r.invokeMethodAsync('SetCompactStateAsync', c);
+    call('SetCompactStateAsync', c);
   };
   const k = e => {
-    if (!o || !c || e.defaultPrevented) return;
+    if (!o || !c || e.defaultPrevented || !d.isConnected) return;
     // A dialog above the drawer owns its own focus and Escape lifecycle.
     if ([...document.querySelectorAll('dialog[open],[role="dialog"][aria-modal="true"]')]
       .some(el => el !== d && !el.contains(d) && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden')) return;
@@ -14,7 +19,7 @@ export function initialize(d, r, b, v) {
       // Native interactive popovers dismiss first, without closing their owner.
       if (document.querySelector(':popover-open:not([role="tooltip"])')) return;
       e.preventDefault();
-      r.invokeMethodAsync('CloseFromKeyboardAsync');
+      call('CloseFromKeyboardAsync');
       return;
     }
     if (e.key !== 'Tab') return;

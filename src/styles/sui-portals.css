@@ -53,6 +53,8 @@
 }
 
 .sui-tooltip.is-visible {
+  /* Hoverable while shown (WCAG 1.4.13); inert again as soon as it hides. */
+  pointer-events: auto;
   opacity: 1;
   transform: translateX(0) scale(1);
 }
