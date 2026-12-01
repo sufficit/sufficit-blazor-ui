@@ -88,6 +88,13 @@ not before the window opens.
   `publish.yml` dispatched with `verify-auth=true` after the gate change:
   success, so the file with the new `showcase` job is accepted by GitHub.
 
+- 2026-12-01, CI on `2bd904d`: Build green on every job (component tests,
+  pack, Lighthouse, browser suite on Chromium, Firefox and WebKit) and CodeQL
+  green. Component showcase failed on
+  `WrappedFilterChipsKeepCompleteLabelsAndIndependentKeyboardActions`, which
+  located the chip by the label removed from the example; the selector now
+  uses the chip action. Local showcase suite after the fix: 77 passed.
+
 ## Limits
 
 - 2.3 cannot be exercised without pushing a tag. The workflow files parse and the job graph is `publish` needs `gates` and `showcase`.

@@ -239,7 +239,7 @@ public sealed partial class ShowcaseBrowserTests
         }
         await Expect(chips.First.Locator(".sui-chip__label")).ToHaveTextAsync("Período: 17/11/2026 00:00 até 17/11/2026 23:59 (incluindo as datas)");
         if(width<600) Assert.That((await chips.First.Locator(".sui-chip__label").BoundingBoxAsync())!.Height, Is.GreaterThan(24));
-        await host.GetByRole(AriaRole.Button,new(){Name="Editar período do exemplo",Exact=true}).FocusAsync();
+        await chips.First.Locator(".sui-chip__action").FocusAsync();
         await Page.Keyboard.PressAsync("Enter");
         await Expect(host.GetByTestId("wrapped-chip-action")).ToHaveTextAsync("edit");
         await host.GetByRole(AriaRole.Button,new(){Name="Remover período do exemplo",Exact=true}).FocusAsync();
