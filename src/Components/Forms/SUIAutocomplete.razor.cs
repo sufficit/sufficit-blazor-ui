@@ -354,6 +354,20 @@ public partial class SUIAutocomplete<TValue>
         }
 
         _open = false;
+        // Text typed and abandoned is not a value: nothing can read it. Leaving
+        // it in the box next to the previous selection shows one thing and
+        // submits another, so the box goes back to what is actually bound.
+        // The last value this component emitted or received, not the parameter:
+        // right after a selection the parent may not have re-rendered yet.
+        var bound = _observedValue is null ? string.Empty : ToDisplayString(_observedValue);
+        if (!ReadOnly && !string.Equals(_query, bound, StringComparison.Ordinal))
+        {
+            CancelPendingSearch();
+            _query = bound;
+            _items.Clear();
+            _activeIndex = -1;
+            _loading = false;
+        }
         await InvokeAsync(StateHasChanged);
     }
 

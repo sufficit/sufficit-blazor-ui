@@ -77,4 +77,25 @@ public sealed class EvaluationCorrectnessTests
 
         Assert.Equal(new[] { "e" }, rows);
     }
+
+    [Fact]
+    public void Autocomplete_AbandonedText_GoesBackToTheBoundValueOnFocusOut()
+    {
+        using var context = new BunitContext();
+        context.JSInterop.Mode = JSRuntimeMode.Loose;
+        var value = "Ana";
+        var cut = context.Render<SUIAutocomplete<string>>(parameters => parameters
+            .Add(field => field.Value, value)
+            .Add(field => field.ValueChanged, changed => value = changed)
+            .Add(field => field.SearchFunc, _ => Task.FromResult<IEnumerable<string>>(["Ana", "Bruno"])));
+
+        var input = cut.Find("input[role=combobox]");
+        input.Input("Bru");
+        Assert.Equal("Bru", cut.Find("input[role=combobox]").GetAttribute("value"));
+
+        cut.Find(".sui-autocomplete").TriggerEvent("onfocusout", new Microsoft.AspNetCore.Components.Web.FocusEventArgs());
+
+        cut.WaitForAssertion(() => Assert.Equal("Ana", cut.Find("input[role=combobox]").GetAttribute("value")));
+        Assert.Equal("Ana", value);
+    }
 }

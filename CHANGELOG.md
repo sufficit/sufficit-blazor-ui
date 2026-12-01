@@ -69,6 +69,10 @@ definem a numeração das próximas publicações.
   missing host. A dialog still waiting for a host after 5 s is logged as an
   error, and an unknown `SUIIcon` name is logged once.
 
+- `SUIAutocomplete`: text typed and abandoned goes back to the bound value's
+  text on focus-out. The box used to keep the new text while the value (and
+  the submitted form field) stayed on the previous selection.
+
 ### Changed
 - `.sui-field__helper` is no longer italic. Helper text reads as secondary
   copy through size and colour only; italic was the one place the library
