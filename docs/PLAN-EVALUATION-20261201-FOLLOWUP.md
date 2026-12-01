@@ -30,11 +30,11 @@ released by a tag from this plan; releases keep following
 
 | # | Item | State |
 |---|---|---|
-| 2.1 | S1: ruleset restricting creation of `v*` tags | Pending, needs the owner's decision on who may tag |
-| 2.2 | S1: required reviewers on the `production` environment | Pending, same decision |
-| 2.3 | T1: `publish.yml` gated on the showcase browser suite as well (`pages.yml` callable, `publish` needs `gates` and `showcase`) | Done in the files; first tag will be the real proof |
+| 2.1 | S1: ruleset `Release tags` (id 28494523): creating, moving or deleting `refs/tags/v*` is restricted, repository admins bypass | Done |
+| 2.2 | S1: required reviewers on the `production` environment | Not adopted: the repository has one admin and no other writer, so a reviewer rule would only add a self-approval to every release. Revisit when a second writer exists |
+| 2.3 | T1: `publish.yml` gated on the showcase browser suite as well (`pages.yml` callable, `publish` needs `gates` and `showcase`) | Done; proven by the publish run of `v2.26.1201.1701` |
 | 2.4 | S6: `PackageValidationBaselineVersion` moved to `2.26.1123.1457`; the nine suppressions written against `2.26.918.1935` became unnecessary and the file was removed | Done; the bump per release is still manual |
-| 2.5 | Promote or retire `v2.26.1127.2159-rc.3` (three consumers pinned to it) | Pending, owner decision |
+| 2.5 | `v2.26.1127.2159-rc.3`: superseded by the stable `v2.26.1201.1701`. The three references pinned to it are all in `sufficit-ai-genius` and move with that repository's own validation | Done here; the Genius pin is a Genius change |
 
 ## Step 3 — contracts and agent surface
 
@@ -119,6 +119,12 @@ guess but its effect on the CI rate is only known after several CI runs.
   Chromium browser suite 76 passed after recapturing the four visual
   baselines; CSS transfer budget raised from 135 to 139 KiB by the measured
   ×1.03 rule (138,498 B).
+
+- 2026-12-01, release `v2.26.1201.1701` from `2ba46ca`: CI on the commit green
+  on the first attempt (Build with the three browsers, CodeQL, Component
+  showcase). Publish run 46698304000 green: release gates, showcase gates and
+  `Publish tagged package`. NuGet lists `2.26.1201.1701`.
+  `PackageValidationBaselineVersion` moved to it afterwards.
 
 ## Limits
 
