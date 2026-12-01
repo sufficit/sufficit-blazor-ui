@@ -40,7 +40,7 @@ released by a tag from this plan; releases keep following
 
 | # | Item | State |
 |---|---|---|
-| 3.1 | I5: accessible-name contract over every interactive component of the catalog | Pending |
+| 3.1 | I5: label-in-name contract over every catalogued component (`ShowcaseBrowserTests.LabelInName`, on the `?view=all` screen). It found one offender, the `SUIChip` example itself, now fixed | Done |
 | 3.2 | I8 / C5: setup failures are logged (dialog without host after 5 s, snackbar and toast without host, unknown icon name); snackbars and toasts raised without a host are kept (up to 8) and shown when one appears | Done |
 | 3.3a | I9: `llms.txt`, `llms-full.txt` and `components.json` generated from the catalog by `scripts/generate_agent_docs.py` and published with the showcase | Done; live once the Pages deploy of this commit finishes |
 | 3.3b | I9: MCP server or a skill in `sufficit-ai-skills` pointing at those files | Pending |
@@ -79,6 +79,12 @@ not before the window opens.
   Chromium browser suite 76 passed, 76 skipped; `dotnet pack` against baseline
   `2.26.1123.1457` with no suppression file exits 0 and
   `scripts/validate-package.sh` validates the package in a generated app.
+
+- 2026-12-01, items 3.1 and 3.3a: static showcase published locally and the
+  showcase suite run on Chromium: 77 passed (76 existing plus the new
+  contract, which first failed on the chip example and passed after the fix).
+  `publish.yml` dispatched with `verify-auth=true` after the gate change:
+  success, so the file with the new `showcase` job is accepted by GitHub.
 
 ## Limits
 
