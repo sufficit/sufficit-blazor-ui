@@ -1,6 +1,6 @@
 .sui-choice-card {
   --_choice-accent: var(--sufficit-choice-accent, var(--sui-color-primary));
-  --_choice-border: var(--sufficit-choice-border, var(--sui-border-strong));
+  --_choice-border: var(--sufficit-choice-border, var(--sui-control-border));
   --_choice-surface: var(--sufficit-choice-surface, var(--sui-surface));
   --_choice-text: var(--sufficit-choice-text, var(--sui-text-primary));
   --_choice-muted: var(--sufficit-choice-muted, var(--sui-text-secondary));
@@ -159,7 +159,7 @@
   width: 20px;
   height: 20px;
   place-items: center;
-  border: 1.5px solid var(--sui-border-strong);
+  border: 1.5px solid var(--sui-control-border);
   border-radius: 50%;
 }
 

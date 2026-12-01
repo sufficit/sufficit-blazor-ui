@@ -197,6 +197,7 @@ public sealed class AccessibilityBrowserTests : PageTest
 
     private async Task AssertNoBlockingViolationsAsync()
     {
+        await Page.WaitForSettledStylesAsync();
         var results = await Page.RunAxe(new AxeRunOptions
         {
             RunOnly = new RunOnlyOptions { Type = "tag", Values = WcagTags },

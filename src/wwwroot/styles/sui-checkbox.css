@@ -33,7 +33,7 @@
   height: 20px;
   color: var(--sui-color-primary-contrast);
   background: var(--sui-surface);
-  border: 2px solid var(--sui-border-strong);
+  border: 2px solid var(--sui-control-border);
   border-radius: var(--sui-radius-sm);
   transition: background var(--sui-transition), border-color var(--sui-transition), box-shadow var(--sui-transition);
 }

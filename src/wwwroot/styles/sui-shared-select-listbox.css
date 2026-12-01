@@ -13,7 +13,7 @@
   width: 100%;
   min-height: var(--sui-field-height);
   padding: 0 var(--sui-field-padding-inline);
-  border: 1px solid var(--sui-border-strong);
+  border: 1px solid var(--sui-control-border);
   border-radius: var(--sui-radius);
   background: var(--sui-surface);
   color: var(--sui-text-primary);

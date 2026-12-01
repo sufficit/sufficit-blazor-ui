@@ -23,7 +23,7 @@ released by a tag from this plan; releases keep following
 | 1.8 | C3: switch thumb driven by `:checked` so it works without a re-render | Done |
 | 1.9 | S4: guarded JS interop in the nine unguarded `OnAfterRenderAsync` paths and null-safe roots in `SUISlidingTabs.razor.js` and `SUITable.razor.js` | Done |
 | 1.10 | A6: choice-card focus ring at full accent strength | Done |
-| 1.10b | A4: control border at 3:1. `border-strong` (`#cbd5e1`, 1.48:1) is a value approved in `DESIGN.md` and overridden by consumer themes; darkening it changes every input of every application | Blocked on the owner's visual decision |
+| 1.10b | A4: form controls draw their edge with `--sui-control-border`, derived from the theme's `border-strong` and `text-primary` so all four shipped themes reach 3:1 on both surfaces; `border-strong` itself is unchanged for dividers. Owner delegated the decision on 2026-12-01. Visual baselines recaptured | Done |
 | 1.11 | A5: tooltip dismissable with Escape and hoverable (WCAG 1.4.13) | Done |
 
 ## Step 2 — owner action (repository settings)
@@ -99,7 +99,7 @@ not before the window opens.
   (`llms.txt`, `llms-full.txt` and `components.json` answer 200 on the
   published site), CodeQL green, Build green after one rerun of the WebKit leg.
 
-## Open: WebKit axe contrast flake
+## WebKit axe contrast flake
 
 Two of the four WebKit runs of the day failed one axe `color-contrast` check
 and passed on rerun, each time a different test (`Axe_MobileLight` at 4.41:1 on
@@ -108,7 +108,17 @@ Chromium and Firefox never failed. The colours are intermediate values, which
 points at axe sampling during a colour transition 400 ms after the viewport or
 theme change, not at a palette defect. Not investigated further; whether the
 rate rose with today's changes is unknown. Every browser job gates the
-release, so this needs a deterministic wait before the next tag.
+release. Addressed on 2026-12-01: both axe helpers now call
+`StyleSettle.WaitForSettledStylesAsync`, which moves the pointer off the page
+and waits for every finite CSS transition and animation to end instead of
+pausing 400 ms. It did not reproduce locally on WebKit before the change (14
+isolated runs, 5 full runs) or after it (6 runs), so the fix removes the
+guess but its effect on the CI rate is only known after several CI runs.
+
+- 2026-12-01, control border and axe wait: unit suite 1,363 passed; local
+  Chromium browser suite 76 passed after recapturing the four visual
+  baselines; CSS transfer budget raised from 135 to 139 KiB by the measured
+  ×1.03 rule (138,498 B).
 
 ## Limits
 

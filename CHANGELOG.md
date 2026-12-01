@@ -74,6 +74,11 @@ definem a numeração das próximas publicações.
   the submitted form field) stayed on the previous selection.
 
 ### Changed
+- Form controls (text field, select, checkbox, choice card) draw their edge
+  with the new `--sui-control-border`, derived from the theme's
+  `border-strong` and `text-primary` so it reaches 3:1 against the surface in
+  every palette (WCAG 1.4.11; the light default was 1.48:1). Dividers keep
+  `border-strong`. Set `--sui-control-border` in consumer CSS to override.
 - `.sui-field__helper` is no longer italic. Helper text reads as secondary
   copy through size and colour only; italic was the one place the library
   used slant for emphasis. Spacing, size and `aria-describedby` are unchanged.

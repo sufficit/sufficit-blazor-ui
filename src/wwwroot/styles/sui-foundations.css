@@ -297,7 +297,7 @@
   font-weight: 500;
   color: var(--sui-text-primary);
   background: var(--sui-surface);
-  border: 1px solid var(--sui-border-strong);
+  border: 1px solid var(--sui-control-border);
   border-radius: var(--sui-radius);
   transition: border-color var(--sui-transition), box-shadow var(--sui-transition);
 }

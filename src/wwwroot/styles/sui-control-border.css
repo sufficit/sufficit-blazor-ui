@@ -1,0 +1,25 @@
+/* ------------------------------------------------------------------ *
+ * Control boundary
+ * ------------------------------------------------------------------ *
+ * The edge that tells a form control apart from the surface around it has to
+ * reach 3:1 against that surface (WCAG 1.4.11). --sui-border-strong is a
+ * divider tone (1.48:1 in the light theme) and stays one: tables, toasts and
+ * panels keep it. Controls use this token, derived from the theme's own
+ * border and text colours so every consumer palette lands above 3:1 without
+ * declaring anything. Override --sui-control-border to set it by hand.
+ *
+ * Declared on every element that can redefine the theme tokens: a custom
+ * property computes where it is declared, so inheriting it from :root would
+ * freeze the light value inside a dark wrapper.
+ */
+:root,
+.sui-root,
+[data-sui-theme] {
+  --sui-control-border: color-mix(in srgb, var(--sui-border-strong) 60%, var(--sui-text-primary));
+}
+
+[data-sui-theme="dark"],
+:root.theme-dark,
+.theme-dark {
+  --sui-control-border: color-mix(in srgb, var(--sui-border-strong) 80%, var(--sui-text-primary));
+}

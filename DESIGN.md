@@ -162,6 +162,8 @@ O preset azul usa os mesmos primários claro/escuro da biblioteca. O vermelho us
 
 ### Secondary
 
+A borda de um controle de formulário (campo, seleção, caixa de marcação, cartão de escolha) usa `--sui-control-border`, derivado em CSS de `border-strong` e `text-primary` (60/40 no claro, 80/20 no escuro) para alcançar 3:1 contra a superfície em qualquer paleta de consumidor (WCAG 1.4.11). `border-strong` continua sendo o tom de divisória de tabelas, painéis e avisos; um consumidor pode fixar `--sui-control-border` no próprio CSS.
+
 O cinza azulado `secondary` oferece ênfase secundária no claro. No escuro, `dark-secondary` e seu contraste próprio preservam a leitura de ações secundárias. Informação, sucesso, aviso e erro têm papéis semânticos próprios e variantes claras para superfícies escuras. Vermelho de marca e erro podem compartilhar um valor, mas continuam sendo tokens com responsabilidades distintas.
 
 ### Neutral

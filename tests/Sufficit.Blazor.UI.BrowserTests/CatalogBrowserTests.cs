@@ -336,6 +336,7 @@ public sealed partial class CatalogBrowserTests : PageTest
 
     private async Task AssertNoBlockingAxeViolationsAsync()
     {
+        await Page.WaitForSettledStylesAsync();
         var results = await Page.RunAxe(new AxeRunOptions
         {
             RunOnly = new RunOnlyOptions
