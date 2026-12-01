@@ -38,6 +38,12 @@ verificáveis e próximos passos concretos.
    já emite `data-sui-align-row`; em layouts mistos/legados, marque cada linha
    equivalente manualmente. Execute o gate geométrico em desktop e no último
    viewport antes do empilhamento. Zero containers ou zero comparações é falha.
+7. **Confirme parâmetros na referência gerada, não de memória.**
+   `https://sufficit.github.io/sufficit-blazor-ui/llms.txt` traz setup, regras
+   e índice; `llms-full.txt` traz todos os parâmetros vigentes e um exemplo
+   compilado no CI por componente; `components.json` é o mesmo conteúdo em
+   JSON. Os três saem do catálogo a cada publicação da vitrine
+   (`scripts/generate_agent_docs.py`).
 
 ## Marca Sufficit (resumo — detalhes em `references/brand-and-theme.md`)
 
