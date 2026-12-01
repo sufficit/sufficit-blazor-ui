@@ -12,6 +12,8 @@ Dois runtimes, papéis distintos. Nada aqui roda em produção — tudo é build
 - **Python (`*.py`)** — geração de código/versão e tarefas de release que
   já dependiam de Python na esteira. Interpretador 3.x padrão, sem venv.
   - `generate-catalog.py` — regenera o catálogo de demos a partir dos fontes.
+  - `generate_agent_docs.py` — gera `llms.txt`, `llms-full.txt` e
+    `components.json` a partir do catálogo, publicados com a vitrine.
   - `release_version.py` / `prepare-pages.py` / `check-catalog-examples.py` /
     `unlist_legacy_packages.py` + `test_*.py` — versionamento, publicação e
     seus testes.

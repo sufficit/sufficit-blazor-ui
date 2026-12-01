@@ -42,7 +42,8 @@ released by a tag from this plan; releases keep following
 |---|---|---|
 | 3.1 | I5: accessible-name contract over every interactive component of the catalog | Pending |
 | 3.2 | I8 / C5: setup failures are logged (dialog without host after 5 s, snackbar and toast without host, unknown icon name); snackbars and toasts raised without a host are kept (up to 8) and shown when one appears | Done |
-| 3.3 | I9: `llms.txt` and component manifest generated from the catalog and API baseline, published with the showcase | Pending |
+| 3.3a | I9: `llms.txt`, `llms-full.txt` and `components.json` generated from the catalog by `scripts/generate_agent_docs.py` and published with the showcase | Done; live once the Pages deploy of this commit finishes |
+| 3.3b | I9: MCP server or a skill in `sufficit-ai-skills` pointing at those files | Pending |
 | 3.4a | C6 select shows an item whose text value matches a typed model; C7 nullable numeric text field can be cleared; C9 local data table clamps an out-of-range page like its pager | Done |
 | 3.4b | C2 autocomplete value while typing, C7 `datetime-local`, C8 components writing their own parameters, C10 browser clock in the date field | Pending (C2 and C8 change observable behaviour; C10 belongs to 4.4) |
 | 3.5 | C4: dialog stacking, backdrop drag and scroll lock | Pending (part of I4 if the native `<dialog>` move is taken first) |

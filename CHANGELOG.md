@@ -9,6 +9,9 @@ definem a numeração das próximas publicações.
 ## [Unreleased]
 
 ### Added
+- Agent-facing documentation published with the showcase: `llms.txt` (setup,
+  rules and index), `llms-full.txt` (every parameter and a compiled example
+  per component) and `components.json`, generated from the demo catalog.
 - `SUIContextMenu`: pointer- or trigger-anchored actions in the native top
   layer, with viewport clamping, keyboard navigation and focus restoration.
 - `SUIArtwork` (namespace `Sufficit.Blazor.UI.Artwork`, folder `src/Artwork`):
