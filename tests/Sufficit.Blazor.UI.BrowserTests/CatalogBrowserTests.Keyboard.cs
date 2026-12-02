@@ -218,15 +218,17 @@ public sealed partial class CatalogBrowserTests
         await trigger.ClickAsync();
         await Expect(Page.GetByRole(AriaRole.Dialog)).ToBeVisibleAsync();
 
-        Assert.That(await Page.EvaluateAsync<string>("getComputedStyle(document.documentElement).overflowY"), Is.EqualTo("hidden"));
+        // The module locks the page after the render that shows the dialog, so
+        // the lock is awaited: asserting it at once raced on Firefox.
+        await Page.WaitForFunctionAsync("getComputedStyle(document.documentElement).overflowY === 'hidden'");
         // The lost scrollbar is compensated: the page content keeps its width.
         var widthOpen = await Page.EvaluateAsync<double>("document.querySelector('[data-catalog-ready]').getBoundingClientRect().width");
         Assert.That(widthOpen, Is.EqualTo(widthBefore).Within(0.5));
 
         await Page.Keyboard.PressAsync("Escape");
         await Expect(Page.GetByRole(AriaRole.Dialog)).ToBeHiddenAsync();
-        Assert.That(await Page.EvaluateAsync<string>("document.documentElement.style.overflow"), Is.Empty);
-        Assert.That(await Page.EvaluateAsync<string>("document.documentElement.style.paddingInlineEnd"), Is.Empty);
+        await Page.WaitForFunctionAsync(
+            "document.documentElement.style.overflow === '' && document.documentElement.style.paddingInlineEnd === ''");
     }
 
     [Test]

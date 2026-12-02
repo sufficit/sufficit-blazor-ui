@@ -185,6 +185,12 @@ guess but its effect on the CI rate is only known after several CI runs.
 - 2026-12-02, CI on `a4e4fb8`: Build (three browsers, no rerun), CodeQL and
   Component showcase green.
 
+- 2026-12-02, tag `v2.26.1202.604`: the release gates stopped it. The new
+  scroll-lock browser test failed on Firefox (it asserted the lock right
+  after the dialog became visible, before the module ran); nothing was
+  published. The test now waits for the lock. The tag stays as a record of a
+  refused release and is not reused.
+
 ## Limits
 
 - 2.3 cannot be exercised without pushing a tag. The workflow files parse and the job graph is `publish` needs `gates` and `showcase`.
