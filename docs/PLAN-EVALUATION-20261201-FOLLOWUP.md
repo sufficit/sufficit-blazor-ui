@@ -173,11 +173,24 @@ guess but its effect on the CI rate is only known after several CI runs.
   scroll lock) also on local WebKit; showcase suite 77 passed. JS transfer
   budget raised from 17,920 to 18,688 B by the measured x1.03 rule (18,105 B).
 
+- 2026-12-02, dialog stacking against the largest consumer: `sufficit-blazor`
+  builds against this checkout by project reference, so its main test project
+  was run on the current tree. One test hung
+  (`NativeSharedDialogTests.ReplacingAnUnconfirmedDialogCannotApproveItsPendingAction`
+  awaited the result of the first dialog, which replacement used to complete);
+  it was rewritten for stacking and pushed there (`4933a0b3`). After that:
+  2,756 passed, 23 skipped, twice in a row, plus 21 in the service
+  cancellation project. One unrelated timing test failed once under load and
+  passed alone three times.
+- 2026-12-02, CI on `a4e4fb8`: Build (three browsers, no rerun), CodeQL and
+  Component showcase green.
+
 ## Limits
 
 - 2.3 cannot be exercised without pushing a tag. The workflow files parse and the job graph is `publish` needs `gates` and `showcase`.
 - 3.2 logs; it does not throw. A caller awaiting a dialog with no host still waits.
 - 3.5b changes what a second `ShowAsync` does: the first dialog used to be completed with no result and replaced; it now stays open underneath until it is closed. A consumer that opened dialog B from A and relied on A disappearing sees A again after B closes.
+- 3.5b: only `sufficit-blazor` was run against the stacking change. Other consumers' suites were searched for tests that open two dialogs and await the first (none found outside it), not run.
 - 3.5b: stacking is covered by bUnit, not by a browser test with two real dialogs (the catalog has no nested dialog trigger).
 - 4.6b: the 234 summaries were sampled by the lead (about one in nine), not read one by one.
 - Firefox and WebKit run in CI only; locally the browser suite ran on Chromium.
