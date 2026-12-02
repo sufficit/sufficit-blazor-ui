@@ -90,8 +90,8 @@ else
                 "./_content/Sufficit.Blazor.UI/Components/Actions/SUICopyToClipboard.razor.js");
             await _module.InvokeVoidAsync("copyText", Text);
             Snackbar.Success(SuccessMessage ?? (string.IsNullOrWhiteSpace(Title)
-                ? "Copiado para a área de transferência."
-                : $"{Title} copiado para a área de transferência."));
+                ? Texts.Copied
+                : string.Format(System.Globalization.CultureInfo.CurrentCulture, Texts.CopiedNamed, Title)));
         }
         catch (Exception ex)
         {
@@ -99,10 +99,10 @@ else
             // hint. Import/interop failures still need a visible error here.
             // First line only: interop exceptions carry a stack trace the user
             // has no use for, and the toast has no room for it either.
-            var reason = ex.Message?.Split('\n')[0]?.Trim() ?? "falha desconhecida";
+            var reason = ex.Message?.Split('\n')[0]?.Trim() ?? Texts.UnknownFailure;
             if (reason.Length > 160)
                 reason = reason[..160] + "…";
-            Snackbar.Error($"{ErrorMessage ?? "Erro ao copiar"}: {reason}");
+            Snackbar.Error($"{ErrorMessage ?? Texts.CopyFailed}: {reason}");
         }
     }
 

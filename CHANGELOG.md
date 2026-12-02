@@ -9,6 +9,11 @@ definem a numeração das próximas publicações.
 ## [Unreleased]
 
 ### Added
+- `SUITexts`: the texts the library writes with no parameter in between (close
+  buttons of alert and snackbar, confirmation dialog actions, clipboard
+  messages). Portuguese by default; register another language with
+  `AddSufficitUI(options => options.Texts = SUITexts.English)` or a modified
+  copy.
 - Agent-facing documentation published with the showcase: `llms.txt` (setup,
   rules and index), `llms-full.txt` (every parameter and a compiled example
   per component) and `components.json`, generated from the demo catalog.
@@ -82,6 +87,9 @@ definem a numeração das próximas publicações.
   the server's.
 - `SUIDialogHost`: selecting text inside a dialog and releasing the pointer on
   the backdrop no longer dismisses it.
+
+- `SUIDataTable` keeps the page and page size the user chose when the parent
+  re-renders with the same one-way `PageIndex`/`PageSize`.
 
 ### Changed
 - Form controls (text field, select, checkbox, choice card) draw their edge

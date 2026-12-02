@@ -173,4 +173,30 @@ public sealed class EvaluationCorrectnessTests
         host.Find(".sui-dialog-overlay").Click();
         host.WaitForAssertion(() => Assert.Empty(host.FindAll(".sui-dialog")));
     }
+
+    [Fact]
+    public void DataTable_OneWayPageIndex_KeepsTheUsersPageWhenTheParentRenders()
+    {
+        using var context = new BunitContext();
+        context.JSInterop.Mode = JSRuntimeMode.Loose;
+        var cut = context.Render<SUIDataTable<string>>(parameters => parameters
+            .Add(table => table.Items, ["a", "b", "c", "d", "e"])
+            .Add(table => table.ShowPagination, true)
+            .Add(table => table.PageSize, 2)
+            .Add(table => table.PageIndex, 0)
+            .Add(table => table.RowTemplate, text => builder =>
+            {
+                builder.OpenElement(0, "td");
+                builder.AddAttribute(1, "data-row", text);
+                builder.CloseElement();
+            }));
+
+        cut.InvokeAsync(() => cut.FindComponent<SUIPagination>().Instance.PageIndexChanged.InvokeAsync(1));
+        cut.Render(parameters => parameters.Add(table => table.PageIndex, 0));
+
+        Assert.Equal(new[] { "c", "d" }, cut.FindAll("[data-row]").Select(cell => cell.GetAttribute("data-row")!).ToArray());
+
+        cut.Render(parameters => parameters.Add(table => table.PageIndex, 2));
+        Assert.Equal(new[] { "e" }, cut.FindAll("[data-row]").Select(cell => cell.GetAttribute("data-row")!).ToArray());
+    }
 }

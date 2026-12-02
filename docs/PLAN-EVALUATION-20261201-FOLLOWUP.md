@@ -48,7 +48,7 @@ released by a tag from this plan; releases keep following
 | 3.4a | C6 select shows an item whose text value matches a typed model; C7 nullable numeric text field can be cleared; C9 local data table clamps an out-of-range page like its pager | Done |
 | 3.4b | C2: `SUIAutocomplete` puts the bound value's text back when typed text is abandoned on focus-out (the value itself is untouched) | Done |
 | 3.4c | C7: `SUITextField` with `InputType="datetime-local"` shows and parses a `DateTime`. C8: `SUITabs` and `SUISlidingTabs` keep the user's tab when a one-way `ActiveIndex` is re-supplied unchanged; the property still mirrors the active tab. C10: `SUIDateField` takes "today" from the browser | Done |
-| 3.4d | C8 in the other components that write their own parameters (six besides the two tab components) | Pending, not audited one by one |
+| 3.4d | C8: `SUIDataTable` keeps the user's page and page size when a one-way value is re-supplied unchanged. The other components that write their own parameter (`SUIDrawer.Open`, `SUIPopup.Open`, `SUISwitchButton.Checked`, `SUIFileUpload.Files`/`Value`, `SUIForm.IsTouched`/`IsValid`) were reviewed: a one-way value there is a deliberate controlled state, left as is | Done |
 | 3.5a | C4: a press inside the dialog released on the backdrop no longer dismisses it | Done |
 | 3.5b | C4: dialog stacking and scroll lock | Pending, belongs to 4.2 (native `<dialog>` gives both) |
 
@@ -62,7 +62,9 @@ not before the window opens.
 | 4.1 | I3: `SUIFieldShell` and `SUIInputBase<T>` | Pending |
 | 4.2 | I4: overlay layer on `<dialog>` and the Popover API | Pending |
 | 4.3 | I6: single-source token pipeline, provider tokens on the wrapper | Pending |
-| 4.4 | I7: `ISUILocalizer` and `TimeProvider` | Pending |
+| 4.4a | I7: `SUITexts` record registered by `AddSufficitUI(options => options.Texts = ...)`, Portuguese by default, English shipped; the texts that had no parameter (close buttons of alert and snackbar, confirmation dialog actions, clipboard messages) read it | Done, additive |
+| 4.4b | I7: the roughly 70 Portuguese parameter defaults read `SUITexts` too | Pending |
+| 4.4c | I7: `TimeProvider` | Not needed for the reported defect: the date field now asks the browser for the day (3.4c) |
 | 4.5 | I10: render-mode matrix with static SSR tests | Pending |
 | 4.6 | T4, T5, T6: XML docs gate over Razor `@code`, parameter naming, 400-line budget | Pending |
 
@@ -131,6 +133,11 @@ guess but its effect on the CI rate is only known after several CI runs.
 - 2026-12-02, items 3.4c and 3.5a: unit suite 1,369 passed; catalog browser
   suite 76 passed on local Chromium and on local WebKit; showcase suite 77
   passed.
+
+- 2026-12-02, CI on `4b9b081`: Build (three browsers, no rerun), CodeQL and
+  Component showcase green.
+- 2026-12-02, items 3.4d and 4.4a: unit suite 1,379 passed; local Chromium
+  browser suite 76 passed; public API baseline regenerated for `SUITexts`.
 
 ## Limits
 

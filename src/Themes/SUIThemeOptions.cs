@@ -16,4 +16,11 @@ public sealed class SUIThemeOptions
     /// <see cref="Components.SUIAnimation.None"/> to turn them all off). Components can override per instance.
     /// </summary>
     public Components.SUIAnimation Animations { get; set; } = Components.SUIAnimation.Default;
+
+    /// <summary>
+    /// Texts the library writes on its own (close buttons, confirmation dialog,
+    /// clipboard messages). Portuguese when unset; use
+    /// <see cref="Services.SUITexts.English"/> or a modified copy for another language.
+    /// </summary>
+    public Services.SUITexts? Texts { get; set; }
 }

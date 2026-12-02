@@ -12,6 +12,20 @@ namespace Sufficit.Blazor.UI.Components;
 /// </summary>
 public abstract class SUIComponentBase : ComponentBase
 {
+    [Inject]
+    private IServiceProvider SuiServiceProvider { get; set; } = default!;
+
+    private Services.SUITexts? _texts;
+
+    /// <summary>
+    /// Texts the library writes on its own. The registered instance when the
+    /// application called <c>AddSufficitUI</c>, otherwise the Portuguese
+    /// defaults, so a component never fails for lack of registration.
+    /// </summary>
+    protected Services.SUITexts Texts
+        => _texts ??= SuiServiceProvider.GetService(typeof(Services.SUITexts)) as Services.SUITexts
+            ?? Services.SUITexts.Portuguese;
+
     /// <summary>Optional user CSS classes appended to component-owned classes.</summary>
     [Parameter]
     public string? Class { get; set; }

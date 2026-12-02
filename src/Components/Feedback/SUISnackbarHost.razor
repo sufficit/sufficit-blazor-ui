@@ -11,7 +11,7 @@
              @onmouseenter="() => Pause(id)" @onmouseleave="() => Resume(id)"
              @onfocusin="() => Pause(id)" @onfocusout="() => Resume(id)">
             <span class="sui-snackbar__message">@entry.Message</span>
-            <button type="button" class="sui-snackbar__close" aria-label="Fechar" @onclick="() => Dismiss(id)">
+            <button type="button" class="sui-snackbar__close" aria-label="@Texts.Close" @onclick="() => Dismiss(id)">
                 <SUIIcon Name="x" Size="16" />
             </button>
         </div>

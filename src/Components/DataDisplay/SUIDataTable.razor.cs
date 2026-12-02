@@ -85,6 +85,7 @@ public partial class SUIDataTable<TItem>
     /// <inheritdoc />
     protected override async Task OnParametersSetAsync()
     {
+        KeepPagingUnlessTheParentChangedIt();
         if (PageSize < 1 || PageIndex < 0) throw new ArgumentOutOfRangeException(nameof(PageSize));
         var query = (PageIndex, PageSize, SortKey, SortDirection, QueryKey);
         if (LoadPage == null)
@@ -153,14 +154,14 @@ public partial class SUIDataTable<TItem>
 
     private async Task ChangePage(int value)
     {
-        PageIndex = value;
+        PageIndex = _currentPageIndex = value;
         await PageIndexChanged.InvokeAsync(value);
         await RefreshChangedQuery();
     }
 
     private async Task ChangePageSize(int value)
     {
-        PageSize = value; PageIndex = 0;
+        PageSize = _currentPageSize = value; PageIndex = _currentPageIndex = 0;
         await PageSizeChanged.InvokeAsync(value);
         await PageIndexChanged.InvokeAsync(0);
         await RefreshChangedQuery();

@@ -121,6 +121,7 @@ B|Sufficit.Blazor.UI.Services.SUIDialogRequest|System.Object
 B|Sufficit.Blazor.UI.Services.SUIDialogService|System.Object
 B|Sufficit.Blazor.UI.Services.SUISnackbarEntry|System.Object
 B|Sufficit.Blazor.UI.Services.SUISnackbarService|System.Object
+B|Sufficit.Blazor.UI.Services.SUITexts|System.Object
 B|Sufficit.Blazor.UI.Services.SUIToastEntry|System.Object
 B|Sufficit.Blazor.UI.Services.SUIToastService|System.Object
 B|Sufficit.Blazor.UI.Themes.DefaultSUITheme|System.Object
@@ -236,6 +237,7 @@ C|Sufficit.Blazor.UI.Services.SUIDialogService|(Microsoft.Extensions.Logging.ILo
 C|Sufficit.Blazor.UI.Services.SUISnackbarEntry|(System.Guid,System.String,System.String,System.DateTime)
 C|Sufficit.Blazor.UI.Services.SUISnackbarService|()
 C|Sufficit.Blazor.UI.Services.SUISnackbarService|(Microsoft.Extensions.Logging.ILogger<Sufficit.Blazor.UI.Services.SUISnackbarService>)
+C|Sufficit.Blazor.UI.Services.SUITexts|()
 C|Sufficit.Blazor.UI.Services.SUIToastEntry|(System.Guid,System.String,System.String,System.DateTime,System.String,System.Action)
 C|Sufficit.Blazor.UI.Services.SUIToastService|()
 C|Sufficit.Blazor.UI.Services.SUIToastService|(Microsoft.Extensions.Logging.ILogger<Sufficit.Blazor.UI.Services.SUIToastService>)
@@ -886,6 +888,7 @@ I|Sufficit.Blazor.UI.Services.SUIDialogRequest|System.IEquatable<Sufficit.Blazor
 I|Sufficit.Blazor.UI.Services.SUIDialogService|Sufficit.Blazor.UI.Services.ISUIDialogService
 I|Sufficit.Blazor.UI.Services.SUISnackbarEntry|System.IEquatable<Sufficit.Blazor.UI.Services.SUISnackbarEntry>
 I|Sufficit.Blazor.UI.Services.SUISnackbarService|Sufficit.Blazor.UI.Services.ISUISnackbar
+I|Sufficit.Blazor.UI.Services.SUITexts|System.IEquatable<Sufficit.Blazor.UI.Services.SUITexts>
 I|Sufficit.Blazor.UI.Services.SUIToastEntry|System.IEquatable<Sufficit.Blazor.UI.Services.SUIToastEntry>
 I|Sufficit.Blazor.UI.Services.SUIToastService|Sufficit.Blazor.UI.Services.ISUIToast
 I|Sufficit.Blazor.UI.Themes.DefaultSUITheme|Sufficit.Blazor.UI.Themes.ISUITheme
@@ -1023,6 +1026,11 @@ M|Sufficit.Blazor.UI.Services.SUISnackbarEntry|System.Int32|GetHashCode|()
 M|Sufficit.Blazor.UI.Services.SUISnackbarEntry|System.String|ToString|()
 M|Sufficit.Blazor.UI.Services.SUISnackbarEntry|System.Void|Deconstruct|(out System.Guid,out System.String,out System.String,out System.DateTime)
 M|Sufficit.Blazor.UI.Services.SUISnackbarService|System.Void|Add|(System.String,Sufficit.Blazor.UI.Components.SUITone,System.Int32)
+M|Sufficit.Blazor.UI.Services.SUITexts|Sufficit.Blazor.UI.Services.SUITexts|<Clone>$|()
+M|Sufficit.Blazor.UI.Services.SUITexts|System.Boolean|Equals|(Sufficit.Blazor.UI.Services.SUITexts)
+M|Sufficit.Blazor.UI.Services.SUITexts|System.Boolean|Equals|(System.Object)
+M|Sufficit.Blazor.UI.Services.SUITexts|System.Int32|GetHashCode|()
+M|Sufficit.Blazor.UI.Services.SUITexts|System.String|ToString|()
 M|Sufficit.Blazor.UI.Services.SUIToastEntry|Sufficit.Blazor.UI.Services.SUIToastEntry|<Clone>$|()
 M|Sufficit.Blazor.UI.Services.SUIToastEntry|System.Boolean|Equals|(Sufficit.Blazor.UI.Services.SUIToastEntry)
 M|Sufficit.Blazor.UI.Services.SUIToastEntry|System.Boolean|Equals|(System.Object)
@@ -1877,6 +1885,15 @@ P|Sufficit.Blazor.UI.Services.SUISnackbarEntry|System.DateTime|ExpiresAt|[]|get;
 P|Sufficit.Blazor.UI.Services.SUISnackbarEntry|System.Guid|Id|[]|get;set;
 P|Sufficit.Blazor.UI.Services.SUISnackbarEntry|System.String|Message|[]|get;set;
 P|Sufficit.Blazor.UI.Services.SUISnackbarEntry|System.String|Severity|[]|get;set;
+P|Sufficit.Blazor.UI.Services.SUITexts|Sufficit.Blazor.UI.Services.SUITexts|English|[]|get;
+P|Sufficit.Blazor.UI.Services.SUITexts|Sufficit.Blazor.UI.Services.SUITexts|Portuguese|[]|get;
+P|Sufficit.Blazor.UI.Services.SUITexts|System.String|Cancel|[]|get;set;
+P|Sufficit.Blazor.UI.Services.SUITexts|System.String|Close|[]|get;set;
+P|Sufficit.Blazor.UI.Services.SUITexts|System.String|Confirm|[]|get;set;
+P|Sufficit.Blazor.UI.Services.SUITexts|System.String|CopiedNamed|[]|get;set;
+P|Sufficit.Blazor.UI.Services.SUITexts|System.String|Copied|[]|get;set;
+P|Sufficit.Blazor.UI.Services.SUITexts|System.String|CopyFailed|[]|get;set;
+P|Sufficit.Blazor.UI.Services.SUITexts|System.String|UnknownFailure|[]|get;set;
 P|Sufficit.Blazor.UI.Services.SUIToastEntry|System.Action|OnAction|[]|get;set;
 P|Sufficit.Blazor.UI.Services.SUIToastEntry|System.DateTime|ExpiresAt|[]|get;set;
 P|Sufficit.Blazor.UI.Services.SUIToastEntry|System.Guid|Id|[]|get;set;
@@ -1952,6 +1969,7 @@ P|Sufficit.Blazor.UI.Themes.SUIPalette|System.String|TextSecondary|[]|get;set;
 P|Sufficit.Blazor.UI.Themes.SUIPalette|System.String|WarningContrast|[]|get;set;
 P|Sufficit.Blazor.UI.Themes.SUIPalette|System.String|Warning|[]|get;set;
 P|Sufficit.Blazor.UI.Themes.SUIThemeOptions|Sufficit.Blazor.UI.Components.SUIAnimation|Animations|[]|get;set;
+P|Sufficit.Blazor.UI.Themes.SUIThemeOptions|Sufficit.Blazor.UI.Services.SUITexts|Texts|[]|get;set;
 P|Sufficit.Blazor.UI.Themes.SUIThemeOptions|Sufficit.Blazor.UI.Themes.ISUITheme|Theme|[]|get;set;
 P|Sufficit.Blazor.UI.Themes.SUIThemeProvider|Microsoft.AspNetCore.Components.RenderFragment|ChildContent|[]|get;set;
 P|Sufficit.Blazor.UI.Themes.SUIThemeProvider|Sufficit.Blazor.UI.Themes.ISUITheme|Theme|[]|get;set;
@@ -2100,6 +2118,7 @@ T|class|Sufficit.Blazor.UI.Services.SUIDialogRequest
 T|class|Sufficit.Blazor.UI.Services.SUIDialogService
 T|class|Sufficit.Blazor.UI.Services.SUISnackbarEntry
 T|class|Sufficit.Blazor.UI.Services.SUISnackbarService
+T|class|Sufficit.Blazor.UI.Services.SUITexts
 T|class|Sufficit.Blazor.UI.Services.SUIToastEntry
 T|class|Sufficit.Blazor.UI.Services.SUIToastService
 T|class|Sufficit.Blazor.UI.Themes.DefaultSUITheme
