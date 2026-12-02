@@ -1,7 +1,7 @@
 # Plan: backlog left by the 2026-12-01 evaluation work
 
-**State:** B1 and B2 completed. B3 is next and requires owner approval for
-visual changes in the EventsPanel components and Vestigium. B4–B12 remain
+**State:** B1 and B2 completed. B3 is complete for Vestigium and awaiting
+an owner decision for the archived EventsPanel repository. B4–B12 remain
 pending in table order.
 
 Context, in reading order:
@@ -46,7 +46,7 @@ three browsers, CodeQL and Component showcase).
 |---|---|---|---|
 | B1 | Compile and test the other consumers against current main | Done. Sibling validation passed after correcting the Genius test; see [consumer validation](#b1-consumer-validation) | Each builds and its tests pass; verify Identity locks in package mode after testing |
 | B2 | Move `sufficit-ai-genius` off `2.26.1127.2159-rc.3` | Done in [Genius 1884866d](https://github.com/sufficit/sufficit-ai-genius/commit/1884866d). UI, Desktop and Mobile resolve the stable package; see [validation](#b2-stable-genius-package) | The three references are on a stable version or `2.*` and the Genius suite passes |
-| B3 | Remove the last third-party UI framework | `sufficit-telephony-eventspanel-components` (109 `Mud*` usages) and `sufficit-vestigium` (7) still use MudBlazor; every other repository is on SUI | No `Mud*` tag and no MudBlazor package reference in either |
+| B3 | Remove the last third-party UI framework | Vestigium migrated. EventsPanel is archived and awaits disposition; see [B3 evidence](#b3-viewer-migration-and-archived-eventspanel) | No `Mud*` tag and no MudBlazor package reference in either, or an explicit owner decision on the archived target |
 | B4 | Rewrite `PLAN-MAJOR3-BREAKING-WINDOW.md` for what it has become | Its two inventories are executed and marked as such. What is left in it are two open decisions: the typography defaults of `SUIDrawer`, `SUIPagination`, `SUIStat` and `SUITableEmpty`, and the future of the Material type family. `BreakingWindowContractTests` reads this file by name and by exact sentences | The plan is renamed or split so its title matches its content, and the contract test follows |
 | B5 | Finished plans still filed as plans | `PLAN-LIBRARY-REVIEW-FOLLOWUP.md` states that no item is open; `PLAN-MENU-DISPOSAL.md` lists every step as concluded. They belong to other sessions and were not touched | Their owners, or the owner of the repository, confirm and move them to `activities/` |
 | B6 | Watch the WebKit axe contrast flake | Two of four WebKit runs failed on 2026-12-01 on a contrast value no theme defines. Since `StyleSettle.WaitForSettledStylesAsync` went in, every CI and publish run was green on WebKit with no rerun (more than ten). It never reproduced locally, before or after | Still green after a few more weeks; if it returns, the failing colour pair is in the job log |
@@ -121,6 +121,26 @@ Android builds passed, the same five test assemblies reported 7,023 passed
 and 5 skipped, and all three restore graphs contained SUI as a project.
 The desktop and Android builds establish compilation; device execution
 was outside B2. [Genius CI for the delivered commit](https://github.com/sufficit/sufficit-ai-genius/actions/runs/46986747208).
+
+## B3 viewer migration and archived EventsPanel
+
+[Vestigium fc03f24](https://github.com/sufficit/sufficit-vestigium/commit/fc03f24)
+removed the last MudBlazor cards, theme provider, assets, service and package.
+The comparison in Chromium used the two actual fallback Razor branches with
+fixture nodes at 390 and 800 px. The cards retained their text, note role,
+196 px width, 8 px padding and 8 px header gap. Release publish succeeded;
+the output contained no MudBlazor artifacts. All 120 Vestigium tests and
+three deploy-script tests passed. The shared Blazor suite passed 2,761 tests
+with 23 skipped after a concurrent sibling Base update supplied the missing
+`NativeAudioSettings.AllCustomers` member.
+
+[EventsPanel components](https://github.com/sufficit/sufficit-telephony-eventspanel-components)
+is archived on GitHub at `583f30c`. A case-insensitive scan of all
+`*.csproj` files under `/mnt/sufficit`, including hidden and ignored
+worktrees, found the project name only in its own project. This does not
+cover external NuGet consumers. Its [publish workflow](https://github.com/sufficit/sufficit-telephony-eventspanel-components/blob/583f30c/.github/workflows/publish.yml)
+publishes packages on pushes to main. The repository remains archived and
+unchanged pending the owner's decision on excluding it from B3 or reactivating it.
 
 ## Closed as not adopted
 
