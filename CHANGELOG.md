@@ -101,6 +101,10 @@ definem a numeração das próximas publicações.
   `Attributes` on the four card components. Use `AdditionalAttributes` (or
   plain unmatched attributes), which is what they forwarded to. No consumer in
   the Sufficit workspace used them.
+- The obsolete string-severity overloads `ISUISnackbar.Add(message, "warning")`
+  and `ISUIToast.Add(message, "warning", ...)`. Pass a `SUITone`
+  (`"error"` and `"danger"` were both `SUITone.Danger`). The only consumer
+  that used them was migrated first.
 - `SUIComponentBase.MergeLegacyAttributes`, which only served those aliases.
 - `SUINavLink.TabIndex` and `SUIButton.IconClass` (with `GetIconClass`): they
   were declared and never applied to the markup.

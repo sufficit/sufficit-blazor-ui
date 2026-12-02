@@ -65,6 +65,7 @@ else
         }
     };
 
+    /// <inheritdoc />
     public void Dispose() => _field.Dispose();
 
     protected override void OnParametersSet() => _field.Configure(FormContext, ValueExpression, () => _ = InvokeAsync(StateHasChanged));

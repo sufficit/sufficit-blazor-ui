@@ -26,6 +26,7 @@
 
     internal string Slug => !string.IsNullOrWhiteSpace(Key) ? Key!.Trim() : ToSlug(Text);
 
+    /// <summary>URL-safe identifier derived from a tab title: a trailing parenthesised counter is dropped, accents are removed and the rest is lower-cased and hyphenated.</summary>
     public static string ToSlug(string? text)
     {
         var value = System.Text.RegularExpressions.Regex.Replace(text ?? string.Empty, @"\s*\([^)]*\)\s*$", string.Empty);
@@ -38,5 +39,6 @@
 
     protected override void OnInitialized() => _parent?.Register(this);
 
+    /// <inheritdoc />
     public void Dispose() => _parent?.Unregister(this);
 }

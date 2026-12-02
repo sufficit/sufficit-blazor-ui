@@ -14,16 +14,6 @@ public interface ISUIToast
     /// <summary>Shows a toast with the given tone (info/success/warning/danger), duration and optional action button. Neutral is rendered as info because the toast surface defines no neutral variant.</summary>
     void Add(string message, SUITone tone = SUITone.Info, int durationMs = 6000, string? actionLabel = null, Action? onAction = null);
 
-    /// <summary>
-    /// Legacy bridge kept for source compatibility: accepts the historical
-    /// severity string ("info"/"success"/"warning"/"danger"/"error") and
-    /// normalizes it through the shared tone normalizer. Prefer the typed
-    /// overload taking <see cref="SUITone"/>.
-    /// </summary>
-    [Obsolete("Use the typed overload Add(message, SUITone tone, durationMs, actionLabel, onAction). The string severity bridge will be removed in a future major version.")]
-    void Add(string message, string severity, int durationMs = 6000, string? actionLabel = null, Action? onAction = null)
-        => Add(message, SUIToneNormalizer.Parse(severity), durationMs, actionLabel, onAction);
-
     /// <summary>Convenience: informational toast.</summary>
     void Info(string message) => Add(message, SUITone.Info);
 

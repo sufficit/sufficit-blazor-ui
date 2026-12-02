@@ -24,6 +24,7 @@
 </CascadingValue>
 
 @code {
+    /// <summary>Filter cascaded by an enclosing <c>SUIFilterScope</c>; null outside one.</summary>
     [CascadingParameter]
     protected SUIFilterContext? Filter { get; set; }
 
@@ -119,6 +120,7 @@
         return false;
     }
 
+    /// <inheritdoc />
     public void Dispose()
         => Parent?.UnregisterChild(this);
 }

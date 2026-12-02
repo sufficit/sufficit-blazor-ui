@@ -62,7 +62,14 @@ Notas de execução:
 - **`SUIToast`/`SUIStatusBanner`**: as pontes são dos hosts; o
   `SUINotificationHostBase` já é canônico.
 
-### 2. As 2 sobrecargas legadas de severidade por string
+### 2. As 2 sobrecargas legadas de severidade por string — removidas em 2026-12-02
+
+Mesmo método da seção 1. O único consumidor que as usava era o
+`sufficit-blazor` (377 chamadas); elas foram migradas para `SUITone` lá
+(`7849b5b2`), o ramo de outra sessão que antecedia a migração entrou na main, a
+compilação do `sufficit-blazor` ficou sem nenhum aviso de obsoleto e a varredura
+de todos os repositórios não achou mais chamada com severidade em texto. A
+tabela fica como registro.
 
 | Serviço | Membro `[Obsolete]` |
 | --- | --- |

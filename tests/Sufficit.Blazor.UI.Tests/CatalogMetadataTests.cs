@@ -46,4 +46,43 @@ public sealed class CatalogMetadataTests
         Assert.True(undescribed.Length == 0,
             "Parameters without a <summary>:\n" + string.Join("\n", undescribed));
     }
+
+    /// <summary>
+    /// The compiler's missing-documentation check (CS1591) does not look inside
+    /// Razor <c>@code</c> blocks, so public members declared there could ship
+    /// with no summary. This reads the sources instead.
+    /// </summary>
+    [Fact]
+    public void RazorCodeBlocks_DocumentEveryPublicMember()
+    {
+        var member = new System.Text.RegularExpressions.Regex(
+            @"^\s*(public|protected)\s+(?!class|enum|record|struct|interface|sealed|partial)[\w<>\?\[\], .]+?\s+(\w+)\s*(\(|\{|=>|=|;)");
+        var offenders = new List<string>();
+
+        foreach (var file in RepositoryLayout.Files(RepositoryLayout.Src, "*.razor"))
+        {
+            var lines = File.ReadAllLines(file);
+            var inCode = false;
+            for (var index = 0; index < lines.Length; index++)
+            {
+                if (lines[index].TrimStart().StartsWith("@code", StringComparison.Ordinal)) inCode = true;
+                var match = inCode ? member.Match(lines[index]) : System.Text.RegularExpressions.Match.Empty;
+                if (!match.Success || lines[index].Contains("override", StringComparison.Ordinal)) continue;
+
+                var documented = lines[index].Contains("[Inject", StringComparison.Ordinal);
+                for (var above = index - 1; above >= 0; above--)
+                {
+                    var text = lines[above].Trim();
+                    if (text.StartsWith("///", StringComparison.Ordinal)) { documented = true; break; }
+                    if (text.StartsWith("[Inject", StringComparison.Ordinal)) { documented = true; break; }
+                    if (!text.StartsWith('[')) break;
+                }
+
+                if (!documented)
+                    offenders.Add($"{RepositoryLayout.Relative(file)}:{index + 1} {match.Groups[2].Value}");
+            }
+        }
+
+        Assert.True(offenders.Count == 0, "Public members without a summary:\n" + string.Join("\n", offenders));
+    }
 }

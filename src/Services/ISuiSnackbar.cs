@@ -12,16 +12,6 @@ public interface ISUISnackbar
     /// <summary>Shows a message with the given tone (info/success/warning/danger). Neutral is rendered as info because the snackbar surface defines no neutral variant.</summary>
     void Add(string message, SUITone tone = SUITone.Info, int durationMs = 4000);
 
-    /// <summary>
-    /// Legacy bridge kept for source compatibility: accepts the historical
-    /// severity string ("info"/"success"/"warning"/"danger"/"error") and
-    /// normalizes it through the shared tone normalizer. Prefer the typed
-    /// overload taking <see cref="SUITone"/>.
-    /// </summary>
-    [Obsolete("Use the typed overload Add(message, SUITone tone, durationMs). The string severity bridge will be removed in a future major version.")]
-    void Add(string message, string severity, int durationMs = 4000)
-        => Add(message, SUIToneNormalizer.Parse(severity), durationMs);
-
     /// <summary>Convenience: info message.</summary>
     void Info(string message) => Add(message, SUITone.Info);
 

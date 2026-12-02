@@ -136,6 +136,7 @@
     private static bool TryNumber(string? text, out long value) =>
         long.TryParse(text, System.Globalization.NumberStyles.AllowLeadingSign, System.Globalization.CultureInfo.InvariantCulture, out value);
 
+    /// <inheritdoc />
     public void Dispose() { _tween?.Cancel(); _tween?.Dispose(); }
 
     // Light-on-colour cards: the label inherits the card's white text instead of the secondary tone.

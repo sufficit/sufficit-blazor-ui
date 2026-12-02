@@ -191,6 +191,7 @@
         await _tabReferences[index].FocusAsync(preventScroll: true);
     }
 
+    /// <inheritdoc />
     public async ValueTask DisposeAsync()
     {
         if (_disposed) return;

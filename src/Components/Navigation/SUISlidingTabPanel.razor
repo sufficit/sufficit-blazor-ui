@@ -26,5 +26,6 @@
 
     protected override void OnInitialized() => _parent?.Register(this);
 
+    /// <inheritdoc />
     public void Dispose() => _parent?.Unregister(this);
 }

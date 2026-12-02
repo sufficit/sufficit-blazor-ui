@@ -63,5 +63,6 @@
         Select?.Register(this);
     }
 
+    /// <inheritdoc />
     public void Dispose() => Select?.Unregister(this);
 }

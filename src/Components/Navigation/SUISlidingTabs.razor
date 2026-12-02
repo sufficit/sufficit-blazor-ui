@@ -192,6 +192,7 @@
         catch (Exception ex) when (SUIInterop.IsBrowserGone(ex)) { }
     }
 
+    /// <inheritdoc />
     public async ValueTask DisposeAsync()
     {
         try

@@ -120,7 +120,7 @@ public sealed class RenderContractFeedbackTests
     }
 
     [Fact]
-    public void ToastService_LegacyStringBridge_NormalizesErrorToDanger()
+    public void ToastService_DangerTone_EnqueuesTheDangerSlug()
     {
         using var context = new BunitContext();
         context.Services.AddSufficitUI();
@@ -129,9 +129,7 @@ public sealed class RenderContractFeedbackTests
         SUIToastEntry? enqueued = null;
         service.OnEnqueue += entry => enqueued = entry;
 
-#pragma warning disable CS0618 // exercising the obsolete string bridge on purpose
-        service.Add("falhou", "Error", actionLabel: "Repetir");
-#pragma warning restore CS0618
+        service.Add("falhou", SUITone.Danger, actionLabel: "Repetir");
         Assert.NotNull(enqueued);
         Assert.Equal("danger", enqueued!.Severity);
         Assert.Equal("falhou", enqueued.Message);

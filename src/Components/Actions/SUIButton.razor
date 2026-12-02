@@ -36,6 +36,7 @@ else
 
 @code {
     // The SUI button manages its own loading state during click handling.
+    /// <summary>True while a click handler started by this button is still running.</summary>
     protected bool IsLoading;
     private ElementReference _elementReference;
 
@@ -122,6 +123,7 @@ else
     [Parameter]
     public string? Rel { get; set; }
 
+    /// <summary>The <c>rel</c> to render: the <c>Rel</c> parameter when set, otherwise <c>noopener noreferrer</c> for a link that opens another browsing context.</summary>
     protected string GetRel()
     {
         if (!string.IsNullOrWhiteSpace(Rel))
@@ -133,6 +135,7 @@ else
     }
 
 
+    /// <summary>Runs the click callback once, ignoring clicks while disabled or already running, and shows the loading state for its duration.</summary>
     protected async Task OnClickHandler(MouseEventArgs ev)
     {
         // Anchors keep their native navigation unless the component is disabled.
@@ -196,6 +199,7 @@ else
         </span>
     };
 
+    /// <inheritdoc />
     public void Dispose() { }
 
     private SUIColor EffectiveColor => ColorValue ?? SUIColor.Primary;

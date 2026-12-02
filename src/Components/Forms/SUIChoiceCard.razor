@@ -45,6 +45,7 @@ else
 }
 
 @code {
+    /// <inheritdoc />
     public void Dispose() => _field.Dispose();
 
     protected override void OnParametersSet() => _field.Configure(FormContext, SelectedValueExpression, () => _ = InvokeAsync(StateHasChanged));

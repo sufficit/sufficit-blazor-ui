@@ -56,7 +56,7 @@ public sealed class BreakingWindowContractTests
             + string.Join("\n  ", unexpected.Select(b => $"{b.RelativePath}: {b.Message}")));
         // Removed on 2026-12-02 with zero consumer usage; none may come back.
         Assert.Empty(attributeBridges);
-        Assert.Equal(2, severityBridges.Length);
+        Assert.Empty(severityBridges);
     }
 
     [Fact]
@@ -66,7 +66,7 @@ public sealed class BreakingWindowContractTests
 
         // The counts the plan claims are the counts the code carries.
         Assert.Contains("As 21 pontes de atributos — removidas em 2026-12-02", plan);
-        Assert.Contains("As 2 sobrecargas", plan);
+        Assert.Contains("As 2 sobrecargas legadas de severidade por string — removidas em 2026-12-02", plan);
 
         // Each component carrying an attribute bridge is named in the plan.
         foreach (var bridge in CollectBridges().Where(b => b.Message.Contains(AttributeBridgeNeedle)))
