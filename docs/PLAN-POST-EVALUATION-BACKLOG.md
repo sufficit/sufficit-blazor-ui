@@ -1,9 +1,8 @@
 # Plan: backlog left by the 2026-12-01 evaluation work
 
-**State:** B1 validation ran for all eight targets. One reproducible Genius
-test failure keeps B1 open. Owner approval is pending for changes in Genius,
-including B2. B3–B12 remain pending in table order; visual changes also
-require owner approval.
+**State:** B1 and B2 completed. B3 is next and requires owner approval for
+visual changes in the EventsPanel components and Vestigium. B4–B12 remain
+pending in table order.
 
 Context, in reading order:
 
@@ -45,8 +44,8 @@ three browsers, CodeQL and Component showcase).
 
 | # | Item | What is known | Done when |
 |---|---|---|---|
-| B1 | Compile and test the other consumers against current main | Blocked by one Genius test; see [consumer validation](#b1-consumer-validation) | Each builds and its tests pass; verify Identity locks in package mode after testing |
-| B2 | Move `sufficit-ai-genius` off `2.26.1127.2159-rc.3` | Awaiting owner approval. Three project files pin that pre-release (the stable line has passed it five times). Genius releases only from its main checkout, under its own validation | The three references are on a stable version or `2.*` and the Genius suite passes |
+| B1 | Compile and test the other consumers against current main | Done. Sibling validation passed after correcting the Genius test; see [consumer validation](#b1-consumer-validation) | Each builds and its tests pass; verify Identity locks in package mode after testing |
+| B2 | Move `sufficit-ai-genius` off `2.26.1127.2159-rc.3` | Done in [Genius 1884866d](https://github.com/sufficit/sufficit-ai-genius/commit/1884866d). UI, Desktop and Mobile resolve the stable package; see [validation](#b2-stable-genius-package) | The three references are on a stable version or `2.*` and the Genius suite passes |
 | B3 | Remove the last third-party UI framework | `sufficit-telephony-eventspanel-components` (109 `Mud*` usages) and `sufficit-vestigium` (7) still use MudBlazor; every other repository is on SUI | No `Mud*` tag and no MudBlazor package reference in either |
 | B4 | Rewrite `PLAN-MAJOR3-BREAKING-WINDOW.md` for what it has become | Its two inventories are executed and marked as such. What is left in it are two open decisions: the typography defaults of `SUIDrawer`, `SUIPagination`, `SUIStat` and `SUITableEmpty`, and the future of the Material type family. `BreakingWindowContractTests` reads this file by name and by exact sentences | The plan is renamed or split so its title matches its content, and the contract test follows |
 | B5 | Finished plans still filed as plans | `PLAN-LIBRARY-REVIEW-FOLLOWUP.md` states that no item is open; `PLAN-MENU-DISPOSAL.md` lists every step as concluded. They belong to other sessions and were not touched | Their owners, or the owner of the repository, confirm and move them to `activities/` |
@@ -72,17 +71,19 @@ Each build used the sibling SUI project. Counts are for the consumer tests.
 | Fleet Hermes MCP worktree | `26be93b` | Pass | 3,765 | 0 |
 | Identity | `00776a5a` | Pass | 2,336 | 20 |
 | AI | `bf2cc291` | Pass | 2,686 | 16 |
-| AI Genius | `21f7be65` | Pass | 7,000 (1 failed) | 5 |
+| AI Genius (initial run) | `21f7be65` | Pass | 7,000 (1 failed) | 5 |
+| AI Genius (after fix) | `1884866d` | Pass | 7,023 | 5 |
 
 Genius built its Linux solution in Release and its Android head in Debug.
-The solution test run had one failure. Running
+The initial solution test run had one failure. Running
 `ChatGeneratedImageExportTests.Right_click_and_actions_button_open_the_same_menu`
 alone against the same Release build reproduced it. The bUnit test sets up
 the JS module at `SUIContextMenu.ModulePath` and expects one invocation of
 `open`. The component imports the module with an assembly-version query
 string; the mock registered for the bare path saw zero invocations.
-No browser interaction was tested by that assertion. Updating the Genius
-test to match the versioned import requires approval.
+Genius [commit fe2ee761](https://github.com/sufficit/sufficit-ai-genius/commit/fe2ee761)
+updated the mock to recognize the versioned import. The isolated test then
+passed against both the sibling project and the stable package.
 
 The SUI starting revision matched remote main; CodeQL, Build (including
 Chromium, Firefox and WebKit) and Component showcase completed successfully.
@@ -107,6 +108,19 @@ Fleet history identifies the eighth checkout as a former worktree of Fleet.
 The test used an isolated checkout at the recorded revision.
 [Fleet worktree record](https://github.com/sufficit/sufficit-fleet/commit/ec799a4)
 and [merge record](https://github.com/sufficit/sufficit-fleet/commit/fb24770).
+
+## B2 stable Genius package
+
+At Genius `1884866d`, `scripts/ci-local.sh` completed in an isolated
+checkout in package mode. The five .NET test assemblies reported 7,023
+passed and 5 skipped; all 148 JavaScript tests passed. The Release solution
+and Debug Android target compiled. The assets files for the UI, desktop
+and mobile projects each identify `Sufficit.Blazor.UI/2.26.1202.1812` as
+a package. On the same commit, the sibling Release solution and Debug
+Android builds passed, the same five test assemblies reported 7,023 passed
+and 5 skipped, and all three restore graphs contained SUI as a project.
+The desktop and Android builds establish compilation; device execution
+was outside B2. [Genius CI for the delivered commit](https://github.com/sufficit/sufficit-ai-genius/actions/runs/46986747208).
 
 ## Closed as not adopted
 
