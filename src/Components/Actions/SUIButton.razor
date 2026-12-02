@@ -96,13 +96,6 @@ else
     [Parameter]
     public bool AutoLoading { get; set; } = true;
 
-    /// <summary>
-    /// Extra CSS class appended by the protected <c>GetIconClass()</c> helper. The built-in markup does not
-    /// call that helper, so on its own this does not change the rendered icons.
-    /// </summary>
-    [Parameter]
-    public string? IconClass { get; set; }
-
     /// <summary>Stretches the button to 100% of its container's width. Off by default.</summary>
     [Parameter]
     public bool FullWidth { get; set; }
@@ -129,17 +122,6 @@ else
     [Parameter]
     public string? Rel { get; set; }
 
-    /// <summary>Legacy alias for <see cref="SUIComponentBase.AdditionalAttributes"/>.</summary>
-    [Parameter, Obsolete("Use AdditionalAttributes instead; this alias will be removed in the next breaking release.")]
-    public Dictionary<string, object?> UserAttributes { get; set; } = new();
-
-    protected override void OnParametersSet()
-    {
-#pragma warning disable CS0618 // deliberate bridge for the obsolete parameter
-        MergeLegacyAttributes(UserAttributes);
-#pragma warning restore CS0618
-    }
-
     protected string GetRel()
     {
         if (!string.IsNullOrWhiteSpace(Rel))
@@ -150,10 +132,6 @@ else
         return string.Empty;
     }
 
-    protected string GetIconClass()
-        => SUIClassBuilder.Default("sui-icon sui-icon--small sui-btn__icon")
-            .AddClass(IconClass)
-            .Build();
 
     protected async Task OnClickHandler(MouseEventArgs ev)
     {

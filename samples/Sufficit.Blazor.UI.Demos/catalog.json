@@ -227,14 +227,6 @@
         "deprecated": false
       },
       {
-        "description": "Extra CSS class appended by the protected GetIconClass() helper. The built-in markup does not call that helper, so on its own this does not change the rendered icons.",
-        "name": "IconClass",
-        "type": "string?",
-        "default": "Padrão do tipo",
-        "required": false,
-        "deprecated": false
-      },
-      {
         "description": "Stretches the button to 100% of its container's width. Off by default.",
         "name": "FullWidth",
         "type": "bool",
@@ -273,14 +265,6 @@
         "default": "Padrão do tipo",
         "required": false,
         "deprecated": false
-      },
-      {
-        "description": "Legacy alias for SUIComponentBase.AdditionalAttributes.",
-        "name": "UserAttributes",
-        "type": "Dictionary<string, object?>",
-        "default": "new()",
-        "required": false,
-        "deprecated": true
       },
       {
         "description": "Optional user CSS classes appended to component-owned classes.",
@@ -513,14 +497,6 @@
         "deprecated": false
       },
       {
-        "description": "Legacy alias for SUIComponentBase.AdditionalAttributes.",
-        "name": "UserAttributes",
-        "type": "Dictionary<string, object?>",
-        "default": "new()",
-        "required": false,
-        "deprecated": true
-      },
-      {
         "description": "Shows the loading spinner and disables the button, whatever the click state.",
         "name": "Loading",
         "type": "bool",
@@ -606,14 +582,6 @@
         "default": "Padrão do tipo",
         "required": false,
         "deprecated": false
-      },
-      {
-        "description": "Legacy alias for SUIComponentBase.AdditionalAttributes.",
-        "name": "UserAttributes",
-        "type": "Dictionary<string, object?>",
-        "default": "new()",
-        "required": false,
-        "deprecated": true
       },
       {
         "description": "Optional user CSS classes appended to component-owned classes.",
@@ -781,14 +749,6 @@
         "default": "Padrão do tipo",
         "required": false,
         "deprecated": false
-      },
-      {
-        "description": "Legacy alias for SUIComponentBase.AdditionalAttributes.",
-        "name": "UserAttributes",
-        "type": "Dictionary<string, object?>",
-        "default": "new()",
-        "required": false,
-        "deprecated": true
       },
       {
         "description": "Optional user CSS classes appended to component-owned classes.",
@@ -2400,14 +2360,6 @@
         "deprecated": false
       },
       {
-        "description": "Legacy alias for SUIComponentBase.AdditionalAttributes.",
-        "name": "UserAttributes",
-        "type": "Dictionary<string, object?>",
-        "default": "new()",
-        "required": false,
-        "deprecated": true
-      },
-      {
         "description": "Optional user CSS classes appended to component-owned classes.",
         "name": "Class",
         "type": "string?",
@@ -2532,14 +2484,6 @@
         "default": "Padrão do tipo",
         "required": false,
         "deprecated": false
-      },
-      {
-        "description": "Legacy alias for SUIComponentBase.AdditionalAttributes.",
-        "name": "UserAttributes",
-        "type": "Dictionary<string, object?>",
-        "default": "new()",
-        "required": false,
-        "deprecated": true
       },
       {
         "description": "Optional user CSS classes appended to component-owned classes.",
@@ -3442,14 +3386,6 @@
         "deprecated": false
       },
       {
-        "description": "Legacy alias for SUIComponentBase.AdditionalAttributes.",
-        "name": "UserAttributes",
-        "type": "Dictionary<string, object?>",
-        "default": "new()",
-        "required": false,
-        "deprecated": true
-      },
-      {
         "description": "Optional user CSS classes appended to component-owned classes.",
         "name": "Class",
         "type": "string?",
@@ -3551,14 +3487,6 @@
         "default": "Padrão do tipo",
         "required": false,
         "deprecated": false
-      },
-      {
-        "description": "Legacy alias for SUIComponentBase.AdditionalAttributes.",
-        "name": "UserAttributes",
-        "type": "Dictionary<string, object?>",
-        "default": "new()",
-        "required": false,
-        "deprecated": true
       },
       {
         "description": "Optional user CSS classes appended to component-owned classes.",
@@ -3853,14 +3781,6 @@
         "default": "Padrão do tipo",
         "required": false,
         "deprecated": false
-      },
-      {
-        "description": "Legacy alias for SUIComponentBase.AdditionalAttributes.",
-        "name": "UserAttributes",
-        "type": "Dictionary<string, object?>",
-        "default": "new()",
-        "required": false,
-        "deprecated": true
       },
       {
         "description": "Optional user CSS classes appended to component-owned classes.",
@@ -4362,14 +4282,6 @@
         "default": "Padrão do tipo",
         "required": false,
         "deprecated": false
-      },
-      {
-        "description": "Legacy alias for SUIComponentBase.AdditionalAttributes.",
-        "name": "UserAttributes",
-        "type": "Dictionary<string, object?>",
-        "default": "new()",
-        "required": false,
-        "deprecated": true
       },
       {
         "description": "Optional user CSS classes appended to component-owned classes.",
@@ -4944,14 +4856,6 @@
         "deprecated": false
       },
       {
-        "description": "Legacy alias for SUIComponentBase.AdditionalAttributes.",
-        "name": "UserAttributes",
-        "type": "Dictionary<string, object?>",
-        "default": "new()",
-        "required": false,
-        "deprecated": true
-      },
-      {
         "description": "Appends a secondary OptionalText marker to the label instead of the caller editing the label text.",
         "name": "Optional",
         "type": "bool",
@@ -5205,14 +5109,6 @@
         "default": "Padrão do tipo",
         "required": false,
         "deprecated": false
-      },
-      {
-        "description": "Legacy alias for SUIComponentBase.AdditionalAttributes; forwarded to the trigger button.",
-        "name": "UserAttributes",
-        "type": "Dictionary<string, object?>",
-        "default": "new()",
-        "required": false,
-        "deprecated": true
       },
       {
         "description": "Optional user CSS classes appended to component-owned classes.",
@@ -5771,14 +5667,6 @@
         "deprecated": false
       },
       {
-        "description": "Legacy alias for SUIComponentBase.AdditionalAttributes; splatted onto the input or textarea.",
-        "name": "UserAttributes",
-        "type": "Dictionary<string, object?>",
-        "default": "new()",
-        "required": false,
-        "deprecated": true
-      },
-      {
         "description": "Optional user CSS classes appended to component-owned classes.",
         "name": "Class",
         "type": "string?",
@@ -5960,14 +5848,6 @@
         "deprecated": false
       },
       {
-        "description": "Legacy alias for SUIComponentBase.AdditionalAttributes.",
-        "name": "Attributes",
-        "type": "Dictionary<string, object?>?",
-        "default": "Padrão do tipo",
-        "required": false,
-        "deprecated": true
-      },
-      {
         "description": "Optional user CSS classes appended to component-owned classes.",
         "name": "Class",
         "type": "string?",
@@ -6015,14 +5895,6 @@
         "deprecated": false
       },
       {
-        "description": "Legacy alias for SUIComponentBase.AdditionalAttributes.",
-        "name": "Attributes",
-        "type": "Dictionary<string, object?>?",
-        "default": "Padrão do tipo",
-        "required": false,
-        "deprecated": true
-      },
-      {
         "description": "Optional user CSS classes appended to component-owned classes.",
         "name": "Class",
         "type": "string?",
@@ -6060,14 +5932,6 @@
         "default": "Padrão do tipo",
         "required": false,
         "deprecated": false
-      },
-      {
-        "description": "Legacy alias for SUIComponentBase.AdditionalAttributes.",
-        "name": "Attributes",
-        "type": "Dictionary<string, object?>?",
-        "default": "Padrão do tipo",
-        "required": false,
-        "deprecated": true
       },
       {
         "description": "Optional user CSS classes appended to component-owned classes.",
@@ -6179,14 +6043,6 @@
         "default": "Padrão do tipo",
         "required": false,
         "deprecated": false
-      },
-      {
-        "description": "Legacy alias for SUIComponentBase.AdditionalAttributes.",
-        "name": "Attributes",
-        "type": "Dictionary<string, object?>?",
-        "default": "Padrão do tipo",
-        "required": false,
-        "deprecated": true
       },
       {
         "description": "Optional user CSS classes appended to component-owned classes.",
@@ -7247,14 +7103,6 @@
         "deprecated": false
       },
       {
-        "description": "Legacy alias for SUIComponentBase.AdditionalAttributes.",
-        "name": "UserAttributes",
-        "type": "Dictionary<string, object?>",
-        "default": "new()",
-        "required": false,
-        "deprecated": true
-      },
-      {
         "description": "Optional user CSS classes appended to component-owned classes.",
         "name": "Class",
         "type": "string?",
@@ -7358,14 +7206,6 @@
         "deprecated": false
       },
       {
-        "description": "Not applied to the rendered markup by the current implementation.",
-        "name": "TabIndex",
-        "type": "int",
-        "default": "Padrão do tipo",
-        "required": false,
-        "deprecated": false
-      },
-      {
         "description": "Text of the tooltip and aria-label shown when the link is in a collapsed rail (not in a rail flyout). Falls back to Title.",
         "name": "Tooltip",
         "type": "string?",
@@ -7380,14 +7220,6 @@
         "default": "new()",
         "required": false,
         "deprecated": false
-      },
-      {
-        "description": "Legacy alias for SUIComponentBase.AdditionalAttributes.",
-        "name": "UserAttributes",
-        "type": "Dictionary<string, object?>",
-        "default": "new()",
-        "required": false,
-        "deprecated": true
       },
       {
         "description": "Content rendered after Title inside the link text.",
@@ -8419,14 +8251,6 @@
         "deprecated": false
       },
       {
-        "description": "Legacy alias for SUIComponentBase.AdditionalAttributes.",
-        "name": "UserAttributes",
-        "type": "Dictionary<string, object?>",
-        "default": "new()",
-        "required": false,
-        "deprecated": true
-      },
-      {
         "description": "Optional user CSS classes appended to component-owned classes.",
         "name": "Class",
         "type": "string?",
@@ -8727,14 +8551,6 @@
         "default": "Padrão do tipo",
         "required": false,
         "deprecated": false
-      },
-      {
-        "description": "Legacy alias for SUIComponentBase.AdditionalAttributes.",
-        "name": "UserAttributes",
-        "type": "Dictionary<string, object?>",
-        "default": "new()",
-        "required": false,
-        "deprecated": true
       },
       {
         "description": "Optional user CSS classes appended to component-owned classes.",

@@ -53,9 +53,6 @@ namespace Sufficit.Blazor.UI.Components
 
             UpdateNavigationContext();
 
-#pragma warning disable CS0618 // deliberate bridge for the obsolete parameter
-            MergeLegacyAttributes(UserAttributes);
-#pragma warning restore CS0618
         }
 
         /// <summary>Root rail groups only: connects the browser flyout helper on first use and re-clamps the panel to the viewport after every render.</summary>
@@ -192,10 +189,6 @@ namespace Sufficit.Blazor.UI.Components
         [Parameter] public RenderFragment? ChildContent { get; set; }
         /// <summary>Raised when the user toggles the group; enables <c>@bind-Expanded</c>.</summary>
         [Parameter] public EventCallback<bool> ExpandedChanged { get; set; }
-        /// <summary>Legacy alias for <see cref="SUIComponentBase.AdditionalAttributes"/>.</summary>
-        [Parameter, Obsolete("Use AdditionalAttributes instead; this alias will be removed in the next breaking release.")]
-        public Dictionary<string, object?> UserAttributes { get; set; } = new();
-
         // ---------------------------------------------------------------------
         // Effective state — derived from this group + ancestor cascade.
         // ---------------------------------------------------------------------

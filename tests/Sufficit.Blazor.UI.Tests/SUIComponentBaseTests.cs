@@ -44,7 +44,7 @@ public sealed class SUIComponentBaseTests
     }
 
     [Fact]
-    public void GenericInputs_ForwardInheritedAndLegacyAttributesToTheControl()
+    public void GenericInputs_ForwardInheritedAttributesToTheControl()
     {
         using var context = new BunitContext();
         var select = context.Render<SUISelect<string>>(parameters => parameters
@@ -53,37 +53,10 @@ public sealed class SUIComponentBaseTests
         Assert.Equal("select", select.Find("button[role=combobox]").GetAttribute("data-probe"));
         Assert.Contains("max-width", select.Find(".sui-select").GetAttribute("style"));
 
-#pragma warning disable CS0618 // Deliberately exercising the deprecated bridge.
         var text = context.Render<SUITextField<string>>(parameters => parameters
             .Add(component => component.Style, "max-width:300px")
-            .Add(component => component.UserAttributes, new Dictionary<string, object?>
-            {
-                ["data-legacy"] = "yes",
-            })
             .AddUnmatched("data-probe", "text"));
-#pragma warning restore CS0618
-        Assert.Equal("yes", text.Find("input.sui-field__input").GetAttribute("data-legacy"));
         Assert.Equal("text", text.Find("input.sui-field__input").GetAttribute("data-probe"));
         Assert.Contains("max-width", text.Find(".sui-field").GetAttribute("style"));
-    }
-
-    [Fact]
-    public void Link_LegacyUserAttributes_MergesWithoutClobberingUnmatchedValues()
-    {
-        using var context = new BunitContext();
-#pragma warning disable CS0618 // Deliberately exercising the deprecated bridge.
-        var cut = context.Render<SUILink>(parameters => parameters
-            .Add(component => component.Href, "/conta")
-            .Add(component => component.UserAttributes, new Dictionary<string, object?>
-            {
-                ["data-legacy"] = "yes",
-                ["data-same"] = "old",
-            })
-            .AddUnmatched("data-same", "new"));
-#pragma warning restore CS0618
-
-        var anchor = cut.Find("a.sui-link");
-        Assert.Equal("yes", anchor.GetAttribute("data-legacy"));
-        Assert.Equal("new", anchor.GetAttribute("data-same"));
     }
 }

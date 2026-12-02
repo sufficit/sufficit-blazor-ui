@@ -96,6 +96,15 @@ definem a numeração das próximas publicações.
   `SUIAutocomplete` and `SUIDateField` are announced (`role="alert"`), as
   the checkbox and switch already did.
 
+### Removed
+- The obsolete attribute aliases: `UserAttributes` on seventeen components and
+  `Attributes` on the four card components. Use `AdditionalAttributes` (or
+  plain unmatched attributes), which is what they forwarded to. No consumer in
+  the Sufficit workspace used them.
+- `SUIComponentBase.MergeLegacyAttributes`, which only served those aliases.
+- `SUINavLink.TabIndex` and `SUIButton.IconClass` (with `GetIconClass`): they
+  were declared and never applied to the markup.
+
 ### Fixed
 - Browser modules are imported with the library version in the address
   (`...razor.js?v=2.26.1202.611`). The address used to be fixed, so a browser

@@ -137,17 +137,6 @@
     /// <summary>The element(s) the tooltip is attached to, rendered inside the anchor <c>&lt;span&gt;</c>. Still rendered when <see cref="Disabled"/> is set.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
-    /// <summary>Legacy alias for <see cref="SUIComponentBase.AdditionalAttributes"/>.</summary>
-    [Parameter, Obsolete("Use AdditionalAttributes instead; this alias will be removed in the next breaking release.")]
-    public Dictionary<string, object?> UserAttributes { get; set; } = new();
-
-    protected override void OnParametersSet()
-    {
-#pragma warning disable CS0618 // deliberate bridge for the obsolete parameter
-        MergeLegacyAttributes(UserAttributes);
-#pragma warning restore CS0618
-    }
-
 
     private string? EffectiveText
         => Disabled || string.IsNullOrWhiteSpace(Text) ? null : Text.Trim();

@@ -152,10 +152,6 @@ public partial class SUITextField<TValue>
     public string HideText { get; set; } = "Ocultar valor";
 
 
-    /// <summary>Legacy alias for <see cref="SUIComponentBase.AdditionalAttributes"/>; splatted onto the input or textarea.</summary>
-    [Parameter, Obsolete("Use AdditionalAttributes instead; this alias will be removed in the next breaking release.")]
-    public Dictionary<string, object?> UserAttributes { get; set; } = new();
-
     private ElementReference _inputElement;
     private readonly string _generatedId = $"sui-text-field-{Guid.NewGuid():N}";
     private string EffectiveId => string.IsNullOrWhiteSpace(Id) ? _generatedId : Id;
@@ -246,9 +242,6 @@ public partial class SUITextField<TValue>
     /// <inheritdoc />
     protected override void OnParametersSet()
     {
-#pragma warning disable CS0618 // deliberate bridge for the obsolete parameter
-        MergeLegacyAttributes(UserAttributes);
-#pragma warning restore CS0618
         _field.Configure(FormContext, ValueExpression, () => _ = InvokeAsync(StateHasChanged));
     }
 

@@ -162,15 +162,8 @@ else
             : !string.IsNullOrWhiteSpace(Target) && Target != "_self" ? "noopener noreferrer"
             : null;
 
-    /// <summary>Legacy alias for <see cref="SUIComponentBase.AdditionalAttributes"/>.</summary>
-    [Parameter, Obsolete("Use AdditionalAttributes instead; this alias will be removed in the next breaking release.")]
-    public Dictionary<string, object?> UserAttributes { get; set; } = new();
-
     protected override void OnParametersSet()
     {
-#pragma warning disable CS0618 // deliberate bridge for the obsolete parameter
-        MergeLegacyAttributes(UserAttributes);
-#pragma warning restore CS0618
         // A submit press has no handler of its own: the form's handler answers
         // it, and that answer reaches this button as a parent render.
         if (_awaitingParent)

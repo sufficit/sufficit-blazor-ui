@@ -107,10 +107,6 @@ public partial class SUISelect<TValue>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
-    /// <summary>Legacy alias for <see cref="SUIComponentBase.AdditionalAttributes"/>; forwarded to the trigger button.</summary>
-    [Parameter, Obsolete("Use AdditionalAttributes instead; this alias will be removed in the next breaking release.")]
-    public Dictionary<string, object?> UserAttributes { get; set; } = new();
-
     private readonly List<SUISelectItem> _items = new();
     private readonly Dictionary<SUISelectItem, int> _itemVersions = new();
     private readonly string _generatedId = $"sui-select-{Guid.NewGuid():N}";
@@ -216,9 +212,6 @@ public partial class SUISelect<TValue>
     /// <summary>Wires form validation and closes the menu when disabled.</summary>
     protected override void OnParametersSet()
     {
-#pragma warning disable CS0618 // deliberate bridge for the obsolete parameter
-        MergeLegacyAttributes(UserAttributes);
-#pragma warning restore CS0618
         _field.Configure(FormContext, ValueExpression, () => _ = InvokeAsync(StateHasChanged));
         if (Disabled)
         {

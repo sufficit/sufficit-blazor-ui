@@ -54,7 +54,8 @@ public sealed class BreakingWindowContractTests
         Assert.True(unexpected.Length == 0,
             "Unexpected [Obsolete] entries in src (not inventory bridges):\n  "
             + string.Join("\n  ", unexpected.Select(b => $"{b.RelativePath}: {b.Message}")));
-        Assert.Equal(21, attributeBridges.Length);
+        // Removed on 2026-12-02 with zero consumer usage; none may come back.
+        Assert.Empty(attributeBridges);
         Assert.Equal(2, severityBridges.Length);
     }
 
@@ -64,7 +65,7 @@ public sealed class BreakingWindowContractTests
         var plan = Plan;
 
         // The counts the plan claims are the counts the code carries.
-        Assert.Contains("As 21 pontes", plan);
+        Assert.Contains("As 21 pontes de atributos — removidas em 2026-12-02", plan);
         Assert.Contains("As 2 sobrecargas", plan);
 
         // Each component carrying an attribute bridge is named in the plan.

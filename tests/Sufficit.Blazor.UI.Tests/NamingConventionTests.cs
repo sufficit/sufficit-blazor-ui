@@ -86,18 +86,11 @@ public sealed class NamingConventionTests
     }
 
     [Fact]
-    public void LegacyUserAttributes_DoesNotGrowBeyondTheFrozenList()
+    public void LegacyUserAttributes_AreGone()
     {
-        // In the migration window we keep old public aliases source-compatible.
-        // Every new component must use AdditionalAttributes; this frozen set
-        // shrinks as components move to SUIComponentBase.
-        string[] frozen =
-        [
-            "SUIAutocomplete", "SUIButton", "SUIDateField", "SUIIconButton",
-            "SUILink", "SUILoadingButton", "SUINavGroup", "SUINavLink",
-            "SUINumericField", "SUIPopover", "SUISelect", "SUIStatusBanner",
-            "SUITd", "SUITextField", "SUITh", "SUITooltip", "SUIToast",
-        ];
+        // The UserAttributes aliases were removed on 2026-12-02, when no consumer
+        // used them any more. AdditionalAttributes is the only attribute bag.
+        string[] frozen = [];
 
         var actual = ComponentTypes()
             .Where(type => type.GetProperty("UserAttributes", BindingFlags.Public | BindingFlags.Instance) is not null)

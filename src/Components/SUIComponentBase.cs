@@ -55,22 +55,4 @@ public abstract class SUIComponentBase : ComponentBase
     /// </summary>
     protected string EffectiveClass(string owned)
         => SUIClassBuilder.Default(owned).AddClass(Class).Build();
-
-    /// <summary>
-    /// Merge the obsolete <c>UserAttributes</c> bag into the canonical bag.
-    /// Blazor requires [Parameter] auto-properties (BL0007), so an obsolete
-    /// alias cannot forward from its setter. Call this from OnParametersSet
-    /// after Blazor has captured unmatched attributes into AdditionalAttributes.
-    /// Canonical values win on collisions; caller dictionaries stay untouched.
-    /// </summary>
-    protected void MergeLegacyAttributes(Dictionary<string, object?> legacy)
-    {
-        if (legacy.Count == 0)
-            return;
-
-        var merged = new Dictionary<string, object?>(legacy);
-        foreach (var (name, value) in AdditionalAttributes)
-            merged[name] = value;
-        AdditionalAttributes = merged;
-    }
 }

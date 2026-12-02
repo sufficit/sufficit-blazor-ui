@@ -88,10 +88,6 @@ public partial class SUIDateField
     [Parameter]
     public string? AriaDescribedBy { get; set; }
 
-    /// <summary>Legacy alias for <see cref="SUIComponentBase.AdditionalAttributes"/>.</summary>
-    [Parameter, Obsolete("Use AdditionalAttributes instead; this alias will be removed in the next breaking release.")]
-    public Dictionary<string, object?> UserAttributes { get; set; } = new();
-
     private readonly string _generatedId = $"sui-date-field-{Guid.NewGuid():N}";
     private ElementReference _rootElement;
     private ElementReference _triggerElement;
@@ -184,9 +180,6 @@ public partial class SUIDateField
     /// <summary>Wires form validation and resets the focused day and visible month when the value or culture changes while the calendar is closed.</summary>
     protected override void OnParametersSet()
     {
-        #pragma warning disable CS0618 // deliberate bridge for the obsolete parameter
-        MergeLegacyAttributes(UserAttributes);
-#pragma warning restore CS0618
         _field.Configure(FormContext, ValueExpression, () => _ = InvokeAsync(StateHasChanged));
         var cultureName = EffectiveCulture.Name;
         if (!_initialized || (!_open && Value != _lastValue) || _lastCulture != cultureName)

@@ -64,22 +64,10 @@
     [Parameter] public bool IconAsAvatar { get; set; }
     /// <summary>Renders the item as a non-interactive element with <c>aria-disabled</c> and suppresses <see cref="OnClick"/> and navigation. Also true when the parent navigation context is disabled.</summary>
     [Parameter] public bool Disabled { get; set; }
-    /// <summary>Not applied to the rendered markup by the current implementation.</summary>
-    [Parameter] public int TabIndex { get; set; }
     /// <summary>Text of the tooltip and <c>aria-label</c> shown when the link is in a collapsed rail (not in a rail flyout). Falls back to <see cref="Title"/>.</summary>
     [Parameter] public string? Tooltip { get; set; }
     /// <summary>Extra HTML attributes applied to the inner link element (not to the outer wrapper, and not to the <c>button</c> rendered when there is no <see cref="Href"/>).</summary>
     [Parameter] public Dictionary<string, object?> Attributes { get; set; } = new();
-    /// <summary>Legacy alias for <see cref="SUIComponentBase.AdditionalAttributes"/>.</summary>
-    [Parameter, Obsolete("Use AdditionalAttributes instead; this alias will be removed in the next breaking release.")]
-    public Dictionary<string, object?> UserAttributes { get; set; } = new();
-
-    protected override void OnParametersSet()
-    {
-#pragma warning disable CS0618 // deliberate bridge for the obsolete parameter
-        MergeLegacyAttributes(UserAttributes);
-#pragma warning restore CS0618
-    }
     /// <summary>Content rendered after <see cref="Title"/> inside the link text.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
     /// <summary>Raised when the item is clicked, before any navigation; not raised while disabled. Without an <see cref="Href"/> the item renders as a <c>button</c>.</summary>

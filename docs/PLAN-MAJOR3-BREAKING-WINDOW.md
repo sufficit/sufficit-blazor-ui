@@ -21,7 +21,22 @@ haja **um** evento de quebra, não dois.
 
 ## O que sai na janela
 
-### 1. As 21 pontes de atributos (`UserAttributes`/`Attributes`)
+### 1. As 21 pontes de atributos — removidas em 2026-12-02
+
+Saíram antes da janela, por medição e não por calendário: a varredura de
+`/mnt/sufficit` (marcação Razor, inclusive tags em várias linhas, e código C#)
+não encontrou nenhum uso de `UserAttributes`/`Attributes` em componente SUI em
+nenhum consumidor. Uma ponte sem usuário só custa superfície; removê-la não
+quebra ninguém. Junto saíram `SUIComponentBase.MergeLegacyAttributes` e os dois
+parâmetros mortos listados no fim deste documento. A tabela abaixo fica como
+registro do que existia.
+
+Este é o método para o resto do plano: **expandir, migrar, contrair** — a API
+nova entra ao lado da antiga, os consumidores migram, e a antiga sai quando a
+medição de uso chega a zero. Não há mais um evento único de quebra com troca
+de `2.*` para `3.*` em todos os consumidores.
+
+#### Inventário histórico (`UserAttributes`/`Attributes`)
 
 Todas com a mesma mensagem: *"Use AdditionalAttributes instead; this alias
 will be removed in the next breaking release."* O parâmetro canônico é
@@ -130,9 +145,9 @@ ponte de serviço para a sobrecarga tipada. Nenhuma ponte nova entra em silênci
 
 ## Candidatos encontrados em 2026-12-02 (sem ponte)
 
-Parâmetros públicos que o código declara e não usa, achados ao documentar todos
-os parâmetros. Nenhum consumidor os define (varredura em `/mnt/sufficit`), então
-saem direto na janela, sem período `[Obsolete]`:
+Parâmetros públicos que o código declarava e não usava, achados ao documentar
+todos os parâmetros. Nenhum consumidor os definia (varredura em `/mnt/sufficit`);
+**removidos em 2026-12-02** junto com as pontes de atributos:
 
 - `SUINavLink.TabIndex`: declarado, nunca lido.
 - `SUIButton.IconClass`: lido só por `GetIconClass()`, que nada chama.
