@@ -47,7 +47,9 @@ public sealed class AssetBudgetTests
     // light-dismiss synchronization; geometry is shared with SUIPopover. Measured
     // 15,604 B total; existing 3% headroom rounded up to the next 256 B.
     // SUIContextMenu shares top-layer, viewport and focus logic across consumers.
-    private const int JsTotalBrotliBudget = 17_920; // measured 17,206 B with 3% headroom rounded up
+    // 2026-12-02: dialog stacking and page scroll lock, tooltip hover/Escape,
+    // null guards and the browser's own "today": measured 18,105 B; x1.03 -> 18,688 B.
+    private const int JsTotalBrotliBudget = 18_688; // measured 17,206 B with 3% headroom rounded up
     // Raw bytes of every .razor.css (source/parse cost of CSS isolation).
     // Raised 2026-09-13 for SUISlidingTabs (pill track + sliding indicator,
     // micro-interactions, responsive collapse, reduced-motion) — measured

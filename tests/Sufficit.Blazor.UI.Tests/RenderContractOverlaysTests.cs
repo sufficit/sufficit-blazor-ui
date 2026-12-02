@@ -27,12 +27,16 @@ public sealed class RenderContractOverlaysTests
         Assert.Empty(host.FindAll(".sui-dialog__title svg"));
         var decorated = await service.ShowAsync<SUIConfirmDialog>("Cancelar serviço", null,
             new SUIDialogOptions { Icon = SUIIcons.Cancel });
-        host.WaitForAssertion(() => Assert.Contains("Cancelar serviço", host.Find(".sui-dialog__title").TextContent));
+        // The second dialog opens above the first one, which stays open.
+        host.WaitForAssertion(() => Assert.Contains("Cancelar serviço", host.FindAll(".sui-dialog__title")[^1].TextContent));
         Assert.NotNull(host.Find(".sui-dialog__title svg circle"));
         Assert.NotNull(host.Find(".sui-dialog__title svg path"));
-        Assert.Null(await plain.Result);
-        host.FindAll(".sui-dialog__actions button").Single(b => b.TextContent == "Confirmar").Click();
+        Assert.False(plain.Result.IsCompleted);
+        host.FindAll(".sui-dialog__actions button").Last(b => b.TextContent == "Confirmar").Click();
         Assert.Equal(true, await decorated.Result);
+        host.WaitForAssertion(() => Assert.Single(host.FindAll(".sui-dialog")));
+        host.FindAll(".sui-dialog__actions button").Single(b => b.TextContent == "Cancelar").Click();
+        Assert.Equal(false, await plain.Result);
     }
 
     [Fact]

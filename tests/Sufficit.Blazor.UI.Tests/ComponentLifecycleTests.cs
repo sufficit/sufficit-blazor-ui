@@ -97,7 +97,7 @@ public sealed class ComponentLifecycleTests
     }
 
     [Fact]
-    public async Task DialogHost_CompletesReplacedBackdropAndDisposedRequests()
+    public async Task DialogHost_StacksDialogsAndCompletesBackdropAndDisposedRequests()
     {
         var context = new BunitContext();
         context.JSInterop.Mode = JSRuntimeMode.Loose;
@@ -109,12 +109,22 @@ public sealed class ComponentLifecycleTests
         cut.WaitForElement("[role=dialog]");
         var second = await service.ShowAsync<SUIConfirmDialog>("Segundo");
 
-        await first.Result.WaitAsync(TimeSpan.FromSeconds(1));
-        cut.WaitForAssertion(() =>
-            Assert.Equal("Segundo", cut.Find(".sui-dialog__title").TextContent));
+        // The second dialog sits above the first, which stays open and inert.
+        cut.WaitForAssertion(() => Assert.Equal(2, cut.FindAll("[role=dialog]").Count));
+        Assert.False(first.Result.IsCompleted);
+        var overlays = cut.FindAll(".sui-dialog-overlay");
+        Assert.True(overlays[0].HasAttribute("inert"));
+        Assert.False(overlays[1].HasAttribute("inert"));
+        Assert.Equal("Segundo", cut.FindAll(".sui-dialog__title")[1].TextContent);
+
+        cut.FindAll(".sui-dialog-overlay")[1].Click();
+        await second.Result.WaitAsync(TimeSpan.FromSeconds(1));
+        cut.WaitForAssertion(() => Assert.Single(cut.FindAll("[role=dialog]")));
+        Assert.False(cut.Find(".sui-dialog-overlay").HasAttribute("inert"));
+        Assert.Equal("Primeiro", cut.Find(".sui-dialog__title").TextContent);
 
         cut.Find(".sui-dialog-overlay").Click();
-        await second.Result.WaitAsync(TimeSpan.FromSeconds(1));
+        await first.Result.WaitAsync(TimeSpan.FromSeconds(1));
         cut.WaitForAssertion(() => Assert.Empty(cut.FindAll("[role=dialog]")));
 
         var third = await service.ShowAsync<SUIConfirmDialog>("Terceiro");

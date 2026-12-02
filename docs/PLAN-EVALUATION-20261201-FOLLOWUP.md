@@ -50,7 +50,7 @@ released by a tag from this plan; releases keep following
 | 3.4c | C7: `SUITextField` with `InputType="datetime-local"` shows and parses a `DateTime`. C8: `SUITabs` and `SUISlidingTabs` keep the user's tab when a one-way `ActiveIndex` is re-supplied unchanged; the property still mirrors the active tab. C10: `SUIDateField` takes "today" from the browser | Done |
 | 3.4d | C8: `SUIDataTable` keeps the user's page and page size when a one-way value is re-supplied unchanged. The other components that write their own parameter (`SUIDrawer.Open`, `SUIPopup.Open`, `SUISwitchButton.Checked`, `SUIFileUpload.Files`/`Value`, `SUIForm.IsTouched`/`IsValid`) were reviewed: a one-way value there is a deliberate controlled state, left as is | Done |
 | 3.5a | C4: a press inside the dialog released on the backdrop no longer dismisses it | Done |
-| 3.5b | C4: dialog stacking and scroll lock | Pending, belongs to 4.2 (native `<dialog>` gives both) |
+| 3.5b | C4: `SUIDialogHost` stacks dialogs (one layer per request; the ones underneath keep their state and are `inert`) and locks the page scroll while any is open, compensating the scrollbar width | Done |
 
 ## Step 4 — major 3 window
 
@@ -61,7 +61,7 @@ not before the window opens.
 |---|---|---|
 | 4.1a | I3 / A7: the helper, warning and error under a field come from one shared fragment (`SUIFieldParts.Messages`) in text, numeric, select, autocomplete and date fields; the error is a live region in every field; `SUICheckbox` gained the `ErrorText` parameter the other fields have. Internal, no API break | Done |
 | 4.1b | I3: shared label fragment and `SUIInputBase<T>` (ids, `Required`, `Optional`/`WarningText` parity on autocomplete and date field) | Pending |
-| 4.2 | I4: overlay layer on `<dialog>` and the Popover API | Pending |
+| 4.2 | I4: overlays on native `<dialog>` and one shared placement module. Not started. Moving the dialog to the top layer hides everything that is not in it, so the tooltip portal and the snackbar and toast hosts have to move to the top layer in the same change; stacking and scroll lock, the two things the native element was wanted for, are delivered in 3.5b without it | Pending, optional now |
 | 4.3 | I6: single-source token pipeline, provider tokens on the wrapper | Pending |
 | 4.4a | I7: `SUITexts` record registered by `AddSufficitUI(options => options.Texts = ...)`, Portuguese by default, English shipped; the texts that had no parameter (close buttons of alert and snackbar, confirmation dialog actions, clipboard messages) read it | Done, additive |
 | 4.4b | I7: the roughly 70 Portuguese parameter defaults read `SUITexts` too | Pending |
@@ -168,10 +168,17 @@ guess but its effect on the CI rate is only known after several CI runs.
 - 2026-12-02, item 4.1a: unit suite 1,494 passed; local Chromium browser
   suite 76 passed (axe included, with the error now a live region).
 
+- 2026-12-02, item 3.5b: unit suite 1,500 passed; catalog browser suite 76
+  passed on local Chromium, the three dialog browser tests (focus, tab trap,
+  scroll lock) also on local WebKit; showcase suite 77 passed. JS transfer
+  budget raised from 17,920 to 18,688 B by the measured x1.03 rule (18,105 B).
+
 ## Limits
 
 - 2.3 cannot be exercised without pushing a tag. The workflow files parse and the job graph is `publish` needs `gates` and `showcase`.
 - 3.2 logs; it does not throw. A caller awaiting a dialog with no host still waits.
+- 3.5b changes what a second `ShowAsync` does: the first dialog used to be completed with no result and replaced; it now stays open underneath until it is closed. A consumer that opened dialog B from A and relied on A disappearing sees A again after B closes.
+- 3.5b: stacking is covered by bUnit, not by a browser test with two real dialogs (the catalog has no nested dialog trigger).
 - 4.6b: the 234 summaries were sampled by the lead (about one in nine), not read one by one.
 - Firefox and WebKit run in CI only; locally the browser suite ran on Chromium.
 - 1.9 guards are covered by source contracts, not by a reproduced navigation race.

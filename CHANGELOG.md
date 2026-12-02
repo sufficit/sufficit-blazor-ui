@@ -97,6 +97,13 @@ definem a numeração das próximas publicações.
   the checkbox and switch already did.
 
 ### Changed
+- `SUIDialogHost` stacks dialogs. A dialog requested while another is open
+  goes on top; the one underneath keeps its state, is `inert`, and stays open
+  until it is closed. Before, the open dialog was completed with no result
+  and replaced, so a confirmation asked from inside a dialog destroyed the
+  dialog that asked. Code that opened a second dialog and relied on the first
+  one disappearing has to close the first explicitly.
+- The page behind an open dialog no longer scrolls.
 - Every public component parameter has an XML summary (234 were missing);
   IntelliSense, the showcase and the generated agent reference show them.
 - Form controls (text field, select, checkbox, choice card) draw their edge

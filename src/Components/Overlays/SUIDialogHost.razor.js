@@ -23,6 +23,31 @@ export function disconnectDialogHost() {
     }
 }
 
+// The page behind a dialog does not scroll. The scrollbar it loses is paid
+// back as padding so the content does not shift sideways; both values go
+// through the CSSOM, which a strict style policy allows.
+let scrollLocks = 0;
+let scrollRestore = null;
+
+function lockPageScroll() {
+    scrollLocks += 1;
+    if (scrollLocks !== 1) return;
+    const root = document.documentElement;
+    const gutter = window.innerWidth - root.clientWidth;
+    scrollRestore = { overflow: root.style.overflow, padding: root.style.paddingInlineEnd };
+    root.style.overflow = 'hidden';
+    if (gutter > 0) root.style.paddingInlineEnd = `${gutter}px`;
+}
+
+function unlockPageScroll() {
+    scrollLocks = Math.max(0, scrollLocks - 1);
+    if (scrollLocks !== 0 || !scrollRestore) return;
+    const root = document.documentElement;
+    root.style.overflow = scrollRestore.overflow;
+    root.style.paddingInlineEnd = scrollRestore.padding;
+    scrollRestore = null;
+}
+
 function focusableElements(dialog) {
     return [...dialog.querySelectorAll(
         'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
@@ -69,6 +94,11 @@ export function openDialog(dialog, dotNetReference) {
         : lastFocusedElement;
 
     const onKeyDown = event => {
+        // Only the dialog on top answers the keyboard; the ones under it are inert.
+        if (dialog.closest('[inert]')) {
+            return;
+        }
+
         if (event.key === 'Escape') {
             // A nested date field or select handles Escape before the dialog.
             if (dialog.querySelector('[popover]:popover-open')) {
@@ -105,6 +135,7 @@ export function openDialog(dialog, dotNetReference) {
     };
 
     document.addEventListener('keydown', onKeyDown, true);
+    lockPageScroll();
     dialogStates.set(dialog, {
         previousFocus,
         previousFocusPath: elementPath(previousFocus),
@@ -128,6 +159,7 @@ export function closeDialog(dialog, restoreFocus = true) {
 
     document.removeEventListener('keydown', state.onKeyDown, true);
     dialogStates.delete(dialog);
+    unlockPageScroll();
     if (restoreFocus) {
         const restore = () => {
             const active = document.activeElement;

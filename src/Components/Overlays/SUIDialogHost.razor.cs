@@ -13,12 +13,9 @@ namespace Sufficit.Blazor.UI.Components;
 /// </summary>
 public partial class SUIDialogHost
 {
-    private SUIDialogRequest? _current;
-    private IDictionary<string, object?> _dialogParameters = new Dictionary<string, object?>();
-    private ElementReference _dialogElement;
+    private readonly List<SUIDialogLayer> _layers = [];
     private IJSObjectReference? _module;
     private DotNetObjectReference<SUIDialogHost>? _dotNetReference;
-    private Guid? _openedRequestId;
     private bool _hostInteropConnected;
     private bool _disposed;
 
@@ -30,35 +27,27 @@ public partial class SUIDialogHost
     [Parameter]
     public string CloseLabel { get; set; } = "Fechar";
 
-    private string? DialogCssomStyle => SUIStyleBuilder.Default()
-        .Add("--sui-dialog-max-width", $"{Math.Clamp(_current?.Options?.MaxWidth ?? 480, 240, 1600)}px", _current?.Options?.MaxWidth is not (null or 480))
+    private static string? DialogCssomStyle(SUIDialogLayer layer) => SUIStyleBuilder.Default()
+        .Add("--sui-dialog-max-width", $"{Math.Clamp(layer.Request.Options?.MaxWidth ?? 480, 240, 1600)}px", layer.Request.Options?.MaxWidth is not (null or 480))
         .Build();
+
+    private static string TitleId(SUIDialogLayer layer) => $"sui-dialog-{layer.Request.Id:N}-title";
 
     // A click lands on the backdrop when a press that began inside the dialog
     // (selecting text, dragging a slider) is released outside it. That is not
     // a request to dismiss; a press that started on the backdrop is.
-    private bool _pressStartedInsideDialog;
-
-    private void PressedInsideDialog() => _pressStartedInsideDialog = true;
-
-    private void ClickedInsideDialog() => _pressStartedInsideDialog = false;
-
-    private void BackdropPressed() => _pressStartedInsideDialog = false;
-
-    private Task BackdropClickedAsync()
+    private Task BackdropClickedAsync(SUIDialogLayer layer)
     {
-        var dragged = _pressStartedInsideDialog;
-        _pressStartedInsideDialog = false;
-        return dragged || _current?.Options?.CloseOnBackdropClick == false ? Task.CompletedTask : DismissAsync();
+        var dragged = layer.PressStartedInside;
+        layer.PressStartedInside = false;
+        return dragged || layer.Request.Options?.CloseOnBackdropClick == false ? Task.CompletedTask : DismissAsync(layer);
     }
 
-    private string TitleId => $"sui-dialog-{_current?.Id:N}-title";
-
-    /// <summary>Subscribes to <c>ISUIDialogService.OnShow</c>.</summary>
+    /// <summary>Subscribes to the dialog service.</summary>
     protected override void OnInitialized()
         => DialogService.OnShow += OnShow;
 
-    /// <summary>Loads the JS module, connects focus tracking once and opens the current request's dialog if it is not open yet.</summary>
+    /// <summary>Loads the browser module once and opens every layer that is not open in the browser yet.</summary>
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (_disposed)
@@ -78,21 +67,21 @@ public partial class SUIDialogHost
                 _hostInteropConnected = true;
             }
 
-            if (_current is null || _openedRequestId == _current.Id)
+            // A copy: a layer can be added or removed while a call is awaited.
+            foreach (var layer in _layers.ToArray())
             {
-                return;
+                if (layer.Opened || !_layers.Contains(layer)) continue;
+                layer.Opened = true;
+                await _module.InvokeVoidAsync("openDialog", layer.Element, _dotNetReference);
             }
-
-            await _module.InvokeVoidAsync("openDialog", _dialogElement, _dotNetReference);
-            _openedRequestId = _current.Id;
         }
         catch (Exception ex) when (SUIInterop.IsBrowserGone(ex)) { }
     }
 
     private void OnShow(SUIDialogRequest request)
-        => _ = InvokeAsync(() => ShowAsync(request));
+        => _ = InvokeAsync(() => Show(request));
 
-    private async Task ShowAsync(SUIDialogRequest request)
+    private void Show(SUIDialogRequest request)
     {
         if (_disposed)
         {
@@ -100,14 +89,7 @@ public partial class SUIDialogHost
             return;
         }
 
-        if (_current is { } previous)
-        {
-            await CloseInteropAsync();
-            previous.Reference.Complete(null);
-        }
-
-        _current = request;
-        _dialogParameters = new Dictionary<string, object?>(request.Parameters);
+        _layers.Add(new SUIDialogLayer(request));
         _ = CloseWhenCompletedAsync(request);
         StateHasChanged();
     }
@@ -120,70 +102,52 @@ public partial class SUIDialogHost
 
     private async Task CloseRequestAsync(SUIDialogRequest request)
     {
-        if (_current?.Reference != request.Reference)
+        var layer = _layers.Find(candidate => candidate.Request.Reference == request.Reference);
+        if (layer is null || layer.Closing)
         {
             return;
         }
 
-        await CloseInteropAsync();
-
-        // A dialog requested while the close interop was in flight is the
-        // current one now. Clearing it here would erase it from the screen and
-        // leave its caller awaiting a Result that never completes.
-        if (_current?.Reference != request.Reference)
-        {
-            return;
-        }
-
-        _current = null;
-        _dialogParameters = new Dictionary<string, object?>();
+        // The layer stays on screen while the browser restores focus, and is
+        // found by its own request afterwards: dialogs opened or closed in the
+        // meantime are other entries of the list and are not touched.
+        layer.Closing = true;
+        await CloseInteropAsync(layer);
+        _layers.Remove(layer);
         StateHasChanged();
     }
 
-    private async Task DismissAsync()
+    private async Task DismissAsync(SUIDialogLayer layer)
     {
-        if (_current is not { } current)
-        {
-            return;
-        }
-
-        current.Reference.Complete(null);
-        await CloseRequestAsync(current);
+        layer.Request.Reference.Complete(null);
+        await CloseRequestAsync(layer.Request);
     }
 
-    /// <summary>Called from JS on Escape; completes the current dialog with a <c>null</c> result.</summary>
+    /// <summary>Called by the browser module when Escape is pressed: dismisses the dialog on top unless it opted out.</summary>
     [JSInvokable]
-    public Task DismissFromKeyboardAsync() => _current?.Options?.CloseOnEscape == false ? Task.CompletedTask : DismissAsync();
+    public Task DismissFromKeyboardAsync()
+        => _layers.Count == 0 || _layers[^1].Request.Options?.CloseOnEscape == false
+            ? Task.CompletedTask
+            : DismissAsync(_layers[^1]);
 
-    private async Task CloseInteropAsync()
+    private async Task CloseInteropAsync(SUIDialogLayer layer)
     {
-        var opened = _openedRequestId;
-        if (_module is null || opened is null)
+        if (_module is null || !layer.Opened)
         {
-            _openedRequestId = null;
             return;
         }
 
         try
         {
-            await _module.InvokeVoidAsync("closeDialog", _dialogElement);
+            await _module.InvokeVoidAsync("closeDialog", layer.Element);
         }
-        catch (JSDisconnectedException)
+        catch (Exception ex) when (SUIInterop.IsBrowserGone(ex))
         {
             // The browser circuit is already gone; no focus can be restored there.
         }
-        finally
-        {
-            // Only forget the dialog this call closed; a newer one may have
-            // been opened by a render while the interop was awaited.
-            if (_openedRequestId == opened)
-            {
-                _openedRequestId = null;
-            }
-        }
     }
 
-    /// <summary>Unsubscribes, completes any open dialog with <c>null</c> and releases the JS module.</summary>
+    /// <summary>Completes every open dialog with no result, releases the browser module and unsubscribes from the service.</summary>
     public async ValueTask DisposeAsync()
     {
         if (_disposed)
@@ -193,8 +157,12 @@ public partial class SUIDialogHost
 
         _disposed = true;
         DialogService.OnShow -= OnShow;
-        _current?.Reference.Complete(null);
-        await CloseInteropAsync();
+        foreach (var layer in _layers.ToArray())
+        {
+            layer.Request.Reference.Complete(null);
+            await CloseInteropAsync(layer);
+        }
+        _layers.Clear();
 
         if (_module is not null)
         {

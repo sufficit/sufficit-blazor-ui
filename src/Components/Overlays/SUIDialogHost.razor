@@ -6,39 +6,44 @@
 @inject ISUIDialogService DialogService
 @inject IJSRuntime JS
 
-@if (_current is not null)
+@* One layer per open dialog, oldest first. A dialog opened from another one
+   (a confirmation over a form) sits above it; the ones underneath stay in the
+   tree with their state and are inert until they are on top again. *@
+@for (var index = 0; index < _layers.Count; index++)
 {
-    <div class="@Classname" style="@Style" @onclick="BackdropClickedAsync"
-         @onpointerdown="BackdropPressed" @attributes="AdditionalAttributes">
-        <div @ref="_dialogElement"
-             @key="_current.Id"
+    var layer = _layers[index];
+    var top = index == _layers.Count - 1;
+    <div @key="layer.Request.Id" class="@Classname" style="@Style" inert="@(top ? null : "")"
+         @onclick="() => BackdropClickedAsync(layer)"
+         @onpointerdown="() => layer.PressStartedInside = false" @attributes="AdditionalAttributes">
+        <div @ref="layer.Element"
              class="sui-dialog sui-card"
-             data-sui-style="@DialogCssomStyle"
+             data-sui-style="@DialogCssomStyle(layer)"
              role="dialog"
              aria-modal="true"
-             aria-labelledby="@TitleId"
+             aria-labelledby="@TitleId(layer)"
              tabindex="-1"
-             @onclick="ClickedInsideDialog"
+             @onclick="() => layer.PressStartedInside = false"
              @onclick:stopPropagation="true"
-             @onpointerdown="PressedInsideDialog"
+             @onpointerdown="() => layer.PressStartedInside = true"
              @onpointerdown:stopPropagation="true">
             <header class="sui-dialog__header">
-                <h2 id="@TitleId" class="sui-dialog__title">
-                    @if (!string.IsNullOrWhiteSpace(_current.Options?.Icon))
+                <h2 id="@TitleId(layer)" class="sui-dialog__title">
+                    @if (!string.IsNullOrWhiteSpace(layer.Request.Options?.Icon))
                     {
-                        <SUIIcon Name="@_current.Options.Icon" Size="22" />
+                        <SUIIcon Name="@layer.Request.Options.Icon" Size="22" />
                     }
-                    @_current.Title
+                    @layer.Request.Title
                 </h2>
-                @if (_current.Options?.ShowCloseButton != false)
+                @if (layer.Request.Options?.ShowCloseButton != false)
                 {
-                <button type="button" class="sui-dialog__close" aria-label="@CloseLabel" @onclick="DismissAsync">
+                <button type="button" class="sui-dialog__close" aria-label="@CloseLabel" @onclick="() => DismissAsync(layer)">
                     <SUIIcon Name="x" Size="20" />
                 </button>
                 }
             </header>
-            <CascadingValue Value="@_current.Reference">
-                <DynamicComponent Type="@_current.ComponentType" Parameters="@_dialogParameters" />
+            <CascadingValue Value="@layer.Request.Reference">
+                <DynamicComponent Type="@layer.Request.ComponentType" Parameters="@layer.Parameters" />
             </CascadingValue>
         </div>
     </div>
