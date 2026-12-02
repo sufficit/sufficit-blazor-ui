@@ -22,10 +22,13 @@ concluído é arquivado em `activities/` com prefixo de timestamp
 
 ## Planos ativos (trabalho pendente)
 
-- [Janela de quebra da próxima major (v3)](PLAN-MAJOR3-BREAKING-WINDOW.md) —
-  inventário travado por contrato (`BreakingWindowContractTests`): as 21
-  pontes `UserAttributes`/`Attributes` da migração `SUIComponentBase` e as 2
-  sobrecargas legadas de severidade por string só saem juntas, na janela
+- [Pendências deixadas pelo trabalho da avaliação de 2026-12-01](PLAN-POST-EVALUATION-BACKLOG.md) —
+  proposto, nada autorizado: consumidores ainda não compilados contra a main,
+  pin `rc.3` do Genius, restos de MudBlazor, e como a biblioteca muda agora
+  (expandir, migrar, contrair)
+- [Decisões restantes da antiga janela v3](PLAN-MAJOR3-BREAKING-WINDOW.md) —
+  as pontes de atributos e as sobrecargas de severidade já foram removidas em
+  2026-12-02; restam os defaults tipográficos e o futuro da família Material
 - [Acompanhamento da avaliação de 2026-09-11](PLAN-LIBRARY-REVIEW-FOLLOWUP.md) —
   deslistagem no NuGet (bloqueada por credencial) e summaries XML faltantes
 - [Adoção dos componentes `SUI*`](PLAN-CONSUMER-MIGRATION.md) —
@@ -38,6 +41,18 @@ concluído é arquivado em `activities/` com prefixo de timestamp
   nota por área, achados verificados (versão calendário perde para SemVer
   legado listado, worktrees órfãos, budgets sem folga, docs e bUnit
   incompletos) e roadmap P0–P4 de atualizações
+
+- [Avaliação independente — 2026-12-01](evaluations/EVALUATION-2026-12-01-claude-fable-5-2.md) —
+  nota 6,9/10 (5,4 em 2026-09-19), comparação com 11 bibliotecas abertas e 4
+  suítes comerciais, cinco apêndices detalhados em
+  `evaluations/2026-12-01-appendices/`
+- [Avaliação — 2026-10-04](evaluations/EVALUATION-2026-10-04-sufficit-ai-genius.md)
+  e [2026-09-19](evaluations/EVALUATION-2026-09-19-claude-fable-5-1.md)
+
+## Uso
+
+- [Modos de renderização](USAGE-RENDER-MODES.md) — o que está provado por
+  teste em cada modo (interativo, estático, pré-renderização)
 
 ## Runbooks
 
@@ -72,6 +87,11 @@ concluído é arquivado em `activities/` com prefixo de timestamp
 
 ## Trabalho concluído (activities/)
 
+- [Execução do roteiro da avaliação de 2026-12-01](activities/202612021505-evaluation-20261201-followup.md) —
+  item a item com evidência: correções de segurança, acessibilidade e
+  comportamento, diálogos empilháveis, módulos versionados, remoção das pontes
+  obsoletas, seis releases (`v2.26.1201.1701` a `v2.26.1202.1812`) e o que foi
+  fechado como não adotado
 - [Limpeza da API pública](activities/202609120330-completed-api-cleanup.md) —
   26 pontes removidas, `SUIItem` em PascalCase, `SUIAlert.OnClose`,
   consumidores migrados em lockstep (2026-09-11/12)
