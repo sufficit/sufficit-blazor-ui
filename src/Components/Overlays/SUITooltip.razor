@@ -189,7 +189,7 @@
         {
             _module = await JS.InvokeAsync<IJSObjectReference>(
                 "import",
-                "./_content/Sufficit.Blazor.UI/Components/Overlays/SUITooltip.razor.js");
+                SUIInterop.Module("Components/Overlays/SUITooltip.razor.js"));
             await _module.InvokeVoidAsync("connectTooltip", _anchorElement);
             _connected = true;
         }

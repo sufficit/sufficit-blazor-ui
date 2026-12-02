@@ -92,7 +92,18 @@ public partial class SUIDateField
     {
         if (_module is null) return;
 
-        var iso = await _module.InvokeAsync<string?>("localToday");
+        string? iso;
+        try
+        {
+            iso = await _module.InvokeAsync<string?>("localToday");
+        }
+        catch (Exception ex) when (ex is JSException || SUIInterop.IsBrowserGone(ex))
+        {
+            // A module cached from before this function existed, or a circuit
+            // that is gone: keep the server day rather than fail the render.
+            return;
+        }
+
         if (!DateOnly.TryParseExact(iso, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var today)
             || today == _browserToday)
             return;

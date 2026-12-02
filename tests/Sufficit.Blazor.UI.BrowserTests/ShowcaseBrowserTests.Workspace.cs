@@ -110,12 +110,13 @@ public sealed partial class ShowcaseBrowserTests
             Body = "export function initialize() { return { dispose() {} }; }"
         }));
         await Page.AddInitScriptAsync("window.legacyTabs = import(new URL('./_content/Sufficit.Blazor.UI/Components/Navigation/SUITabs.razor.js', document.baseURI));");
-        var freshModule = Page.WaitForRequestAsync("**/SUITabs.razor.js?v=3");
+        // The library imports its modules with its own version in the query string.
+        var freshModule = Page.WaitForRequestAsync(request => request.Url.Contains("/SUITabs.razor.js?v=", StringComparison.Ordinal));
         await Page.GotoAsync(BaseUrl + "?component=SUITabs");
-        await freshModule;
+        var freshUrl = (await freshModule).Url;
         await Expect(Page.Locator(".site-header")).ToBeVisibleAsync();
         Assert.That(await Page.EvaluateAsync<string>("window.legacyTabs.then(module => typeof module.reveal)"), Is.EqualTo("undefined"));
-        Assert.That(await Page.EvaluateAsync<string>("import(new URL('./_content/Sufficit.Blazor.UI/Components/Navigation/SUITabs.razor.js?v=3', document.baseURI)).then(module => typeof module.reveal)"), Is.EqualTo("function"));
+        Assert.That(await Page.EvaluateAsync<string>("url => import(url).then(module => typeof module.reveal)", freshUrl), Is.EqualTo("function"));
         var tabs = Page.Locator(".component-preview [role=tab]");
         await tabs.First.PressAsync("ArrowRight");
         await Expect(tabs.Nth(1)).ToHaveAttributeAsync("aria-selected", "true");

@@ -1,4 +1,4 @@
-import { parseNumber, sidesFor, coordinates, overflow } from './SUIPopover.razor.js';
+const { parseNumber, sidesFor, coordinates, overflow } = await import('./SUIPopover.razor.js' + new URL(import.meta.url).search);
 
 const anchors = new Set();
 const anchorControllers = new WeakMap();

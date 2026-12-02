@@ -82,7 +82,7 @@ public sealed class DateFieldTests
     {
         using var context = new BunitContext();
         context.JSInterop.Mode = JSRuntimeMode.Loose;
-        var module = context.JSInterop.SetupModule("./_content/Sufficit.Blazor.UI/Components/Forms/SUIDateField.razor.js");
+        var module = context.JSInterop.SetupSuiModule("Components/Forms/SUIDateField.razor.js");
         module.Mode = JSRuntimeMode.Loose;
         module.Setup<string?>("localToday").SetResult("2031-03-09");
         var cut = context.Render<SUIDateField>(parameters => parameters

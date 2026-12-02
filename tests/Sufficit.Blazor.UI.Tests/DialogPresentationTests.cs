@@ -10,7 +10,7 @@ public sealed class DialogPresentationTests
     public async Task ExplicitCancellationPolicyKeepsTheEditorOpenUntilItCompletes()
     {
         using var context = new BunitContext(); context.JSInterop.Mode = JSRuntimeMode.Loose;
-        context.JSInterop.SetupModule("./_content/Sufficit.Blazor.UI/Components/Overlays/SUIDialogHost.razor.js");
+        context.JSInterop.SetupSuiModule("Components/Overlays/SUIDialogHost.razor.js");
         var service = new SUIDialogService(); context.Services.AddSingleton<ISUIDialogService>(service);
         var host = context.Render<SUIDialogHost>();
         var reference = await service.ShowAsync<SUIConfirmDialog>("Revisar", null, new SUIDialogOptions {
@@ -30,7 +30,7 @@ public sealed class DialogPresentationTests
     public async Task DefaultDialogStillAllowsKeyboardDismissalAndClampsOversizedPanels()
     {
         using var context = new BunitContext(); context.JSInterop.Mode = JSRuntimeMode.Loose;
-        context.JSInterop.SetupModule("./_content/Sufficit.Blazor.UI/Components/Overlays/SUIDialogHost.razor.js");
+        context.JSInterop.SetupSuiModule("Components/Overlays/SUIDialogHost.razor.js");
         var service = new SUIDialogService(); context.Services.AddSingleton<ISUIDialogService>(service);
         var host = context.Render<SUIDialogHost>();
         var reference = await service.ShowAsync<SUIConfirmDialog>("Consultar", null, new SUIDialogOptions { MaxWidth = int.MaxValue });

@@ -1,3 +1,4 @@
+using Bunit;
 using System.Text.RegularExpressions;
 
 namespace Sufficit.Blazor.UI.Tests;
@@ -56,5 +57,38 @@ public sealed class InteropResilienceTests
         Assert.Contains("event.key === 'Escape'", module, StringComparison.Ordinal);
         Assert.Contains("tooltipElement.addEventListener('pointerenter'", module, StringComparison.Ordinal);
         Assert.Matches(@"\.sui-tooltip\.is-visible\s*\{[^}]*pointer-events:\s*auto", css);
+    }
+
+    /// <summary>
+    /// A fixed module address lets a browser keep an old copy after an
+    /// upgrade; the new component then calls a function that copy does not
+    /// have. Every import goes through the versioned address.
+    /// </summary>
+    [Fact]
+    public void EveryModuleImport_CarriesTheLibraryVersion()
+    {
+        var offenders = RepositoryLayout.Files(Path.Combine(RepositoryLayout.Src, "Components"), "*.razor", "*.cs")
+            .Where(file => File.ReadAllText(file).Contains("\"import\"", StringComparison.Ordinal))
+            .Where(file => Regex.IsMatch(File.ReadAllText(file), "\"import\"\\s*,\\s*\"\\./_content"))
+            .Select(RepositoryLayout.Relative)
+            .ToArray();
+
+        Assert.True(offenders.Length == 0,
+            "Import the module through SUIInterop.Module(...):\n" + string.Join("\n", offenders));
+    }
+
+    [Fact]
+    public void DateField_SurvivesAModuleWithoutLocalToday()
+    {
+        using var context = new BunitContext();
+        context.JSInterop.Mode = JSRuntimeMode.Loose;
+        var module = context.JSInterop.SetupSuiModule("Components/Forms/SUIDateField.razor.js");
+        module.Mode = JSRuntimeMode.Loose;
+        module.Setup<string?>("localToday").SetException(new Microsoft.JSInterop.JSException("localToday is not a function"));
+
+        var field = context.Render<Sufficit.Blazor.UI.Components.SUIDateField>(parameters => parameters
+            .Add(component => component.Label, "Vencimento"));
+
+        Assert.NotNull(field.Find("button.sui-date-field__trigger"));
     }
 }

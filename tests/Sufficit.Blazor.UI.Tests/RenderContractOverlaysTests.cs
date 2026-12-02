@@ -18,7 +18,7 @@ public sealed class RenderContractOverlaysTests
     {
         using var context = new BunitContext();
         context.JSInterop.Mode = JSRuntimeMode.Loose;
-        context.JSInterop.SetupModule("./_content/Sufficit.Blazor.UI/Components/Overlays/SUIDialogHost.razor.js");
+        context.JSInterop.SetupSuiModule("Components/Overlays/SUIDialogHost.razor.js");
         var service = new SUIDialogService();
         context.Services.AddSingleton<ISUIDialogService>(service);
         var host = context.Render<SUIDialogHost>();

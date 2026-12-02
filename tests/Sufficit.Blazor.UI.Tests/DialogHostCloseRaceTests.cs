@@ -18,8 +18,7 @@ public sealed class DialogHostCloseRaceTests
     {
         await using var context = new BunitContext();
         context.JSInterop.Mode = JSRuntimeMode.Loose;
-        var module = context.JSInterop.SetupModule(
-            "./_content/Sufficit.Blazor.UI/Components/Overlays/SUIDialogHost.razor.js");
+        var module = context.JSInterop.SetupSuiModule("Components/Overlays/SUIDialogHost.razor.js");
         module.Mode = JSRuntimeMode.Loose;
         var close = module.SetupVoid("closeDialog", _ => true);
         var service = new SUIDialogService();

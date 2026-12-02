@@ -210,7 +210,7 @@ public partial class SUIDateField
     {
         _module ??= await JS.InvokeAsync<IJSObjectReference>(
             "import",
-            "./_content/Sufficit.Blazor.UI/Components/Forms/SUIDateField.razor.js");
+            SUIInterop.Module("Components/Forms/SUIDateField.razor.js"));
         if (!_connected)
         {
             _dotNetReference = DotNetObjectReference.Create(this);

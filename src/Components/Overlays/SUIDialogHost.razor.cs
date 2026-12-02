@@ -59,7 +59,7 @@ public partial class SUIDialogHost
         {
             _module ??= await JS.InvokeAsync<IJSObjectReference>(
                 "import",
-                "./_content/Sufficit.Blazor.UI/Components/Overlays/SUIDialogHost.razor.js");
+                SUIInterop.Module("Components/Overlays/SUIDialogHost.razor.js"));
             _dotNetReference ??= DotNetObjectReference.Create(this);
             if (!_hostInteropConnected)
             {

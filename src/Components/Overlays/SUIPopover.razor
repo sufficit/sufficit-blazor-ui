@@ -118,7 +118,7 @@
 
         _module = await JS.InvokeAsync<IJSObjectReference>(
             "import",
-            "./_content/Sufficit.Blazor.UI/Components/Overlays/SUIPopover.razor.js");
+            SUIInterop.Module("Components/Overlays/SUIPopover.razor.js"));
         if (_disposed)
         {
             return;

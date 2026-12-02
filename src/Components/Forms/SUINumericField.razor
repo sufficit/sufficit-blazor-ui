@@ -71,7 +71,7 @@
     {
         if (_disposed || (!ChangeOnWheel && WheelStep is null && ChangeOnArrowKeys && ArrowKeyStep is null && SpinnerStep is null && _module is null)) return;
         _module ??= await JS.InvokeAsync<IJSObjectReference>("import",
-            "./_content/Sufficit.Blazor.UI/Components/Forms/SUINumericField.razor.js");
+            SUIInterop.Module("Components/Forms/SUINumericField.razor.js"));
         if (_disposed) { await _module.DisposeAsync(); return; }
         await _module.InvokeVoidAsync("configure", _inputElement, ChangeOnWheel, WheelStep, ChangeOnArrowKeys, ArrowKeyStep, SpinnerStep);
     }

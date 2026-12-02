@@ -47,7 +47,7 @@ public sealed class FormInteractionTests
     public async Task DisablingAutocompleteCancelsPendingResults()
     {
         using var context = new BunitContext();
-        context.JSInterop.SetupModule("./_content/Sufficit.Blazor.UI/Components/Forms/SUIAutocomplete.razor.js").Mode = JSRuntimeMode.Loose;
+        context.JSInterop.SetupSuiModule("Components/Forms/SUIAutocomplete.razor.js").Mode = JSRuntimeMode.Loose;
         var started = new TaskCompletionSource<CancellationToken>();
         var cut = context.Render<SUIAutocomplete<string>>(p => p.Add(x => x.DebounceInterval, 0)
             .Add(x => x.SearchFuncAsync, async (_, token) => {

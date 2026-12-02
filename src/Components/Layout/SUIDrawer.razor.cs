@@ -87,7 +87,7 @@ public partial class SUIDrawer
             if (firstRender)
             {
                 _module = await JS.InvokeAsync<IJSObjectReference>(
-                    "import", "./_content/Sufficit.Blazor.UI/Components/Layout/SUIDrawer.razor.js");
+                    "import", SUIInterop.Module("Components/Layout/SUIDrawer.razor.js"));
                 _dotNetReference = DotNetObjectReference.Create(this);
                 _interop = await _module.InvokeAsync<IJSObjectReference>(
                     "initialize", _drawerElement, _dotNetReference, ResponsiveBreakpoint, NormalizedVariant);

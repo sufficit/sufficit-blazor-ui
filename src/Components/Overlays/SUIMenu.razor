@@ -53,7 +53,7 @@
         IJSObjectReference? pending=null;
         var connecting=false;
         try {
-            pending=await JS.InvokeAsync<IJSObjectReference>("import","./_content/Sufficit.Blazor.UI/Components/Overlays/SUIMenu.razor.js");
+            pending=await JS.InvokeAsync<IJSObjectReference>("import",SUIInterop.Module("Components/Overlays/SUIMenu.razor.js"));
             if(_disposed || pending is null)return;
             connecting=true;
             await pending.InvokeVoidAsync("connect",_trigger,_panel);

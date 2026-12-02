@@ -152,7 +152,7 @@
                 if (_module is null)
                 {
                     var module = await JS.InvokeAsync<IJSObjectReference>(
-                        "import", "./_content/Sufficit.Blazor.UI/Components/Navigation/SUITabs.razor.js?v=3");
+                        "import", SUIInterop.Module("Components/Navigation/SUITabs.razor.js"));
                     if (_disposed)
                     {
                         await module.DisposeAsync();

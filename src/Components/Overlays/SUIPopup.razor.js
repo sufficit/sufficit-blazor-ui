@@ -1,4 +1,4 @@
-import { sidesFor, coordinates, overflow } from './SUIPopover.razor.js';
+const { sidesFor, coordinates, overflow } = await import('./SUIPopover.razor.js' + new URL(import.meta.url).search);
 const instances = new WeakMap();
 
 export function sync(anchor, panel, reference, options) {

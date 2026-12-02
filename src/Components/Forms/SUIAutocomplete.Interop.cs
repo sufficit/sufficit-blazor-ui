@@ -1,3 +1,4 @@
+using Sufficit.Blazor.UI.Utilities;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 
@@ -17,7 +18,7 @@ public partial class SUIAutocomplete<TValue>
         if (_disposed) return;
         if (_module is null)
         {
-            _module = await JS.InvokeAsync<IJSObjectReference>("import", "./_content/Sufficit.Blazor.UI/Components/Forms/SUIAutocomplete.razor.js");
+            _module = await JS.InvokeAsync<IJSObjectReference>("import", SUIInterop.Module("Components/Forms/SUIAutocomplete.razor.js"));
             if (_disposed) { await _module.DisposeAsync(); _module = null; return; }
             await _module.InvokeVoidAsync("connect", _inputElement);
         }

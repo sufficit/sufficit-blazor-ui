@@ -1,3 +1,4 @@
+using Sufficit.Blazor.UI.Utilities;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.JSInterop;
@@ -29,7 +30,7 @@ public partial class SUILoadingButton
         {
             _module ??= await JS.InvokeAsync<IJSObjectReference>(
                 "import",
-                "./_content/Sufficit.Blazor.UI/Components/Actions/SUILoadingButton.razor.js");
+                SUIInterop.Module("Components/Actions/SUILoadingButton.razor.js"));
             await _module.InvokeVoidAsync("register");
         }
         catch (Exception exception) when (exception is not OperationCanceledException)

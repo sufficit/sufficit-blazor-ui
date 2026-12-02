@@ -13,13 +13,13 @@ namespace Sufficit.Blazor.UI.Tests;
 /// </summary>
 public sealed class ConsumerGapsFollowUpTests
 {
-    private const string LoadingButtonModule = "./_content/Sufficit.Blazor.UI/Components/Actions/SUILoadingButton.razor.js";
-    private const string SelectModule = "./_content/Sufficit.Blazor.UI/Components/Forms/SUISelect.razor.js?v=3";
+    private const string LoadingButtonModule = "Components/Actions/SUILoadingButton.razor.js";
+    private const string SelectModule = "Components/Forms/SUISelect.razor.js";
 
     private static BunitJSModuleInterop SetupButtonModule(BunitContext context)
     {
         context.JSInterop.Mode = JSRuntimeMode.Loose;
-        var module = context.JSInterop.SetupModule(LoadingButtonModule);
+        var module = context.JSInterop.SetupSuiModule(LoadingButtonModule);
         module.Mode = JSRuntimeMode.Loose;
         return module;
     }
@@ -172,7 +172,7 @@ public sealed class ConsumerGapsFollowUpTests
     {
         using var context = new BunitContext();
         context.JSInterop.Mode = JSRuntimeMode.Loose;
-        var module = context.JSInterop.SetupModule(SelectModule);
+        var module = context.JSInterop.SetupSuiModule(SelectModule);
         module.Mode = JSRuntimeMode.Loose;
         var cut = context.Render<SUISelect<string>>(p => p
             .Add(c => c.Label, "Escopo")

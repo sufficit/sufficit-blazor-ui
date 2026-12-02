@@ -88,7 +88,7 @@ else
         {
             _module ??= await JS.InvokeAsync<IJSObjectReference>(
                 "import",
-                "./_content/Sufficit.Blazor.UI/Components/Actions/SUICopyToClipboard.razor.js");
+                SUIInterop.Module("Components/Actions/SUICopyToClipboard.razor.js"));
             await _module.InvokeVoidAsync("copyText", Text);
             Snackbar.Success(SuccessMessage ?? (string.IsNullOrWhiteSpace(Title)
                 ? Texts.Copied

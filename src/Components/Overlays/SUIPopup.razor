@@ -48,7 +48,7 @@
             _initializing = true;
             try
             {
-                var module = await JS.InvokeAsync<IJSObjectReference>("import", "./_content/Sufficit.Blazor.UI/Components/Overlays/SUIPopup.razor.js");
+                var module = await JS.InvokeAsync<IJSObjectReference>("import", SUIInterop.Module("Components/Overlays/SUIPopup.razor.js"));
                 if (_disposed) { if (module != null) await module.DisposeAsync(); return; }
                 _module = module;
                 _reference = DotNetObjectReference.Create(this);

@@ -177,7 +177,7 @@
             if (firstRender)
             {
                 _module = await JS.InvokeAsync<IJSObjectReference>(
-                    "import", "./_content/Sufficit.Blazor.UI/Components/Navigation/SUISlidingTabs.razor.js?v=2");
+                    "import", SUIInterop.Module("Components/Navigation/SUISlidingTabs.razor.js"));
                 _interop = await _module.InvokeAsync<IJSObjectReference>("initialize", _rootElement);
             }
 

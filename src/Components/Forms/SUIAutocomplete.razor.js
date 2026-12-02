@@ -1,4 +1,5 @@
-export { openSelectMenu, closeSelectMenu, revealActiveOption } from './SUISelect.razor.js?v=3';
+// Same address the select itself is loaded from (version included), so both share one module instance.
+export const { openSelectMenu, closeSelectMenu, revealActiveOption } = await import('./SUISelect.razor.js' + new URL(import.meta.url).search);
 const listeners = new WeakMap();
 export function connect(input) {
     if (!input?.isConnected || listeners.has(input)) return;

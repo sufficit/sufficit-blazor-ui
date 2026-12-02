@@ -96,7 +96,7 @@ public sealed class AccessibilityContractTests
     public void Autocomplete_UsesComboboxAndListboxContract()
     {
         using var context = new BunitContext();
-        context.JSInterop.SetupModule("./_content/Sufficit.Blazor.UI/Components/Forms/SUIAutocomplete.razor.js").Mode = JSRuntimeMode.Loose;
+        context.JSInterop.SetupSuiModule("Components/Forms/SUIAutocomplete.razor.js").Mode = JSRuntimeMode.Loose;
         context.JSInterop.SetupVoid("Blazor._internal.domWrapper.focus", _ => true);
         var cut = context.Render<SUIAutocomplete<string>>(parameters => parameters
             .Add(component => component.Label, "Cidade")
@@ -147,7 +147,7 @@ public sealed class AccessibilityContractTests
     public void Autocomplete_ExposesInvalidErrorRelationship()
     {
         using var context = new BunitContext();
-        context.JSInterop.SetupModule("./_content/Sufficit.Blazor.UI/Components/Forms/SUIAutocomplete.razor.js").Mode = JSRuntimeMode.Loose;
+        context.JSInterop.SetupSuiModule("Components/Forms/SUIAutocomplete.razor.js").Mode = JSRuntimeMode.Loose;
         context.JSInterop.SetupVoid("Blazor._internal.domWrapper.focus", _ => true);
         var cut = context.Render<SUIAutocomplete<string>>(parameters => parameters
             .Add(component => component.Label, "Cidade")
@@ -273,7 +273,7 @@ public sealed class AccessibilityContractTests
         rows[1].Click();
         Assert.Equal(1, clicks);
         interactive.WaitForAssertion(() => Assert.Single(context.JSInterop.Invocations,
-            call => call.Identifier == "import" && call.Arguments[0] is string path && path.EndsWith("SUITable.razor.js")));
+            call => call.Identifier == "import" && call.Arguments[0] is string path && path.Contains("SUITable.razor.js?v=", StringComparison.Ordinal)));
     }
 
     [Fact]

@@ -1,3 +1,4 @@
+using Sufficit.Blazor.UI.Utilities;
 using Microsoft.JSInterop;
 
 namespace Sufficit.Blazor.UI.Components;
@@ -15,7 +16,7 @@ public partial class SUISelect<TValue>
 
         _module ??= await JS.InvokeAsync<IJSObjectReference>(
             "import",
-            "./_content/Sufficit.Blazor.UI/Components/Forms/SUISelect.razor.js?v=3");
+            SUIInterop.Module("Components/Forms/SUISelect.razor.js"));
         if (!_keyboardInteropConnected)
         {
             await _module.InvokeVoidAsync("connectSelectTrigger", _triggerElement);

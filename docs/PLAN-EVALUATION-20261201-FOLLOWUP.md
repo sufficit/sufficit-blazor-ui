@@ -197,6 +197,16 @@ guess but its effect on the CI rate is only known after several CI runs.
   `PackageValidationBaselineVersion` moved to it and `dotnet pack` against it
   exits 0.
 
+- 2026-12-02, module cache: the date field's new `localToday` call would have
+  thrown against a browser-cached module from before 2026-12-02 (the address
+  was fixed and hosts without `Cache-Control` let browsers keep it). Not
+  observed in production; found by reading. Every import now carries the
+  assembly version and the date field tolerates the old module. Unit suite
+  1,503 passed; catalog browser suite 77 passed on local Chromium and WebKit;
+  showcase legacy-module test rewritten for the versioned address and green;
+  `validate-package.sh` green (root and path base); `sufficit-blazor` suite
+  2,756 passed against this tree.
+
 ## Limits
 
 - 2.3 cannot be exercised without pushing a tag. The workflow files parse and the job graph is `publish` needs `gates` and `showcase`.
@@ -204,6 +214,7 @@ guess but its effect on the CI rate is only known after several CI runs.
 - 3.5b changes what a second `ShowAsync` does: the first dialog used to be completed with no result and replaced; it now stays open underneath until it is closed. A consumer that opened dialog B from A and relied on A disappearing sees A again after B closes.
 - 3.5b: only `sufficit-blazor` was run against the stacking change. Other consumers' suites were searched for tests that open two dialogs and await the first (none found outside it), not run.
 - 3.5b: stacking is covered by bUnit, not by a browser test with two real dialogs (the catalog has no nested dialog trigger).
+- Releases `2.26.1202.503` and `2.26.1202.611` ship the `localToday` call without the versioned address. A user whose browser kept a `SUIDateField.razor.js` older than 2026-12-02 can lose the circuit when a date field renders, until the cache is refreshed or the next release is deployed.
 - 4.6b: the 234 summaries were sampled by the lead (about one in nine), not read one by one.
 - Firefox and WebKit run in CI only; locally the browser suite ran on Chromium.
 - 1.9 guards are covered by source contracts, not by a reproduced navigation race.

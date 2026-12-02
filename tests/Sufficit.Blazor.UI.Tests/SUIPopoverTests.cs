@@ -10,7 +10,7 @@ public sealed class SUIPopoverTests
     public void Renders_AnchorContent_AndHiddenPanel()
     {
         using var context = new BunitContext();
-        context.JSInterop.SetupModule("./_content/Sufficit.Blazor.UI/Components/Overlays/SUIPopover.razor.js").Mode = JSRuntimeMode.Loose;
+        context.JSInterop.SetupSuiModule("Components/Overlays/SUIPopover.razor.js").Mode = JSRuntimeMode.Loose;
         var cut = context.Render<SUIPopover>(parameters => parameters
             .Add(p => p.ChildContent, "<b>gauge</b>")
             .Add(p => p.Content, "<div class=\"meter\">42%</div>"));
@@ -31,7 +31,7 @@ public sealed class SUIPopoverTests
     public void Placement_AndMaxWidth_FlowOntoThePanel()
     {
         using var context = new BunitContext();
-        context.JSInterop.SetupModule("./_content/Sufficit.Blazor.UI/Components/Overlays/SUIPopover.razor.js").Mode = JSRuntimeMode.Loose;
+        context.JSInterop.SetupSuiModule("Components/Overlays/SUIPopover.razor.js").Mode = JSRuntimeMode.Loose;
         var cut = context.Render<SUIPopover>(parameters => parameters
             .Add(p => p.ChildContent, "anchor")
             .Add(p => p.Content, "content")
@@ -48,7 +48,7 @@ public sealed class SUIPopoverTests
     public void Disabled_DropsThePanel_AndTheDescribedBy()
     {
         using var context = new BunitContext();
-        context.JSInterop.SetupModule("./_content/Sufficit.Blazor.UI/Components/Overlays/SUIPopover.razor.js").Mode = JSRuntimeMode.Loose;
+        context.JSInterop.SetupSuiModule("Components/Overlays/SUIPopover.razor.js").Mode = JSRuntimeMode.Loose;
         var cut = context.Render<SUIPopover>(parameters => parameters
             .Add(p => p.ChildContent, "anchor")
             .Add(p => p.Content, "content")
@@ -62,7 +62,7 @@ public sealed class SUIPopoverTests
     public void PanelClass_IsAppliedToTheFloatingSurface()
     {
         using var context = new BunitContext();
-        context.JSInterop.SetupModule("./_content/Sufficit.Blazor.UI/Components/Overlays/SUIPopover.razor.js").Mode = JSRuntimeMode.Loose;
+        context.JSInterop.SetupSuiModule("Components/Overlays/SUIPopover.razor.js").Mode = JSRuntimeMode.Loose;
         var cut = context.Render<SUIPopover>(parameters => parameters
             .Add(p => p.ChildContent, "anchor")
             .Add(p => p.Content, "content")

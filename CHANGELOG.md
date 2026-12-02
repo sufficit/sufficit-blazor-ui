@@ -96,6 +96,16 @@ definem a numeração das próximas publicações.
   `SUIAutocomplete` and `SUIDateField` are announced (`role="alert"`), as
   the checkbox and switch already did.
 
+### Fixed
+- Browser modules are imported with the library version in the address
+  (`...razor.js?v=2.26.1202.611`). The address used to be fixed, so a browser
+  that kept an old copy after an upgrade ran the new component against the
+  old script; a call to a function that copy did not export ended the
+  circuit. Three modules carried a hand-kept `?v=N`; all seventeen are
+  versioned now, and modules that share another one load it from the same
+  versioned address. `SUIDateField` also tolerates a module without
+  `localToday`.
+
 ### Changed
 - `SUIDialogHost` stacks dialogs. A dialog requested while another is open
   goes on top; the one underneath keeps its state, is `inert`, and stays open

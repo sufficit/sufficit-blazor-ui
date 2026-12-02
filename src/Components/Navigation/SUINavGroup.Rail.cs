@@ -1,3 +1,4 @@
+using Sufficit.Blazor.UI.Utilities;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 using System;
@@ -154,6 +155,6 @@ namespace Sufficit.Blazor.UI.Components
         private Task<IJSObjectReference> GetJsModuleAsync()
             => _jsModuleTask ??= JS.InvokeAsync<IJSObjectReference>(
                 "import",
-                "./_content/Sufficit.Blazor.UI/Components/Navigation/SUINavGroup.razor.js").AsTask();
+                SUIInterop.Module("Components/Navigation/SUINavGroup.razor.js")).AsTask();
     }
 }

@@ -178,7 +178,7 @@ public partial class SUITable<TItem>
         try
         {
             _module = await JS.InvokeAsync<IJSObjectReference>(
-                "import", "./_content/Sufficit.Blazor.UI/Components/DataDisplay/SUITable.razor.js");
+                "import", SUIInterop.Module("Components/DataDisplay/SUITable.razor.js"));
             _interop = await _module.InvokeAsync<IJSObjectReference>("initialize", _wrapperElement);
         }
         catch (Exception ex) when (SUIInterop.IsBrowserGone(ex)) { }

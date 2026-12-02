@@ -54,7 +54,7 @@
         {
             if (_module is null)
             {
-                var loaded = await JS.InvokeAsync<IJSObjectReference>("import", ModulePath);
+                var loaded = await JS.InvokeAsync<IJSObjectReference>("import", SUIInterop.Module("Components/Overlays/SUIContextMenu.razor.js"));
                 if (_disposed || generation != _generation)
                 {
                     if (loaded is not null) await loaded.DisposeAsync();
