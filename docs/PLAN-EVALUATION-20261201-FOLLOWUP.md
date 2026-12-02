@@ -150,6 +150,15 @@ guess but its effect on the CI rate is only known after several CI runs.
   no empty description. Two dead parameters found on the way are listed in
   the major 3 plan.
 
+- 2026-12-02, release `v2.26.1202.503` from `b4accdd`: CI on the commit green
+  (Build with three browsers, CodeQL, Component showcase, no rerun). Publish
+  run 46814311271 green; its log shows the package and the symbols pushed
+  (`Created`, "Your package was pushed"). Twenty minutes later NuGet.org still
+  answered 404 for the version on the flat container and on the gallery, while
+  `2.26.1201.1701` answered 200: the package was accepted and was not yet
+  listed. `PackageValidationBaselineVersion` stays on `2.26.1201.1701` until
+  it is.
+
 ## Limits
 
 - 2.3 cannot be exercised without pushing a tag. The workflow files parse and the job graph is `publish` needs `gates` and `showcase`.
