@@ -22,12 +22,12 @@
                     <button type="button"
                             @ref="_tabReferences[idx]"
                             id="@TabId(idx)"
-                            class="sui-sliding-tab @(idx == ActiveIndex ? "is-active" : null) @(string.IsNullOrWhiteSpace(panel.Icon) ? null : "sui-sliding-tab--icon")"
+                            class="sui-sliding-tab @(idx == _activeIndex ? "is-active" : null) @(string.IsNullOrWhiteSpace(panel.Icon) ? null : "sui-sliding-tab--icon")"
                             role="tab"
                             aria-label="@panel.Text"
-                            aria-selected="@(idx == ActiveIndex ? "true" : "false")"
+                            aria-selected="@(idx == _activeIndex ? "true" : "false")"
                             aria-controls="@PanelId(idx)"
-                            tabindex="@(idx == ActiveIndex ? 0 : -1)"
+                            tabindex="@(idx == _activeIndex ? 0 : -1)"
                             disabled="@panel.Disabled"
                             @onkeydown="args => HandleKeyDown(args, idx)"
                             @onclick="() => Activate(idx)">
@@ -42,13 +42,13 @@
                 }
             </div>
         </div>
-        @if (_panels.Count > ActiveIndex)
+        @if (_panels.Count > _activeIndex)
         {
-            var activePanel = _panels[ActiveIndex];
-            <div id="@PanelId(ActiveIndex)"
+            var activePanel = _panels[_activeIndex];
+            <div id="@PanelId(_activeIndex)"
                  class="@PanelClass(activePanel)"
                  role="tabpanel"
-                 aria-labelledby="@TabId(ActiveIndex)"
+                 aria-labelledby="@TabId(_activeIndex)"
                  tabindex="0">
                 @activePanel.ChildContent
             </div>
@@ -86,6 +86,32 @@
 
     [Parameter] public EventCallback<int> ActiveIndexChanged { get; set; }
 
+    // The parent's value is adopted only when the parent changes it. A plain
+    // write to the parameter made a one-way ActiveIndex="0" snap the user's
+    // choice back to the first tab on the parent's next render. The property
+    // is still kept in step so a reference reading it sees the active tab.
+    private int _activeIndex;
+    private int _suppliedActiveIndex;
+    private bool _activeIndexAdopted;
+
+    /// <inheritdoc />
+    protected override void OnParametersSet()
+    {
+        if (!_activeIndexAdopted || _suppliedActiveIndex != ActiveIndex)
+        {
+            _activeIndex = ActiveIndex;
+            _suppliedActiveIndex = ActiveIndex;
+            _activeIndexAdopted = true;
+        }
+        else ActiveIndex = _activeIndex;
+    }
+
+    private void SetActiveIndex(int index)
+    {
+        _activeIndex = index;
+        ActiveIndex = index;
+    }
+
     private readonly List<SUISlidingTabPanel> _panels = new();
     private readonly string _generatedId = $"sui-sliding-tabs-{Guid.NewGuid():N}";
     private ElementReference[] _tabReferences = [];
@@ -108,8 +134,8 @@
     {
         _panels.Remove(panel);
         Array.Resize(ref _tabReferences, _panels.Count);
-        if (ActiveIndex >= _panels.Count && _panels.Count > 0)
-            ActiveIndex = _panels.Count - 1;
+        if (_activeIndex >= _panels.Count && _panels.Count > 0)
+            SetActiveIndex(_panels.Count - 1);
         _ = InvokeAsync(StateHasChanged);
     }
 
@@ -118,7 +144,7 @@
         if (index < 0 || index >= _panels.Count || _panels[index].Disabled)
             return;
 
-        ActiveIndex = index;
+        SetActiveIndex(index);
         _ = ActiveIndexChanged.InvokeAsync(index);
     }
 

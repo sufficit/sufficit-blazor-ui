@@ -36,8 +36,8 @@ public partial class SUITabs
     {
         if (_disposed || QueryTab() is not { } wanted) return;
         var index = _panels.FindIndex(x => x.Slug == wanted);
-        if (index < 0 || index == ActiveIndex) return;
-        ActiveIndex = index;
+        if (index < 0 || index == _activeIndex) return;
+        SetActiveIndex(index);
         _ = InvokeAsync(async () => { await ActiveIndexChanged.InvokeAsync(index); StateHasChanged(); });
     }
 }

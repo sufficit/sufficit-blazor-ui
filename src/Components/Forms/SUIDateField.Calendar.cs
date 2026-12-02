@@ -1,3 +1,4 @@
+using Microsoft.JSInterop;
 using System.Globalization;
 using Sufficit.Blazor.UI.Utilities;
 
@@ -80,6 +81,25 @@ public partial class SUIDateField
             .AddClass(IsToday(date) ? "sui-date-field__day--today" : null)
             .Build();
     private bool IsToday(DateOnly date) => date == Today;
+
+    // "Today" is the user's calendar day. On Blazor Server the process clock is
+    // the server's, which can be a day ahead or behind the person looking at the
+    // calendar, so the browser is asked; the server clock is only the fallback
+    // until it answers (prerender, static rendering).
+    private DateOnly? _browserToday;
+
+    private async Task RefreshBrowserTodayAsync()
+    {
+        if (_module is null) return;
+
+        var iso = await _module.InvokeAsync<string?>("localToday");
+        if (!DateOnly.TryParseExact(iso, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var today)
+            || today == _browserToday)
+            return;
+
+        _browserToday = today;
+        StateHasChanged();
+    }
 
     private readonly record struct WeekdayLabel(string Short, string Full);
 }

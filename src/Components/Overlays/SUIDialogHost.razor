@@ -8,7 +8,8 @@
 
 @if (_current is not null)
 {
-    <div class="@Classname" style="@Style" @onclick="BackdropClickedAsync" @attributes="AdditionalAttributes">
+    <div class="@Classname" style="@Style" @onclick="BackdropClickedAsync"
+         @onpointerdown="BackdropPressed" @attributes="AdditionalAttributes">
         <div @ref="_dialogElement"
              @key="_current.Id"
              class="sui-dialog sui-card"
@@ -17,7 +18,10 @@
              aria-modal="true"
              aria-labelledby="@TitleId"
              tabindex="-1"
-             @onclick:stopPropagation="true">
+             @onclick="ClickedInsideDialog"
+             @onclick:stopPropagation="true"
+             @onpointerdown="PressedInsideDialog"
+             @onpointerdown:stopPropagation="true">
             <header class="sui-dialog__header">
                 <h2 id="@TitleId" class="sui-dialog__title">
                     @if (!string.IsNullOrWhiteSpace(_current.Options?.Icon))

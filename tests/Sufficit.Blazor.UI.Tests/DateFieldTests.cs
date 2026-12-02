@@ -76,4 +76,22 @@ public sealed class DateFieldTests
             Assert.Equal("Clear", cut.FindAll(".sui-date-field__action")[1].TextContent);
         });
     }
+
+    [Fact]
+    public void DateField_MarksTheBrowsersDayAsToday()
+    {
+        using var context = new BunitContext();
+        context.JSInterop.Mode = JSRuntimeMode.Loose;
+        var module = context.JSInterop.SetupModule("./_content/Sufficit.Blazor.UI/Components/Forms/SUIDateField.razor.js");
+        module.Mode = JSRuntimeMode.Loose;
+        module.Setup<string?>("localToday").SetResult("2031-03-09");
+        var cut = context.Render<SUIDateField>(parameters => parameters
+            .Add(component => component.Label, "Vencimento")
+            .Add(component => component.Value, new DateOnly(2031, 3, 15)));
+
+        cut.Find("button.sui-date-field__trigger").Click();
+
+        cut.WaitForAssertion(() =>
+            Assert.Equal("2031-03-09", cut.Find("[aria-current=date]").GetAttribute("data-sui-date")));
+    }
 }

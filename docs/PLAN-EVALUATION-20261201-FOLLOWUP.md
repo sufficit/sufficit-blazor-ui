@@ -47,8 +47,10 @@ released by a tag from this plan; releases keep following
 | 3.3c | I9: MCP server over the manifest | Pending, not started; the static files cover reading, an MCP server would only add search |
 | 3.4a | C6 select shows an item whose text value matches a typed model; C7 nullable numeric text field can be cleared; C9 local data table clamps an out-of-range page like its pager | Done |
 | 3.4b | C2: `SUIAutocomplete` puts the bound value's text back when typed text is abandoned on focus-out (the value itself is untouched) | Done |
-| 3.4c | C7 `datetime-local`, C8 components writing their own parameters, C10 browser clock in the date field | Pending (C8 changes observable behaviour; C10 belongs to 4.4) |
-| 3.5 | C4: dialog stacking, backdrop drag and scroll lock | Pending (part of I4 if the native `<dialog>` move is taken first) |
+| 3.4c | C7: `SUITextField` with `InputType="datetime-local"` shows and parses a `DateTime`. C8: `SUITabs` and `SUISlidingTabs` keep the user's tab when a one-way `ActiveIndex` is re-supplied unchanged; the property still mirrors the active tab. C10: `SUIDateField` takes "today" from the browser | Done |
+| 3.4d | C8 in the other components that write their own parameters (six besides the two tab components) | Pending, not audited one by one |
+| 3.5a | C4: a press inside the dialog released on the backdrop no longer dismisses it | Done |
+| 3.5b | C4: dialog stacking and scroll lock | Pending, belongs to 4.2 (native `<dialog>` gives both) |
 
 ## Step 4 — major 3 window
 
@@ -125,6 +127,10 @@ guess but its effect on the CI rate is only known after several CI runs.
   showcase). Publish run 46698304000 green: release gates, showcase gates and
   `Publish tagged package`. NuGet lists `2.26.1201.1701`.
   `PackageValidationBaselineVersion` moved to it afterwards.
+
+- 2026-12-02, items 3.4c and 3.5a: unit suite 1,369 passed; catalog browser
+  suite 76 passed on local Chromium and on local WebKit; showcase suite 77
+  passed.
 
 ## Limits
 

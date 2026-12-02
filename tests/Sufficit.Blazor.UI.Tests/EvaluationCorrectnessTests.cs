@@ -1,4 +1,5 @@
 using Bunit;
+using Microsoft.Extensions.DependencyInjection;
 using Sufficit.Blazor.UI.Components;
 
 namespace Sufficit.Blazor.UI.Tests;
@@ -97,5 +98,79 @@ public sealed class EvaluationCorrectnessTests
 
         cut.WaitForAssertion(() => Assert.Equal("Ana", cut.Find("input[role=combobox]").GetAttribute("value")));
         Assert.Equal("Ana", value);
+    }
+
+    [Fact]
+    public void TextField_DateTimeLocal_ShowsAndParsesTheBoundMoment()
+    {
+        using var context = new BunitContext();
+        context.JSInterop.Mode = JSRuntimeMode.Loose;
+        DateTime? value = new DateTime(2026, 12, 1, 14, 30, 0);
+        var cut = context.Render<SUITextField<DateTime?>>(parameters => parameters
+            .Add(field => field.InputType, "datetime-local")
+            .Add(field => field.Value, value)
+            .Add(field => field.ValueChanged, changed => value = changed));
+
+        Assert.Equal("2026-12-01T14:30", cut.Find("input").GetAttribute("value"));
+
+        cut.Find("input").Change("2026-12-24T08:05");
+
+        Assert.Equal(new DateTime(2026, 12, 24, 8, 5, 0), value);
+        Assert.Equal(DateTimeKind.Unspecified, value!.Value.Kind);
+    }
+
+    [Fact]
+    public void Tabs_OneWayActiveIndex_KeepsTheUsersChoiceWhenTheParentRenders()
+    {
+        using var context = new BunitContext();
+        context.JSInterop.Mode = JSRuntimeMode.Loose;
+        var cut = context.Render<SUITabs>(parameters => parameters
+            .Add(tabs => tabs.ActiveIndex, 0)
+            .AddChildContent<SUITabPanel>(panel => panel.Add(p => p.Text, "Resumo"))
+            .AddChildContent<SUITabPanel>(panel => panel.Add(p => p.Text, "Histórico")));
+
+        cut.FindAll("[role=tab]")[1].Click();
+        cut.Render(parameters => parameters.Add(tabs => tabs.ActiveIndex, 0));
+
+        Assert.Equal("true", cut.FindAll("[role=tab]")[1].GetAttribute("aria-selected"));
+    }
+
+    [Fact]
+    public void Tabs_ParentChangingActiveIndex_StillMovesTheSelection()
+    {
+        using var context = new BunitContext();
+        context.JSInterop.Mode = JSRuntimeMode.Loose;
+        var cut = context.Render<SUISlidingTabs>(parameters => parameters
+            .Add(tabs => tabs.ActiveIndex, 0)
+            .AddChildContent<SUISlidingTabPanel>(panel => panel.Add(p => p.Text, "Resumo"))
+            .AddChildContent<SUISlidingTabPanel>(panel => panel.Add(p => p.Text, "Histórico")));
+
+        cut.FindAll("[role=tab]")[1].Click();
+        cut.Render(parameters => parameters.Add(tabs => tabs.ActiveIndex, 0));
+        Assert.Equal("true", cut.FindAll("[role=tab]")[1].GetAttribute("aria-selected"));
+
+        cut.Render(parameters => parameters.Add(tabs => tabs.ActiveIndex, 1));
+        cut.Render(parameters => parameters.Add(tabs => tabs.ActiveIndex, 0));
+        Assert.Equal("true", cut.FindAll("[role=tab]")[0].GetAttribute("aria-selected"));
+    }
+
+    [Fact]
+    public void Dialog_PressInsideReleasedOnTheBackdrop_DoesNotDismiss()
+    {
+        using var context = new BunitContext();
+        context.JSInterop.Mode = JSRuntimeMode.Loose;
+        var service = new Sufficit.Blazor.UI.Services.SUIDialogService();
+        context.Services.AddSingleton<Sufficit.Blazor.UI.Services.ISUIDialogService>(service);
+        var host = context.Render<SUIDialogHost>();
+        _ = service.ConfirmAsync("Excluir", "Confirma?");
+        host.WaitForElement(".sui-dialog");
+
+        host.Find(".sui-dialog").TriggerEvent("onpointerdown", new Microsoft.AspNetCore.Components.Web.PointerEventArgs());
+        host.Find(".sui-dialog-overlay").Click();
+        Assert.NotEmpty(host.FindAll(".sui-dialog"));
+
+        host.Find(".sui-dialog-overlay").TriggerEvent("onpointerdown", new Microsoft.AspNetCore.Components.Web.PointerEventArgs());
+        host.Find(".sui-dialog-overlay").Click();
+        host.WaitForAssertion(() => Assert.Empty(host.FindAll(".sui-dialog")));
     }
 }

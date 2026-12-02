@@ -73,6 +73,16 @@ definem a numeração das próximas publicações.
   text on focus-out. The box used to keep the new text while the value (and
   the submitted form field) stayed on the previous selection.
 
+- `SUITabs` and `SUISlidingTabs` keep the tab the user chose when the parent
+  re-renders with the same one-way `ActiveIndex`; the parent still moves the
+  selection by supplying a different value.
+- `SUITextField<DateTime>` with `InputType="datetime-local"` shows and parses
+  its value (it rendered blank).
+- `SUIDateField` marks and selects "today" by the browser's calendar day, not
+  the server's.
+- `SUIDialogHost`: selecting text inside a dialog and releasing the pointer on
+  the backdrop no longer dismisses it.
+
 ### Changed
 - Form controls (text field, select, checkbox, choice card) draw their edge
   with the new `--sui-control-border`, derived from the theme's

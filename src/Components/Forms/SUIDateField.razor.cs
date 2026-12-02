@@ -111,7 +111,7 @@ public partial class SUIDateField
 
     private CultureInfo EffectiveCulture => Culture ?? CultureInfo.CurrentUICulture;
     private bool IsPortuguese => EffectiveCulture.TwoLetterISOLanguageName.Equals("pt", StringComparison.OrdinalIgnoreCase);
-    private DateOnly Today => DateOnly.FromDateTime(DateTime.Today);
+    private DateOnly Today => _browserToday ?? DateOnly.FromDateTime(DateTime.Today);
     private DateOnly FocusedDate => _focusedDate;
     private string EffectiveId => string.IsNullOrWhiteSpace(Id) ? _generatedId : Id.Trim();
     private string LabelId => $"{EffectiveId}-label";
@@ -217,10 +217,12 @@ public partial class SUIDateField
             await _module.InvokeVoidAsync(
                 "connectDateField", _rootElement, _triggerElement, _popoverElement, _dotNetReference);
             _connected = true;
+            await RefreshBrowserTodayAsync();
         }
 
         if (_open)
         {
+            if (!_interopOpen) await RefreshBrowserTodayAsync();
             await _module.InvokeVoidAsync("openDateField", _triggerElement, _popoverElement);
             _interopOpen = true;
             if (_focusPending)

@@ -34,7 +34,23 @@ public partial class SUIDialogHost
         .Add("--sui-dialog-max-width", $"{Math.Clamp(_current?.Options?.MaxWidth ?? 480, 240, 1600)}px", _current?.Options?.MaxWidth is not (null or 480))
         .Build();
 
-    private Task BackdropClickedAsync() => _current?.Options?.CloseOnBackdropClick == false ? Task.CompletedTask : DismissAsync();
+    // A click lands on the backdrop when a press that began inside the dialog
+    // (selecting text, dragging a slider) is released outside it. That is not
+    // a request to dismiss; a press that started on the backdrop is.
+    private bool _pressStartedInsideDialog;
+
+    private void PressedInsideDialog() => _pressStartedInsideDialog = true;
+
+    private void ClickedInsideDialog() => _pressStartedInsideDialog = false;
+
+    private void BackdropPressed() => _pressStartedInsideDialog = false;
+
+    private Task BackdropClickedAsync()
+    {
+        var dragged = _pressStartedInsideDialog;
+        _pressStartedInsideDialog = false;
+        return dragged || _current?.Options?.CloseOnBackdropClick == false ? Task.CompletedTask : DismissAsync();
+    }
 
     private string TitleId => $"sui-dialog-{_current?.Id:N}-title";
 

@@ -17,24 +17,24 @@
                 <button type="button"
                         @ref="_tabReferences[idx]"
                         id="@TabId(idx)"
-                        class="sui-tab @(idx == ActiveIndex ? "is-active" : null)"
+                        class="sui-tab @(idx == _activeIndex ? "is-active" : null)"
                         role="tab"
-                        aria-selected="@(idx == ActiveIndex ? "true" : "false")"
+                        aria-selected="@(idx == _activeIndex ? "true" : "false")"
                         aria-controls="@PanelId(idx)"
-                        tabindex="@(idx == ActiveIndex ? 0 : -1)"
+                        tabindex="@(idx == _activeIndex ? 0 : -1)"
                         @onkeydown="args => HandleKeyDown(args, idx)"
                         @onclick="() => Activate(idx)">
                     @panel.Text
                 </button>
             }
         </div>
-        @if (_panels.Count > ActiveIndex)
+        @if (_panels.Count > _activeIndex)
         {
-            var activePanel = _panels[ActiveIndex];
-            <div id="@PanelId(ActiveIndex)"
+            var activePanel = _panels[_activeIndex];
+            <div id="@PanelId(_activeIndex)"
                  class="@PanelClass(activePanel)"
                  role="tabpanel"
-                 aria-labelledby="@TabId(ActiveIndex)"
+                 aria-labelledby="@TabId(_activeIndex)"
                  tabindex="0">
                 @activePanel.ChildContent
             </div>
@@ -85,10 +85,10 @@
             _panels.Add(panel);
             Array.Resize(ref _tabReferences, _panels.Count);
             // A deep link (?tab=...) selects its panel as soon as that panel registers.
-            if (QueryTab() is { } wanted && panel.Slug == wanted && ActiveIndex != _panels.Count - 1)
+            if (QueryTab() is { } wanted && panel.Slug == wanted && _activeIndex != _panels.Count - 1)
             {
-                ActiveIndex = _panels.Count - 1;
-                _ = ActiveIndexChanged.InvokeAsync(ActiveIndex);
+                SetActiveIndex(_panels.Count - 1);
+                _ = ActiveIndexChanged.InvokeAsync(_activeIndex);
             }
             _ = InvokeAsync(StateHasChanged);
         }
@@ -99,8 +99,8 @@
         if (_disposed) return;
         _panels.Remove(panel);
         Array.Resize(ref _tabReferences, _panels.Count);
-        if (ActiveIndex >= _panels.Count && _panels.Count > 0)
-            ActiveIndex = _panels.Count - 1;
+        if (_activeIndex >= _panels.Count && _panels.Count > 0)
+            SetActiveIndex(_panels.Count - 1);
         _ = InvokeAsync(StateHasChanged);
     }
 
@@ -109,7 +109,7 @@
         if (index < 0 || index >= _panels.Count)
             return;
 
-        ActiveIndex = index;
+        SetActiveIndex(index);
         _ = ActiveIndexChanged.InvokeAsync(index);
         if (!string.IsNullOrWhiteSpace(QueryKey) && QueryTab() != _panels[index].Slug)
             Navigation.NavigateTo(Navigation.GetUriWithQueryParameter(QueryKey!, _panels[index].Slug), replace: true);
