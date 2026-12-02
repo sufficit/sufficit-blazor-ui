@@ -55,7 +55,13 @@
     /// <c>EditForm</c> it lets the checkbox notify the field change and show that field's validation message.
     /// </summary>
     [Parameter] public System.Linq.Expressions.Expression<Func<bool>>? ValueExpression { get; set; }
-    private string? EffectiveErrorText => _field.Error;
+    /// <summary>
+    /// Error message shown below the checkbox with <c>role="alert"</c> and linked through
+    /// <c>aria-errormessage</c>. When null, the validation message of the bound field is used.
+    /// </summary>
+    [Parameter] public string? ErrorText { get; set; }
+
+    private string? EffectiveErrorText => ErrorText ?? _field.Error;
 
     private string ErrorId => $"{InputId}-error";
     private string HelperId => $"{InputId}-helper";

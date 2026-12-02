@@ -111,24 +111,7 @@
             <input type="hidden" name="@Name" value="@FormValue" disabled="@Disabled" />
         }
 
-        @if (HelperContent is not null)
-        {
-            <span id="@HelperId" class="sui-field__helper">@HelperContent</span>
-        }
-        else if (!string.IsNullOrWhiteSpace(HelperText))
-        {
-            <span id="@HelperId" class="sui-field__helper">@HelperText</span>
-        }
-
-        @if (!string.IsNullOrWhiteSpace(WarningText))
-        {
-            <span id="@WarningId" class="sui-field__warning">@WarningText</span>
-        }
-
-        @if (!string.IsNullOrWhiteSpace(EffectiveErrorText))
-        {
-            <span id="@ErrorId" class="sui-field__error">@EffectiveErrorText</span>
-        }
+        @SUIFieldParts.Messages(HelperId, HelperContent, HelperText, WarningId, WarningText, ErrorId, EffectiveErrorText)
 
         @* The items register through the cascade; this source remains inert in the DOM. *@
         <div class="sui-select__items-source" hidden aria-hidden="true">@ChildContent</div>

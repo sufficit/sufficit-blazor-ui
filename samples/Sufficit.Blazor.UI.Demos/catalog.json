@@ -3902,6 +3902,14 @@
         "deprecated": false
       },
       {
+        "description": "Error message shown below the checkbox with role=\"alert\" and linked through aria-errormessage. When null, the validation message of the bound field is used.",
+        "name": "ErrorText",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
         "description": "Markup for the label area (e.g. text with a link or inline code); takes precedence over Label and stays inside the clickable label.",
         "name": "ChildContent",
         "type": "RenderFragment?",

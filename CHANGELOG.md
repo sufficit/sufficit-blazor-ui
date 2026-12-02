@@ -9,6 +9,7 @@ definem a numeração das próximas publicações.
 ## [Unreleased]
 
 ### Added
+- `SUICheckbox.ErrorText`, matching the other fields.
 - `SUITexts`: the texts the library writes with no parameter in between (close
   buttons of alert and snackbar, confirmation dialog actions, clipboard
   messages). Portuguese by default; register another language with
@@ -90,6 +91,10 @@ definem a numeração das próximas publicações.
 
 - `SUIDataTable` keeps the page and page size the user chose when the parent
   re-renders with the same one-way `PageIndex`/`PageSize`.
+
+- Validation messages of `SUITextField`, `SUINumericField`, `SUISelect`,
+  `SUIAutocomplete` and `SUIDateField` are announced (`role="alert"`), as
+  the checkbox and switch already did.
 
 ### Changed
 - Every public component parameter has an XML summary (234 were missing);

@@ -59,7 +59,8 @@ not before the window opens.
 
 | # | Item | State |
 |---|---|---|
-| 4.1 | I3: `SUIFieldShell` and `SUIInputBase<T>` | Pending |
+| 4.1a | I3 / A7: the helper, warning and error under a field come from one shared fragment (`SUIFieldParts.Messages`) in text, numeric, select, autocomplete and date fields; the error is a live region in every field; `SUICheckbox` gained the `ErrorText` parameter the other fields have. Internal, no API break | Done |
+| 4.1b | I3: shared label fragment and `SUIInputBase<T>` (ids, `Required`, `Optional`/`WarningText` parity on autocomplete and date field) | Pending |
 | 4.2 | I4: overlay layer on `<dialog>` and the Popover API | Pending |
 | 4.3 | I6: single-source token pipeline, provider tokens on the wrapper | Pending |
 | 4.4a | I7: `SUITexts` record registered by `AddSufficitUI(options => options.Texts = ...)`, Portuguese by default, English shipped; the texts that had no parameter (close buttons of alert and snackbar, confirmation dialog actions, clipboard messages) read it | Done, additive |
@@ -158,6 +159,14 @@ guess but its effect on the CI rate is only known after several CI runs.
   `2.26.1201.1701` answered 200: the package was accepted and was not yet
   listed. `PackageValidationBaselineVersion` stays on `2.26.1201.1701` until
   it is.
+
+- 2026-12-02: `2.26.1202.503` listed on NuGet.org (nuspec answers 200) about
+  forty minutes after the push; `PackageValidationBaselineVersion` moved to
+  it. The owner answered "siga" to the question about the major 3 window; it
+  was read as the non-breaking option offered in the same message, so the
+  window stays closed and the internal parts go first on line 2.
+- 2026-12-02, item 4.1a: unit suite 1,494 passed; local Chromium browser
+  suite 76 passed (axe included, with the error now a live region).
 
 ## Limits
 

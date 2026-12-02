@@ -102,12 +102,5 @@
         </div>
     </div>
 
-    @if (!string.IsNullOrWhiteSpace(HelperText))
-    {
-        <span id="@HelperId" class="sui-field__helper">@HelperText</span>
-    }
-    @if (!string.IsNullOrWhiteSpace(EffectiveErrorText))
-    {
-        <span id="@ErrorId" class="sui-field__error">@EffectiveErrorText</span>
-    }
+    @SUIFieldParts.Messages(HelperId, null, HelperText, null, null, ErrorId, EffectiveErrorText)
 </div>
