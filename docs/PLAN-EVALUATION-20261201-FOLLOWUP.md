@@ -191,6 +191,12 @@ guess but its effect on the CI rate is only known after several CI runs.
   published. The test now waits for the lock. The tag stays as a record of a
   refused release and is not reused.
 
+- 2026-12-02, release `v2.26.1202.611` from `bcd0927`: publish run
+  46822687072 green (release gates on three browsers, showcase gates,
+  publish); CI on the commit green; NuGet.org answers 200 for the version;
+  `PackageValidationBaselineVersion` moved to it and `dotnet pack` against it
+  exits 0.
+
 ## Limits
 
 - 2.3 cannot be exercised without pushing a tag. The workflow files parse and the job graph is `publish` needs `gates` and `showcase`.
