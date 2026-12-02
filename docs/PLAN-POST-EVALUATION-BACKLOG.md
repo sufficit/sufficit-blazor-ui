@@ -1,8 +1,9 @@
 # Plan: backlog left by the 2026-12-01 evaluation work
 
-**State:** proposed on 2026-12-02. Nothing here is authorized or started; the
-owner picks what to do. Each item says what is known, how it was measured and
-how to check it is done.
+**State:** B1 validation ran for all eight targets. One reproducible Genius
+test failure keeps B1 open. Owner approval is pending for changes in Genius,
+including B2. B3–B12 remain pending in table order; visual changes also
+require owner approval.
 
 Context, in reading order:
 
@@ -44,8 +45,8 @@ three browsers, CodeQL and Component showcase).
 
 | # | Item | What is known | Done when |
 |---|---|---|---|
-| B1 | Compile and test the other consumers against current main | After the alias and overload removals only `sufficit-blazor` was built and tested (2,756 passed); `sufficit-cloud-mobile` web and `sufficit-telephony-panel` were compiled. Not built: `sufficit-identity`, `sufficit-ai`, `sufficit-ai-genius`, `sufficit-fleet`, `sufficit-fleet-hermes-mcp`, `sufficit-checkout`, `sufficit-background`, `sufficit-network-control`. Zero usage of what was removed rests on a source scan | Each builds and its tests pass. For `sufficit-identity` follow `AGENTS.md` here: a restore in sibling mode rewrites the lock files and they must be regenerated in package mode before any commit |
-| B2 | Move `sufficit-ai-genius` off `2.26.1127.2159-rc.3` | Three project files pin that pre-release (the stable line has passed it five times). Genius releases only from its main checkout, under its own validation | The three references are on a stable version or `2.*` and the Genius suite passes |
+| B1 | Compile and test the other consumers against current main | Blocked by one Genius test; see [consumer validation](#b1-consumer-validation) | Each builds and its tests pass; verify Identity locks in package mode after testing |
+| B2 | Move `sufficit-ai-genius` off `2.26.1127.2159-rc.3` | Awaiting owner approval. Three project files pin that pre-release (the stable line has passed it five times). Genius releases only from its main checkout, under its own validation | The three references are on a stable version or `2.*` and the Genius suite passes |
 | B3 | Remove the last third-party UI framework | `sufficit-telephony-eventspanel-components` (109 `Mud*` usages) and `sufficit-vestigium` (7) still use MudBlazor; every other repository is on SUI | No `Mud*` tag and no MudBlazor package reference in either |
 | B4 | Rewrite `PLAN-MAJOR3-BREAKING-WINDOW.md` for what it has become | Its two inventories are executed and marked as such. What is left in it are two open decisions: the typography defaults of `SUIDrawer`, `SUIPagination`, `SUIStat` and `SUITableEmpty`, and the future of the Material type family. `BreakingWindowContractTests` reads this file by name and by exact sentences | The plan is renamed or split so its title matches its content, and the contract test follows |
 | B5 | Finished plans still filed as plans | `PLAN-LIBRARY-REVIEW-FOLLOWUP.md` states that no item is open; `PLAN-MENU-DISPOSAL.md` lists every step as concluded. They belong to other sessions and were not touched | Their owners, or the owner of the repository, confirm and move them to `activities/` |
@@ -56,6 +57,56 @@ three browsers, CodeQL and Component showcase).
 | B10 | Automatic bump of `PackageValidationBaselineVersion` | It was moved by hand after each of the six releases of this work | The release procedure or workflow moves it once the version is listed |
 | B11 | Dependabot pull requests | Open on 2026-12-02: see `gh pr list` | Reviewed and merged or closed |
 | B12 | Measure again | The 6.9/10 is from before the two days of fixes | A new run of [EVALUATION-PROMPT.md](EVALUATION-PROMPT.md) is saved under `evaluations/` |
+
+## B1 consumer validation
+
+SUI revision `acccf2e`, .NET SDK 10.0.302, Release builds, 2026-12-02.
+Each build used the sibling SUI project. Counts are for the consumer tests.
+
+| Consumer | Tested commit | Build | Tests passed | Skipped |
+|---|---|---|---:|---:|
+| Checkout | `8a1b868` | Pass | 283 | 0 |
+| Background | `3c51ab8` | Pass | 49 | 0 |
+| Network Control | `b668677` | Pass | 31 | 0 |
+| Fleet | `da00313` | Pass | 4,222 | 0 |
+| Fleet Hermes MCP worktree | `26be93b` | Pass | 3,765 | 0 |
+| Identity | `00776a5a` | Pass | 2,336 | 20 |
+| AI | `bf2cc291` | Pass | 2,686 | 16 |
+| AI Genius | `21f7be65` | Pass | 7,000 (1 failed) | 5 |
+
+Genius built its Linux solution in Release and its Android head in Debug.
+The solution test run had one failure. Running
+`ChatGeneratedImageExportTests.Right_click_and_actions_button_open_the_same_menu`
+alone against the same Release build reproduced it. The bUnit test sets up
+the JS module at `SUIContextMenu.ModulePath` and expects one invocation of
+`open`. The component imports the module with an assembly-version query
+string; the mock registered for the bare path saw zero invocations.
+No browser interaction was tested by that assertion. Updating the Genius
+test to match the versioned import requires approval.
+
+The SUI starting revision matched remote main; CodeQL, Build (including
+Chromium, Firefox and WebKit) and Component showcase completed successfully.
+[Build](https://github.com/sufficit/sufficit-blazor-ui/actions/runs/46974334103),
+[CodeQL](https://github.com/sufficit/sufficit-blazor-ui/actions/runs/46974334190),
+[Component showcase](https://github.com/sufficit/sufficit-blazor-ui/actions/runs/46974334101).
+
+Identity ran the solution tests and the isolated MFA browser chain using
+the CI selection and an ephemeral MariaDB 10.4.34. The other live-deployment
+browser tests were outside this run. In the isolated Identity checkout,
+both package-mode restores passed (first `--force-evaluate`, then
+`--locked-mode`, both with `-p:SufficitUseLocalSui=false`). Five direct
+and two centrally pinned transitive SUI lock entries resolved to
+`2.26.1202.1812` with content hashes; zero project entries remained.
+
+AI built the API and ran both web (61 passed) and integration tests
+(2,625 passed, 16 skipped) using the integration filter from its CI.
+The live-provider and external-database cases excluded by that filter
+are outside these counts.
+
+Fleet history identifies the eighth checkout as a former worktree of Fleet.
+The test used an isolated checkout at the recorded revision.
+[Fleet worktree record](https://github.com/sufficit/sufficit-fleet/commit/ec799a4)
+and [merge record](https://github.com/sufficit/sufficit-fleet/commit/fb24770).
 
 ## Closed as not adopted
 
