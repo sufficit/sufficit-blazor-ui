@@ -77,4 +77,107 @@ public sealed partial class CatalogBrowserTests
                 + $"changed bounds={comparison.ChangedBounds}. Actual: {actualPath}");
         }
     }
+
+    private async Task<VisualComparison> ComparePngsInBrowserAsync(string expectedPath, string actualPath)
+    {
+        var reportJson = await Page.EvaluateAsync<string>(
+            """
+            async images => {
+                const load = source => new Promise((resolve, reject) => {
+                    const image = new Image();
+                    image.onload = () => resolve(image);
+                    image.onerror = reject;
+                    image.src = `data:image/png;base64,${source}`;
+                });
+                const expected = await load(images.expected);
+                const actual = await load(images.actual);
+                if (expected.width !== actual.width || expected.height !== actual.height) {
+                    return JSON.stringify({
+                        dimensionsMatch: false,
+                        expectedWidth: expected.width,
+                        expectedHeight: expected.height,
+                        actualWidth: actual.width,
+                        actualHeight: actual.height,
+                        differentPixels: 0,
+                        totalPixels: Math.max(expected.width * expected.height, actual.width * actual.height),
+                        diffRatio: 1,
+                        changedBounds: 'dimensions',
+                    });
+                }
+
+                const canvas = document.createElement('canvas');
+                canvas.width = expected.width;
+                canvas.height = expected.height;
+                const context = canvas.getContext('2d', { willReadFrequently: true });
+                context.drawImage(expected, 0, 0);
+                const expectedPixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+                context.clearRect(0, 0, canvas.width, canvas.height);
+                context.drawImage(actual, 0, 0);
+                const actualPixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+                let differentPixels = 0;
+                let minX = canvas.width;
+                let minY = canvas.height;
+                let maxX = -1;
+                let maxY = -1;
+                for (let offset = 0; offset < expectedPixels.length; offset += 4) {
+                    const delta = Math.max(
+                        Math.abs(expectedPixels[offset] - actualPixels[offset]),
+                        Math.abs(expectedPixels[offset + 1] - actualPixels[offset + 1]),
+                        Math.abs(expectedPixels[offset + 2] - actualPixels[offset + 2]),
+                        Math.abs(expectedPixels[offset + 3] - actualPixels[offset + 3]));
+                    if (delta <= 24) continue;
+                    differentPixels++;
+                    const pixel = offset / 4;
+                    const x = pixel % canvas.width;
+                    const y = Math.floor(pixel / canvas.width);
+                    minX = Math.min(minX, x);
+                    minY = Math.min(minY, y);
+                    maxX = Math.max(maxX, x);
+                    maxY = Math.max(maxY, y);
+                }
+                const totalPixels = canvas.width * canvas.height;
+                return JSON.stringify({
+                    dimensionsMatch: true,
+                    expectedWidth: expected.width,
+                    expectedHeight: expected.height,
+                    actualWidth: actual.width,
+                    actualHeight: actual.height,
+                    differentPixels,
+                    totalPixels,
+                    diffRatio: differentPixels / totalPixels,
+                    changedBounds: differentPixels === 0 ? 'none' : `${minX},${minY}-${maxX},${maxY}`,
+                });
+            }
+            """,
+            new
+            {
+                expected = Convert.ToBase64String(await File.ReadAllBytesAsync(expectedPath)),
+                actual = Convert.ToBase64String(await File.ReadAllBytesAsync(actualPath)),
+            });
+        using var report = JsonDocument.Parse(reportJson);
+        var root = report.RootElement;
+        return new VisualComparison(
+            root.GetProperty("dimensionsMatch").GetBoolean(),
+            root.GetProperty("expectedWidth").GetInt32(),
+            root.GetProperty("expectedHeight").GetInt32(),
+            root.GetProperty("actualWidth").GetInt32(),
+            root.GetProperty("actualHeight").GetInt32(),
+            root.GetProperty("differentPixels").GetInt32(),
+            root.GetProperty("totalPixels").GetInt32(),
+            root.GetProperty("diffRatio").GetDouble(),
+            root.GetProperty("changedBounds").GetString() ?? "unknown");
+    }
+
+    private sealed record VisualScenario(string FileName, int Width, int Height, bool Dark);
+
+    private sealed record VisualComparison(
+        bool DimensionsMatch,
+        int ExpectedWidth,
+        int ExpectedHeight,
+        int ActualWidth,
+        int ActualHeight,
+        int DifferentPixels,
+        int TotalPixels,
+        double DiffRatio,
+        string ChangedBounds);
 }

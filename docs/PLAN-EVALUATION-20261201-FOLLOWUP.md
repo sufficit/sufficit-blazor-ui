@@ -65,8 +65,10 @@ not before the window opens.
 | 4.4a | I7: `SUITexts` record registered by `AddSufficitUI(options => options.Texts = ...)`, Portuguese by default, English shipped; the texts that had no parameter (close buttons of alert and snackbar, confirmation dialog actions, clipboard messages) read it | Done, additive |
 | 4.4b | I7: the roughly 70 Portuguese parameter defaults read `SUITexts` too | Pending |
 | 4.4c | I7: `TimeProvider` | Not needed for the reported defect: the date field now asks the browser for the day (3.4c) |
-| 4.5 | I10: render-mode matrix with static SSR tests | Pending |
-| 4.6 | T4, T5, T6: XML docs gate over Razor `@code`, parameter naming, 400-line budget | Pending |
+| 4.5a | I10: static rendering contract: all 86 public components render through `HtmlRenderer` with a JS runtime that throws, and the seven form controls post their value under `Name` with no script (`StaticServerRenderingTests`); matrix in [USAGE-RENDER-MODES.md](USAGE-RENDER-MODES.md) | Done |
+| 4.5b | I10: `InteractiveAuto` sample, streaming rendering and enhanced navigation | Pending |
+| 4.6a | T6: no C# file above 400 lines (`SUISelect`, `SUIAutocomplete`, `SUIDateField` code-behind and `CatalogBrowserTests` split into partials; the C# budget is now 400 and the `CatalogBrowserTests` debt entry is gone) | Done |
+| 4.6b | T4 XML docs gate over Razor `@code`; T5 parameter naming | Pending (T5 is a breaking rename, window only) |
 
 ## Evidence
 
@@ -138,6 +140,10 @@ guess but its effect on the CI rate is only known after several CI runs.
   Component showcase green.
 - 2026-12-02, items 3.4d and 4.4a: unit suite 1,379 passed; local Chromium
   browser suite 76 passed; public API baseline regenerated for `SUITexts`.
+
+- 2026-12-02, items 4.5a and 4.6a: unit suite 1,479 passed (93 of them the
+  static rendering contract); local Chromium browser suite 76 passed after
+  the test class split.
 
 ## Limits
 

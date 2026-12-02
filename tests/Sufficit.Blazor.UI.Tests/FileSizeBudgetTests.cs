@@ -10,7 +10,7 @@ namespace Sufficit.Blazor.UI.Tests;
 public sealed class FileSizeBudgetTests
 {
     private const int RazorBudget = 250;
-    private const int CSharpBudget = 450;
+    private const int CSharpBudget = 400;
     private const int ComponentCssBudget = 200;
     private const int JsModuleBudget = 320;
     private const int TestFileBudget = 400;
@@ -20,12 +20,6 @@ public sealed class FileSizeBudgetTests
     {
         // Foundations retain the shared tokens and accessibility rules.
         ["src/styles/sui-foundations.css"] = 388,
-        // One NUnit class covering the whole catalog surface; split by concern.
-        // Raised from 937 for the timeline marker alignment test. Ratcheting the
-        // ceiling to match is what the debt list is for, but it does mean the
-        // file has no headroom: the next test added here has to raise it again,
-        // which is the nudge to split the class rather than keep growing it.
-        ["tests/Sufficit.Blazor.UI.BrowserTests/CatalogBrowserTests.cs"] = 976,
     };
 
     public static TheoryData<string, int> BudgetedFiles()
