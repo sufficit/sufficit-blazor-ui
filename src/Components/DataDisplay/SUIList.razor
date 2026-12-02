@@ -4,9 +4,11 @@
 <ul class="@Classname" style="@Style" @attributes="AdditionalAttributes">@ChildContent</ul>
 
 @code {
+    /// <summary>Compact rows: reduces the minimum height and padding of every item. Off by default.</summary>
     [Parameter]
     public bool Dense { get; set; }
 
+    /// <summary>List rows, rendered inside the <c>&lt;ul&gt;</c>; normally <c>SUIListItem</c> elements.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 

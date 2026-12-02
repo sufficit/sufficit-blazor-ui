@@ -18,9 +18,11 @@
 
     [CascadingParameter] private Microsoft.AspNetCore.Components.Forms.EditContext? FormContext { get; set; }
     private readonly SUIFieldBinding<bool> _field = new();
+    /// <summary>Identifies the bound field in the cascading <c>EditContext</c> so its validation message is shown below the button. Supplied automatically by <c>bind-Checked</c>.</summary>
     [Parameter] public System.Linq.Expressions.Expression<Func<bool>>? CheckedExpression { get; set; }
     private string? EffectiveErrorText => _field.Error;
 
+    /// <summary>Button content (label).</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
@@ -32,6 +34,7 @@
     [Parameter]
     public bool FullWidth { get; set; } = true;
 
+    /// <summary>Raised with the new state after a click toggles <see cref="Checked"/>.</summary>
     [Parameter]
     public EventCallback<bool> CheckedChanged { get; set; }
 

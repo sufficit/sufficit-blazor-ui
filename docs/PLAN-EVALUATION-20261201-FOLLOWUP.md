@@ -68,7 +68,8 @@ not before the window opens.
 | 4.5a | I10: static rendering contract: all 86 public components render through `HtmlRenderer` with a JS runtime that throws, and the seven form controls post their value under `Name` with no script (`StaticServerRenderingTests`); matrix in [USAGE-RENDER-MODES.md](USAGE-RENDER-MODES.md) | Done |
 | 4.5b | I10: `InteractiveAuto` sample, streaming rendering and enhanced navigation | Pending |
 | 4.6a | T6: no C# file above 400 lines (`SUISelect`, `SUIAutocomplete`, `SUIDateField` code-behind and `CatalogBrowserTests` split into partials; the C# budget is now 400 and the `CatalogBrowserTests` debt entry is gone) | Done |
-| 4.6b | T4 XML docs gate over Razor `@code`; T5 parameter naming | Pending (T5 is a breaking rename, window only) |
+| 4.6b | T4: every public component parameter has a `<summary>` (234 written on 2026-12-02 from the code, by three agents under a comments-only rule; the diff adds 302 lines and removes one). `Catalog_DescribesEveryParameter` keeps it that way, and the generated agent reference no longer has empty descriptions | Done |
+| 4.6c | T4 for public members that are not parameters (methods, non-parameter properties inside `@code`); T5 parameter naming | Pending (T5 is a breaking rename, window only) |
 
 ## Evidence
 
@@ -145,10 +146,15 @@ guess but its effect on the CI rate is only known after several CI runs.
   static rendering contract); local Chromium browser suite 76 passed after
   the test class split.
 
+- 2026-12-02, item 4.6b: unit suite 1,481 passed; catalog regenerated with
+  no empty description. Two dead parameters found on the way are listed in
+  the major 3 plan.
+
 ## Limits
 
 - 2.3 cannot be exercised without pushing a tag. The workflow files parse and the job graph is `publish` needs `gates` and `showcase`.
 - 3.2 logs; it does not throw. A caller awaiting a dialog with no host still waits.
+- 4.6b: the 234 summaries were sampled by the lead (about one in nine), not read one by one.
 - Firefox and WebKit run in CI only; locally the browser suite ran on Chromium.
 - 1.9 guards are covered by source contracts, not by a reproduced navigation race.
 - 1.11 makes the tooltip receive pointer events while visible, so it can cover a neighbouring control until the pointer leaves it or a key or click dismisses it.

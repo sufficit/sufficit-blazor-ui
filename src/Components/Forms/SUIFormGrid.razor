@@ -48,6 +48,7 @@
     [Parameter]
     public bool StackOnMobile { get; set; } = true;
 
+    /// <summary>The fields laid out in the grid, one cell per direct child, before <see cref="FullWidthContent"/>.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 

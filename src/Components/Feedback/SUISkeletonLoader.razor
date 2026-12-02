@@ -25,12 +25,21 @@
 </div>
 
 @code {
+    /// <summary>
+    /// Placeholder shape: one card block, one text line, a circle or a stack of table rows.
+    /// Defaults to <c>SUISkeletonType.Text</c>.
+    /// </summary>
     [Parameter]
     public SUISkeletonType Type { get; set; } = SUISkeletonType.Text;
 
+    /// <summary>Number of lines drawn when <see cref="Type"/> is <c>Table</c>; ignored by the other shapes. Defaults to 3.</summary>
     [Parameter]
     public int Rows { get; set; } = 3;
 
+    /// <summary>
+    /// Diameter of the circle when <see cref="Type"/> is <c>Circle</c>, as a CSS length; ignored by the other
+    /// shapes. Defaults to "48px".
+    /// </summary>
     [Parameter]
     public string Size { get; set; } = "48px";
 

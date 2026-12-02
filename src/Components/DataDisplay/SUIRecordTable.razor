@@ -25,15 +25,26 @@
  </div>
 </div>
 @code {
+ /// <summary>Records to list, one table row (desktop layout) and one menu entry (mobile layout) each. Defaults to an empty sequence, which shows <see cref="EmptyText"/>.</summary>
  [Parameter] public IEnumerable<TItem> Items {get;set;}=Array.Empty<TItem>();
+ /// <summary>Returns the main text of a record: the first column, the bold line of the mobile entry and part of its actions-menu accessible label.</summary>
  [Parameter,EditorRequired] public Func<TItem,string> TitleSelector {get;set;}=default!;
+ /// <summary>Returns the secondary text of a record: the second column and the line below the title in the mobile entry.</summary>
  [Parameter,EditorRequired] public Func<TItem,string> SecondarySelector {get;set;}=default!;
+ /// <summary>Tells whether a record is active. Only the mobile entry uses it: for its active/inactive style and for the "ativo"/"desativado" wording of the menu label.</summary>
  [Parameter,EditorRequired] public Func<TItem,bool> ActiveSelector {get;set;}=default!;
+ /// <summary>Returns a stable unique key per record, used as <c>@key</c> of the mobile entries.</summary>
  [Parameter,EditorRequired] public Func<TItem,object> KeySelector {get;set;}=default!;
+ /// <summary>Content of the "Situação" column for a record. Rendered only in the desktop table.</summary>
  [Parameter,EditorRequired] public RenderFragment<TItem> StatusTemplate {get;set;}=default!;
+ /// <summary>Actions of a record: rendered inside an <c>SUIActionGroup</c> in the last column of the table and as the items of the entry's <c>SUIMenu</c> in the mobile layout.</summary>
  [Parameter,EditorRequired] public RenderFragment<TItem> Actions {get;set;}=default!;
+ /// <summary>Header of the first column. Defaults to "Nome".</summary>
  [Parameter] public string TitleLabel {get;set;}="Nome";
+ /// <summary>Header of the second column. Defaults to "Descrição".</summary>
  [Parameter] public string SecondaryLabel {get;set;}="Descrição";
+ /// <summary>Accessible name (<c>aria-label</c>) of the mobile list. Defaults to "Registros".</summary>
  [Parameter] public string Label {get;set;}="Registros";
+ /// <summary>Text shown in both layouts when <see cref="Items"/> is empty. Defaults to "Nenhum registro encontrado.".</summary>
  [Parameter] public string EmptyText {get;set;}="Nenhum registro encontrado.";
 }

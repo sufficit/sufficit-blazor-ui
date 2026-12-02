@@ -15,9 +15,11 @@
 </li>
 
 @code {
+    /// <summary>Raised when the item is clicked. Assigning a handler wraps the content in a <c>button</c> and applies the clickable style.</summary>
     [Parameter]
     public EventCallback OnClick { get; set; }
 
+    /// <summary>Item content.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 

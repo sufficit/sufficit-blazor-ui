@@ -39,17 +39,31 @@ else
     protected bool IsLoading;
     private ElementReference _elementReference;
 
+    /// <summary>Button label, rendered between <see cref="StartIcon"/> and <see cref="EndIcon"/>.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    /// <summary>
+    /// Click handler. Ignored while the button is disabled, loading or still running a previous click;
+    /// when <see cref="Href"/> is set the handler runs and the link is still followed.
+    /// </summary>
     [Parameter]
     public EventCallback<MouseEventArgs> OnClick { get; set; }
 
+    /// <summary>Colour, applied as the <c>sui-btn--color-*</c> class. Null uses <c>SUIColor.Primary</c>.</summary>
     [Parameter] public SUIColor? ColorValue { get; set; }
+    /// <summary>Colour of the start/end icons and of the loading spinner. Null uses <c>SUIColor.Inherit</c> (the button's text colour).</summary>
     [Parameter] public SUIColor? IconColorValue { get; set; }
+    /// <summary>Visual style (text, outlined, filled, soft, glass). Null uses <c>SUIVariant.Filled</c>.</summary>
     [Parameter] public SUIVariant? VariantValue { get; set; }
+    /// <summary>Button size. Null uses <c>SUISize.Medium</c>.</summary>
     [Parameter] public SUISize? SizeValue { get; set; }
+    /// <summary>Size of the start/end icons, independent of <see cref="SizeValue"/>. Null uses <c>SUISize.Small</c>.</summary>
     [Parameter] public SUISize? IconSizeValue { get; set; }
+    /// <summary>
+    /// HTML <c>type</c> of the rendered <c>&lt;button&gt;</c>. Null uses <c>SUIButtonType.Button</c>, which does not
+    /// submit a form; has no effect when <see cref="Href"/> renders an anchor.
+    /// </summary>
     [Parameter] public SUIButtonType? ButtonTypeValue { get; set; }
 
     /// <summary>Leading icon: an <see cref="SUIIcon"/> name (e.g. "arrow-left") or <see cref="SUIIcons"/> SVG markup.</summary>
@@ -82,21 +96,36 @@ else
     [Parameter]
     public bool AutoLoading { get; set; } = true;
 
+    /// <summary>
+    /// Extra CSS class appended by the protected <c>GetIconClass()</c> helper. The built-in markup does not
+    /// call that helper, so on its own this does not change the rendered icons.
+    /// </summary>
     [Parameter]
     public string? IconClass { get; set; }
 
+    /// <summary>Stretches the button to 100% of its container's width. Off by default.</summary>
     [Parameter]
     public bool FullWidth { get; set; }
 
+    /// <summary>
+    /// Disables the button and ignores clicks. An anchor (<see cref="Href"/> set) loses its <c>href</c>,
+    /// leaves the tab order and gets <c>aria-disabled="true"</c>.
+    /// </summary>
     [Parameter]
     public bool Disabled { get; set; }
 
+    /// <summary>Link URL. When set, the component renders an <c>&lt;a&gt;</c> instead of a <c>&lt;button&gt;</c>.</summary>
     [Parameter]
     public string? Href { get; set; }
 
+    /// <summary>Anchor <c>target</c> (e.g. <c>_blank</c>). Only used when <see cref="Href"/> is set.</summary>
     [Parameter]
     public string? Target { get; set; }
 
+    /// <summary>
+    /// Anchor <c>rel</c>. When empty and <see cref="Target"/> is anything other than <c>_self</c>,
+    /// <c>noopener noreferrer</c> is applied. Only used when <see cref="Href"/> is set.
+    /// </summary>
     [Parameter]
     public string? Rel { get; set; }
 

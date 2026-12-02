@@ -42,16 +42,24 @@
 </span>
 
 @code {
+    /// <summary>Colour, applied as the <c>sui-chip--*</c> class. Null uses <c>SUIColor.Default</c>.</summary>
     [Parameter] public SUIColor? ColorValue { get; set; }
+    /// <summary>
+    /// Chip size; also scales the leading and remove icons. Null adds no size class and keeps the
+    /// stylesheet's base size.
+    /// </summary>
     [Parameter] public SUISize? SizeValue { get; set; }
+    /// <summary>Visual style (text, outlined, filled, soft, glass). Null uses <c>SUIVariant.Filled</c>.</summary>
     [Parameter] public SUIVariant? VariantValue { get; set; }
 
     /// <summary>Wrap long labels within the parent width, preserving complete text and edit/remove controls. Default chips keep their single-line layout.</summary>
     [Parameter] public bool Wrap { get; set; }
 
+    /// <summary>SUI icon name shown before the label, hidden from assistive technology. No icon when null or blank.</summary>
     [Parameter]
     public string? Icon { get; set; }
 
+    /// <summary>Chip label. It becomes the content of the action button when <see cref="OnClick"/> is bound.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 

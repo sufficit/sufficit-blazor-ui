@@ -51,7 +51,8 @@ for component in sorted((root/'src').rglob('*.razor')):
         flags, typ, param, default = match.groups()
         if not re.search(r"\bParameter\b", flags): continue
         preceding = source[:match.start()]
-        summary = re.search(r'/// <summary>(.*?)</summary>\s*$', preceding, re.S)
+        # A summary may be followed by <remarks>/<value> blocks before the member.
+        summary = re.search(r'/// <summary>(.*?)</summary>(?:\s*///[^\n]*)*\s*$', preceding, re.S)
         description = ''
         if summary:
             # Take the nearest summary; do not absorb earlier members.

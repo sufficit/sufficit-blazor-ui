@@ -17,12 +17,15 @@
     [Parameter]
     public bool Indeterminate { get; set; }
 
+    /// <summary>Color of the bar. Null (default) renders <c>SUIColor.Primary</c>.</summary>
     [Parameter]
     public SUIColor? ColorValue { get; set; }
 
+    /// <summary>Rounds the ends of the track (full radius). Defaults to false.</summary>
     [Parameter]
     public bool Rounded { get; set; }
 
+    /// <summary>Accessible name of the progress bar (<c>aria-label</c>). Null renders no label, so supply it or label the bar through another attribute.</summary>
     [Parameter]
     public string? AriaLabel { get; set; }
 

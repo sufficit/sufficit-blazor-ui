@@ -17,24 +17,31 @@
 </div>
 
 @code {
+    /// <summary>Main question or statement shown in the dialog body.</summary>
     [Parameter, EditorRequired]
     public string Message { get; set; } = string.Empty;
 
+    /// <summary>Optional supporting paragraph below <see cref="Message"/>. Omitted when null or blank.</summary>
     [Parameter]
     public string? Description { get; set; }
 
+    /// <summary>Text of the filled button that completes the dialog with <c>true</c>. Defaults to "Sim".</summary>
     [Parameter]
     public string PrimaryText { get; set; } = "Sim";
 
+    /// <summary>Text of the outlined button that completes the dialog with <c>false</c>. Defaults to "Não".</summary>
     [Parameter]
     public string SecondaryText { get; set; } = "Não";
 
+    /// <summary>Text of the text-style button that completes the dialog with <c>null</c>. Defaults to "Cancelar".</summary>
     [Parameter]
     public string CancelText { get; set; } = "Cancelar";
 
+    /// <summary>Color of the primary (filled) button. Defaults to <c>SUIColor.Primary</c>.</summary>
     [Parameter]
     public SUIColor PrimaryColor { get; set; } = SUIColor.Primary;
 
+    /// <summary>Color of the secondary (outlined) button. Defaults to <c>SUIColor.Default</c>.</summary>
     [Parameter]
     public SUIColor SecondaryColor { get; set; } = SUIColor.Default;
 

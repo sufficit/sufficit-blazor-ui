@@ -22,9 +22,11 @@
     [Parameter]
     public int Spacing { get; set; } = 3;
 
+    /// <summary>Lets children wrap onto additional lines (<c>flex-wrap: wrap</c>) instead of staying on one. Off by default.</summary>
     [Parameter]
     public bool Wrap { get; set; }
 
+    /// <summary>Elements laid out by the stack.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 

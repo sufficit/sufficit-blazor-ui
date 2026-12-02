@@ -1,4 +1,6 @@
 @namespace Sufficit.Blazor.UI.Components
 @inherits SUIComponentBase
 <div class="sui-action-group @Class" style="@Style" @attributes="AdditionalAttributes">@ChildContent</div>
-@code { [Parameter] public RenderFragment? ChildContent {get;set;} }
+@code {
+    /// <summary>The actions (buttons or menu items) grouped together inside the wrapper element.</summary>
+    [Parameter] public RenderFragment? ChildContent {get;set;} }

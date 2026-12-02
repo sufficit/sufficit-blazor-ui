@@ -41,10 +41,15 @@ else
 }
 
 @code {
+    /// <summary>Icon forwarded to the card header next to the title. Not rendered when <see cref="Flat"/> is set.</summary>
     [Parameter] public string? Icon { get; set; }
+    /// <summary>Section heading: the card header title, or an overline <c>&lt;h2&gt;</c> that names the section when <see cref="Flat"/> is set.</summary>
     [Parameter, EditorRequired] public string Title { get; set; } = string.Empty;
+    /// <summary>Supporting text shown with the title: forwarded to the card header, or rendered as a caption paragraph when <see cref="Flat"/> is set (omitted when blank).</summary>
     [Parameter] public string? Description { get; set; }
+    /// <summary>Controls placed in the header, in the card header's actions slot or on the same row as the title when <see cref="Flat"/> is set.</summary>
     [Parameter] public RenderFragment? Actions { get; set; }
+    /// <summary>Section body, stacked vertically with <see cref="ContentSpacing"/> between direct children. When null, only the header is rendered.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
     /// <summary>
@@ -69,6 +74,7 @@ else
     /// </summary>
     [Parameter] public int? Gap { get; set; }
 
+    /// <summary>Forwarded to the inner <c>SUICard</c> as its elevation (1-3); any other value, including the default 0, renders the card's level 1 shadow. Not applied when <see cref="Flat"/> is set.</summary>
     [Parameter] public int Elevation { get; set; }
 
     /// <summary>

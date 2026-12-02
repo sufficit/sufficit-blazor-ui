@@ -114,31 +114,40 @@
 
     [CascadingParameter] private Microsoft.AspNetCore.Components.Forms.EditContext? FormContext { get; set; }
     private readonly SUIFieldBinding<TValue?> _field = new();
+    /// <summary>Expression identifying the bound model field (supplied by <c>@bind-Value</c>). Inside an <c>EditForm</c> it is used to show that field's validation message when <see cref="ErrorText"/> is not set.</summary>
     [Parameter] public System.Linq.Expressions.Expression<Func<TValue?>>? ValueExpression { get; set; }
     private string? EffectiveErrorText => ErrorText ?? _field.Error;
 
+    /// <summary>Current number shown in the input, formatted with the invariant culture. Null renders an empty field.</summary>
     [Parameter]
     public TValue? Value { get; set; }
 
+    /// <summary>Raised with the parsed number on change/blur, or on every keystroke when <see cref="Immediate"/> is set. Not raised while <see cref="Disabled"/> or when the text is not a valid number.</summary>
     [Parameter]
     public EventCallback<TValue?> ValueChanged { get; set; }
 
+    /// <summary>Plain-text label rendered above the input and linked to it. Omitted when null or blank; <see cref="LabelContent"/> takes precedence.</summary>
     [Parameter]
     public string? Label { get; set; }
 
+    /// <summary>Plain-text hint rendered below the input and linked through <c>aria-describedby</c>. <see cref="HelperContent"/> takes precedence.</summary>
     [Parameter]
     public string? HelperText { get; set; }
 
 
+    /// <summary>Error message rendered below the input; it marks the input <c>aria-invalid</c> and overrides the form validation message and the built-in invalid-number message.</summary>
     [Parameter]
     public string? ErrorText { get; set; }
 
+    /// <summary>Marks the input <c>aria-invalid</c> without showing a message. Defaults to false.</summary>
     [Parameter]
     public bool Invalid { get; set; }
 
+    /// <summary>Id of the native input, also used by the label and as prefix for the helper, warning and error ids. A unique id is generated when null or blank.</summary>
     [Parameter]
     public string? Id { get; set; }
 
+    /// <summary>Extra element id(s) placed first in the input's <c>aria-describedby</c>, before the suffix, helper, warning and error ids.</summary>
     [Parameter]
     public string? AriaDescribedBy { get; set; }
 
@@ -146,12 +155,15 @@
     [Parameter]
     public string? Name { get; set; }
 
+    /// <summary>Lowest accepted value, written to the native <c>min</c> attribute only when the parameter is supplied.</summary>
     [Parameter]
     public TValue? Min { get; set; }
 
+    /// <summary>Highest accepted value, written to the native <c>max</c> attribute only when the parameter is supplied.</summary>
     [Parameter]
     public TValue? Max { get; set; }
 
+    /// <summary>Forwarded as-is to the native <c>step</c> attribute (e.g. <c>"0.01"</c> or <c>"any"</c>). Null leaves the browser default.</summary>
     [Parameter]
     public string? Step { get; set; }
 
@@ -181,6 +193,7 @@
     /// <summary>Accessible label for the decrease button.</summary>
     [Parameter] public string DecreaseText { get; set; } = "Diminuir valor";
 
+    /// <summary>Disables the input and the stepper buttons; value changes are ignored while set.</summary>
     [Parameter]
     public bool Disabled { get; set; }
 

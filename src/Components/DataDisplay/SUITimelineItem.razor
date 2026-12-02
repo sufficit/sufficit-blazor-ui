@@ -37,8 +37,11 @@
 </li>
 
 @code {
+    /// <summary>Color of the marker dot. Null (default) renders <c>SUIColor.Primary</c>.</summary>
     [Parameter] public SUIColor? ColorValue { get; set; }
+    /// <summary>Size of the item spacing and of its marker. Null (default) renders <c>SUISize.Small</c>.</summary>
     [Parameter] public SUISize? SizeValue { get; set; }
+    /// <summary>Visual variant of the marker dot. Null (default) renders <c>SUIVariant.Filled</c>.</summary>
     [Parameter] public SUIVariant? VariantValue { get; set; }
 
     /// <summary>Optional structured title. Existing free-form child content remains supported.</summary>
@@ -57,6 +60,7 @@
     [Parameter]
     public RenderFragment? TrailingContent { get; set; }
 
+    /// <summary>Free-form item content. Rendered alone when no <see cref="Title"/>, <see cref="Description"/>, <see cref="MetaContent"/> or <see cref="TrailingContent"/> is given; otherwise placed below the description.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 

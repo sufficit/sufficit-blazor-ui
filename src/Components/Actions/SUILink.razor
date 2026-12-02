@@ -6,16 +6,20 @@
 </a>
 
 @code {
+    /// <summary>Address written to the anchor's <c>href</c>. Null renders an anchor without <c>href</c>.</summary>
     [Parameter]
     public string? Href { get; set; }
 
+    /// <summary>Anchor <c>target</c> (e.g. <c>"_blank"</c>). Any value other than <c>"_self"</c> also triggers the default <see cref="Rel"/>.</summary>
     [Parameter]
     public string? Target { get; set; }
 
+    /// <summary>Link relationship. When blank, a link whose <see cref="Target"/> opens another browsing context gets <c>noopener noreferrer</c>; otherwise no <c>rel</c> is rendered.</summary>
     [Parameter]
     public string? Rel { get; set; }
 
 
+    /// <summary>Link text or content rendered inside the anchor.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 

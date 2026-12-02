@@ -28,9 +28,11 @@
    2. Promover tudo não promove nada. Reserve para o que interrompe o
       trabalho de quem lê: reinicia, derruba a sessão, apaga, cobra. *@
 @code {
+    /// <summary>Semantic tone that selects the alert color (<c>sui-alert--*</c>). Null uses <c>SUITone.Info</c>.</summary>
     [Parameter]
     public SUITone? ToneValue { get; set; }
 
+    /// <summary>Renders a close button that raises <see cref="OnClose"/>. The alert does not hide itself; the caller removes it.</summary>
     [Parameter]
     public bool ShowCloseIcon { get; set; }
 
@@ -43,6 +45,7 @@
     [Parameter]
     public string? Icon { get; set; }
 
+    /// <summary>Alert message content.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 

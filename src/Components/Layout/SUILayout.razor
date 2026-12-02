@@ -10,9 +10,11 @@
     [Parameter]
     public bool DrawerOpen { get; set; }
 
+    /// <summary>Callback half of <c>@bind-DrawerOpen</c>. The layout itself never raises it: <see cref="DrawerOpen"/> only toggles the <c>sui-layout--drawer-open</c> class.</summary>
     [Parameter]
     public EventCallback<bool> DrawerOpenChanged { get; set; }
 
+    /// <summary>Layout content (app bar, drawer, main area), rendered inside the root element.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 

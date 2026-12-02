@@ -65,12 +65,15 @@ else
 
     private bool IsAriaDisabled => Disabled || IsLoading;
 
+    /// <summary>Button label content, rendered between <see cref="StartIcon"/> and <see cref="EndIcon"/>. It stays in the markup while loading, under the spinner overlay.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    /// <summary>Raised on click. Not raised while <see cref="IsLoading"/> or <see cref="Disabled"/> is set.</summary>
     [Parameter]
     public EventCallback<MouseEventArgs> OnClick { get; set; }
 
+    /// <summary>Shows the spinner overlay, sets <c>aria-busy</c> and blocks further clicks (a native button is also rendered disabled). The parent owns this flag; the button never sets it itself.</summary>
     [Parameter]
     public bool IsLoading { get; set; }
 
@@ -88,14 +91,20 @@ else
     [Parameter]
     public bool InstantFeedback { get; set; } = true;
 
+    /// <summary>Blocks clicks and sets <c>aria-disabled</c>. A native button is rendered disabled; a link loses its <c>href</c> and leaves the tab order.</summary>
     [Parameter]
     public bool Disabled { get; set; }
 
+    /// <summary>Visual variant. Null (default) renders <c>SUIVariant.Filled</c>.</summary>
     [Parameter] public SUIVariant? VariantValue { get; set; }
+    /// <summary>Color of the button. Null (default) renders <c>SUIColor.Primary</c>.</summary>
     [Parameter] public SUIColor? ColorValue { get; set; }
+    /// <summary>Native <c>type</c> of the button. Null (default) renders <c>SUIButtonType.Button</c>; ignored when <see cref="Href"/> is set.</summary>
     [Parameter] public SUIButtonType? ButtonTypeValue { get; set; }
+    /// <summary>Size of the button. Null (default) renders <c>SUISize.Medium</c>.</summary>
     [Parameter] public SUISize? SizeValue { get; set; }
 
+    /// <summary>Stretches the button to the full width of its container. Defaults to false.</summary>
     [Parameter]
     public bool FullWidth { get; set; }
 
@@ -136,9 +145,11 @@ else
             ? (MarkupString)$"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\">{custom}</svg>"
             : (MarkupString)"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 2.75A9.25 9.25 0 1 0 21.25 12\"/></svg>";
 
+    /// <summary>When not blank, the component renders an <c>&lt;a&gt;</c> with this address instead of a <c>&lt;button&gt;</c>. The address is dropped while <see cref="Disabled"/>.</summary>
     [Parameter]
     public string? Href { get; set; }
 
+    /// <summary>Link <c>target</c> (e.g. <c>"_blank"</c>), used only when <see cref="Href"/> is set. Any value other than <c>"_self"</c> also triggers the default <see cref="Rel"/>.</summary>
     [Parameter]
     public string? Target { get; set; }
 

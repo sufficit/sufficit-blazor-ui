@@ -49,6 +49,9 @@ else
     [Parameter]
     public bool Rounded { get; set; }
 
+    /// <summary>
+    /// Fallback content (initials or an icon), shown when <see cref="Src"/> is blank or the image fails to load.
+    /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 

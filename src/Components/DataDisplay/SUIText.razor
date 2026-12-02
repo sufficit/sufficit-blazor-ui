@@ -4,6 +4,7 @@
 @RenderText()
 
 @code {
+    /// <summary>Typography scale, applied as the <c>sui-text--*</c> class. Defaults to <c>body1</c>; h1-h6 also select the heading element while <see cref="Tag"/> is <c>Auto</c>.</summary>
     [Parameter]
     public SUITypo Typo { get; set; } = SUITypo.body1;
 
@@ -11,6 +12,7 @@
     [Parameter]
     public SUIColor? Color { get; set; }
 
+    /// <summary>Text alignment, applied as a <c>sui-align-*</c> class. Null adds no alignment class.</summary>
     [Parameter]
     public SUIAlign? Align { get; set; }
 
@@ -21,6 +23,7 @@
     [Parameter]
     public SUITextTag Tag { get; set; } = SUITextTag.Auto;
 
+    /// <summary>Text or markup rendered inside the element.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 

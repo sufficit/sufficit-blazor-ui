@@ -9,9 +9,13 @@
     [CascadingParameter]
     private SUITabs? _parent { get; set; }
 
+    /// <summary>
+    /// Tab title shown by the parent tab strip. Also the source of the URL slug when <see cref="Key"/> is not set.
+    /// </summary>
     [Parameter]
     public string Text { get; set; } = string.Empty;
 
+    /// <summary>Panel body. The parent tabs component renders it only while this panel is the active one.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 

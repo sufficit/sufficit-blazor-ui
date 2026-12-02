@@ -134,6 +134,7 @@
     [Parameter]
     public bool Disabled { get; set; }
 
+    /// <summary>The element(s) the tooltip is attached to, rendered inside the anchor <c>&lt;span&gt;</c>. Still rendered when <see cref="Disabled"/> is set.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
     /// <summary>Legacy alias for <see cref="SUIComponentBase.AdditionalAttributes"/>.</summary>

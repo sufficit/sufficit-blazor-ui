@@ -68,6 +68,7 @@ else
     [Parameter]
     public string? AriaLabel { get; set; }
 
+    /// <summary>Custom clickable content; a click on it copies <see cref="Text"/>. When null, a built-in copy icon button is rendered instead.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 

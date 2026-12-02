@@ -46,35 +46,29 @@
     [CascadingParameter(Name = "SufficitRailFlyoutMode")]
     private bool RailFlyoutMode { get; set; }
 
+    /// <summary>Link text. Also the fallback for <see cref="Tooltip"/> and, when no <see cref="Icon"/> is set, the source of the initials shown in the avatar.</summary>
     [Parameter] public string? Title { get; set; }
+    /// <summary>Destination URL. When empty and <see cref="OnClick"/> has a handler, a <c>button</c> is rendered instead of a link.</summary>
     [Parameter] public string? Href { get; set; }
+    /// <summary>How the current URL is compared with <see cref="Href"/> to apply <see cref="ActiveClass"/>. Defaults to <c>NavLinkMatch.Prefix</c>.</summary>
     [Parameter] public NavLinkMatch Match { get; set; } = NavLinkMatch.Prefix;
+    /// <summary>When true, the click navigates with a full page load (<c>NavigateTo(Href, forceLoad: true)</c>) instead of client-side routing.</summary>
     [Parameter] public bool ForceLoad { get; set; }
+    /// <summary>CSS class added to the link while it matches the current URL. Defaults to "active".</summary>
     [Parameter] public string ActiveClass { get; set; } = "active";
     /// <summary>Leading icon: an <see cref="SUIIcon"/> name (e.g. "users") or <see cref="SUIIcons"/> SVG markup.</summary>
     [Parameter] public string? Icon { get; set; }
+    /// <summary>Color class (<c>sui-color-*</c>) applied to the icon and the link row. <c>SUIColor.Default</c> adds no class.</summary>
     [Parameter] public SUIColor IconColor { get; set; } = SUIColor.Default;
+    /// <summary>When no <see cref="Icon"/> is set, renders the initials avatar even without a <see cref="Title"/>; with a title the avatar is rendered regardless.</summary>
     [Parameter] public bool IconAsAvatar { get; set; }
+    /// <summary>Renders the item as a non-interactive element with <c>aria-disabled</c> and suppresses <see cref="OnClick"/> and navigation. Also true when the parent navigation context is disabled.</summary>
     [Parameter] public bool Disabled { get; set; }
+    /// <summary>Not applied to the rendered markup by the current implementation.</summary>
     [Parameter] public int TabIndex { get; set; }
+    /// <summary>Text of the tooltip and <c>aria-label</c> shown when the link is in a collapsed rail (not in a rail flyout). Falls back to <see cref="Title"/>.</summary>
     [Parameter] public string? Tooltip { get; set; }
-    [Parameter] public SUITooltipPlacement TooltipPlacement { get; set; } = SUITooltipPlacement.Right;
-    [Parameter] public string? TooltipBackgroundColor { get; set; }
-    [Parameter] public string? TooltipTextColor { get; set; }
-    [Parameter] public string? TooltipBorderColor { get; set; }
-    [Parameter] public double TooltipOpacity { get; set; } = .95;
-    [Parameter] public int TooltipOffset { get; set; } = 10;
-    [Parameter] public int TooltipMaxWidth { get; set; } = 240;
-    [Parameter] public int TooltipShowDelay { get; set; } = 220;
-    [Parameter] public int TooltipHideDelay { get; set; } = 70;
-    [Parameter] public bool TooltipShowArrow { get; set; } = true;
-    [Parameter] public string? TooltipBorderRadius { get; set; }
-    [Parameter] public string? TooltipPadding { get; set; }
-    [Parameter] public string? TooltipBoxShadow { get; set; }
-    [Parameter] public string? TooltipFontSize { get; set; }
-    [Parameter] public int TooltipFontWeight { get; set; } = 600;
-    [Parameter] public string? TooltipClass { get; set; }
-    [Parameter] public bool DisableTooltip { get; set; }
+    /// <summary>Extra HTML attributes applied to the inner link element (not to the outer wrapper, and not to the <c>button</c> rendered when there is no <see cref="Href"/>).</summary>
     [Parameter] public Dictionary<string, object?> Attributes { get; set; } = new();
     /// <summary>Legacy alias for <see cref="SUIComponentBase.AdditionalAttributes"/>.</summary>
     [Parameter, Obsolete("Use AdditionalAttributes instead; this alias will be removed in the next breaking release.")]
@@ -86,7 +80,9 @@
         MergeLegacyAttributes(UserAttributes);
 #pragma warning restore CS0618
     }
+    /// <summary>Content rendered after <see cref="Title"/> inside the link text.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
+    /// <summary>Raised when the item is clicked, before any navigation; not raised while disabled. Without an <see cref="Href"/> the item renders as a <c>button</c>.</summary>
     [Parameter] public EventCallback<MouseEventArgs> OnClick { get; set; }
 
     [Inject] private NavigationManager Navigation { get; set; } = default!;

@@ -13,12 +13,19 @@
 @code {
     public const string ModulePath = "./_content/Sufficit.Blazor.UI/Components/Overlays/SUIContextMenu.razor.js";
 
+    /// <summary>Accessible name of the menu, set as its <c>aria-label</c>.</summary>
     [Parameter, EditorRequired] public string Label { get; set; } = "";
+    /// <summary>Id of the menu element. A unique id is generated when null.</summary>
     [Parameter] public string? MenuId { get; set; }
+    /// <summary>Opens the menu at the request's point or anchor whenever a new instance is assigned; null closes it.</summary>
     [Parameter] public SUIContextMenuRequest? Request { get; set; }
+    /// <summary>Menu content. Elements with <c>role="menuitem"</c> take part in arrow-key navigation.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
+    /// <summary>Raised when the browser dismisses the menu (Escape, Tab, a pointer press outside, or another context menu opening), not when it is closed through <see cref="CloseAsync"/> or by clearing <see cref="Request"/>.</summary>
     [Parameter] public EventCallback OnDismiss { get; set; }
+    /// <summary>Raised for every <c>keydown</c> inside the menu.</summary>
     [Parameter] public EventCallback<KeyboardEventArgs> OnKeyDown { get; set; }
+    /// <summary>When true, Escape and Tab no longer dismiss the menu and Escape keeps propagating, so the caller decides how to close it (e.g. in <see cref="OnKeyDown"/>).</summary>
     [Parameter] public bool DeferEscape { get; set; }
 
     private readonly string _generatedId = $"sui-context-menu-{Guid.NewGuid():N}";

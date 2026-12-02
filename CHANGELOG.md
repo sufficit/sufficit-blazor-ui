@@ -92,6 +92,8 @@ definem a numeração das próximas publicações.
   re-renders with the same one-way `PageIndex`/`PageSize`.
 
 ### Changed
+- Every public component parameter has an XML summary (234 were missing);
+  IntelliSense, the showcase and the generated agent reference show them.
 - Form controls (text field, select, checkbox, choice card) draw their edge
   with the new `--sui-control-border`, derived from the theme's
   `border-strong` and `text-primary` so it reaches 3:1 against the surface in

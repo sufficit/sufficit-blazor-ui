@@ -51,6 +51,7 @@ else
 
     [CascadingParameter] private Microsoft.AspNetCore.Components.Forms.EditContext? FormContext { get; set; }
     private readonly SUIFieldBinding<TValue> _field = new();
+    /// <summary>Expression identifying the bound model field (supplied by <c>@bind-SelectedValue</c>). Inside an <c>EditForm</c> it is used to show that field's validation message below the card.</summary>
     [Parameter] public System.Linq.Expressions.Expression<Func<TValue>>? SelectedValueExpression { get; set; }
     private string? EffectiveErrorText => _field.Error;
 

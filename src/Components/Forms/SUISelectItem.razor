@@ -8,15 +8,22 @@
     [CascadingParameter]
     private ISUISelectRegistry? Select { get; set; }
 
+    /// <summary>
+    /// Value this option stands for; the parent select matches it against its own value to find the selected
+    /// option. A string value also matches the form-text representation of a typed select value.
+    /// </summary>
     [Parameter]
     public object? Value { get; set; }
 
+    /// <summary>Marks this option as the one displayed while the parent select's value is null.</summary>
     [Parameter]
     public bool Selected { get; set; }
 
+    /// <summary>Renders the option disabled (<c>disabled</c> and <c>aria-disabled="true"</c>) in the parent's list.</summary>
     [Parameter]
     public bool Disabled { get; set; }
 
+    /// <summary>Option text, shown in the list and in the select trigger when this option is selected.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 

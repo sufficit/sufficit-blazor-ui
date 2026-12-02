@@ -67,6 +67,7 @@
     [Parameter] public string? Label { get; set; }
     /// <summary>Icon name; also used as the faint watermark in the Soft, Gradient and Image appearances.</summary>
     [Parameter] public string? Icon { get; set; }
+    /// <summary>Accent color of the card (<c>sui-stat--*</c>) and of the icon avatar. Defaults to <c>Primary</c>.</summary>
     [Parameter] public SUIColor ColorValue { get; set; } = SUIColor.Primary;
     /// <summary>Surface treatment. Plain keeps the neutral card; Soft tints it; Gradient and Image are bold, light-on-color cards.</summary>
     [Parameter] public SUIStatAppearance Appearance { get; set; } = SUIStatAppearance.Plain;
@@ -82,6 +83,7 @@
     [Parameter] public string? Caption { get; set; }
     /// <summary>Optional series drawn as a small area chart along the bottom edge (no axes).</summary>
     [Parameter] public IReadOnlyList<double>? Sparkline { get; set; }
+    /// <summary>Extra content rendered below the label, delta and caption; not rendered while <see cref="Loading"/>.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
     /// <summary>Shows a skeleton (shimmering when <see cref="SUIAnimation.Loading"/> is enabled) instead of the value.</summary>
     [Parameter] public bool Loading { get; set; }

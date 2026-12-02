@@ -26,8 +26,11 @@
     <div @ref="_panel" id="@_id" popover="auto" role="menu" aria-label="@Label" class="sui-menu__panel">@ChildContent</div>
 </div>
 @code {
+    /// <summary>Accessible name of the trigger and the menu, also shown as the trigger text when no <see cref="Trigger"/> is given. Defaults to "Ações".</summary>
     [Parameter] public string Label {get;set;}="Ações";
+    /// <summary>Icon name shown in the compact trigger (no <see cref="VariantValue"/> and no <see cref="Trigger"/>). Defaults to "more-vertical".</summary>
     [Parameter] public string Icon {get;set;}="more-vertical";
+    /// <summary>Disables the trigger button, so the menu cannot be opened.</summary>
     [Parameter] public bool Disabled {get;set;}
     /// <summary>Renders the trigger as a SUIButton of this variant (Filled, Outlined, Text...).</summary>
     [Parameter] public SUIVariant? VariantValue {get;set;}
@@ -35,7 +38,9 @@
     [Parameter] public SUIColor? ColorValue {get;set;}
     /// <summary>Trigger size when <see cref="VariantValue"/> is set; defaults to Medium.</summary>
     [Parameter] public SUISize? SizeValue {get;set;}
+    /// <summary>Custom trigger content, replacing the default icon and label inside the trigger button.</summary>
     [Parameter] public RenderFragment? Trigger {get;set;}
+    /// <summary>Menu items rendered inside the popover panel.</summary>
     [Parameter] public RenderFragment? ChildContent {get;set;}
     private readonly string _id="sui-menu-"+Guid.NewGuid().ToString("N");
     private ElementReference _trigger,_panel;

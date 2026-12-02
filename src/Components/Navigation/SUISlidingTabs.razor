@@ -84,6 +84,7 @@
     /// <summary>Two-way bound active panel index.</summary>
     [Parameter] public int ActiveIndex { get; set; }
 
+    /// <summary>Raised with the new index when the user activates another tab; pairs with <see cref="ActiveIndex"/> for <c>bind-ActiveIndex</c>.</summary>
     [Parameter] public EventCallback<int> ActiveIndexChanged { get; set; }
 
     // The parent's value is adopted only when the parent changes it. A plain

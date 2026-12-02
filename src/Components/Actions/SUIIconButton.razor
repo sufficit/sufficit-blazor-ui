@@ -41,9 +41,14 @@ else
 @code {
     protected bool IsLoading;
 
+    /// <summary>Content shown inside the button when <see cref="Icon"/> is null or empty; ignored when an icon is set.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    /// <summary>
+    /// Click handler. Ignored while the button is disabled, loading or still running a previous click.
+    /// When bound together with <see cref="Href"/>, the browser navigation is suppressed and only the handler runs.
+    /// </summary>
     [Parameter]
     public EventCallback<MouseEventArgs> OnClick { get; set; }
 
@@ -64,24 +69,46 @@ else
     [Parameter]
     public string? Title { get; set; }
 
+    /// <summary>Colour of the button and of its loading spinner. Null uses <c>SUIColor.Default</c>.</summary>
     [Parameter] public SUIColor? ColorValue { get; set; }
+    /// <summary>Size of the button and of its icon. Null uses <c>SUISize.Medium</c>.</summary>
     [Parameter] public SUISize? SizeValue { get; set; }
+    /// <summary>Visual style (text, outlined, filled, soft, glass). Null uses <c>SUIVariant.Text</c>.</summary>
     [Parameter] public SUIVariant? VariantValue { get; set; }
+    /// <summary>
+    /// Edge shape, applied as the <c>sui-btn--edge-*</c> class: <c>True</c> is fully circular, <c>Center</c> is
+    /// rounded on one side. Null uses <c>SUIEdge.False</c> (rounded rectangle).
+    /// </summary>
     [Parameter] public SUIEdge? EdgeValue { get; set; }
+    /// <summary>
+    /// HTML <c>type</c> of the rendered <c>&lt;button&gt;</c>. Null uses <c>SUIButtonType.Button</c>, which does not
+    /// submit a form; has no effect when <see cref="Href"/> renders an anchor.
+    /// </summary>
     [Parameter] public SUIButtonType? ButtonTypeValue { get; set; }
 
+    /// <summary>Stretches the button to 100% of its container's width. Off by default.</summary>
     [Parameter]
     public bool FullWidth { get; set; }
 
+    /// <summary>
+    /// Disables the button and ignores clicks. An anchor (<see cref="Href"/> set) loses its <c>href</c>,
+    /// leaves the tab order and gets <c>aria-disabled="true"</c>.
+    /// </summary>
     [Parameter]
     public bool Disabled { get; set; }
 
+    /// <summary>Link URL. When set, the component renders an <c>&lt;a&gt;</c> instead of a <c>&lt;button&gt;</c>.</summary>
     [Parameter]
     public string? Href { get; set; }
 
+    /// <summary>Anchor <c>target</c> (e.g. <c>_blank</c>). Only used when <see cref="Href"/> is set.</summary>
     [Parameter]
     public string? Target { get; set; }
 
+    /// <summary>
+    /// Anchor <c>rel</c>. When empty and <see cref="Target"/> is anything other than <c>_self</c>,
+    /// <c>noopener noreferrer</c> is applied. Only used when <see cref="Href"/> is set.
+    /// </summary>
     [Parameter]
     public string? Rel { get; set; }
 

@@ -38,9 +38,11 @@
 </div>
 
 @code {
+    /// <summary>Headline shown under the icon. Not rendered when null or empty.</summary>
     [Parameter]
     public string? Title { get; set; }
 
+    /// <summary>Supporting text shown under the title. Not rendered when null or empty.</summary>
     [Parameter]
     public string? Description { get; set; }
 

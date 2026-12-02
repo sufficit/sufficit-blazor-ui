@@ -31,15 +31,19 @@
     [Parameter]
     public string Icon { get; set; } = SUIIcons.SearchOff;
 
+    /// <summary>Heading of the empty state. Defaults to "Nenhum registro encontrado".</summary>
     [Parameter]
     public string Title { get; set; } = "Nenhum registro encontrado";
 
+    /// <summary>Text below the title, one line per <c>\n</c>; without a line break it is split after the first sentence. Null or blank hides it. Defaults to a hint about reviewing the applied filters.</summary>
     [Parameter]
     public string? Description { get; set; } = "Nenhum resultado foi encontrado com os filtros aplicados.\nTente revisar ou remover os filtros para ver mais resultados.";
 
+    /// <summary>Typography scale of the title. Defaults to <c>h6</c>.</summary>
     [Parameter]
     public SUITypo TitleTypo { get; set; } = SUITypo.h6;
 
+    /// <summary>Optional content rendered below the description, such as an action button.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 

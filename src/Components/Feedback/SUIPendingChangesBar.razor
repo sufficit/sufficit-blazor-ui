@@ -44,27 +44,35 @@
 </section>
 
 @code {
+    /// <summary>Heading of the bar. Defaults to "Alterações pendentes".</summary>
     [Parameter]
     public string Title { get; set; } = "Alterações pendentes";
 
+    /// <summary>Supporting text shown after the title; omitted when null or blank.</summary>
     [Parameter]
     public string? Description { get; set; }
 
+    /// <summary>Text of the save button. Defaults to "Salvar tudo".</summary>
     [Parameter]
     public string SaveText { get; set; } = "Salvar tudo";
 
+    /// <summary>Text of the cancel button. Defaults to "Cancelar alterações".</summary>
     [Parameter]
     public string CancelText { get; set; } = "Cancelar alterações";
 
+    /// <summary>Accessible name of the bar region. Defaults to "Alterações pendentes".</summary>
     [Parameter]
     public string AriaLabel { get; set; } = "Alterações pendentes";
 
+    /// <summary>Disables both the save and the cancel button, e.g. while a save is in progress.</summary>
     [Parameter]
     public bool Disabled { get; set; }
 
+    /// <summary>Raised when the save button is clicked.</summary>
     [Parameter]
     public EventCallback<MouseEventArgs> OnSave { get; set; }
 
+    /// <summary>Raised when the cancel button is clicked. The cancel button is rendered only when a handler is assigned.</summary>
     [Parameter]
     public EventCallback<MouseEventArgs> OnCancel { get; set; }
 

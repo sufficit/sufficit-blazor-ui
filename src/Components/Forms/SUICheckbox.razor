@@ -50,6 +50,10 @@
 
     [CascadingParameter] private Microsoft.AspNetCore.Components.Forms.EditContext? FormContext { get; set; }
     private readonly SUIFieldBinding<bool> _field = new();
+    /// <summary>
+    /// Expression identifying the bound model field (supplied automatically by <c>@bind-Value</c>). Inside an
+    /// <c>EditForm</c> it lets the checkbox notify the field change and show that field's validation message.
+    /// </summary>
     [Parameter] public System.Linq.Expressions.Expression<Func<bool>>? ValueExpression { get; set; }
     private string? EffectiveErrorText => _field.Error;
 
@@ -130,9 +134,11 @@
     [Parameter]
     public string? AriaLabel { get; set; }
 
+    /// <summary>Colour, applied as the <c>sui-checkbox--*</c> class. Null uses <c>SUIColor.Primary</c>.</summary>
     [Parameter]
     public SUIColor? ColorValue { get; set; }
 
+    /// <summary>Disables the input and adds the <c>sui-checkbox--disabled</c> class; changes are ignored.</summary>
     [Parameter]
     public bool Disabled { get; set; }
 

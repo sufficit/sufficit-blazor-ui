@@ -5,6 +5,8 @@
 <div class="sui-responsive__mobile">@Mobile</div>
 </div>
 @code {
+    /// <summary>Content shown on viewports 600px and wider. It stays in the DOM on narrower viewports, hidden by CSS.</summary>
     [Parameter] public RenderFragment? Desktop {get;set;}
+    /// <summary>Content shown on viewports narrower than 600px. It stays in the DOM on wider viewports, hidden by CSS.</summary>
     [Parameter] public RenderFragment? Mobile {get;set;}
 }

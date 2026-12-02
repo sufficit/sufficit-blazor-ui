@@ -46,9 +46,11 @@
 </section>
 
 @code {
+    /// <summary>Required headline of the banner, rendered as an <c>&lt;h2&gt;</c>.</summary>
     [Parameter, EditorRequired]
     public string Title { get; set; } = string.Empty;
 
+    /// <summary>Supporting paragraph under the title. Not rendered when null or blank.</summary>
     [Parameter]
     public string? Description { get; set; }
 
@@ -56,9 +58,14 @@
     [Parameter]
     public SUITone Tone { get; set; } = SUITone.Neutral;
 
+    /// <summary>
+    /// Text of the action link. The link is rendered only when both this and <see cref="ActionHref"/> are set
+    /// and <see cref="ActionContent"/> is null.
+    /// </summary>
     [Parameter]
     public string? ActionText { get; set; }
 
+    /// <summary>URL of the action link. Has no effect without <see cref="ActionText"/>.</summary>
     [Parameter]
     public string? ActionHref { get; set; }
 
@@ -74,9 +81,14 @@
     [Parameter]
     public bool ShowSignal { get; set; } = true;
 
+    /// <summary>Appends a decorative "→" to the <see cref="ActionText"/> link. Defaults to true.</summary>
     [Parameter]
     public bool ShowActionArrow { get; set; } = true;
 
+    /// <summary>
+    /// Value of the banner's <c>aria-live</c> attribute. Defaults to "polite"; use "assertive" to interrupt
+    /// the screen reader or "off" to silence updates.
+    /// </summary>
     [Parameter]
     public string AriaLive { get; set; } = "polite";
 

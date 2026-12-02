@@ -35,6 +35,7 @@
     [CascadingParameter]
     protected SUIFilterTree? Parent { get; set; }
 
+    /// <summary>Content shown while this node matches the filter. A leaf removes it when it does not match; a <see cref="Group"/> keeps it mounted but hidden.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 

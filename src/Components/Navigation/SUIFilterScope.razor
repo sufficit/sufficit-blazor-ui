@@ -12,6 +12,9 @@
     [Parameter]
     public string? FilterText { get; set; }
 
+    /// <summary>
+    /// Content that receives the filter as a cascading value. The scope renders no element of its own.
+    /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 

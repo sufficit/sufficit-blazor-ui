@@ -18,12 +18,19 @@
 </div>
 
 @code {
+    /// <summary>HTML <c>id</c> of the toast element. Omitted when null.</summary>
     [Parameter] public string? Id { get; set; }
+    /// <summary>Severity colour, applied as the <c>sui-toast--*</c> class. Defaults to <c>SUIColor.Error</c>.</summary>
     [Parameter] public SUIColor Color { get; set; } = SUIColor.Error;
+    /// <summary>Text glyph shown before the content, hidden from assistive technology. Defaults to "⚠".</summary>
     [Parameter] public string Icon { get; set; } = "⚠";
+    /// <summary>Toast body (message and any actions).</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
+    /// <summary>Shows the close ("×") button. Defaults to true.</summary>
     [Parameter] public bool Dismissible { get; set; } = true;
+    /// <summary>Accessible name (<c>aria-label</c>) of the close button. Defaults to "Fechar".</summary>
     [Parameter] public string DismissLabel { get; set; } = "Fechar";
+    /// <summary>Raised when the close button is clicked. The toast does not hide itself; the owner removes it.</summary>
     [Parameter] public EventCallback OnDismiss { get; set; }
 
     /// <summary>Raised when the pointer enters the toast (hosts pause the countdown).</summary>

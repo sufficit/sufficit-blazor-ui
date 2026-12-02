@@ -84,7 +84,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIActionGroup><SUIButton>Editar</SUIButton><SUIButton>Desativar</SUIButton><SUIButton ColorValue=\"SUIColor.Error\">Excluir</SUIButton></SUIActionGroup>\n",
     "parameters": [
       {
-        "description": "",
+        "description": "The actions (buttons or menu items) grouped together inside the wrapper element.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -123,7 +123,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIStack Spacing=\"4\">\n<SUIStack Row Wrap>\n<SUIButton StartIcon=\"@SUIIcons.Save\" EndIcon=\"@SUIIcons.ChevronRight\" OnClick=\"Notify\">Salvar alterações</SUIButton>\n<SUIButton VariantValue=\"SUIVariant.Soft\" OnClick=\"Notify\">Suave</SUIButton>\n<SUIButton VariantValue=\"SUIVariant.Outlined\" OnClick=\"Reset\">Cancelar</SUIButton>\n<SUIButton Disabled>Indisponível</SUIButton>\n</SUIStack>\n\n<SUIStack Style=\"max-width:320px\">\n    <SUIButton VariantValue=\"SUIVariant.Outlined\" FullWidth Style=\"justify-content:flex-start;text-align:start\">\n        Ação alinhada ao início\n    </SUIButton>\n    <SUIButton VariantValue=\"SUIVariant.Outlined\" FullWidth Style=\"justify-content:space-between;text-align:start\">\n        <span>Conferir resultado</span>\n        <SUIIcon Name=\"arrow-right\" Size=\"18\" />\n    </SUIButton>\n</SUIStack>\n\n<SUIButton VariantValue=\"SUIVariant.Outlined\" FullWidth Style=\"max-width:280px;justify-content:flex-start;text-align:start\" data-testid=\"button-long-content\">\n    relatorio_financeiro_e_reconciliacao_detalhada_das_notas_fiscais_de_todos_os_fornecedores\n</SUIButton>\n</SUIStack>\n\n@code {\n    [Inject] protected ISUISnackbar Snackbar { get; set; } = default!;\n    protected string? Text { get; set; } = \"Operação Sudeste\";\n    protected void Notify() => Snackbar.Success(\"Exemplo executado com sucesso.\");\n    protected void Reset() { Text = \"Operação Sudeste\"; Snackbar.Info(\"Alterações descartadas.\"); }\n}\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Button label, rendered between StartIcon and EndIcon.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -131,7 +131,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Click handler. Ignored while the button is disabled, loading or still running a previous click; when Href is set the handler runs and the link is still followed.",
         "name": "OnClick",
         "type": "EventCallback<MouseEventArgs>",
         "default": "Padrão do tipo",
@@ -139,7 +139,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Colour, applied as the sui-btn--color-* class. Null uses SUIColor.Primary.",
         "name": "ColorValue",
         "type": "SUIColor?",
         "default": "Padrão do tipo",
@@ -147,7 +147,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Colour of the start/end icons and of the loading spinner. Null uses SUIColor.Inherit (the button's text colour).",
         "name": "IconColorValue",
         "type": "SUIColor?",
         "default": "Padrão do tipo",
@@ -155,7 +155,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Visual style (text, outlined, filled, soft, glass). Null uses SUIVariant.Filled.",
         "name": "VariantValue",
         "type": "SUIVariant?",
         "default": "Padrão do tipo",
@@ -163,7 +163,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Button size. Null uses SUISize.Medium.",
         "name": "SizeValue",
         "type": "SUISize?",
         "default": "Padrão do tipo",
@@ -171,7 +171,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Size of the start/end icons, independent of SizeValue. Null uses SUISize.Small.",
         "name": "IconSizeValue",
         "type": "SUISize?",
         "default": "Padrão do tipo",
@@ -179,7 +179,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "HTML type of the rendered <button>. Null uses SUIButtonType.Button, which does not submit a form; has no effect when Href renders an anchor.",
         "name": "ButtonTypeValue",
         "type": "SUIButtonType?",
         "default": "Padrão do tipo",
@@ -227,7 +227,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Extra CSS class appended by the protected GetIconClass() helper. The built-in markup does not call that helper, so on its own this does not change the rendered icons.",
         "name": "IconClass",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -235,7 +235,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Stretches the button to 100% of its container's width. Off by default.",
         "name": "FullWidth",
         "type": "bool",
         "default": "Padrão do tipo",
@@ -243,7 +243,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Disables the button and ignores clicks. An anchor (Href set) loses its href, leaves the tab order and gets aria-disabled=\"true\".",
         "name": "Disabled",
         "type": "bool",
         "default": "Padrão do tipo",
@@ -251,7 +251,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Link URL. When set, the component renders an <a> instead of a <button>.",
         "name": "Href",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -259,7 +259,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Anchor target (e.g. _blank). Only used when Href is set.",
         "name": "Target",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -267,7 +267,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Anchor rel. When empty and Target is anything other than _self, noopener noreferrer is applied. Only used when Href is set.",
         "name": "Rel",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -362,7 +362,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Custom clickable content; a click on it copies Text. When null, a built-in copy icon button is rendered instead.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -401,7 +401,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIIconButton VariantValue=\"SUIVariant.Soft\" Icon=\"@SUIIcons.Restart\" Title=\"Atualizar exemplo\" OnClick=\"Notify\" />\n\n<SUIStack Row Wrap Spacing=\"3\">\n    <SUIIconButton Href=\"#native-link-target\" Icon=\"@SUIIcons.Info\" Title=\"Referência do exemplo\" Disabled=\"@_linksDisabled\" />\n    <SUIButton Href=\"#native-link-target\" Disabled=\"@_linksDisabled\">Abrir registro de exemplo</SUIButton>\n    <SUIButton VariantValue=\"SUIVariant.Outlined\" OnClick=\"() => _linksDisabled = !_linksDisabled\">Alternar links do exemplo</SUIButton>\n</SUIStack>\n@code { private bool _linksDisabled = true; }\n\n@code {\n    [Inject] protected ISUISnackbar Snackbar { get; set; } = default!;\n    protected void Notify() => Snackbar.Success(\"Exemplo executado com sucesso.\");\n}\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Content shown inside the button when Icon is null or empty; ignored when an icon is set.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -409,7 +409,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Click handler. Ignored while the button is disabled, loading or still running a previous click. When bound together with Href, the browser navigation is suppressed and only the handler runs.",
         "name": "OnClick",
         "type": "EventCallback<MouseEventArgs>",
         "default": "Padrão do tipo",
@@ -433,7 +433,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Colour of the button and of its loading spinner. Null uses SUIColor.Default.",
         "name": "ColorValue",
         "type": "SUIColor?",
         "default": "Padrão do tipo",
@@ -441,7 +441,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Size of the button and of its icon. Null uses SUISize.Medium.",
         "name": "SizeValue",
         "type": "SUISize?",
         "default": "Padrão do tipo",
@@ -449,7 +449,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Visual style (text, outlined, filled, soft, glass). Null uses SUIVariant.Text.",
         "name": "VariantValue",
         "type": "SUIVariant?",
         "default": "Padrão do tipo",
@@ -457,7 +457,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Edge shape, applied as the sui-btn--edge-* class: True is fully circular, Center is rounded on one side. Null uses SUIEdge.False (rounded rectangle).",
         "name": "EdgeValue",
         "type": "SUIEdge?",
         "default": "Padrão do tipo",
@@ -465,7 +465,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "HTML type of the rendered <button>. Null uses SUIButtonType.Button, which does not submit a form; has no effect when Href renders an anchor.",
         "name": "ButtonTypeValue",
         "type": "SUIButtonType?",
         "default": "Padrão do tipo",
@@ -473,7 +473,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Stretches the button to 100% of its container's width. Off by default.",
         "name": "FullWidth",
         "type": "bool",
         "default": "Padrão do tipo",
@@ -481,7 +481,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Disables the button and ignores clicks. An anchor (Href set) loses its href, leaves the tab order and gets aria-disabled=\"true\".",
         "name": "Disabled",
         "type": "bool",
         "default": "Padrão do tipo",
@@ -489,7 +489,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Link URL. When set, the component renders an <a> instead of a <button>.",
         "name": "Href",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -497,7 +497,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Anchor target (e.g. _blank). Only used when Href is set.",
         "name": "Target",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -505,7 +505,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Anchor rel. When empty and Target is anything other than _self, noopener noreferrer is applied. Only used when Href is set.",
         "name": "Rel",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -576,7 +576,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUILink Href=\"https://github.com/sufficit/sufficit-blazor-ui\">Código-fonte da biblioteca</SUILink>\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Address written to the anchor's href. Null renders an anchor without href.",
         "name": "Href",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -584,7 +584,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Anchor target (e.g. \"_blank\"). Any value other than \"_self\" also triggers the default Rel.",
         "name": "Target",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -592,7 +592,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Link relationship. When blank, a link whose Target opens another browsing context gets noopener noreferrer; otherwise no rel is rendered.",
         "name": "Rel",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -600,7 +600,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Link text or content rendered inside the anchor.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -647,7 +647,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUILoadingButton VariantValue=\"SUIVariant.Soft\" IsLoading>Salvando alterações</SUILoadingButton>\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Button label content, rendered between StartIcon and EndIcon. It stays in the markup while loading, under the spinner overlay.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -655,7 +655,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Raised on click. Not raised while IsLoading or Disabled is set.",
         "name": "OnClick",
         "type": "EventCallback<MouseEventArgs>",
         "default": "Padrão do tipo",
@@ -663,7 +663,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Shows the spinner overlay, sets aria-busy and blocks further clicks (a native button is also rendered disabled). The parent owns this flag; the button never sets it itself.",
         "name": "IsLoading",
         "type": "bool",
         "default": "Padrão do tipo",
@@ -671,7 +671,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Whether the button reacts to the press before the server answers.",
         "name": "InstantFeedback",
         "type": "bool",
         "default": "true",
@@ -679,7 +679,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Blocks clicks and sets aria-disabled. A native button is rendered disabled; a link loses its href and leaves the tab order.",
         "name": "Disabled",
         "type": "bool",
         "default": "Padrão do tipo",
@@ -687,7 +687,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Visual variant. Null (default) renders SUIVariant.Filled.",
         "name": "VariantValue",
         "type": "SUIVariant?",
         "default": "Padrão do tipo",
@@ -695,7 +695,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Color of the button. Null (default) renders SUIColor.Primary.",
         "name": "ColorValue",
         "type": "SUIColor?",
         "default": "Padrão do tipo",
@@ -703,7 +703,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Native type of the button. Null (default) renders SUIButtonType.Button; ignored when Href is set.",
         "name": "ButtonTypeValue",
         "type": "SUIButtonType?",
         "default": "Padrão do tipo",
@@ -711,7 +711,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Size of the button. Null (default) renders SUISize.Medium.",
         "name": "SizeValue",
         "type": "SUISize?",
         "default": "Padrão do tipo",
@@ -719,7 +719,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Stretches the button to the full width of its container. Defaults to false.",
         "name": "FullWidth",
         "type": "bool",
         "default": "Padrão do tipo",
@@ -759,7 +759,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "When not blank, the component renders an <a> with this address instead of a <button>. The address is dropped while Disabled.",
         "name": "Href",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -767,7 +767,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Link target (e.g. \"_blank\"), used only when Href is set. Any value other than \"_self\" also triggers the default Rel.",
         "name": "Target",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -949,7 +949,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Fallback content (initials or an icon), shown when Src is blank or the image fails to load.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -988,7 +988,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIStack Row Wrap>\n<SUIChip ColorValue=\"SUIColor.Primary\">Produção</SUIChip>\n<SUIChip VariantValue=\"SUIVariant.Outlined\">Manutenção</SUIChip>\n</SUIStack>\n\n<SUIStack Row Wrap Spacing=\"3\" data-testid=\"wrapped-filter-chips\">\n    <SUIChip Wrap SizeValue=\"SUISize.Small\" OnClick=\"EditWrapped\" OnRemove=\"RemoveWrapped\"\n        RemoveLabel=\"Remover período do exemplo\">Período: 17/11/2026 00:00 até 17/11/2026 23:59 (incluindo as datas)</SUIChip>\n    <SUIChip Wrap>Contexto: 11111111-1111-4111-8111-111111111111-22222222-2222-4222-8222-222222222222</SUIChip>\n    <output data-testid=\"wrapped-chip-action\">@_action</output>\n</SUIStack>\n@code { private string? _action; private void EditWrapped()=>_action=\"edit\"; private void RemoveWrapped()=>_action=\"remove\"; }\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Colour, applied as the sui-chip--* class. Null uses SUIColor.Default.",
         "name": "ColorValue",
         "type": "SUIColor?",
         "default": "Padrão do tipo",
@@ -996,7 +996,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Chip size; also scales the leading and remove icons. Null adds no size class and keeps the stylesheet's base size.",
         "name": "SizeValue",
         "type": "SUISize?",
         "default": "Padrão do tipo",
@@ -1004,7 +1004,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Visual style (text, outlined, filled, soft, glass). Null uses SUIVariant.Filled.",
         "name": "VariantValue",
         "type": "SUIVariant?",
         "default": "Padrão do tipo",
@@ -1020,7 +1020,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "SUI icon name shown before the label, hidden from assistive technology. No icon when null or blank.",
         "name": "Icon",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -1028,7 +1028,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Chip label. It becomes the content of the action button when OnClick is bound.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -1472,7 +1472,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIList>\n<SUIListItem>Telefonia</SUIListItem>\n<SUIListItem OnClick=\"Notify\">Abrir atendimento</SUIListItem>\n</SUIList>\n\n@code {\n    [Inject] protected ISUISnackbar Snackbar { get; set; } = default!;\n    protected void Notify() => Snackbar.Success(\"Exemplo executado com sucesso.\");\n}\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Compact rows: reduces the minimum height and padding of every item. Off by default.",
         "name": "Dense",
         "type": "bool",
         "default": "Padrão do tipo",
@@ -1480,7 +1480,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "List rows, rendered inside the <ul>; normally SUIListItem elements.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -1519,7 +1519,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIList>\n<SUIListItem>Telefonia</SUIListItem>\n<SUIListItem OnClick=\"Notify\">Abrir atendimento</SUIListItem>\n</SUIList>\n\n@code {\n    [Inject] protected ISUISnackbar Snackbar { get; set; } = default!;\n    protected void Notify() => Snackbar.Success(\"Exemplo executado com sucesso.\");\n}\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Raised when the item is clicked. Assigning a handler wraps the content in a button and applies the clickable style.",
         "name": "OnClick",
         "type": "EventCallback",
         "default": "Padrão do tipo",
@@ -1527,7 +1527,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Item content.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -1725,7 +1725,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIRecordTable TItem=\"string\" Items=\"@(new[]{\"Saudação\",\"Aviso\"})\" TitleSelector=\"@(x=>x)\" SecondarySelector=\"@(x=>\"Áudio de atendimento\")\" ActiveSelector=\"@(x=>x==\"Saudação\")\" KeySelector=\"@(x=>x)\">\n<StatusTemplate Context=\"item\"><SUIChip>@(item==\"Saudação\"?\"Ativo\":\"Desativado\")</SUIChip></StatusTemplate>\n<Actions Context=\"item\"><SUIButton OnClick=\"Notify\">Editar</SUIButton><SUIButton OnClick=\"Notify\">Excluir</SUIButton></Actions>\n</SUIRecordTable>\n\n@code {\n    [Inject] protected ISUISnackbar Snackbar { get; set; } = default!;\n    protected void Notify() => Snackbar.Success(\"Exemplo executado com sucesso.\");\n}\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Records to list, one table row (desktop layout) and one menu entry (mobile layout) each. Defaults to an empty sequence, which shows EmptyText.",
         "name": "Items",
         "type": "IEnumerable<TItem>",
         "default": "Array.Empty<TItem>()",
@@ -1733,7 +1733,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Returns the main text of a record: the first column, the bold line of the mobile entry and part of its actions-menu accessible label.",
         "name": "TitleSelector",
         "type": "Func<TItem,string>",
         "default": "default!",
@@ -1741,7 +1741,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Returns the secondary text of a record: the second column and the line below the title in the mobile entry.",
         "name": "SecondarySelector",
         "type": "Func<TItem,string>",
         "default": "default!",
@@ -1749,7 +1749,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Tells whether a record is active. Only the mobile entry uses it: for its active/inactive style and for the \"ativo\"/\"desativado\" wording of the menu label.",
         "name": "ActiveSelector",
         "type": "Func<TItem,bool>",
         "default": "default!",
@@ -1757,7 +1757,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Returns a stable unique key per record, used as @key of the mobile entries.",
         "name": "KeySelector",
         "type": "Func<TItem,object>",
         "default": "default!",
@@ -1765,7 +1765,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Content of the \"Situação\" column for a record. Rendered only in the desktop table.",
         "name": "StatusTemplate",
         "type": "RenderFragment<TItem>",
         "default": "default!",
@@ -1773,7 +1773,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Actions of a record: rendered inside an SUIActionGroup in the last column of the table and as the items of the entry's SUIMenu in the mobile layout.",
         "name": "Actions",
         "type": "RenderFragment<TItem>",
         "default": "default!",
@@ -1781,7 +1781,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Header of the first column. Defaults to \"Nome\".",
         "name": "TitleLabel",
         "type": "string",
         "default": "\"Nome\"",
@@ -1789,7 +1789,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Header of the second column. Defaults to \"Descrição\".",
         "name": "SecondaryLabel",
         "type": "string",
         "default": "\"Descrição\"",
@@ -1797,7 +1797,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Accessible name (aria-label) of the mobile list. Defaults to \"Registros\".",
         "name": "Label",
         "type": "string",
         "default": "\"Registros\"",
@@ -1805,7 +1805,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Text shown in both layouts when Items is empty. Defaults to \"Nenhum registro encontrado.\".",
         "name": "EmptyText",
         "type": "string",
         "default": "\"Nenhum registro encontrado.\"",
@@ -1884,7 +1884,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Accent color of the card (sui-stat--*) and of the icon avatar. Defaults to Primary.",
         "name": "ColorValue",
         "type": "SUIColor",
         "default": "SUIColor.Primary",
@@ -1948,7 +1948,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Extra content rendered below the label, delta and caption; not rendered while Loading.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -2210,7 +2210,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Heading of the empty state. Defaults to \"Nenhum registro encontrado\".",
         "name": "Title",
         "type": "string",
         "default": "\"Nenhum registro encontrado\"",
@@ -2218,7 +2218,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Text below the title, one line per \\n; without a line break it is split after the first sentence. Null or blank hides it. Defaults to a hint about reviewing the applied filters.",
         "name": "Description",
         "type": "string?",
         "default": "\"Nenhum resultado foi encontrado com os filtros aplicados.\\nTente revisar ou remover os filtros para ver mais resultados.\"",
@@ -2226,7 +2226,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Typography scale of the title. Defaults to h6.",
         "name": "TitleTypo",
         "type": "SUITypo",
         "default": "SUITypo.h6",
@@ -2234,7 +2234,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Optional content rendered below the description, such as an action button.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -2439,7 +2439,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIStack>\n<SUIText Typo=\"SUITypo.h2\">Tipografia SUI</SUIText>\n<SUIText>Texto de leitura e conteúdo da aplicação.</SUIText>\n<SUIText Typo=\"SUITypo.caption\">Informação complementar.</SUIText>\n</SUIStack>\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Typography scale, applied as the sui-text--* class. Defaults to body1; h1-h6 also select the heading element while Tag is Auto.",
         "name": "Typo",
         "type": "SUITypo",
         "default": "SUITypo.body1",
@@ -2455,7 +2455,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Text alignment, applied as a sui-align-* class. Null adds no alignment class.",
         "name": "Align",
         "type": "SUIAlign?",
         "default": "Padrão do tipo",
@@ -2471,7 +2471,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Text or markup rendered inside the element.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -2526,7 +2526,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Header cell content. A sort label placed here reports its direction to this cell for aria-sort.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -2581,7 +2581,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Timeline entries, normally SUITimelineItem components; rendered inside an ol.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -2620,7 +2620,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUITimeline>\n<SUITimelineItem Title=\"Configuração criada\" Description=\"Primeira versão disponível.\" />\n<SUITimelineItem Title=\"Revisão concluída\" Description=\"Pronto para ativar.\" />\n</SUITimeline>\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Color of the marker dot. Null (default) renders SUIColor.Primary.",
         "name": "ColorValue",
         "type": "SUIColor?",
         "default": "Padrão do tipo",
@@ -2628,7 +2628,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Size of the item spacing and of its marker. Null (default) renders SUISize.Small.",
         "name": "SizeValue",
         "type": "SUISize?",
         "default": "Padrão do tipo",
@@ -2636,7 +2636,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Visual variant of the marker dot. Null (default) renders SUIVariant.Filled.",
         "name": "VariantValue",
         "type": "SUIVariant?",
         "default": "Padrão do tipo",
@@ -2676,7 +2676,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Free-form item content. Rendered alone when no Title, Description, MetaContent or TrailingContent is given; otherwise placed below the description.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -2715,7 +2715,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIAlert ToneValue=\"SUITone.Info\">As alterações serão aplicadas após salvar.</SUIAlert>\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Semantic tone that selects the alert color (sui-alert--*). Null uses SUITone.Info.",
         "name": "ToneValue",
         "type": "SUITone?",
         "default": "Padrão do tipo",
@@ -2723,7 +2723,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Renders a close button that raises OnClose. The alert does not hide itself; the caller removes it.",
         "name": "ShowCloseIcon",
         "type": "bool",
         "default": "Padrão do tipo",
@@ -2747,7 +2747,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Alert message content.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -2786,7 +2786,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIEmptyState Title=\"Nenhum serviço encontrado\" Description=\"Crie o primeiro serviço para começar.\" />\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Headline shown under the icon. Not rendered when null or empty.",
         "name": "Title",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -2794,7 +2794,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Supporting text shown under the title. Not rendered when null or empty.",
         "name": "Description",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -2968,7 +2968,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIPendingChangesBar Description=\"Você alterou as preferências.\" OnSave=\"Notify\" OnCancel=\"Reset\" />\n\n@code {\n    [Inject] protected ISUISnackbar Snackbar { get; set; } = default!;\n    protected string? Text { get; set; } = \"Operação Sudeste\";\n    protected void Notify() => Snackbar.Success(\"Exemplo executado com sucesso.\");\n    protected void Reset() { Text = \"Operação Sudeste\"; Snackbar.Info(\"Alterações descartadas.\"); }\n}\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Heading of the bar. Defaults to \"Alterações pendentes\".",
         "name": "Title",
         "type": "string",
         "default": "\"Alterações pendentes\"",
@@ -2976,7 +2976,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Supporting text shown after the title; omitted when null or blank.",
         "name": "Description",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -2984,7 +2984,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Text of the save button. Defaults to \"Salvar tudo\".",
         "name": "SaveText",
         "type": "string",
         "default": "\"Salvar tudo\"",
@@ -2992,7 +2992,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Text of the cancel button. Defaults to \"Cancelar alterações\".",
         "name": "CancelText",
         "type": "string",
         "default": "\"Cancelar alterações\"",
@@ -3000,7 +3000,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Accessible name of the bar region. Defaults to \"Alterações pendentes\".",
         "name": "AriaLabel",
         "type": "string",
         "default": "\"Alterações pendentes\"",
@@ -3008,7 +3008,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Disables both the save and the cancel button, e.g. while a save is in progress.",
         "name": "Disabled",
         "type": "bool",
         "default": "Padrão do tipo",
@@ -3016,7 +3016,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Raised when the save button is clicked.",
         "name": "OnSave",
         "type": "EventCallback<MouseEventArgs>",
         "default": "Padrão do tipo",
@@ -3024,7 +3024,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Raised when the cancel button is clicked. The cancel button is rendered only when a handler is assigned.",
         "name": "OnCancel",
         "type": "EventCallback<MouseEventArgs>",
         "default": "Padrão do tipo",
@@ -3166,7 +3166,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Color of the bar. Null (default) renders SUIColor.Primary.",
         "name": "ColorValue",
         "type": "SUIColor?",
         "default": "Padrão do tipo",
@@ -3174,7 +3174,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Rounds the ends of the track (full radius). Defaults to false.",
         "name": "Rounded",
         "type": "bool",
         "default": "Padrão do tipo",
@@ -3182,7 +3182,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Accessible name of the progress bar (aria-label). Null renders no label, so supply it or label the bar through another attribute.",
         "name": "AriaLabel",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -3221,7 +3221,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUISkeletonLoader />\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Placeholder shape: one card block, one text line, a circle or a stack of table rows. Defaults to SUISkeletonType.Text.",
         "name": "Type",
         "type": "SUISkeletonType",
         "default": "SUISkeletonType.Text",
@@ -3229,7 +3229,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Number of lines drawn when Type is Table; ignored by the other shapes. Defaults to 3.",
         "name": "Rows",
         "type": "int",
         "default": "3",
@@ -3237,7 +3237,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Diameter of the circle when Type is Circle, as a CSS length; ignored by the other shapes. Defaults to \"48px\".",
         "name": "Size",
         "type": "string",
         "default": "\"48px\"",
@@ -3307,7 +3307,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIStatusBadge ToneValue=\"SUITone.Success\">Ativo</SUIStatusBadge>\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Semantic tone that colors the badge. Null (default) renders SUITone.Neutral.",
         "name": "ToneValue",
         "type": "SUITone?",
         "default": "Padrão do tipo",
@@ -3323,7 +3323,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Badge label, rendered after the optional Icon.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -3362,7 +3362,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIStatusBanner Tone=\"SUITone.Success\" Title=\"Configuração disponível\" Description=\"Exemplo de estado operacional.\" />\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Required headline of the banner, rendered as an <h2>.",
         "name": "Title",
         "type": "string",
         "default": "string.Empty",
@@ -3370,7 +3370,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Supporting paragraph under the title. Not rendered when null or blank.",
         "name": "Description",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -3386,7 +3386,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Text of the action link. The link is rendered only when both this and ActionHref are set and ActionContent is null.",
         "name": "ActionText",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -3394,7 +3394,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "URL of the action link. Has no effect without ActionText.",
         "name": "ActionHref",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -3426,7 +3426,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Appends a decorative \"→\" to the ActionText link. Defaults to true.",
         "name": "ShowActionArrow",
         "type": "bool",
         "default": "true",
@@ -3434,7 +3434,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Value of the banner's aria-live attribute. Defaults to \"polite\"; use \"assertive\" to interrupt the screen reader or \"off\" to silence updates.",
         "name": "AriaLive",
         "type": "string",
         "default": "\"polite\"",
@@ -3481,7 +3481,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIToast Color=\"SUIColor.Info\" Icon=\"\" Dismissible=\"false\">Mensagem de demonstração.</SUIToast>\n",
     "parameters": [
       {
-        "description": "",
+        "description": "HTML id of the toast element. Omitted when null.",
         "name": "Id",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -3489,7 +3489,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Severity colour, applied as the sui-toast--* class. Defaults to SUIColor.Error.",
         "name": "Color",
         "type": "SUIColor",
         "default": "SUIColor.Error",
@@ -3497,7 +3497,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Text glyph shown before the content, hidden from assistive technology. Defaults to \"⚠\".",
         "name": "Icon",
         "type": "string",
         "default": "\"⚠\"",
@@ -3505,7 +3505,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Toast body (message and any actions).",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -3513,7 +3513,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Shows the close (\"×\") button. Defaults to true.",
         "name": "Dismissible",
         "type": "bool",
         "default": "true",
@@ -3521,7 +3521,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Accessible name (aria-label) of the close button. Defaults to \"Fechar\".",
         "name": "DismissLabel",
         "type": "string",
         "default": "\"Fechar\"",
@@ -3529,7 +3529,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Raised when the close button is clicked. The toast does not hide itself; the owner removes it.",
         "name": "OnDismiss",
         "type": "EventCallback",
         "default": "Padrão do tipo",
@@ -3894,7 +3894,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUICheckbox Label=\"Receber notificações\" @bind-Value=\"Enabled\" />\n\n@code {\n    protected bool Enabled { get; set; } = true;\n}\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Expression identifying the bound model field (supplied automatically by @bind-Value). Inside an EditForm it lets the checkbox notify the field change and show that field's validation message.",
         "name": "ValueExpression",
         "type": "System.Linq.Expressions.Expression<Func<bool>>?",
         "default": "Padrão do tipo",
@@ -3982,7 +3982,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Colour, applied as the sui-checkbox--* class. Null uses SUIColor.Primary.",
         "name": "ColorValue",
         "type": "SUIColor?",
         "default": "Padrão do tipo",
@@ -3990,7 +3990,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Disables the input and adds the sui-checkbox--disabled class; changes are ignored.",
         "name": "Disabled",
         "type": "bool",
         "default": "Padrão do tipo",
@@ -4029,7 +4029,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIChoiceCard TValue=\"string\" Value='@(\"sul\")' @bind-SelectedValue=\"Region\" Name=\"region\" Title=\"Região Sul\" Description=\"Selecionar esta região de atendimento.\" />\n\n@code {\n    protected string? Region { get; set; } = \"sul\";\n}\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Expression identifying the bound model field (supplied by @bind-SelectedValue). Inside an EditForm it is used to show that field's validation message below the card.",
         "name": "SelectedValueExpression",
         "type": "System.Linq.Expressions.Expression<Func<TValue>>?",
         "default": "Padrão do tipo",
@@ -4467,7 +4467,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Reports the accepted files of a multiple selection without opening their streams.",
         "name": "FilesChanged",
         "type": "EventCallback<IReadOnlyList<IBrowserFile>>",
         "default": "Padrão do tipo",
@@ -4713,7 +4713,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "The fields laid out in the grid, one cell per direct child, before FullWidthContent.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -4760,7 +4760,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUINumericField TValue=\"int\" Label=\"Tentativas\" @bind-Value=\"Count\" Min=\"1\" Max=\"10\" Immediate ChangeOnWheel />\n\n<p role=\"status\">Tentativas: @Count</p>\n\n<SUIFormGrid Columns=\"2\" Spacing=\"3\">\n    <SUISwitch Label=\"Permitir rolagem no valor\" @bind-Value=\"AllowWheel\" />\n    <SUISwitch Label=\"Permitir setas no valor\" @bind-Value=\"AllowArrows\" />\n    <SUISelect TValue=\"decimal\" Label=\"Incremento do mouse e das setas\" @bind-Value=\"WheelIncrement\">\n        <SUISelectItem Value=\"@(0.01m)\">R$ 0,01</SUISelectItem>\n        <SUISelectItem Value=\"@(1m)\">R$ 1,00</SUISelectItem>\n        <SUISelectItem Value=\"@(10m)\">R$ 10,00</SUISelectItem>\n    </SUISelect>\n    <SUINumericField TValue=\"decimal\" Label=\"Prévia monetária\" Min=\"50\" Max=\"2500\" Step=\"0.01\"\n                     ChangeOnWheel=\"@AllowWheel\" WheelStep=\"@WheelIncrement\" Immediate @bind-Value=\"Amount\"\n                     ChangeOnArrowKeys=\"@AllowArrows\" ArrowKeyStep=\"@WheelIncrement\"\n                     SpinnerStep=\"@WheelIncrement\"\n                     HelperText=\"As setinhas clicáveis sempre usam o salto. Roda e teclado são opcionais; a digitação de centavos continua livre.\" />\n</SUIFormGrid>\n\n@code {\n    private bool AllowWheel;\n    private bool AllowArrows = true;\n    private decimal WheelIncrement = 1m;\n    private decimal Amount = 360.37m;\n}\n\n@code {\n    protected int Count { get; set; } = 3;\n    protected int Step { get; set; } = 1;\n}\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Expression identifying the bound model field (supplied by @bind-Value). Inside an EditForm it is used to show that field's validation message when ErrorText is not set.",
         "name": "ValueExpression",
         "type": "System.Linq.Expressions.Expression<Func<TValue?>>?",
         "default": "Padrão do tipo",
@@ -4768,7 +4768,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Current number shown in the input, formatted with the invariant culture. Null renders an empty field.",
         "name": "Value",
         "type": "TValue?",
         "default": "Padrão do tipo",
@@ -4776,7 +4776,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Raised with the parsed number on change/blur, or on every keystroke when Immediate is set. Not raised while Disabled or when the text is not a valid number.",
         "name": "ValueChanged",
         "type": "EventCallback<TValue?>",
         "default": "Padrão do tipo",
@@ -4784,7 +4784,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Plain-text label rendered above the input and linked to it. Omitted when null or blank; LabelContent takes precedence.",
         "name": "Label",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -4792,7 +4792,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Plain-text hint rendered below the input and linked through aria-describedby. HelperContent takes precedence.",
         "name": "HelperText",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -4800,7 +4800,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Error message rendered below the input; it marks the input aria-invalid and overrides the form validation message and the built-in invalid-number message.",
         "name": "ErrorText",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -4808,7 +4808,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Marks the input aria-invalid without showing a message. Defaults to false.",
         "name": "Invalid",
         "type": "bool",
         "default": "Padrão do tipo",
@@ -4816,7 +4816,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Id of the native input, also used by the label and as prefix for the helper, warning and error ids. A unique id is generated when null or blank.",
         "name": "Id",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -4824,7 +4824,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Extra element id(s) placed first in the input's aria-describedby, before the suffix, helper, warning and error ids.",
         "name": "AriaDescribedBy",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -4840,7 +4840,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Lowest accepted value, written to the native min attribute only when the parameter is supplied.",
         "name": "Min",
         "type": "TValue?",
         "default": "Padrão do tipo",
@@ -4848,7 +4848,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Highest accepted value, written to the native max attribute only when the parameter is supplied.",
         "name": "Max",
         "type": "TValue?",
         "default": "Padrão do tipo",
@@ -4856,7 +4856,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Forwarded as-is to the native step attribute (e.g. \"0.01\" or \"any\"). Null leaves the browser default.",
         "name": "Step",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -4928,7 +4928,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Disables the input and the stepper buttons; value changes are ignored while set.",
         "name": "Disabled",
         "type": "bool",
         "default": "Padrão do tipo",
@@ -5238,7 +5238,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUISelect TValue=\"string\" Label=\"Região\" @bind-Value=\"Region\">\n<SUISelectItem Value='@(\"sul\")'>Sul</SUISelectItem>\n<SUISelectItem Value='@(\"sudeste\")'>Sudeste</SUISelectItem>\n</SUISelect>\n\n@code {\n    protected string? Region { get; set; } = \"sul\";\n}\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Value this option stands for; the parent select matches it against its own value to find the selected option. A string value also matches the form-text representation of a typed select value.",
         "name": "Value",
         "type": "object?",
         "default": "Padrão do tipo",
@@ -5246,7 +5246,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Marks this option as the one displayed while the parent select's value is null.",
         "name": "Selected",
         "type": "bool",
         "default": "Padrão do tipo",
@@ -5254,7 +5254,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Renders the option disabled (disabled and aria-disabled=\"true\") in the parent's list.",
         "name": "Disabled",
         "type": "bool",
         "default": "Padrão do tipo",
@@ -5262,7 +5262,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Option text, shown in the list and in the select trigger when this option is selected.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -5325,7 +5325,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Expression identifying the bound model field (supplied automatically by @bind-Value). Inside an EditForm it lets the switch notify the field change and show that field's validation message.",
         "name": "ValueExpression",
         "type": "System.Linq.Expressions.Expression<Func<bool>>?",
         "default": "Padrão do tipo",
@@ -5333,7 +5333,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Id of the underlying checkbox input; the label, helper and error ids are derived from it. A unique id is generated when null.",
         "name": "Id",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -5365,7 +5365,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Error message shown below the switch with role=\"alert\" and linked through aria-errormessage. When null, the validation message of the bound field (if any) is shown instead.",
         "name": "ErrorText",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -5373,7 +5373,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Marks the input with aria-invalid=\"true\" even when there is no error message to show.",
         "name": "Invalid",
         "type": "bool",
         "default": "Padrão do tipo",
@@ -5381,7 +5381,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Whether the switch is on.",
         "name": "Value",
         "type": "bool",
         "default": "Padrão do tipo",
@@ -5389,7 +5389,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Raised with the new state when the user toggles the switch. Not raised while Disabled.",
         "name": "ValueChanged",
         "type": "EventCallback<bool>",
         "default": "Padrão do tipo",
@@ -5397,7 +5397,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Visible text beside the switch, also its accessible name (aria-labelledby). Nothing is rendered when blank.",
         "name": "Label",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -5405,7 +5405,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Colour, applied as the sui-switch--* class. Null uses SUIColor.Primary.",
         "name": "ColorValue",
         "type": "SUIColor?",
         "default": "Padrão do tipo",
@@ -5413,7 +5413,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Disables the underlying input, so the switch cannot be toggled.",
         "name": "Disabled",
         "type": "bool",
         "default": "Padrão do tipo",
@@ -5452,7 +5452,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUISwitchButton @bind-Checked=\"Enabled\">@(Enabled ? \"Notificações ativas\" : \"Notificações desativadas\")</SUISwitchButton>\n\n@code {\n    protected bool Enabled { get; set; } = true;\n}\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Identifies the bound field in the cascading EditContext so its validation message is shown below the button. Supplied automatically by bind-Checked.",
         "name": "CheckedExpression",
         "type": "System.Linq.Expressions.Expression<Func<bool>>?",
         "default": "Padrão do tipo",
@@ -5460,7 +5460,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Button content (label).",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -5484,7 +5484,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Raised with the new state after a click toggles Checked.",
         "name": "CheckedChanged",
         "type": "EventCallback<bool>",
         "default": "Padrão do tipo",
@@ -5865,7 +5865,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIAppBar Dense Color=\"surface\">Central de atendimento<SUISpacer />\n<SUIIconButton Title=\"Atualizar\" Icon=\"@SUIIcons.Restart\" OnClick=\"Notify\" />\n</SUIAppBar>\n\n@code {\n    [Inject] protected ISUISnackbar Snackbar { get; set; } = default!;\n    protected void Notify() => Snackbar.Success(\"Exemplo executado com sucesso.\");\n}\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Uses the compact bar height (56px). Defaults to false.",
         "name": "Dense",
         "type": "bool",
         "default": "Padrão do tipo",
@@ -5873,7 +5873,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Shadow depth 1-3. Defaults to 1; any other value also renders level 1.",
         "name": "Elevation",
         "type": "int",
         "default": "1",
@@ -5889,7 +5889,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Bar content, rendered inside the <header> element.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -5944,7 +5944,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Card content, typically SUICardHeader, SUICardContent and SUICardActions.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -5999,7 +5999,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "The action buttons, rendered in a row inside the card's actions area.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -6046,7 +6046,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUICard>\n<SUICardHeader Title=\"Configuração\" Description=\"Dados de demonstração.\" />\n<SUICardContent>\n<SUITextField TValue=\"string\" Label=\"Nome público\" @bind-Value=\"Text\" />\n</SUICardContent>\n<SUICardActions>\n<SUIButton OnClick=\"Notify\">Salvar</SUIButton>\n</SUICardActions>\n</SUICard>\n\n@code {\n    [Inject] protected ISUISnackbar Snackbar { get; set; } = default!;\n    protected string? Text { get; set; } = \"Operação Sudeste\";\n    protected void Notify() => Snackbar.Success(\"Exemplo executado com sucesso.\");\n}\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Card body, rendered inside the sui-card__content element.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -6117,7 +6117,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Free-form content rendered after the title block and before the metadata and actions.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -6220,7 +6220,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Content rendered inside the width-constrained container.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -6473,7 +6473,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUITextField TValue=\"int\" Label=\"Espaçamento do grid\" InputType=\"number\" @bind-Value=\"GridGap\" min=\"0\" max=\"12\" />\n<SUIGrid Gap=\"@GridGap\">\n    <SUIItem Xs=\"6\"><SUIText>Primeiro item</SUIText></SUIItem>\n    <SUIItem Xs=\"6\"><SUIText>Segundo item</SUIText></SUIItem>\n</SUIGrid>\n@code { private int GridGap = 3; }\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Applies the default gutter between grid items (sui-grid--gutter). Defaults to true.",
         "name": "Spacing",
         "type": "bool",
         "default": "true",
@@ -6489,7 +6489,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Grid items.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -6568,7 +6568,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Content placed inside the grid cell.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -6615,7 +6615,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Callback half of @bind-DrawerOpen. The layout itself never raises it: DrawerOpen only toggles the sui-layout--drawer-open class.",
         "name": "DrawerOpenChanged",
         "type": "EventCallback<bool>",
         "default": "Padrão do tipo",
@@ -6623,7 +6623,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Layout content (app bar, drawer, main area), rendered inside the root element.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -6662,7 +6662,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIPageHeader Title=\"Configurações\" Description=\"Gerencie as preferências da aplicação.\">\n<Actions>\n<SUIButton OnClick=\"Notify\">Salvar</SUIButton>\n</Actions>\n</SUIPageHeader>\n\n@code {\n    [Inject] protected ISUISnackbar Snackbar { get; set; } = default!;\n    protected void Notify() => Snackbar.Success(\"Exemplo executado com sucesso.\");\n}\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Page title, rendered as the h1 of the header.",
         "name": "Title",
         "type": "string",
         "default": "string.Empty",
@@ -6678,7 +6678,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Supporting paragraph below the title; omitted when null or blank.",
         "name": "Description",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -6686,7 +6686,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Page-level actions (e.g. buttons) rendered in the header's actions area; the area is omitted when null.",
         "name": "Actions",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -6741,7 +6741,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIResponsive><Desktop><SUIText>Visualização ampla</SUIText></Desktop><Mobile><SUIText>Visualização compacta</SUIText></Mobile></SUIResponsive>\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Content shown on viewports 600px and wider. It stays in the DOM on narrower viewports, hidden by CSS.",
         "name": "Desktop",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -6749,7 +6749,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Content shown on viewports narrower than 600px. It stays in the DOM on wider viewports, hidden by CSS.",
         "name": "Mobile",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -6788,7 +6788,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUISection Title=\"Preferências\" Description=\"Organize conteúdo e ações relacionados.\">\n<SUITextField TValue=\"string\" Label=\"Nome\" @bind-Value=\"Text\" />\n<SUICheckbox Label=\"Ativar notificações\" @bind-Value=\"Enabled\" />\n</SUISection>\n<SUISection Title=\"Excluir operação\" Description=\"Remove a operação e o histórico dela. Não pode ser desfeito.\" ToneValue=\"SUITone.Danger\">\n<Actions><SUIButton ColorValue=\"SUIColor.Error\">Excluir</SUIButton></Actions>\n</SUISection>\n\n@code {\n    protected string? Text { get; set; } = \"Operação Sudeste\";\n    protected bool Enabled { get; set; } = true;\n}\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Icon forwarded to the card header next to the title. Not rendered when Flat is set.",
         "name": "Icon",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -6796,7 +6796,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Section heading: the card header title, or an overline <h2> that names the section when Flat is set.",
         "name": "Title",
         "type": "string",
         "default": "string.Empty",
@@ -6804,7 +6804,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Supporting text shown with the title: forwarded to the card header, or rendered as a caption paragraph when Flat is set (omitted when blank).",
         "name": "Description",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -6812,7 +6812,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Controls placed in the header, in the card header's actions slot or on the same row as the title when Flat is set.",
         "name": "Actions",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -6820,7 +6820,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Section body, stacked vertically with ContentSpacing between direct children. When null, only the header is rendered.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -6852,7 +6852,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Forwarded to the inner SUICard as its elevation (1-3); any other value, including the default 0, renders the card's level 1 shadow. Not applied when Flat is set.",
         "name": "Elevation",
         "type": "int",
         "default": "Padrão do tipo",
@@ -6970,7 +6970,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Lets children wrap onto additional lines (flex-wrap: wrap) instead of staying on one. Off by default.",
         "name": "Wrap",
         "type": "bool",
         "default": "Padrão do tipo",
@@ -6978,7 +6978,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Elements laid out by the stack.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -7025,7 +7025,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Content that receives the filter as a cascading value. The scope renders no element of its own.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -7064,7 +7064,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUITextField TValue=\"string\" Label=\"Filtrar serviços\" @bind-Value=\"Text\" Immediate />\n<SUIFilterScope FilterText=\"Text\">\n<SUIFilterTree Tags=\"@(new[] { \"Telefonia\" })\">\n<SUIText>Telefonia</SUIText>\n</SUIFilterTree>\n<SUIFilterTree Tags=\"@(new[] { \"Atendimento\" })\">\n<SUIText>Atendimento</SUIText>\n</SUIFilterTree>\n</SUIFilterScope>\n\n@code {\n    protected string? Text { get; set; } = \"Operação Sudeste\";\n}\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Content shown while this node matches the filter. A leaf removes it when it does not match; a Group keeps it mounted but hidden.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -7278,7 +7278,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUINavLink Title=\"Preferências\" Href=\"#preferences\" Icon=\"@SUIIcons.Admin\" />\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Link text. Also the fallback for Tooltip and, when no Icon is set, the source of the initials shown in the avatar.",
         "name": "Title",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -7286,7 +7286,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Destination URL. When empty and OnClick has a handler, a button is rendered instead of a link.",
         "name": "Href",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -7294,7 +7294,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "How the current URL is compared with Href to apply ActiveClass. Defaults to NavLinkMatch.Prefix.",
         "name": "Match",
         "type": "NavLinkMatch",
         "default": "NavLinkMatch.Prefix",
@@ -7302,7 +7302,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "When true, the click navigates with a full page load (NavigateTo(Href, forceLoad: true)) instead of client-side routing.",
         "name": "ForceLoad",
         "type": "bool",
         "default": "Padrão do tipo",
@@ -7310,7 +7310,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "CSS class added to the link while it matches the current URL. Defaults to \"active\".",
         "name": "ActiveClass",
         "type": "string",
         "default": "\"active\"",
@@ -7326,7 +7326,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Color class (sui-color-*) applied to the icon and the link row. SUIColor.Default adds no class.",
         "name": "IconColor",
         "type": "SUIColor",
         "default": "SUIColor.Default",
@@ -7334,7 +7334,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "When no Icon is set, renders the initials avatar even without a Title; with a title the avatar is rendered regardless.",
         "name": "IconAsAvatar",
         "type": "bool",
         "default": "Padrão do tipo",
@@ -7342,7 +7342,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Renders the item as a non-interactive element with aria-disabled and suppresses OnClick and navigation. Also true when the parent navigation context is disabled.",
         "name": "Disabled",
         "type": "bool",
         "default": "Padrão do tipo",
@@ -7350,7 +7350,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Not applied to the rendered markup by the current implementation.",
         "name": "TabIndex",
         "type": "int",
         "default": "Padrão do tipo",
@@ -7358,7 +7358,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Text of the tooltip and aria-label shown when the link is in a collapsed rail (not in a rail flyout). Falls back to Title.",
         "name": "Tooltip",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -7366,143 +7366,7 @@
         "deprecated": false
       },
       {
-        "description": "",
-        "name": "TooltipPlacement",
-        "type": "SUITooltipPlacement",
-        "default": "SUITooltipPlacement.Right",
-        "required": false,
-        "deprecated": false
-      },
-      {
-        "description": "",
-        "name": "TooltipBackgroundColor",
-        "type": "string?",
-        "default": "Padrão do tipo",
-        "required": false,
-        "deprecated": false
-      },
-      {
-        "description": "",
-        "name": "TooltipTextColor",
-        "type": "string?",
-        "default": "Padrão do tipo",
-        "required": false,
-        "deprecated": false
-      },
-      {
-        "description": "",
-        "name": "TooltipBorderColor",
-        "type": "string?",
-        "default": "Padrão do tipo",
-        "required": false,
-        "deprecated": false
-      },
-      {
-        "description": "",
-        "name": "TooltipOpacity",
-        "type": "double",
-        "default": ".95",
-        "required": false,
-        "deprecated": false
-      },
-      {
-        "description": "",
-        "name": "TooltipOffset",
-        "type": "int",
-        "default": "10",
-        "required": false,
-        "deprecated": false
-      },
-      {
-        "description": "",
-        "name": "TooltipMaxWidth",
-        "type": "int",
-        "default": "240",
-        "required": false,
-        "deprecated": false
-      },
-      {
-        "description": "",
-        "name": "TooltipShowDelay",
-        "type": "int",
-        "default": "220",
-        "required": false,
-        "deprecated": false
-      },
-      {
-        "description": "",
-        "name": "TooltipHideDelay",
-        "type": "int",
-        "default": "70",
-        "required": false,
-        "deprecated": false
-      },
-      {
-        "description": "",
-        "name": "TooltipShowArrow",
-        "type": "bool",
-        "default": "true",
-        "required": false,
-        "deprecated": false
-      },
-      {
-        "description": "",
-        "name": "TooltipBorderRadius",
-        "type": "string?",
-        "default": "Padrão do tipo",
-        "required": false,
-        "deprecated": false
-      },
-      {
-        "description": "",
-        "name": "TooltipPadding",
-        "type": "string?",
-        "default": "Padrão do tipo",
-        "required": false,
-        "deprecated": false
-      },
-      {
-        "description": "",
-        "name": "TooltipBoxShadow",
-        "type": "string?",
-        "default": "Padrão do tipo",
-        "required": false,
-        "deprecated": false
-      },
-      {
-        "description": "",
-        "name": "TooltipFontSize",
-        "type": "string?",
-        "default": "Padrão do tipo",
-        "required": false,
-        "deprecated": false
-      },
-      {
-        "description": "",
-        "name": "TooltipFontWeight",
-        "type": "int",
-        "default": "600",
-        "required": false,
-        "deprecated": false
-      },
-      {
-        "description": "",
-        "name": "TooltipClass",
-        "type": "string?",
-        "default": "Padrão do tipo",
-        "required": false,
-        "deprecated": false
-      },
-      {
-        "description": "",
-        "name": "DisableTooltip",
-        "type": "bool",
-        "default": "Padrão do tipo",
-        "required": false,
-        "deprecated": false
-      },
-      {
-        "description": "",
+        "description": "Extra HTML attributes applied to the inner link element (not to the outer wrapper, and not to the button rendered when there is no Href).",
         "name": "Attributes",
         "type": "Dictionary<string, object?>",
         "default": "new()",
@@ -7518,7 +7382,7 @@
         "deprecated": true
       },
       {
-        "description": "",
+        "description": "Content rendered after Title inside the link text.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -7526,9 +7390,145 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Raised when the item is clicked, before any navigation; not raised while disabled. Without an Href the item renders as a button.",
         "name": "OnClick",
         "type": "EventCallback<MouseEventArgs>",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Preferred side of the rail tooltip. Defaults to Right.",
+        "name": "TooltipPlacement",
+        "type": "SUITooltipPlacement",
+        "default": "SUITooltipPlacement.Right",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Forwarded to the rail tooltip as its surface color; null keeps the tooltip default.",
+        "name": "TooltipBackgroundColor",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Forwarded to the rail tooltip as its text color; null keeps the tooltip default.",
+        "name": "TooltipTextColor",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Forwarded to the rail tooltip as its border color; null renders no custom border.",
+        "name": "TooltipBorderColor",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Opacity of the rail tooltip surface, from 0 to 1. Defaults to 0.95.",
+        "name": "TooltipOpacity",
+        "type": "double",
+        "default": ".95",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Distance in pixels between the link and the rail tooltip. Defaults to 10.",
+        "name": "TooltipOffset",
+        "type": "int",
+        "default": "10",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Maximum width of the rail tooltip in pixels. Defaults to 240.",
+        "name": "TooltipMaxWidth",
+        "type": "int",
+        "default": "240",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Delay in milliseconds before the rail tooltip appears. Defaults to 220.",
+        "name": "TooltipShowDelay",
+        "type": "int",
+        "default": "220",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Delay in milliseconds before the rail tooltip disappears. Defaults to 70.",
+        "name": "TooltipHideDelay",
+        "type": "int",
+        "default": "70",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Whether the rail tooltip renders its directional arrow. Defaults to true.",
+        "name": "TooltipShowArrow",
+        "type": "bool",
+        "default": "true",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "CSS border radius forwarded to the rail tooltip; null keeps the tooltip default.",
+        "name": "TooltipBorderRadius",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "CSS padding forwarded to the rail tooltip; null keeps the tooltip default.",
+        "name": "TooltipPadding",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "CSS box shadow forwarded to the rail tooltip; null keeps the tooltip default.",
+        "name": "TooltipBoxShadow",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "CSS font size forwarded to the rail tooltip; null keeps the tooltip default.",
+        "name": "TooltipFontSize",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Font weight forwarded to the rail tooltip. Defaults to 600.",
+        "name": "TooltipFontWeight",
+        "type": "int",
+        "default": "600",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Additional CSS class forwarded to the floating rail tooltip element.",
+        "name": "TooltipClass",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Suppresses the rail tooltip and the aria-label derived from it, even in a collapsed rail.",
+        "name": "DisableTooltip",
+        "type": "bool",
         "default": "Padrão do tipo",
         "required": false,
         "deprecated": false
@@ -7795,7 +7795,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Raised with the new index when the user activates another tab; pairs with ActiveIndex for bind-ActiveIndex.",
         "name": "ActiveIndexChanged",
         "type": "EventCallback<int>",
         "default": "Padrão do tipo",
@@ -7834,7 +7834,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUITabs>\n<SUITabPanel Text=\"Visão geral\">\n<SUIText>Informações principais.</SUIText>\n</SUITabPanel>\n<SUITabPanel Text=\"Detalhes\">\n<SUIText>Configurações complementares.</SUIText>\n</SUITabPanel>\n</SUITabs>\n\n@code {\n    protected string? Text { get; set; } = \"Operação Sudeste\";\n}\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Tab title shown by the parent tab strip. Also the source of the URL slug when Key is not set.",
         "name": "Text",
         "type": "string",
         "default": "string.Empty",
@@ -7842,7 +7842,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Panel body. The parent tabs component renders it only while this panel is the active one.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -7913,7 +7913,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "The SUITabPanel children. Each one registers a tab; only the active panel's content is displayed.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -7929,7 +7929,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Raised with the new index when the user activates a tab (click or keyboard) or when the QueryKey value in the URL selects a panel.",
         "name": "ActiveIndexChanged",
         "type": "EventCallback<int>",
         "default": "Padrão do tipo",
@@ -8015,7 +8015,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<span @oncontextmenu=\"OpenMenu\" @oncontextmenu:preventDefault @onkeydown=\"OpenMenuByKey\">\n    <SUIButton id=\"@_anchorId\" aria-haspopup=\"menu\" OnClick=\"OpenMenu\">Ações do item</SUIButton>\n</span>\n<SUIContextMenu Label=\"Ações do item\" Request=\"_request\" OnDismiss=\"Close\">\n    <SUIButton role=\"menuitem\" VariantValue=\"SUIVariant.Text\" OnClick=\"Select\">Editar</SUIButton>\n</SUIContextMenu>\n\n@code {\n    private readonly string _anchorId = $\"context-demo-{Guid.NewGuid():N}\";\n    private SUIContextMenuRequest? _request;\n\n    private void OpenMenu(MouseEventArgs args) => _request = SUIContextMenuRequest.FromMouse(_anchorId, args);\n    private void OpenMenuByKey(KeyboardEventArgs args)\n    {\n        if (SUIContextMenuRequest.IsKeyboardShortcut(args)) _request = new(_anchorId);\n    }\n    private void Close() => _request = null;\n    private void Select()\n    {\n        Close();\n        Notify();\n    }\n}\n\n@code {\n    [Inject] protected ISUISnackbar Snackbar { get; set; } = default!;\n    protected string? Text { get; set; } = \"Operação Sudeste\";\n    protected void Notify() => Snackbar.Success(\"Exemplo executado com sucesso.\");\n}\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Accessible name of the menu, set as its aria-label.",
         "name": "Label",
         "type": "string",
         "default": "\"\"",
@@ -8023,7 +8023,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Id of the menu element. A unique id is generated when null.",
         "name": "MenuId",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -8031,7 +8031,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Opens the menu at the request's point or anchor whenever a new instance is assigned; null closes it.",
         "name": "Request",
         "type": "SUIContextMenuRequest?",
         "default": "Padrão do tipo",
@@ -8039,7 +8039,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Menu content. Elements with role=\"menuitem\" take part in arrow-key navigation.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -8047,7 +8047,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Raised when the browser dismisses the menu (Escape, Tab, a pointer press outside, or another context menu opening), not when it is closed through CloseAsync or by clearing Request.",
         "name": "OnDismiss",
         "type": "EventCallback",
         "default": "Padrão do tipo",
@@ -8055,7 +8055,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Raised for every keydown inside the menu.",
         "name": "OnKeyDown",
         "type": "EventCallback<KeyboardEventArgs>",
         "default": "Padrão do tipo",
@@ -8063,7 +8063,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "When true, Escape and Tab no longer dismiss the menu and Escape keeps propagating, so the caller decides how to close it (e.g. in OnKeyDown).",
         "name": "DeferEscape",
         "type": "bool",
         "default": "Padrão do tipo",
@@ -8102,7 +8102,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIButton OnClick=\"Decide\">Escolher como sair</SUIButton>\n\n@code {\n    [Inject] protected ISUISnackbar Snackbar { get; set; } = default!;\n    [Inject] protected ISUIDialogService Dialogs { get; set; } = default!;\n    protected async Task Decide()\n    {\n        var reference = await Dialogs.ShowAsync<SUIDecisionDialog>(\"Salvar alterações\", new Dictionary<string, object?>\n        {\n            [\"Message\"] = \"Deseja salvar antes de sair?\", [\"PrimaryText\"] = \"Salvar\", [\"SecondaryText\"] = \"Descartar\",\n        });\n        var result = await reference.Result;\n        Snackbar.Info(result is true ? \"Salvo.\" : result is false ? \"Descartado.\" : \"Cancelado.\");\n    }\n}\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Main question or statement shown in the dialog body.",
         "name": "Message",
         "type": "string",
         "default": "string.Empty",
@@ -8110,7 +8110,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Optional supporting paragraph below Message. Omitted when null or blank.",
         "name": "Description",
         "type": "string?",
         "default": "Padrão do tipo",
@@ -8118,7 +8118,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Text of the filled button that completes the dialog with true. Defaults to \"Sim\".",
         "name": "PrimaryText",
         "type": "string",
         "default": "\"Sim\"",
@@ -8126,7 +8126,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Text of the outlined button that completes the dialog with false. Defaults to \"Não\".",
         "name": "SecondaryText",
         "type": "string",
         "default": "\"Não\"",
@@ -8134,7 +8134,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Text of the text-style button that completes the dialog with null. Defaults to \"Cancelar\".",
         "name": "CancelText",
         "type": "string",
         "default": "\"Cancelar\"",
@@ -8142,7 +8142,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Color of the primary (filled) button. Defaults to SUIColor.Primary.",
         "name": "PrimaryColor",
         "type": "SUIColor",
         "default": "SUIColor.Primary",
@@ -8150,7 +8150,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Color of the secondary (outlined) button. Defaults to SUIColor.Default.",
         "name": "SecondaryColor",
         "type": "SUIColor",
         "default": "SUIColor.Default",
@@ -8228,7 +8228,7 @@
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIMenu Label=\"Ações\"><SUIButton OnClick=\"Notify\">Editar</SUIButton><SUIButton OnClick=\"Notify\">Desativar</SUIButton></SUIMenu>\n\n@code {\n    [Inject] protected ISUISnackbar Snackbar { get; set; } = default!;\n    protected void Notify() => Snackbar.Success(\"Exemplo executado com sucesso.\");\n}\n",
     "parameters": [
       {
-        "description": "",
+        "description": "Accessible name of the trigger and the menu, also shown as the trigger text when no Trigger is given. Defaults to \"Ações\".",
         "name": "Label",
         "type": "string",
         "default": "\"Ações\"",
@@ -8236,7 +8236,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Icon name shown in the compact trigger (no VariantValue and no Trigger). Defaults to \"more-vertical\".",
         "name": "Icon",
         "type": "string",
         "default": "\"more-vertical\"",
@@ -8244,7 +8244,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Disables the trigger button, so the menu cannot be opened.",
         "name": "Disabled",
         "type": "bool",
         "default": "Padrão do tipo",
@@ -8276,7 +8276,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Custom trigger content, replacing the default icon and label inside the trigger button.",
         "name": "Trigger",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -8284,7 +8284,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Menu items rendered inside the popover panel.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -8713,7 +8713,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "The element(s) the tooltip is attached to, rendered inside the anchor <span>. Still rendered when Disabled is set.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -8768,7 +8768,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Content rendered inside the sui-root wrapper; it receives the active theme as a cascading value.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
@@ -8776,7 +8776,7 @@
         "deprecated": false
       },
       {
-        "description": "",
+        "description": "Extra CSS class(es) appended after sui-root on the wrapper element.",
         "name": "Class",
         "type": "string?",
         "default": "Padrão do tipo",

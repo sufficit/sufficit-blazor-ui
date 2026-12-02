@@ -14,9 +14,13 @@
     [Parameter]
     public ISUITheme? Theme { get; set; }
 
+    /// <summary>
+    /// Content rendered inside the <c>sui-root</c> wrapper; it receives the active theme as a cascading value.
+    /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    /// <summary>Extra CSS class(es) appended after <c>sui-root</c> on the wrapper element.</summary>
     [Parameter]
     public string? Class { get; set; }
 

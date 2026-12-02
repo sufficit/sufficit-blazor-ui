@@ -127,3 +127,16 @@ de `src/` é uma ponte listada aqui (contagem exata de 21 componentes + 2
 serviços), toda ponte de componente aponta para `AdditionalAttributes` e toda
 ponte de serviço para a sobrecarga tipada. Nenhuma ponte nova entra em silêncio
 — e nenhuma sai antes da janela sem atualizar este plano.
+
+## Candidatos encontrados em 2026-12-02 (sem ponte)
+
+Parâmetros públicos que o código declara e não usa, achados ao documentar todos
+os parâmetros. Nenhum consumidor os define (varredura em `/mnt/sufficit`), então
+saem direto na janela, sem período `[Obsolete]`:
+
+- `SUINavLink.TabIndex`: declarado, nunca lido.
+- `SUIButton.IconClass`: lido só por `GetIconClass()`, que nada chama.
+
+`SUILayout.DrawerOpenChanged` também nunca é disparado pelo layout, mas existe
+para o `@bind-DrawerOpen` dos consumidores (5 usos) e fica.
+

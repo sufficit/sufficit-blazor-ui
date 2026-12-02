@@ -6,6 +6,7 @@
 </div>
 
 @code {
+    /// <summary>Applies the default gutter between grid items (<c>sui-grid--gutter</c>). Defaults to true.</summary>
     [Parameter]
     public bool Spacing { get; set; } = true;
 
@@ -17,6 +18,7 @@
         .Add("--sui-grid-gap", $"{Math.Clamp(Gap.GetValueOrDefault(), 0, 12) * 4}px", Gap.HasValue)
         .Build();
 
+    /// <summary>Grid items.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 

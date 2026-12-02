@@ -58,6 +58,7 @@
     [Parameter]
     public string? AriaLabel { get; set; }
 
+    /// <summary>The <c>SUITabPanel</c> children. Each one registers a tab; only the active panel's content is displayed.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
@@ -65,6 +66,7 @@
     [Parameter]
     public int ActiveIndex { get; set; }
 
+    /// <summary>Raised with the new index when the user activates a tab (click or keyboard) or when the <see cref="QueryKey"/> value in the URL selects a panel.</summary>
     [Parameter]
     public EventCallback<int> ActiveIndexChanged { get; set; }
 
