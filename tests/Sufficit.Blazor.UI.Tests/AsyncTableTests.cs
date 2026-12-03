@@ -7,6 +7,26 @@ namespace Sufficit.Blazor.UI.Tests;
 public sealed class AsyncTableTests
 {
     [Fact]
+    public void EmptyInitialResultIsCompleteAndIsNotReplayedOnScopeChange()
+    {
+        using var context = new BunitContext();
+        var calls = 0;
+        Task<SUITablePage<string>> Load(SUITableQuery query, CancellationToken token)
+        {
+            calls++;
+            return Task.FromResult(new SUITablePage<string> { Items = ["new scope"], TotalItems = 1 });
+        }
+        var table = context.Render<SUIDataTable<string>>(p => p.Add(c => c.InitialPage, new SUITablePage<string>())
+            .Add(c => c.LoadPage, Load).Add(c => c.QueryKey, "first")
+            .Add(c => c.RowTemplate, item => b => b.AddContent(0, item)));
+        Assert.Equal(0, calls);
+        Assert.Empty(table.FindComponents<SUISkeletonLoader>());
+        table.Render(p => p.Add(c => c.QueryKey, "second"));
+        Assert.Equal(1, calls);
+        Assert.Contains("new scope", table.Markup);
+    }
+
+    [Fact]
     public async Task SupersededResultsCannotReplaceTheNewScope()
     {
         using var context = new BunitContext();

@@ -8,6 +8,7 @@ public partial class SUIDataTable<TItem>
     private IReadOnlyList<TItem> _rows = Array.Empty<TItem>();
     private CancellationTokenSource? _pending;
     private long _generation;
+    private bool _receivedParameters;
     private bool _rendered, _disposed, _loading, _hasResult, _wasServer;
     private Exception? _error;
     private (int Index, int Size, string? Sort, SUISortDirection Direction, string? Key)? _lastQuery;
@@ -16,6 +17,10 @@ public partial class SUIDataTable<TItem>
     [Parameter] public IEnumerable<TItem>? Items { get; set; }
     /// <summary>Optional server loader; receives an immutable query and a canceled-on-replacement token.</summary>
     [Parameter] public Func<SUITableQuery, CancellationToken, Task<SUITablePage<TItem>>>? LoadPage { get; set; }
+    /// <summary>Optional authorized result for the initial query. When supplied on first render, it renders
+    /// immediately and replaces the first loader call. Supply the same page across prerender and hydration.</summary>
+    [Parameter] public SUITablePage<TItem>? InitialPage { get; set; }
+
     /// <summary>Stable scope/filter identity. A changed key clears prior rows before requesting another scope.</summary>
     [Parameter] public string? QueryKey { get; set; }
     /// <summary>Zero-based selected page.</summary>
@@ -85,6 +90,8 @@ public partial class SUIDataTable<TItem>
     /// <inheritdoc />
     protected override async Task OnParametersSetAsync()
     {
+        bool firstParameters = !_receivedParameters;
+        _receivedParameters = true;
         KeepPagingUnlessTheParentChangedIt();
         if (PageSize < 1 || PageIndex < 0) throw new ArgumentOutOfRangeException(nameof(PageSize));
         var query = (PageIndex, PageSize, SortKey, SortDirection, QueryKey);
@@ -105,6 +112,11 @@ public partial class SUIDataTable<TItem>
         _lastQuery = query;
         _rows = Array.Empty<TItem>(); _hasResult = false;
         if (changedScope) TotalItems = 0;
+        if (firstParameters && InitialPage is not null)
+        {
+            AcceptPage(InitialPage);
+            return;
+        }
         if (_rendered) await ReloadAsync();
     }
 
@@ -113,7 +125,14 @@ public partial class SUIDataTable<TItem>
     {
         if (!firstRender) return;
         _rendered = true;
-        if (LoadPage != null) await ReloadAsync();
+        if (LoadPage != null && !_hasResult) await ReloadAsync();
+    }
+
+    private void AcceptPage(SUITablePage<TItem> page)
+    {
+        _rows = page.Items.ToArray();
+        TotalItems = Math.Max(0, page.TotalItems);
+        _hasResult = true;
     }
 
     /// <summary>Refreshes the current immutable query, canceling an older request.</summary>
@@ -130,9 +149,7 @@ public partial class SUIDataTable<TItem>
         {
             var page = await LoadPage(new(PageIndex, PageSize, SortKey, SortDirection), request.Token);
             if (_disposed || generation != _generation || request.IsCancellationRequested) return;
-            _rows = page.Items.ToArray();
-            TotalItems = Math.Max(0, page.TotalItems);
-            _hasResult = true;
+            AcceptPage(page);
         }
         catch (OperationCanceledException) when (request.IsCancellationRequested) { }
         catch (Exception error)

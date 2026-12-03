@@ -1,0 +1,28 @@
+@page "/fixtures/table-first-page"
+
+<main data-interactive="@RendererInfo.IsInteractive.ToString().ToLowerInvariant()">
+    <SUIDataTable TItem="string" InitialPage="@FirstPage" LoadPage="LoadAsync" PageSize="1" ShowPagination>
+        <RowTemplate><td data-row>@context</td></RowTemplate>
+    </SUIDataTable>
+    <output data-loads>@_calls</output>
+</main>
+
+@code {
+    [PersistentState] public SUITablePage<string>? FirstPage { get; set; }
+    private int _calls;
+
+    protected override async Task OnInitializedAsync()
+    {
+        FirstPage ??= await LoadAsync(new(0, 1, null, default), CancellationToken.None);
+    }
+
+    private Task<SUITablePage<string>> LoadAsync(SUITableQuery query, CancellationToken token)
+    {
+        _calls++;
+        return Task.FromResult(new SUITablePage<string>
+        {
+            Items = [$"Page {query.PageIndex + 1} / {Guid.NewGuid():N}"],
+            TotalItems = 2
+        });
+    }
+}

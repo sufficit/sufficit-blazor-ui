@@ -58,13 +58,10 @@
                    (div) is hoisted out of the table by the HTML parser and
                    breaks the grid geometry. An empty tr whose height the
                    framework sets keeps the scrollbar inside the row group.
-                   The index pairs below carry the original position to each
-                   rendered row: ItemContent hands back the item alone, and
-                   searching it back in rows would misindex duplicate values. *@
-                var indexed = rows.Select((item, index) => new IndexedRow(item, index)).ToArray();
-                <Virtualize TItem="IndexedRow" Items="indexed" ItemSize="ItemSize"
+                   Virtualize the positions so duplicate items keep their own index. *@
+                <Virtualize TItem="int" Items="@GetRowIndexes(rows.Count)" ItemSize="ItemSize"
                             OverscanCount="OverscanCount" SpacerElement="tr">
-                    <ItemContent Context="row">@RenderRow((row.Item, row.Index))</ItemContent>
+                    <ItemContent Context="index">@RenderRow((rows[index], index))</ItemContent>
                 </Virtualize>
             }
             else

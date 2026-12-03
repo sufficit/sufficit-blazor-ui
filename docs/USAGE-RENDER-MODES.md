@@ -49,3 +49,16 @@ above shows that no component calls JavaScript there with default parameters:
 browser work starts in `OnAfterRenderAsync` or in an event handler. The browser suites
 wait for the interactive circuit (`data-interactive="true"`) before acting,
 because a click on prerendered markup has no handler yet.
+
+### Server-loaded tables
+
+Supply the authorized result for the current page, sort and filter to
+`SUIDataTable.InitialPage` alongside `LoadPage`. The table renders that
+result immediately, including a completed empty page. Subsequent page
+changes, filter changes and explicit refreshes call the loader.
+
+The [catalog fixture](../samples/Sufficit.Blazor.UI.Catalog/Components/Pages/TableFirstPage.razor)
+loads the initial result in its parent and uses Blazor's `[PersistentState]`
+to reuse that result after Interactive Server hydration. Persist only row
+data suitable for the selected render mode. Omitting `InitialPage` keeps
+the existing interactive first-load behavior.

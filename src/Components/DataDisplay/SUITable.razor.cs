@@ -212,8 +212,17 @@ public partial class SUITable<TItem>
             .AddClass(RowClassFunc?.Invoke(item, index))
             .Build();
 
-    // Virtualize<TItem> hands ItemContent the item alone: the original index
-    // (row classes, tabindex, aria labels depend on it) travels as part of the
-    // virtualized item itself, so duplicate values never misindex a row.
-    private sealed record IndexedRow(TItem Item, int Index);
+    private ICollection<int> _rowIndexes = Array.Empty<int>();
+
+    private ICollection<int> GetRowIndexes(int count)
+    {
+        if (_rowIndexes.Count != count)
+        {
+            // On .NET 10 Range provides an indexable collection without storing the
+            // integers. Keep a fallback for runtimes with a different implementation.
+            var indexes = Enumerable.Range(0, count);
+            _rowIndexes = indexes as ICollection<int> ?? indexes.ToArray();
+        }
+        return _rowIndexes;
+    }
 }

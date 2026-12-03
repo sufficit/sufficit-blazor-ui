@@ -76,6 +76,19 @@ public sealed class SUITableVirtualizationTests
     }
 
     [Fact]
+    public void VirtualWindowReflectsReplacementAndShrink()
+    {
+        using var context = new BunitContext();
+        context.JSInterop.Mode = JSRuntimeMode.Loose;
+        var table = context.Render<SUITable<string>>(p => p.Add(c => c.Items, new[] { "one", "two" })
+            .Add(c => c.Virtualize, true).Add(c => c.RowTemplate, ItemToCell));
+        table.Render(p => p.Add(c => c.Items, new[] { "replacement", "second" }));
+        Assert.Equal("replacement", table.Find("tbody td").TextContent);
+        table.Render(p => p.Add(c => c.Items, new[] { "only" }));
+        Assert.Equal("only", Assert.Single(table.FindAll("tbody td")).TextContent);
+    }
+
+    [Fact]
     public void Table_Virtualize_PreservesGridSemanticsAndOriginalIndexes()
     {
         using var context = new BunitContext();

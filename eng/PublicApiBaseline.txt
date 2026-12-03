@@ -1241,6 +1241,7 @@ P|Sufficit.Blazor.UI.Components.SUIDataTable<`0:TItem>|Microsoft.AspNetCore.Comp
 P|Sufficit.Blazor.UI.Components.SUIDataTable<`0:TItem>|Microsoft.AspNetCore.Components.RenderFragment|LoadingContent|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIDataTable<`0:TItem>|Microsoft.AspNetCore.Components.RenderFragment|NoRecordsContent|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIDataTable<`0:TItem>|Sufficit.Blazor.UI.Components.SUISortDirection|SortDirection|[]|get;set;
+P|Sufficit.Blazor.UI.Components.SUIDataTable<`0:TItem>|Sufficit.Blazor.UI.Components.SUITablePage<`0:TItem>|InitialPage|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIDataTable<`0:TItem>|System.Boolean|Dense|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIDataTable<`0:TItem>|System.Boolean|Hover|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIDataTable<`0:TItem>|System.Boolean|ShowPagination|[]|get;set;
