@@ -133,8 +133,8 @@ public sealed partial class CatalogBrowserTests : PageTest
             .ToArray();
 
         Assert.That(blocking, Is.Empty,
-            string.Join(Environment.NewLine, blocking.Select(violation =>
-                $"{violation.Id}: {violation.Help} ({violation.Nodes.Count()} nodes)")));
+            string.Join(Environment.NewLine, blocking.SelectMany(violation =>
+                violation.Nodes.Select(node => $"{violation.Id}: {violation.Help} — {JsonSerializer.Serialize(node)}"))));
     }
 
 }

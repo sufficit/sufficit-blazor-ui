@@ -1,12 +1,10 @@
 # Plan: backlog left by the 2026-12-01 evaluation work
 
-**State:** B1–B3 completed. The owner confirmed the legacy panel is retired
-and approved the remaining items. B4, B5 and B7 completed. B6 is observing through December 23. B8–B10 implemented; B11 review is in progress. In order, rename
-the typography plan and update its contracts, archive completed plans,
-check the WebKit observation window, stabilize the consumer timeout test,
-exercise stacked dialogs in browsers, publish accessibility evidence,
-automate the listed-release baseline update, review dependency PRs and
-repeat the evaluation. Keep any unverified checkpoint open.
+**State:** B1–B5 and B7–B12 completed. B6 is open through at least
+2026-12-23. At that checkpoint inspect first-attempt WebKit job results on
+main since the style-settling fix, including failed attempts subsequently
+rerun. If the contrast failure returns, record the color pair and investigate
+before closing. Archive this backlog after that check passes.
 
 Context, in reading order:
 
@@ -58,8 +56,8 @@ three browsers, CodeQL and Component showcase).
 | B8 | Browser test with two real dialogs | Stacking is covered by bUnit (state kept underneath, Escape closes only the top, `inert`). Done. The stacked-dialog catalog route exercises two Escape presses and focus restoration to both openers. Firefox failed the inner restoration before the fix. Both focus tests passed on Chromium, Firefox and WebKit | A catalog example opens a confirmation from a dialog and a Playwright test checks focus and Escape on the three engines |
 | B9 | Accessibility conformance report per release | Generated the [stable release report](https://sufficit.github.io/sufficit-blazor-ui/accessibility/2.26.1202.1812.html) from six scans of the exact tagged catalog. Each had zero violations and three rules needing review. Publish gates now retain the evidence for release finalization | A WCAG 2.2 AA report is generated from those runs and published with the showcase |
 | B10 | Automatic bump of `PackageValidationBaselineVersion` | The release finalization command verifies the listed registration and nuspec before advancing the baseline for a newer stable version. Verified against the listed release and covered by regression tests | The release procedure or workflow moves it once the version is listed |
-| B11 | Dependabot pull requests | Open on 2026-12-02: see `gh pr list` | Reviewed and merged or closed |
-| B12 | Measure again | The 6.9/10 is from before the two days of fixes | A new run of [EVALUATION-PROMPT.md](EVALUATION-PROMPT.md) is saved under `evaluations/` |
+| B11 | Dependabot pull requests | Reviewed all six. Integrated #73 (paired .NET 10 servicing), #77 and #78 (collector), and #79 (CodeQL action). Closed #74 as a subset of #73 and #75 because its .NET 11 DevServer mismatches the .NET 10 showcase. Release build: zero warnings; component suite: 1,501 passed | Reviewed and merged or closed |
+| B12 | Measure again | Done. [Independent December 2 evaluation](evaluations/EVALUATION-2026-12-02-gpt-6-codex.md): 7.7/10 at `8f0919d`, up from 6.9/10. Includes source review, market comparison, browser runs, limitations and prioritized fixes | A new run of [EVALUATION-PROMPT.md](EVALUATION-PROMPT.md) is saved under `evaluations/` |
 
 ## B1 consumer validation
 
