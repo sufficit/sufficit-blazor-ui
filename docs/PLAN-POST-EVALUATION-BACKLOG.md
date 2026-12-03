@@ -141,6 +141,17 @@ The current [telephony panel](https://github.com/sufficit/sufficit-telephony-pan
 already references the SUI project directly. Vestigium completed the migration
 for B3; the legacy repository requires no work.
 
+## B6 observation log
+
+On 2026-12-02 at 22:05 São Paulo time, the first-attempt jobs API showed
+23 successful WebKit jobs and one canceled job across 24 Build pushes to
+main since `2ba46ca`. All six tag-triggered Publish runs passed their WebKit
+job on attempt one. Every audited revision contained the fix. No run had
+been retried. The [canceled Build](https://github.com/sufficit/sufficit-blazor-ui/actions/runs/46990719405)
+is excluded from the pass count. The [latest completed WebKit job](https://github.com/sufficit/sufficit-blazor-ui/actions/runs/47001029425/job/143894319412)
+passed. This interim sample covers December 1–2; the December 23 checkpoint
+remains open.
+
 ## Closed as not adopted
 
 These were evaluated and deliberately not done; the reasons are in the
