@@ -9,7 +9,7 @@ traduzir entre as duas. Origem: item F3 da avaliação de 2026-10-04.
 | Família | Membros | Papel |
 | --- | --- | --- |
 | **Semântica operacional** | `display`, `headline`, `title`, `body`, `label`, `mono` | **Direção** para telas operacionais novas |
-| **Material** | `h1`–`h6`, `subtitle1/2`, `body1/2`, `button`, `caption`, `overline` | **Suportada**; não é obsoleta antes da próxima major |
+| **Material** | `h1`–`h6`, `subtitle1/2`, `body1/2`, `button`, `caption`, `overline` | **Suportada** para a API e os temas existentes |
 
 Por que a semântica é a direção:
 
@@ -25,10 +25,11 @@ Por que a semântica é a direção:
   (`SUIDrawer`, `SUIPagination`, `SUIStat`, `SUITableEmpty`) a usam, e há
   consumidores publicados. Não há nada a remover agora.
 
-O que **não** foi decidido (e por quê): remover ou marcar `[Obsolete]` qualquer
-membro. Isso quebra consumidores e só cabe na janela de quebra da próxima major,
-junto com as pontes `[Obsolete]` da migração para `SUIComponentBase`. Até lá, a
-regra é de orientação, não de enforcement.
+O contrato preserva a família Material e os defaults de
+`SUIDrawer`, `SUIPagination`, `SUIStat` e `SUITableEmpty`. Uma proposta futura
+de substituição precisa de uma rota de migração para os usos ativos e de
+validação nos consumidores. Uma remoção exige uso zero na varredura.
+[Registro da revisão](activities/202612031508-typography-decisions.md).
 
 ## As famílias não são intercambiáveis
 
@@ -40,8 +41,9 @@ Trocar `h3` por `headline` **muda o tamanho e o elemento**:
 2. **Só `h1`–`h6` viram heading nativo.** Com `SUITextTag.Auto`, os seis membros
    semânticos renderizam `div`. Para título de página com semântica de heading,
    passe a tag explicitamente: `<SUIText Typo="SUITypo.display" Tag="SUITextTag.H1">`.
-3. **Pesos e alturas de linha diferem.** `title` é 700 onde `h6` é 600; `label`
-   é 500 onde `caption` é 400.
+3. **Pesos e alturas de linha podem diferir.** `title` e `h6` têm peso 600,
+   com alturas de linha de 1,2 e 1,5. `label` tem peso 500, enquanto
+   `caption` normalmente herda o peso 400.
 
 ## Mapeamento (vizinho mais próximo)
 
@@ -54,7 +56,7 @@ Valores padrão do tema; o tema do consumidor pode alterá-los.
 | `h3` | 1,6 rem | `display` / `headline` | 1,28 rem | Depende da densidade da tela |
 | `h4` | 1,35 rem | `headline` | 1,28 rem | Estado ou diagnóstico dominante |
 | `h5` | 1,15 rem | `title` | 1 rem | Título de cartão ou seção |
-| `h6`, `subtitle1` | 1 rem | `title` | 1 rem | Mesmo tamanho; peso 700 |
+| `h6`, `subtitle1` | 1 rem | `title` | 1 rem | Mesmo tamanho; peso 600 e altura de linha 1,2 |
 | `subtitle2`, `body2` | 0,875 rem | `body` | 0,875 rem | Mesmo tamanho |
 | `body1` | 1 rem | — | — | Maior que `body`; manter `body1` |
 | `caption` | 0,75 rem | `label` | 0,75 rem | Mesmo tamanho; peso 500 |
@@ -70,13 +72,13 @@ Linhas com "—" não têm destino semântico: continue na rampa Material.
 - Não misture as famílias **dentro de um mesmo cartão**: dois vocabulários de
   tamanho na mesma superfície é o que a avaliação chamou de "enum órfão".
 - Componente interno novo da biblioteca: use papéis semânticos; os existentes só
-  migram na janela de quebra (mudar o tamanho de `SUIPagination` ou `SUIStat`
-  altera a aparência para todos os consumidores).
+  preservam seus padrões. Revise mudanças explícitas por tela, incluindo
+  hierarquia, altura de linha e variantes de tema em desktop e celular.
 
 ## O que o teste garante
 
 `TypographyRampContractTests` impede que a decisão se desfaça em silêncio: todo
 membro de `SUITypo` tem sua regra `.sui-text--*`; todo papel semântico tem token
 de tamanho e de altura de linha, propriedade em `SUITypography` e escrita no tema;
-nenhum membro virou `[Obsolete]` antes da major; e este documento continua citando
+os membros atuais continuam disponíveis sem `[Obsolete]`; e este documento continua citando
 os seis papéis.

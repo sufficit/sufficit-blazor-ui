@@ -232,7 +232,7 @@ For Sufficit's own applications: SUI ranks first on bundle size (4 to 20 times s
 1. **This week, small:** I1 (rail scope), the `SUIChip` label (A1), the control border token (A4), the icon `url(` rule and its tests (S3), `rel` on `SUILoadingButton` (S5), the undefined-token test (C11).
 2. **Owner action:** I2 repository settings, and promote or retire `rc.3`.
 3. **Next:** I5 accessible-name contract, I8 loud setup failures, I9 agent surface.
-4. **Major 3 window:** I3 field shell, I4 overlay layer, I6 token pipeline, I7 localization, I10 render-mode matrix, together with the 23 `[Obsolete]` bridges already planned in [PLAN-TYPOGRAPHY-DECISIONS.md](../PLAN-TYPOGRAPHY-DECISIONS.md).
+4. **Major 3 window:** I3 field shell, I4 overlay layer, I6 token pipeline, I7 localization, I10 render-mode matrix, together with the 23 `[Obsolete]` bridges already planned in [the typography follow-up](../activities/202612031508-typography-decisions.md).
 
 With steps 1 to 3 delivered the overall score reaches about 7.5; with the major 3 window, about 8.5, at which point SUI is ahead of the open-source field on every axis except component count.
 

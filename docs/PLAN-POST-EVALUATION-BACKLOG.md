@@ -14,7 +14,7 @@ Context, in reading order:
    — everything done on 2026-12-01 and 2026-12-02, item by item, with
    evidence, limits and the items closed as not adopted with their reasons.
 3. [USAGE-RENDER-MODES.md](USAGE-RENDER-MODES.md) — what is proven per render mode.
-4. [PLAN-TYPOGRAPHY-DECISIONS.md](PLAN-TYPOGRAPHY-DECISIONS.md) — no longer
+4. [The typography follow-up](activities/202612031508-typography-decisions.md) — no longer
    a single breaking release; see B4.
 
 Last release: `v2.26.1202.1812` (main at `2a569f9`, CI green on Build with

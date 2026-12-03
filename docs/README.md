@@ -24,9 +24,6 @@ concluído é arquivado em `activities/` com prefixo de timestamp
 
 - [Pendências deixadas pelo trabalho da avaliação de 2026-12-01](PLAN-POST-EVALUATION-BACKLOG.md) —
   consumer validation, follow-up work and remaining evidence
-- [Decisões restantes da antiga janela v3](PLAN-TYPOGRAPHY-DECISIONS.md) —
-  as pontes de atributos e as sobrecargas de severidade já foram removidas em
-  2026-12-02; restam os defaults tipográficos e o futuro da família Material
 - [Adoção dos componentes `SUI*`](PLAN-CONSUMER-MIGRATION.md) —
   adoção básica concluída nos consumers; permanecem verificações visuais,
   runtime WASM e navegação Management explicitamente listadas no plano
@@ -85,6 +82,7 @@ concluído é arquivado em `activities/` com prefixo de timestamp
 
 ## Trabalho concluído (activities/)
 
+- [Typography defaults and Material compatibility](activities/202612031508-typography-decisions.md)
 - [SUI 2.26.1203.1515 consumer update](activities/202612031315-sui-1515-consumer-update.md)
 - [Applied filters in server table requests](activities/202612030011-typed-table-filters.md)
 

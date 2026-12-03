@@ -14,12 +14,14 @@ public sealed class BreakingWindowContractTests
     }
 
     [Fact]
-    public void TypographyPlanRecordsThePendingDecisions()
+    public void GuidesRecordTheTypographyAndSelectContracts()
     {
-        var plan = File.ReadAllText(Path.Combine(RepositoryLayout.Root, "docs", "PLAN-TYPOGRAPHY-DECISIONS.md"));
+        var guide = File.ReadAllText(Path.Combine(RepositoryLayout.Root, "docs", "DESIGN-TYPOGRAPHY-RAMP.md"));
         foreach (var component in new[] { "SUIDrawer", "SUIPagination", "SUIStat", "SUITableEmpty" })
-            Assert.Contains(component, plan);
-        Assert.Contains("Material typography family remains supported", plan);
-        Assert.Contains("SUISelectItem.Value", plan);
+            Assert.Contains(component, guide);
+        Assert.Contains("preserva a família Material", guide);
+
+        var compatibility = File.ReadAllText(Path.Combine(RepositoryLayout.Root, "docs", "ARCHITECTURE-VERSIONING-AND-TFM.md"));
+        Assert.Contains("SUISelectItem.Value", compatibility);
     }
 }

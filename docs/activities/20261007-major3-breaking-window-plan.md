@@ -49,7 +49,7 @@ ajustes de 2026-09-13/23. Revalidado localmente contra o catálogo publicado:
 
 ## Plano da janela de quebra v3
 
-`docs/PLAN-TYPOGRAPHY-DECISIONS.md` inventaria o que sai na próxima major:
+[O registro da revisão tipográfica](202612031508-typography-decisions.md) inventaria o que sai na próxima major:
 
 - **21 pontes de atributos** `UserAttributes`/`Attributes` →
   `SUIComponentBase.AdditionalAttributes` (Actions ×4, DataDisplay ×2,
