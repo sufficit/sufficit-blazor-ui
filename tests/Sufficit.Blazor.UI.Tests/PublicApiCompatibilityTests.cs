@@ -143,6 +143,11 @@ public sealed class PublicApiCompatibilityTests
 
             foreach (var property in type.GetProperties(declaredPublic))
             {
+                if (property.GetCustomAttribute<ParameterAttribute>() is { } parameter)
+                {
+                    var capture = parameter.CaptureUnmatchedValues ? "|CaptureUnmatchedValues" : string.Empty;
+                    signatures.Add($"Parameter|{typeName}.{property.Name}{capture}");
+                }
                 var accessors = string.Concat(property.GetMethod?.IsPublic == true ? "get;" : string.Empty,
                     property.SetMethod?.IsPublic == true ? "set;" : string.Empty);
                 signatures.Add($"P|{typeName}|{FormatType(property.PropertyType)}|{property.Name}"

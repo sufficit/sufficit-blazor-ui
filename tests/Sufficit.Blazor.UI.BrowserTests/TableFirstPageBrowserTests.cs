@@ -18,7 +18,10 @@ public sealed class TableFirstPageBrowserTests : PageTest
         await Expect(Page.Locator("main[data-interactive=true]")).ToBeVisibleAsync();
         await Expect(Page.Locator("[data-row]")).ToHaveTextAsync(initial.Value);
         await Expect(Page.Locator("[data-loads]")).ToHaveTextAsync("0");
+        var boundIndex = Page.Locator("[data-page-index]");
+        await Expect(boundIndex).ToHaveTextAsync("0");
         await Page.Locator("nav button").Last.ClickAsync();
         await Expect(Page.Locator("[data-row]")).ToContainTextAsync("Page 2 /");
+        await Expect(boundIndex).ToHaveTextAsync("1");
     }
 }

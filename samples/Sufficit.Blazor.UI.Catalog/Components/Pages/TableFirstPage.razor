@@ -1,15 +1,17 @@
 @page "/fixtures/table-first-page"
 
 <main data-interactive="@RendererInfo.IsInteractive.ToString().ToLowerInvariant()">
-    <SUIDataTable TItem="string" InitialPage="@FirstPage" LoadPage="LoadAsync" PageSize="1" ShowPagination>
+    <SUIDataTable TItem="string" InitialPage="@FirstPage" LoadPage="LoadAsync" @bind-PageIndex="_pageIndex" PageSize="1" ShowPagination>
         <RowTemplate><td data-row>@context</td></RowTemplate>
     </SUIDataTable>
+    <output data-page-index>@_pageIndex</output>
     <output data-loads>@_calls</output>
 </main>
 
 @code {
     [PersistentState] public SUITablePage<string>? FirstPage { get; set; }
     private int _calls;
+    private int _pageIndex;
 
     protected override async Task OnInitializedAsync()
     {

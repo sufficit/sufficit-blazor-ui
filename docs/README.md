@@ -83,6 +83,8 @@ concluído é arquivado em `activities/` com prefixo de timestamp
 
 ## Trabalho concluído (activities/)
 
+- [Razor parameter compatibility](activities/202612022313-razor-parameter-contract.md)
+
 - [Dialog focus and Lighthouse evidence](activities/202612022259-dialog-focus-and-lighthouse.md)
 
 - [Table data and rendering](activities/202612022243-table-data-and-rendering.md)
