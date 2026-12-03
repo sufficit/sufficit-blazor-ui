@@ -15,10 +15,12 @@ Script oficial do Blazor nos três nós; mesma versão `1.26.1014.1806+b0a7c28ba
 
 Sem publicação de nova versão NuGet; commits em main continuam pendentes. Mudanças concorrentes de SUIStack e documentação existentes preservadas. Não houve alteração em dados contratuais. Fixture não valida sessão autenticada de Produção.
 
-API documentada em docs/components/form-grid.md. Plano: docs/PLAN-FORM-GRID-FULL-WIDTH.md.
+[API do SUIFormGrid](../components/form-grid.md).
 
 ## Consolidação para main
 
 A API FullWidthContent foi incluída no baseline público revisado e no catálogo de parâmetros da biblioteca. CSS gerado conferido por npm run check:css. A compilação multi-framework de Base passou após ajuste de compatibilidade do modelo de composição.
 
 Suite completa da biblioteca: 962 testes passaram; baseline público e catálogo atualizados; CSS gerado aprovado.
+
+The supported package [2.26.1203.1515](https://www.nuget.org/packages/Sufficit.Blazor.UI/2.26.1203.1515) contains the consolidated `FullWidthContent` implementation from commit `8786bbe`.

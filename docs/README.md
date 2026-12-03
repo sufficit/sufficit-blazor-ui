@@ -82,6 +82,9 @@ concluído é arquivado em `activities/` com prefixo de timestamp
 
 ## Trabalho concluído (activities/)
 
+- [Select icons in SUI and voicemail](activities/202612031521-select-icons.md)
+- [Full-width form fields](activities/202610141515-form-grid-full-width.md)
+- [Tabs interop lifecycle](activities/202610141545-tabs-interop-lifecycle.md)
 - [Typography defaults and Material compatibility](activities/202612031508-typography-decisions.md)
 - [SUI 2.26.1203.1515 consumer update](activities/202612031315-sui-1515-consumer-update.md)
 - [Applied filters in server table requests](activities/202612030011-typed-table-filters.md)
@@ -139,9 +142,8 @@ concluído é arquivado em `activities/` com prefixo de timestamp
   biblioteca expandida para 44 componentes + serviços, MudBlazor removido, 9 páginas migradas
 - [Adoção SUI no Identity Management + contrato de temas](activities/202608092045-completed-identity-management-adoption.md) —
   `ISUITheme`/`SUIThemeProvider`, 4 componentes promovidos, Management migrado
-- [Remoção completa do MudBlazor](activities/202608091921-completed-mudblazor-removal.md) —
-  reescrita dos 7 componentes acoplados, remoção da árvore vendorizada, CSS
-  próprio com tokens `--sui-*`
+- [Remoção do MudBlazor no Sufficit.Blazor](https://github.com/sufficit/sufficit-blazor/blob/main/docs/activities/202611172106-mudblazor-removal.md) —
+  migração do aplicativo e verificação do artefato publicado
 
 - [Correção de cópia sob política de permissões](activities/202611161533-clipboard-permissions.md)
 
