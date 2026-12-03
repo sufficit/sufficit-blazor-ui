@@ -34,21 +34,31 @@ else
                checked="@IsSelected"
                disabled="@Disabled"
                aria-label="@AriaLabel"
+               aria-invalid="@(EffectiveErrorText is null ? null : "true")"
+               aria-describedby="@(EffectiveErrorText is null ? null : ErrorId)"
                @onchange="SelectAsync" />
         @Body
     </label>
 }
 
-@if (EffectiveErrorText is not null)
+@if (EffectiveErrorText is not null && OwnsError)
 {
-    <span class="sui-field__error" role="alert">@EffectiveErrorText</span>
+    <span id="@ErrorId" class="sui-field__error" role="alert">@EffectiveErrorText</span>
 }
 
 @code {
     /// <inheritdoc />
-    public void Dispose() => _field.Dispose();
+    public void Dispose()
+    {
+        LeaveGroup();
+        _field.Dispose();
+    }
 
-    protected override void OnParametersSet() => _field.Configure(FormContext, SelectedValueExpression, () => _ = InvokeAsync(StateHasChanged));
+    protected override void OnParametersSet()
+    {
+        _field.Configure(FormContext, SelectedValueExpression, () => _ = InvokeAsync(StateHasChanged));
+        ConfigureGroup();
+    }
 
     [CascadingParameter] private Microsoft.AspNetCore.Components.Forms.EditContext? FormContext { get; set; }
     private readonly SUIFieldBinding<TValue> _field = new();

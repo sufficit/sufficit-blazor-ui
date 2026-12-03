@@ -102,7 +102,9 @@ public static class SUIThemeCssWriter
     /// corresponding default, so a single bad value degrades that one token
     /// instead of dropping the palette or breaking the page.
     /// </returns>
-    public static string Write(ISUITheme theme)
+    public static string Write(ISUITheme theme) => Write(theme, null);
+
+    internal static string Write(ISUITheme theme, Guid? scope)
     {
         ArgumentNullException.ThrowIfNull(theme);
 
@@ -114,7 +116,11 @@ public static class SUIThemeCssWriter
         var fallbackLayout = SUILayout.Default;
 
         var css = new StringBuilder(2048);
-        css.Append(TokenSelector).Append('{');
+        if (scope is { } id)
+            css.Append($".sui-root[data-sui-theme][data-sui-scope='{id:N}'],.sui-tooltip[data-sui-scope='{id:N}']");
+        else
+            css.Append(TokenSelector);
+        css.Append('{');
 
         Append(css, "--sui-color-primary", palette.Primary, fallbackPalette.Primary);
         Append(css, "--sui-color-primary-contrast", palette.PrimaryContrast, fallbackPalette.PrimaryContrast);

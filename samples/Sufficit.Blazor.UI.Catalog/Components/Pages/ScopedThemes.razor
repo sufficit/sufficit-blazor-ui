@@ -1,0 +1,13 @@
+@page "/fixtures/scoped-themes"
+
+<main data-interactive="@RendererInfo.IsInteractive.ToString().ToLowerInvariant()">
+<SUIThemeProvider Scoped Theme="SUITheme.Light" Class="scope-light">
+    <SUITooltip Text="Light"><button>Light preview</button></SUITooltip>
+    <SUIThemeProvider Scoped Theme="SUITheme.LinearInspiredLight" Class="scope-nested">
+        <SUITooltip Text="Nested"><button>Nested preview</button></SUITooltip>
+    </SUIThemeProvider>
+</SUIThemeProvider>
+<SUIThemeProvider Scoped Theme="SUITheme.Dark" Class="scope-dark">
+    <SUITooltip Text="Dark"><button>Dark preview</button></SUITooltip>
+</SUIThemeProvider>
+</main>

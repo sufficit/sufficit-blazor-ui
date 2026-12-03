@@ -8614,6 +8614,14 @@
         "default": "Padrão do tipo",
         "required": false,
         "deprecated": false
+      },
+      {
+        "description": "Restricts these tokens to this provider and its detached tooltips.",
+        "name": "Scoped",
+        "type": "bool",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
       }
     ]
   }

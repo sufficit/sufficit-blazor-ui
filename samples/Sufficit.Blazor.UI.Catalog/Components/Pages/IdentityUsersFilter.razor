@@ -3,7 +3,7 @@
 
 <PageTitle>Fixture de filtros do Identity | Catálogo SUI</PageTitle>
 
-<SUIThemeProvider Class="catalog-theme-root">
+<SUIThemeProvider Class="catalog-theme-root" Theme="@(Dark ? Sufficit.Blazor.UI.Themes.SUITheme.Dark : null)">
     <main class="catalog" data-catalog-ready>
         <h1>Fixture de filtros do Identity</h1>
         <IdentityUsersFilterFixture Culture="@FixtureCulture" />
@@ -11,6 +11,9 @@
 </SUIThemeProvider>
 
 @code {
+    [SupplyParameterFromQuery]
+    public bool Dark { get; set; }
+
     [SupplyParameterFromQuery(Name = "culture")]
     public string? CultureName { get; set; }
 

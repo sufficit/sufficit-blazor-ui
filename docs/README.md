@@ -83,6 +83,8 @@ concluído é arquivado em `activities/` com prefixo de timestamp
 
 ## Trabalho concluído (activities/)
 
+- [December evaluation quality follow-up](activities/202612022227-evaluation-quality-followup.md)
+
 - [September library review follow-up](activities/202609200000-library-review-followup.md)
 - [Menu disposal and tablet verification](activities/202610231558-menu-disposal.md)
 

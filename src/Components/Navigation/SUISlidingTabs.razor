@@ -8,6 +8,8 @@
    Panels register themselves (like SUITabs); the track renders one button per
    panel and a JS module keeps the indicator glued to the active button. *@
 
+@{ var selected = SelectedIndex; }
+
 <CascadingValue Value="this">
     <div @ref="_rootElement" class="@Classname" style="@Style" @attributes="AdditionalAttributes">
         <div class="sui-sliding-tabs__scroller">
@@ -22,15 +24,15 @@
                     <button type="button"
                             @ref="_tabReferences[idx]"
                             id="@TabId(idx)"
-                            class="sui-sliding-tab @(idx == _activeIndex ? "is-active" : null) @(string.IsNullOrWhiteSpace(panel.Icon) ? null : "sui-sliding-tab--icon")"
+                            class="sui-sliding-tab @(idx == selected ? "is-active" : null) @(string.IsNullOrWhiteSpace(panel.Icon) ? null : "sui-sliding-tab--icon")"
                             role="tab"
                             aria-label="@panel.Text"
-                            aria-selected="@(idx == _activeIndex ? "true" : "false")"
+                            aria-selected="@(idx == selected ? "true" : "false")"
                             aria-controls="@PanelId(idx)"
-                            tabindex="@(idx == _activeIndex ? 0 : -1)"
+                            tabindex="@(idx == selected ? 0 : -1)"
                             disabled="@panel.Disabled"
                             @onkeydown="args => HandleKeyDown(args, idx)"
-                            @onclick="() => Activate(idx)">
+                            @onclick="() => ActivateAsync(idx)">
                         @if (!string.IsNullOrWhiteSpace(panel.Icon))
                         {
                             <span class="sui-sliding-tab__icon">
@@ -42,13 +44,13 @@
                 }
             </div>
         </div>
-        @if (_panels.Count > _activeIndex)
+        @if (selected >= 0)
         {
-            var activePanel = _panels[_activeIndex];
-            <div id="@PanelId(_activeIndex)"
+            var activePanel = _panels[selected];
+            <div id="@PanelId(selected)"
                  class="@PanelClass(activePanel)"
                  role="tabpanel"
-                 aria-labelledby="@TabId(_activeIndex)"
+                 aria-labelledby="@TabId(selected)"
                  tabindex="0">
                 @activePanel.ChildContent
             </div>
@@ -133,41 +135,34 @@
 
     internal void Unregister(SUISlidingTabPanel panel)
     {
-        _panels.Remove(panel);
+        var removed = _panels.IndexOf(panel);
+        if (removed < 0) return;
+        var selected = SelectedIndex;
+        _panels.RemoveAt(removed);
+        if (removed < selected) SetActiveIndex(selected - 1);
         Array.Resize(ref _tabReferences, _panels.Count);
         if (_activeIndex >= _panels.Count && _panels.Count > 0)
             SetActiveIndex(_panels.Count - 1);
         _ = InvokeAsync(StateHasChanged);
     }
 
-    private void Activate(int index)
+    private int SelectedIndex
+    {
+        get
+        {
+            if (_panels.Count == 0) return -1;
+            var index = Math.Clamp(_activeIndex, 0, _panels.Count - 1);
+            return _panels[index].Disabled ? _panels.FindIndex(panel => !panel.Disabled) : index;
+        }
+    }
+
+    private async Task ActivateAsync(int index)
     {
         if (index < 0 || index >= _panels.Count || _panels[index].Disabled)
             return;
 
         SetActiveIndex(index);
-        _ = ActiveIndexChanged.InvokeAsync(index);
-    }
-
-    private void HandleKeyDown(KeyboardEventArgs args, int index)
-    {
-        if (_panels.Count == 0 || args.AltKey || args.CtrlKey || args.MetaKey)
-            return;
-
-        var nextIndex = args.Key switch
-        {
-            "ArrowRight" => (index + 1) % _panels.Count,
-            "ArrowLeft" => (index - 1 + _panels.Count) % _panels.Count,
-            "Home" => 0,
-            "End" => _panels.Count - 1,
-            _ => -1,
-        };
-
-        if (nextIndex < 0)
-            return;
-
-        Activate(nextIndex);
-        _pendingFocusIndex = nextIndex;
+        await ActiveIndexChanged.InvokeAsync(index);
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)

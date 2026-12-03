@@ -22,6 +22,17 @@ public sealed class DialogStackingTests
     }
 
     [Fact]
+    public async Task RemovingHostCompletesConfirmationAsDismissed()
+    {
+        var (context, service, host) = Arrange();
+        using var _ = context;
+        var pending = service.ConfirmAsync("Review", "Continue?");
+        host.WaitForElement(".sui-dialog");
+        await host.InvokeAsync(async () => await host.Instance.DisposeAsync());
+        Assert.False(await pending.WaitAsync(TimeSpan.FromSeconds(1)));
+    }
+
+    [Fact]
     public async Task TheDialogUnderneath_KeepsItsComponentInstanceWhileAnotherIsOnTop()
     {
         var (context, service, host) = Arrange();

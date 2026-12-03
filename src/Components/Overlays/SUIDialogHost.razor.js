@@ -137,8 +137,13 @@ export function openDialog(dialog, dotNetReference) {
     };
 
     document.addEventListener('keydown', onKeyDown, true);
+    const removal = new MutationObserver(() => {
+        if (!dialog.isConnected) closeDialog(dialog, false);
+    });
+    removal.observe(document.body, { childList: true, subtree: true });
     lockPageScroll();
     dialogStates.set(dialog, {
+        removal,
         previousFocus,
         previousFocusPath: elementPath(previousFocus),
         onKeyDown,
@@ -160,6 +165,7 @@ export function closeDialog(dialog, restoreFocus = true) {
     }
 
     document.removeEventListener('keydown', state.onKeyDown, true);
+    state.removal.disconnect();
     dialogStates.delete(dialog);
     unlockPageScroll();
     if (restoreFocus) {

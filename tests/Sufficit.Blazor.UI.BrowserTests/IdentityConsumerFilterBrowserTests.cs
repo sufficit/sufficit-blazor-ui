@@ -109,6 +109,32 @@ public sealed class IdentityConsumerFilterBrowserTests : PageTest
             Is.GreaterThan(0), alignmentJson);
     }
 
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task SelectableAdjacentDatesHaveReadableText(bool dark)
+    {
+        await Page.GotoAsync($"{BaseUrl.TrimEnd('/')}/fixtures/identity-users-filter?dark={dark}",
+            new PageGotoOptions { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.Locator("#fixture-registered-from").ClickAsync();
+        var calendar = Page.Locator("#fixture-registered-from-calendar");
+        await Expect(calendar).ToBeVisibleAsync();
+        var ratio = await calendar.Locator(".sui-date-field__day--outside:enabled").First.EvaluateAsync<double>(
+            """
+            day => {
+                function luminance(color) {
+                    const channels = color.match(/[0-9.]+/g).slice(0, 3).map(x => Number(x) / 255)
+                        .map(x => x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4);
+                    return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+                }
+                let bg = day;
+                while (getComputedStyle(bg).backgroundColor === 'rgba(0, 0, 0, 0)') bg = bg.parentElement;
+                const colors = [luminance(getComputedStyle(day).color), luminance(getComputedStyle(bg).backgroundColor)];
+                return (Math.max(...colors) + 0.05) / (Math.min(...colors) + 0.05);
+            }
+            """);
+        Assert.That(ratio, Is.GreaterThanOrEqualTo(4.5));
+    }
+
     [TestCase("pt-BR", "01/08/2026", "agosto de 2026", "Hoje", "Limpar", "2026-08-02", "02/08/2026")]
     [TestCase("en-US", "8/1/2026", "August 2026", "Today", "Clear", "2026-08-02", "8/2/2026")]
     public async Task DateField_UsesSuiThemeCultureAndKeyboard(

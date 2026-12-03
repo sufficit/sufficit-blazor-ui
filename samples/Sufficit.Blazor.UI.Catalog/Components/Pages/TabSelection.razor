@@ -1,0 +1,21 @@
+@page "/fixtures/tab-selection"
+
+<main data-interactive="@RendererInfo.IsInteractive.ToString().ToLowerInvariant()">
+    <SUITabs ActiveIndex="-1" AriaLabel="Sections">
+        <SUITabPanel Text="First">First panel</SUITabPanel>
+        @if (_last)
+        {
+            <SUITabPanel Text="Last"><button @onclick="Remove">Remove selected section</button></SUITabPanel>
+        }
+    </SUITabs>
+    <SUISlidingTabs ActiveIndex="-1" AriaLabel="Views">
+        <SUISlidingTabPanel Text="Summary">Summary panel</SUISlidingTabPanel>
+        <SUISlidingTabPanel Text="Unavailable" Disabled />
+        <SUISlidingTabPanel Text="History">History panel</SUISlidingTabPanel>
+    </SUISlidingTabs>
+</main>
+
+@code {
+    private bool _last = true;
+    private void Remove() => _last = false;
+}

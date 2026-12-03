@@ -1949,6 +1949,7 @@ P|Sufficit.Blazor.UI.Themes.SUIThemeOptions|Sufficit.Blazor.UI.Services.SUITexts
 P|Sufficit.Blazor.UI.Themes.SUIThemeOptions|Sufficit.Blazor.UI.Themes.ISUITheme|Theme|[]|get;set;
 P|Sufficit.Blazor.UI.Themes.SUIThemeProvider|Microsoft.AspNetCore.Components.RenderFragment|ChildContent|[]|get;set;
 P|Sufficit.Blazor.UI.Themes.SUIThemeProvider|Sufficit.Blazor.UI.Themes.ISUITheme|Theme|[]|get;set;
+P|Sufficit.Blazor.UI.Themes.SUIThemeProvider|System.Boolean|Scoped|[]|get;set;
 P|Sufficit.Blazor.UI.Themes.SUIThemeProvider|System.String|Class|[]|get;set;
 P|Sufficit.Blazor.UI.Themes.SUIThemeProvider|System.String|Nonce|[]|get;set;
 P|Sufficit.Blazor.UI.Themes.SUITheme|Sufficit.Blazor.UI.Themes.SUILayout|Layout|[]|get;set;

@@ -59,6 +59,17 @@ public sealed class SetupDiagnosticsTests
     }
 
     [Fact]
+    public async Task MissingHostDismissesConfirmationAndDoesNotReplayIt()
+    {
+        var service = new SUIDialogService(null, TimeSpan.FromMilliseconds(10));
+        Assert.False(await service.ConfirmAsync("Review", "Continue?").WaitAsync(TimeSpan.FromSeconds(2)));
+        int received = 0;
+        service.OnShow += request => { received++; request.Reference.Complete(true); };
+        Assert.True(await service.ConfirmAsync("New request", "Continue?"));
+        Assert.Equal(1, received);
+    }
+
+    [Fact]
     public async Task Dialog_WithoutHost_IsReportedAfterTheGracePeriod()
     {
         var logger = new RecordingLogger<SUIDialogService>();

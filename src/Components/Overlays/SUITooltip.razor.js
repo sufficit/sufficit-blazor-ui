@@ -1,4 +1,4 @@
-const { parseNumber, sidesFor, coordinates, overflow } = await import('./SUIPopover.razor.js' + new URL(import.meta.url).search);
+const { parseNumber, sidesFor, coordinates, overflow, applyPortalTheme } = await import('./SUIPopover.razor.js' + new URL(import.meta.url).search);
 
 const anchors = new Set();
 const anchorControllers = new WeakMap();
@@ -94,7 +94,6 @@ function applyOptions(anchor, tooltip) {
     tooltip.style.setProperty('--sui-tooltip-max-width', `${maxWidth}px`);
 }
 
-// Blazor renders rich content in a hidden source element.
 const sourceOf = anchor => document.getElementById(anchor.dataset.suiTooltipContent || '');
 const isPersistent = anchor => anchor.dataset.suiTooltipPersistent === 'true';
 
@@ -183,6 +182,7 @@ function showTooltip(anchor, immediate = false) {
             conceal();
         }
         const tooltip = ensureTooltip();
+        applyPortalTheme(anchor, tooltip);
         activeAnchor = anchor;
         activeDescriptionTarget = descriptionTarget(anchor);
         applyOptions(anchor, tooltip);

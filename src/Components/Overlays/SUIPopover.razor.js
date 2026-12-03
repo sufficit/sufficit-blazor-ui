@@ -207,3 +207,15 @@ export function disconnectPopover(anchor) {
     state.open = false;
     instances.delete(anchor);
 }
+
+// Detached surfaces inherit the tokens of their trigger's closest provider.
+export function applyPortalTheme(anchor, portal) {
+    const owner = anchor.closest('.sui-root[data-sui-theme]');
+    if (owner?.dataset.suiScope) {
+        portal.dataset.suiScope = owner.dataset.suiScope;
+        portal.dataset.suiTheme = owner.dataset.suiTheme;
+    } else {
+        delete portal.dataset.suiScope;
+        delete portal.dataset.suiTheme;
+    }
+}

@@ -11,6 +11,44 @@ namespace Sufficit.Blazor.UI.BrowserTests;
 public sealed partial class CatalogBrowserTests
 {
     [Test]
+    public async Task TabListsRecoverSelectionAndSkipDisabledTabs()
+    {
+        await Page.GotoAsync(BaseUrl.TrimEnd('/') + "/fixtures/tab-selection", new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Expect(Page.Locator("main[data-interactive=true]")).ToBeVisibleAsync();
+        var first = Page.GetByRole(AriaRole.Tab, new() { Name = "First" });
+        await first.PressAsync("ArrowRight");
+        await Expect(Page.GetByRole(AriaRole.Tab, new() { Name = "Last" })).ToBeFocusedAsync();
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Remove selected section" }).PressAsync("Enter");
+        await Expect(first).ToHaveAttributeAsync("tabindex", "0");
+        await Expect(first).ToHaveAttributeAsync("aria-selected", "true");
+        var summary = Page.GetByRole(AriaRole.Tab, new() { Name = "Summary" });
+        await summary.PressAsync("ArrowRight");
+        var history = Page.GetByRole(AriaRole.Tab, new() { Name = "History" });
+        await Expect(history).ToBeFocusedAsync();
+        await history.PressAsync("ArrowLeft");
+        await Expect(summary).ToBeFocusedAsync();
+    }
+
+    [Test]
+    public async Task RouteRemovalReleasesDialogScrollLock()
+    {
+        var url = BaseUrl.TrimEnd('/') + "/stacked-dialogs";
+        await Page.GotoAsync(url, new() { WaitUntil = WaitUntilState.NetworkIdle });
+        var trigger = Page.GetByRole(AriaRole.Button, new() { Name = "Abrir editor" });
+        await trigger.ClickAsync();
+        await Expect(Page.GetByRole(AriaRole.Dialog)).ToBeVisibleAsync();
+        await Page.WaitForFunctionAsync("document.documentElement.style.overflow === 'hidden'");
+        await Page.EvaluateAsync("url => Blazor.navigateTo(url)", BaseUrl.TrimEnd('/') + "/fixtures/identity-users-filter");
+        await Expect(Page.GetByRole(AriaRole.Dialog)).ToHaveCountAsync(0);
+        await Page.WaitForFunctionAsync("document.documentElement.style.overflow !== 'hidden'");
+        await Page.EvaluateAsync("url => Blazor.navigateTo(url)", url);
+        await trigger.ClickAsync();
+        await Expect(Page.GetByRole(AriaRole.Dialog)).ToBeVisibleAsync();
+        await Page.Keyboard.PressAsync("Escape");
+        await Expect(Page.GetByRole(AriaRole.Dialog)).ToHaveCountAsync(0);
+    }
+
+    [Test]
     public async Task StackedDialogs_RestoreFocusToEachOpenerOnEscape()
     {
         await Page.GotoAsync(BaseUrl.TrimEnd('/') + "/stacked-dialogs", new() { WaitUntil = WaitUntilState.NetworkIdle });

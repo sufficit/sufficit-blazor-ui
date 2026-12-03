@@ -13,7 +13,7 @@ namespace Sufficit.Blazor.UI.Services;
 public sealed class SUIDialogService : ISUIDialogService
 {
     private readonly object _sync = new();
-    private readonly Queue<SUIDialogRequest> _pendingRequests = new();
+    private readonly LinkedList<SUIDialogRequest> _pendingRequests = new();
     private Action<SUIDialogRequest>? _onShow;
     private readonly Microsoft.Extensions.Logging.ILogger? _logger;
     private readonly TimeSpan _hostGracePeriod;
@@ -86,7 +86,7 @@ public sealed class SUIDialogService : ISUIDialogService
         {
             handler = _onShow;
             if (handler is null)
-                _pendingRequests.Enqueue(request);
+                _pendingRequests.AddLast(request);
         }
 
         if (handler is null)
@@ -101,18 +101,18 @@ public sealed class SUIDialogService : ISUIDialogService
     // it, and its caller would otherwise await forever in silence.
     private async Task ReportMissingHostAsync(SUIDialogRequest request)
     {
-        if (_logger is null) return;
-
         await Task.Delay(_hostGracePeriod).ConfigureAwait(false);
         bool stillPending;
         lock (_sync)
-            stillPending = _pendingRequests.Contains(request);
+            stillPending = _pendingRequests.Remove(request);
 
-        if (stillPending)
+        if (!stillPending) return;
+        request.Reference.Complete(null);
+        if (_logger is not null)
             Microsoft.Extensions.Logging.LoggerExtensions.LogError(
                 _logger,
                 "The dialog '{Title}' was requested {Seconds:0.#} s ago but no SUIDialogHost is rendered in this session, "
-                + "so it cannot open and its caller is still waiting. Add <SUIDialogHost /> to the layout.",
+                + "so it was dismissed. Add <SUIDialogHost /> to the layout.",
                 request.Title, _hostGracePeriod.TotalSeconds);
     }
 

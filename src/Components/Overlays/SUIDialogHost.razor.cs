@@ -9,7 +9,7 @@ namespace Sufficit.Blazor.UI.Components;
 /// Renders the dialog requested through <c>ISUIDialogService</c> as a modal
 /// (<c>role="dialog"</c>, <c>aria-modal</c>, <c>aria-labelledby</c>) with a backdrop,
 /// focus trap, Escape dismissal and focus restore handled by <c>SUIDialogHost.razor.js</c>.
-/// Only one dialog is shown at a time; a new request completes the previous one with <c>null</c>.
+/// Open dialogs form a stack. Disposing the host dismisses its outstanding requests.
 /// </summary>
 public partial class SUIDialogHost
 {
@@ -103,7 +103,7 @@ public partial class SUIDialogHost
     private async Task CloseRequestAsync(SUIDialogRequest request)
     {
         var layer = _layers.Find(candidate => candidate.Request.Reference == request.Reference);
-        if (layer is null || layer.Closing)
+        if (_disposed || layer is null || layer.Closing)
         {
             return;
         }
@@ -157,12 +157,12 @@ public partial class SUIDialogHost
 
         _disposed = true;
         DialogService.OnShow -= OnShow;
-        foreach (var layer in _layers.ToArray())
-        {
-            layer.Request.Reference.Complete(null);
-            await CloseInteropAsync(layer);
-        }
+        var layers = _layers.ToArray();
         _layers.Clear();
+        foreach (var layer in layers)
+            layer.Request.Reference.Complete(null);
+        foreach (var layer in layers)
+            await CloseInteropAsync(layer);
 
         if (_module is not null)
         {

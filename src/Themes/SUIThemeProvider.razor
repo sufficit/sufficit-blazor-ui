@@ -3,7 +3,7 @@
 @inject IServiceProvider Services
 
 <CascadingValue Value="@ActiveTheme">
-    <div class="@WrapperClass" data-sui-theme="@(ActiveTheme.IsDark ? "dark" : "light")">
+    <div data-sui-scope="@(Scoped ? _scope.ToString("N") : null)" class="@WrapperClass" data-sui-theme="@(ActiveTheme.IsDark ? "dark" : "light")">
         @ChildContent
     </div>
     <style nonce="@Nonce">@((MarkupString)ToCssVars(ActiveTheme))</style>
@@ -33,6 +33,11 @@
     [Parameter]
     public string? Nonce { get; set; }
 
+    /// <summary>Restricts these tokens to this provider and its detached tooltips.</summary>
+    [Parameter]
+    public bool Scoped { get; set; }
+
+    private readonly Guid _scope = Guid.NewGuid();
     private ISUITheme? _resolved;
 
     protected override void OnParametersSet()
@@ -51,7 +56,7 @@
     /// could escape the declaration it is written into; this element only
     /// decides where the block is rendered.
     /// </summary>
-    private static string ToCssVars(ISUITheme theme) => SUIThemeCssWriter.Write(theme);
+    private string ToCssVars(ISUITheme theme) => SUIThemeCssWriter.Write(theme, Scoped ? _scope : null);
 
     /// <summary>Where the theme tokens are published. Public so consumers and tests can assert it.</summary>
     public const string TokenSelector = SUIThemeCssWriter.TokenSelector;
