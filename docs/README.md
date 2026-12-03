@@ -85,6 +85,7 @@ concluído é arquivado em `activities/` com prefixo de timestamp
 
 ## Trabalho concluído (activities/)
 
+- [SUI 2.26.1203.1515 consumer update](activities/202612031315-sui-1515-consumer-update.md)
 - [Applied filters in server table requests](activities/202612030011-typed-table-filters.md)
 
 - [Razor parameter compatibility](activities/202612022313-razor-parameter-contract.md)
