@@ -2,8 +2,12 @@
 @inject ISUIDialogService Dialogs
 
 <SUIButton OnClick="OpenEditor">Abrir editor</SUIButton>
+<SUIButton OnClick="OpenFocusFixture">Focus fixture</SUIButton>
 <SUIDialogHost />
 
 @code {
+    private Task OpenFocusFixture() => Dialogs.ShowAsync<DialogFocusFixture>("Focus fixture", null,
+        new SUIDialogOptions { ShowCloseButton = false });
+
     private Task OpenEditor() => Dialogs.ShowAsync<StackedDialogEditor>("Editor");
 }

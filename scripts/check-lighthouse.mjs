@@ -17,13 +17,7 @@ const CATEGORY_THRESHOLDS = {
   seo: 1.0,
 }
 
-const METRIC_THRESHOLDS = {
-  'first-contentful-paint': 1500,
-  'largest-contentful-paint': 2500,
-  'total-blocking-time': 200,
-  'cumulative-layout-shift': 0.1,
-  'speed-index': 2000,
-}
+const [budget] = JSON.parse(await readFile(new URL('../eng/lighthouse-budget.json', import.meta.url), 'utf8'))
 
 const reportPath = process.argv[2]
 if (!reportPath) {
@@ -36,7 +30,7 @@ const failures = []
 
 for (const [category, threshold] of Object.entries(CATEGORY_THRESHOLDS)) {
   const score = report.categories?.[category]?.score
-  if (typeof score !== 'number') {
+  if (!Number.isFinite(score) || score < 0 || score > 1) {
     failures.push(`category ${category}: missing from the report`)
     continue
   }
@@ -47,27 +41,34 @@ for (const [category, threshold] of Object.entries(CATEGORY_THRESHOLDS)) {
 }
 
 const metrics = report.audits?.metrics?.details?.items?.[0] ?? {}
-const metricKeys = {
-  'first-contentful-paint': 'firstContentfulPaint',
-  'largest-contentful-paint': 'largestContentfulPaint',
-  'total-blocking-time': 'totalBlockingTime',
-  'cumulative-layout-shift': 'cumulativeLayoutShift',
-  'speed-index': 'speedIndex',
-}
-
-for (const [metric, budget] of Object.entries(METRIC_THRESHOLDS)) {
-  const value = metrics[metricKeys[metric]]
-  if (typeof value !== 'number') continue
-
-  if (value > budget) {
-    failures.push(`metric ${metric}: ${value} > ${budget}`)
+const measurements = []
+const timings = [...budget.timings, { metric: 'speed-index', budget: 2000 }]
+for (const { metric, budget: limit } of timings) {
+  const key = metric.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase())
+  const value = metrics[key]
+  measurements.push(`  ${metric}: ${value}`)
+  const zeroAllowed = metric === 'total-blocking-time' || metric === 'cumulative-layout-shift'
+  if (!Number.isFinite(value) || value < 0 || (value === 0 && !zeroAllowed)) {
+    failures.push(`metric ${metric}: missing or invalid measurement`)
+  } else if (value > limit) {
+    failures.push(`metric ${metric}: ${value} > ${limit}`)
   }
 }
 
-for (const item of report.audits?.['performance-budget']?.details?.items ?? []) {
-  const over = item.sizeOverBudget ?? item.countOverBudget
-  if (over) {
-    failures.push(`budget ${item.label ?? item.resourceType}: over by ${over}`)
+// Lighthouse 12 supplies actual bytes and counts in its resource summary.
+const resources = report.audits?.['resource-summary']?.details?.items
+for (const [limits, field, multiplier] of [
+  [budget.resourceSizes, 'transferSize', 1024],
+  [budget.resourceCounts, 'requestCount', 1],
+]) {
+  for (const { resourceType, budget: limit } of limits) {
+    const rows = Array.isArray(resources) ? resources.filter(row => row?.resourceType === resourceType) : []
+    const value = rows.length === 1 ? rows[0][field] : null
+    if (!Number.isSafeInteger(value) || value < 0 || (resourceType === 'total' && value === 0)) {
+      failures.push(`resource ${resourceType}.${field}: missing or invalid measurement`)
+    } else if (value > limit * multiplier) {
+      failures.push(`resource ${resourceType}.${field}: ${value} > ${limit * multiplier}`)
+    }
   }
 }
 
@@ -82,6 +83,4 @@ if (failures.length > 0) {
 }
 
 console.log(`lighthouse gate passed: ${summary}`)
-for (const [metric, key] of Object.entries(metricKeys)) {
-  if (typeof metrics[key] === 'number') console.log(`  ${metric}: ${metrics[key]}`)
-}
+console.log(measurements.join('\n'))

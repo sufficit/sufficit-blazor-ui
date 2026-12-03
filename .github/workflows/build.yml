@@ -436,14 +436,15 @@ jobs:
             tests/Sufficit.Blazor.UI.BrowserTests/bin/Release/net10.0/.playwright/package/cli.js \
             install --with-deps chromium
 
+      - name: Test Lighthouse report validation
+        run: node --test scripts/tests/check-lighthouse.test.mjs
+
       - name: Audit the published catalog
         env:
           SUI_CATALOG_URL: http://127.0.0.1:5180
         run: |
-          dotnet run \
-            --project samples/Sufficit.Blazor.UI.Catalog/Sufficit.Blazor.UI.Catalog.csproj \
-            --configuration Release --no-build \
-            --urls "$SUI_CATALOG_URL" >catalog.log 2>&1 &
+          dotnet publish samples/Sufficit.Blazor.UI.Catalog -c Release --no-build -o artifacts/lighthouse-site
+          (cd artifacts/lighthouse-site && exec dotnet Sufficit.Blazor.UI.Catalog.dll --urls "$SUI_CATALOG_URL") >catalog.log 2>&1 &
           catalog_pid=$!
           trap 'kill "$catalog_pid" 2>/dev/null || true' EXIT
 
@@ -469,7 +470,6 @@ jobs:
             --quiet \
             --output=json \
             --output-path=artifacts/lighthouse/report.json \
-            --budget-path=eng/lighthouse-budget.json \
             --chrome-flags="--headless=new --no-sandbox --disable-dev-shm-usage"
 
           node scripts/check-lighthouse.mjs artifacts/lighthouse/report.json

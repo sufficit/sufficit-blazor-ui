@@ -146,7 +146,7 @@ public sealed class PerformanceBudgetBrowserTests : PageTest
         Assert.Multiple(() =>
         {
             Assert.That(payload.GetProperty("lcp").GetDouble(),
-                Is.LessThanOrEqualTo(LargestContentfulPaintBudgetMs), "LCP budget exceeded.");
+                Is.GreaterThan(0).And.LessThanOrEqualTo(LargestContentfulPaintBudgetMs), "Missing or over-budget LCP.");
             Assert.That(payload.GetProperty("cls").GetDouble(),
                 Is.LessThanOrEqualTo(CumulativeLayoutShiftBudget), "CLS budget exceeded.");
         });
