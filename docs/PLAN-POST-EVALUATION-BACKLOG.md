@@ -152,6 +152,15 @@ is excluded from the pass count. The [latest completed WebKit job](https://githu
 passed. This interim sample covers December 1–2; the December 23 checkpoint
 remains open.
 
+The maintainer's persistent systemd user timer `sui-b6-review.timer` is
+scheduled for December 23 at 18:00 São Paulo time. Its December 2 dry run
+verified 24 successful Build jobs, six successful Publish jobs and one
+canceled Build job on attempt one. It also verified the archive and its
+links in a temporary clone. The [latest Build WebKit job](https://github.com/sufficit/sufficit-blazor-ui/actions/runs/47008769819/job/143921574574)
+passed. At the checkpoint the service requires a successful main WebKit job
+from December 23 or later before it archives the plan and pushes to main.
+An adverse or ambiguous result leaves B6 open for investigation.
+
 ## Closed as not adopted
 
 These were evaluated and deliberately not done; the reasons are in the
