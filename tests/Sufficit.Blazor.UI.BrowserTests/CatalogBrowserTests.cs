@@ -22,14 +22,14 @@ public sealed partial class CatalogBrowserTests : PageTest
 
     [Test]
     public async Task Catalog_HasNoSeriousOrCriticalAxeViolations()
-        => await AssertNoBlockingAxeViolationsAsync();
+        => await AssertNoBlockingAxeViolationsAsync("light");
 
     [Test]
     public async Task CatalogDarkTheme_HasNoSeriousOrCriticalAxeViolations()
     {
         await Page.SwitchToDarkThemeAsync();
         await Page.WaitForTimeoutAsync(400);
-        await AssertNoBlockingAxeViolationsAsync();
+        await AssertNoBlockingAxeViolationsAsync("dark");
     }
 
     [Test]
@@ -102,7 +102,7 @@ public sealed partial class CatalogBrowserTests : PageTest
         Assert.That(scopedRoots, Is.True);
     }
 
-    private async Task AssertNoBlockingAxeViolationsAsync()
+    private async Task AssertNoBlockingAxeViolationsAsync(string theme)
     {
         await Page.WaitForSettledStylesAsync();
         var results = await Page.RunAxe(new AxeRunOptions
@@ -110,9 +110,24 @@ public sealed partial class CatalogBrowserTests : PageTest
             RunOnly = new RunOnlyOptions
             {
                 Type = "tag",
-                Values = ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"],
+                Values = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"],
             },
         });
+        if (Environment.GetEnvironmentVariable("SUI_AXE_REPORT_DIR") is { Length: > 0 } directory)
+        {
+            Directory.CreateDirectory(directory);
+            var evidence = new
+            {
+                browser = BrowserName,
+                theme,
+                revision = Environment.GetEnvironmentVariable("GITHUB_SHA"),
+                passes = results.Passes.Select(rule => rule.Id),
+                violations = results.Violations.Select(rule => new { rule.Id, rule.Impact, rule.Tags }),
+                incomplete = results.Incomplete.Select(rule => new { rule.Id, rule.Tags })
+            };
+            var path = Path.Combine(directory, $"{BrowserName}-{theme}.json");
+            await File.WriteAllTextAsync(path, JsonSerializer.Serialize(evidence));
+        }
         var blocking = results.Violations
             .Where(violation => violation.Impact is "serious" or "critical")
             .ToArray();

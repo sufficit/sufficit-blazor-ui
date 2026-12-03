@@ -23,14 +23,10 @@ concluído é arquivado em `activities/` com prefixo de timestamp
 ## Planos ativos (trabalho pendente)
 
 - [Pendências deixadas pelo trabalho da avaliação de 2026-12-01](PLAN-POST-EVALUATION-BACKLOG.md) —
-  proposto, nada autorizado: consumidores ainda não compilados contra a main,
-  pin `rc.3` do Genius, restos de MudBlazor, e como a biblioteca muda agora
-  (expandir, migrar, contrair)
-- [Decisões restantes da antiga janela v3](PLAN-MAJOR3-BREAKING-WINDOW.md) —
+  consumer validation, follow-up work and remaining evidence
+- [Decisões restantes da antiga janela v3](PLAN-TYPOGRAPHY-DECISIONS.md) —
   as pontes de atributos e as sobrecargas de severidade já foram removidas em
   2026-12-02; restam os defaults tipográficos e o futuro da família Material
-- [Acompanhamento da avaliação de 2026-09-11](PLAN-LIBRARY-REVIEW-FOLLOWUP.md) —
-  deslistagem no NuGet (bloqueada por credencial) e summaries XML faltantes
 - [Adoção dos componentes `SUI*`](PLAN-CONSUMER-MIGRATION.md) —
   adoção básica concluída nos consumers; permanecem verificações visuais,
   runtime WASM e navegação Management explicitamente listadas no plano
@@ -86,6 +82,10 @@ concluído é arquivado em `activities/` com prefixo de timestamp
   `rfc/AGENTS.md`
 
 ## Trabalho concluído (activities/)
+
+- [September library review follow-up](activities/202609200000-library-review-followup.md)
+- [Menu disposal and tablet verification](activities/202610231558-menu-disposal.md)
+
 
 - [Execução do roteiro da avaliação de 2026-12-01](activities/202612021505-evaluation-20261201-followup.md) —
   item a item com evidência: correções de segurança, acessibilidade e

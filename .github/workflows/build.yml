@@ -209,6 +209,7 @@ jobs:
           SUI_CATALOG_URL: http://127.0.0.1:5180
           SUI_CATALOG_SUBPATH_URL: http://127.0.0.1:5181/app/
           SUI_BASELINE_DIR: ${{ github.workspace }}/docs/baselines/catalog
+          SUI_AXE_REPORT_DIR: ${{ github.workspace }}/artifacts/axe
           SUI_VISUAL_ARTIFACT_DIR: ${{ github.workspace }}/artifacts/visual/${{ matrix.browser }}
           # Regenerate the committed screenshots instead of comparing against
           # them. Full-page screenshots take their height from rendered content,
@@ -285,6 +286,13 @@ jobs:
           done
         env:
           BROWSER: ${{ matrix.browser }}
+
+      - name: Archive accessibility evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: axe-${{ matrix.browser }}
+          path: artifacts/axe/*.json
+          if-no-files-found: error
 
       - name: Upload regenerated baselines
         # Only on an explicit manual run with update-baselines, and only from

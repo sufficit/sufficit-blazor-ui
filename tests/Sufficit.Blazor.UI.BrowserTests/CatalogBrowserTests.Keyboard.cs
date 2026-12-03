@@ -11,6 +11,28 @@ namespace Sufficit.Blazor.UI.BrowserTests;
 public sealed partial class CatalogBrowserTests
 {
     [Test]
+    public async Task StackedDialogs_RestoreFocusToEachOpenerOnEscape()
+    {
+        await Page.GotoAsync(BaseUrl.TrimEnd('/') + "/stacked-dialogs", new() { WaitUntil = WaitUntilState.NetworkIdle });
+        var trigger = Page.GetByRole(AriaRole.Button, new() { Name = "Abrir editor" });
+        await trigger.FocusAsync();
+        await trigger.PressAsync("Enter");
+        var editor = Page.GetByRole(AriaRole.Dialog, new() { Name = "Editor", Exact = true });
+        var review = editor.GetByRole(AriaRole.Button, new() { Name = "Revisar alteração" });
+        await review.FocusAsync();
+        await review.PressAsync("Enter");
+        var confirmation = Page.GetByRole(AriaRole.Dialog, new() { Name = "Confirmar alteração" });
+        await Expect(confirmation).ToBeVisibleAsync();
+        await Expect(confirmation.Locator(":focus")).ToHaveCountAsync(1);
+        await Page.Keyboard.PressAsync("Escape");
+        await Expect(confirmation).ToBeHiddenAsync();
+        await Expect(review).ToBeFocusedAsync();
+        await Page.Keyboard.PressAsync("Escape");
+        await Expect(editor).ToBeHiddenAsync();
+        await Expect(trigger).ToBeFocusedAsync();
+    }
+
+    [Test]
     public async Task Select_AllowsTabToReachTheNextControl()
     {
         var trigger = Page.Locator("[data-testid='select']");

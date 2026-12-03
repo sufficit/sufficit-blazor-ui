@@ -3,7 +3,9 @@ let lastFocusedElement = null;
 let connectedHosts = 0;
 
 function trackFocus(event) {
-    if (event.target instanceof HTMLElement && !event.target.closest('.sui-dialog')) {
+    // Setting the previous layer inert can move focus to the body before
+    // openDialog runs. Keep the opener inside that layer as well.
+    if (event.target instanceof HTMLElement && event.target !== document.body) {
         lastFocusedElement = event.target;
     }
 }

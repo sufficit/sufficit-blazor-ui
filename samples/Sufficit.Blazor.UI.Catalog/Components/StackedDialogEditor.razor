@@ -1,0 +1,9 @@
+@inject ISUIDialogService Dialogs
+
+<div class="sui-dialog__body">
+    <SUIButton OnClick="Confirm">Revisar alteração</SUIButton>
+</div>
+
+@code {
+    private Task Confirm() => Dialogs.ConfirmAsync("Confirmar alteração", "Deseja aplicar esta alteração?");
+}

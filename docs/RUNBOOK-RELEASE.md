@@ -80,6 +80,28 @@ contrato; validar antes da publicação com pacote local.
 - execute `scripts/validate-package.sh <arquivo.nupkg>`;
 - instale a versão exata em um consumidor e registre a evidência da release.
 
+## Record a listed release
+
+From an up-to-date main checkout, finalize each successful Publish run. Pass
+its tag and GitHub Actions run ID. The script checks the NuGet nuspec and
+registration, validates the tag revision and six browser/theme results, and
+writes the versioned accessibility report to the showcase. It advances the
+package validation baseline for newer stable releases. If NuGet is still
+indexing, repeat the command after the registration lists the version.
+
+```bash
+python3 scripts/finalize_release.py "$release_tag" --run "$publish_run_id"
+dotnet restore src/Sufficit.Blazor.UI.csproj --no-cache --force
+dotnet pack src/Sufficit.Blazor.UI.csproj -c Release --no-restore
+```
+
+Review and commit the generated report and project diff on main. Pages
+serves the report at `accessibility/<normalized-version>.html`. For releases
+predating the evidence artifacts, run the two catalog axe tests on each
+engine against the exact tagged application, setting `GITHUB_SHA` to the
+tag commit and `SUI_AXE_REPORT_DIR` to an empty directory. Pass that
+directory with `--evidence` instead of `--run`.
+
 ## Corrigir versões antigas
 
 NuGet.org não permite exclusão permanente por numeração incorreta. Deslistar

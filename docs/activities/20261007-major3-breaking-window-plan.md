@@ -49,7 +49,7 @@ ajustes de 2026-09-13/23. Revalidado localmente contra o catálogo publicado:
 
 ## Plano da janela de quebra v3
 
-`docs/PLAN-MAJOR3-BREAKING-WINDOW.md` inventaria o que sai na próxima major:
+`docs/PLAN-TYPOGRAPHY-DECISIONS.md` inventaria o que sai na próxima major:
 
 - **21 pontes de atributos** `UserAttributes`/`Attributes` →
   `SUIComponentBase.AdditionalAttributes` (Actions ×4, DataDisplay ×2,

@@ -398,7 +398,7 @@ definem a numeração das próximas publicações.
 ### Changed
 
 - Janela de quebra da próxima major: inventário registrado em
-  `docs/PLAN-MAJOR3-BREAKING-WINDOW.md` e travado por contrato
+  `docs/PLAN-TYPOGRAPHY-DECISIONS.md` e travado por contrato
   (`BreakingWindowContractTests`) — as 21 pontes `UserAttributes`/`Attributes`
   da migração `SUIComponentBase` e as 2 sobrecargas legadas de severidade por
   string saem juntas apenas nessa janela; a família Material do `SUITypo`

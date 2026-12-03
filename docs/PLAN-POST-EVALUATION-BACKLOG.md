@@ -1,7 +1,7 @@
 # Plan: backlog left by the 2026-12-01 evaluation work
 
 **State:** B1–B3 completed. The owner confirmed the legacy panel is retired
-and approved the remaining items. B4 is in progress. In order, rename
+and approved the remaining items. B4, B5 and B7 completed. B6 is observing through December 23. B8–B10 implemented; B11 review is in progress. In order, rename
 the typography plan and update its contracts, archive completed plans,
 check the WebKit observation window, stabilize the consumer timeout test,
 exercise stacked dialogs in browsers, publish accessibility evidence,
@@ -16,7 +16,7 @@ Context, in reading order:
    — everything done on 2026-12-01 and 2026-12-02, item by item, with
    evidence, limits and the items closed as not adopted with their reasons.
 3. [USAGE-RENDER-MODES.md](USAGE-RENDER-MODES.md) — what is proven per render mode.
-4. [PLAN-MAJOR3-BREAKING-WINDOW.md](PLAN-MAJOR3-BREAKING-WINDOW.md) — no longer
+4. [PLAN-TYPOGRAPHY-DECISIONS.md](PLAN-TYPOGRAPHY-DECISIONS.md) — no longer
    a single breaking release; see B4.
 
 Last release: `v2.26.1202.1812` (main at `2a569f9`, CI green on Build with
@@ -51,13 +51,13 @@ three browsers, CodeQL and Component showcase).
 | B1 | Compile and test the other consumers against current main | Done. Sibling validation passed after correcting the Genius test; see [consumer validation](#b1-consumer-validation) | Each builds and its tests pass; verify Identity locks in package mode after testing |
 | B2 | Move `sufficit-ai-genius` off `2.26.1127.2159-rc.3` | Done in [Genius 1884866d](https://github.com/sufficit/sufficit-ai-genius/commit/1884866d). UI, Desktop and Mobile resolve the stable package; see [validation](#b2-stable-genius-package) | The three references are on a stable version or `2.*` and the Genius suite passes |
 | B3 | Remove the last third-party UI framework | Done. Vestigium migrated and the current telephony panel already uses SUI; see [B3 evidence](#b3-viewer-migration-and-archived-eventspanel) | Active targets use SUI; retired components are out of scope |
-| B4 | Rewrite `PLAN-MAJOR3-BREAKING-WINDOW.md` for what it has become | Its two inventories are executed and marked as such. What is left in it are two open decisions: the typography defaults of `SUIDrawer`, `SUIPagination`, `SUIStat` and `SUITableEmpty`, and the future of the Material type family. `BreakingWindowContractTests` reads this file by name and by exact sentences | The plan is renamed or split so its title matches its content, and the contract test follows |
-| B5 | Finished plans still filed as plans | `PLAN-LIBRARY-REVIEW-FOLLOWUP.md` states that no item is open; `PLAN-MENU-DISPOSAL.md` lists every step as concluded. They belong to other sessions and were not touched | Their owners, or the owner of the repository, confirm and move them to `activities/` |
-| B6 | Watch the WebKit axe contrast flake | Two of four WebKit runs failed on 2026-12-01 on a contrast value no theme defines. Since `StyleSettle.WaitForSettledStylesAsync` went in, every CI and publish run was green on WebKit with no rerun (more than ten). It never reproduced locally, before or after | Still green after a few more weeks; if it returns, the failing colour pair is in the job log |
-| B7 | Flaky test in `sufficit-blazor` | `NativeUserEntitlementsTableTests.TimeoutIsUnavailableUntilARetryReturnsAConfirmedEmptyResult` uses a 20 ms timeout; it failed once in a full run and passed alone three times. Not related to SUI as far as was checked | It no longer depends on a 20 ms race |
-| B8 | Browser test with two real dialogs | Stacking is covered by bUnit (state kept underneath, Escape closes only the top, `inert`). The catalog has no trigger that opens a dialog from a dialog, so no browser test exercises focus return between layers | A catalog example opens a confirmation from a dialog and a Playwright test checks focus and Escape on the three engines |
-| B9 | Accessibility conformance report per release | The evaluation found that only two competitors publish one. axe runs on three engines and two themes in every release already | A WCAG 2.2 AA report is generated from those runs and published with the showcase |
-| B10 | Automatic bump of `PackageValidationBaselineVersion` | It was moved by hand after each of the six releases of this work | The release procedure or workflow moves it once the version is listed |
+| B4 | Name the remaining typography decisions | Done. The typography plan links the completed migrations and its contract checks the four components and the Material-family decision. | Plan and contract agree |
+| B5 | Archive completed plans | Done. Owner confirmed closure; [library review](activities/202609200000-library-review-followup.md) and [menu disposal](activities/202610231558-menu-disposal.md) retain validation and delivery evidence. | Records and links verified |
+| B6 | Watch the WebKit axe contrast flake | Observation open through at least 2026-12-23; [December 2 WebKit job passed](https://github.com/sufficit/sufficit-blazor-ui/actions/runs/46991345526/job/143859980268). Two of four WebKit runs failed on 2026-12-01 on a contrast value no theme defines. Since `StyleSettle.WaitForSettledStylesAsync` went in, every CI and publish run was green on WebKit with no rerun (more than ten). It never reproduced locally, before or after | Still green after a few more weeks; if it returns, the failing colour pair is in the job log |
+| B7 | Flaky test in `sufficit-blazor` | `NativeUserEntitlementsTableTests.TimeoutIsUnavailableUntilARetryReturnsAConfirmedEmptyResult` now separates an immediately expiring first request from the retry. Done in [20d9d3bf](https://github.com/sufficit/sufficit-blazor/commit/20d9d3bf); 2,760 passed and 23 skipped | It no longer depends on a 20 ms race |
+| B8 | Browser test with two real dialogs | Stacking is covered by bUnit (state kept underneath, Escape closes only the top, `inert`). Done. The stacked-dialog catalog route exercises two Escape presses and focus restoration to both openers. Firefox failed the inner restoration before the fix. Both focus tests passed on Chromium, Firefox and WebKit | A catalog example opens a confirmation from a dialog and a Playwright test checks focus and Escape on the three engines |
+| B9 | Accessibility conformance report per release | Generated the [stable release report](https://sufficit.github.io/sufficit-blazor-ui/accessibility/2.26.1202.1812.html) from six scans of the exact tagged catalog. Each had zero violations and three rules needing review. Publish gates now retain the evidence for release finalization | A WCAG 2.2 AA report is generated from those runs and published with the showcase |
+| B10 | Automatic bump of `PackageValidationBaselineVersion` | The release finalization command verifies the listed registration and nuspec before advancing the baseline for a newer stable version. Verified against the listed release and covered by regression tests | The release procedure or workflow moves it once the version is listed |
 | B11 | Dependabot pull requests | Open on 2026-12-02: see `gh pr list` | Reviewed and merged or closed |
 | B12 | Measure again | The 6.9/10 is from before the two days of fixes | A new run of [EVALUATION-PROMPT.md](EVALUATION-PROMPT.md) is saved under `evaluations/` |
 

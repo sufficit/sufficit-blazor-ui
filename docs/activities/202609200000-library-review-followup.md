@@ -1,6 +1,6 @@
-# Plano — acompanhamento da avaliação de 2026-09-11
+# Acompanhamento da avaliação de 2026-09-11
 
-Itens do roadmap de [EVALUATION-LIBRARY-REVIEW-20260911.md](EVALUATION-LIBRARY-REVIEW-20260911.md)
+Itens do roadmap de [EVALUATION-LIBRARY-REVIEW-20260911.md](../EVALUATION-LIBRARY-REVIEW-20260911.md)
 ainda abertos. Os itens P1.6, P1.7, P2.9, P2.10, P2.11, P3.12, P3.13 e P3.14
 foram entregues em 2026-09-11; P4.15 (limpeza da API) e P3.12b (summaries
 XML em todos os membros públicos, `CS1591` ativo) em 2026-09-12; P0.2 (unlist

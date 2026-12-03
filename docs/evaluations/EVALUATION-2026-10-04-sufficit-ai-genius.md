@@ -66,7 +66,7 @@
 > `docs/activities/20261005-typography-ramp-f3.md`).
 >
 > ➕ **2026-10-07 — janela de quebra v3 planejada e main destravada:**
-> inventário completo em `docs/PLAN-MAJOR3-BREAKING-WINDOW.md`, travado por
+> inventário completo em `docs/PLAN-TYPOGRAPHY-DECISIONS.md`, travado por
 > `BreakingWindowContractTests` (21 pontes de atributos + 2 sobrecargas de
 > severidade, contagem exata, sem ponte nova em silêncio). No caminho, a main
 > estava vermelha desde `d97e206` (`SUIExpansionPanel`): o exemplo copiado do
