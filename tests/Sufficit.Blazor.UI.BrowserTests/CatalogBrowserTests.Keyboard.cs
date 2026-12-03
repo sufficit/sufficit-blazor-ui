@@ -28,6 +28,23 @@ public sealed partial class CatalogBrowserTests
     }
 
     [Test]
+    public async Task ToastActionKeepsFocusWhenAnOlderMessageExpires()
+    {
+        await Page.GotoAsync(BaseUrl.TrimEnd('/') + "/fixtures/toast-focus");
+        await Expect(Page.Locator("main[data-interactive=true]")).ToBeVisibleAsync();
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Show notifications" }).ClickAsync();
+        var alerts = Page.GetByRole(AriaRole.Alert);
+        var retry = Page.GetByRole(AriaRole.Button, new() { Name = "Retry" });
+        await Expect(alerts).ToHaveCountAsync(2);
+        await retry.FocusAsync();
+        await Expect(alerts).ToHaveCountAsync(1, new() { Timeout = 10000 });
+        await Expect(retry).ToBeFocusedAsync();
+
+        await Page.Keyboard.PressAsync("Enter");
+        await Expect(alerts).ToContainTextAsync("Retry requested");
+    }
+
+    [Test]
     public async Task TabListsRecoverSelectionAndSkipDisabledTabs()
     {
         await Page.GotoAsync(BaseUrl.TrimEnd('/') + "/fixtures/tab-selection", new() { WaitUntil = WaitUntilState.NetworkIdle });

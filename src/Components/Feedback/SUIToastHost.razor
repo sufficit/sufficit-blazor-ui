@@ -7,7 +7,7 @@
     @foreach (var entry in Entries)
     {
         var current = entry;
-        <SUIToast Color="@ColorFor(current.Severity)"
+        <SUIToast @key="current.Id" Color="@ColorFor(current.Severity)"
                   Icon="@IconFor(current.Severity)"
                   OnDismiss="() => Dismiss(current.Id)"
                   OnPause="() => Pause(current.Id)"

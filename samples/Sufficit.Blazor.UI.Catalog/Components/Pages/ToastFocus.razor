@@ -1,0 +1,16 @@
+@page "/fixtures/toast-focus"
+@inject ISUIToast Toast
+
+<main data-interactive="@RendererInfo.IsInteractive.ToString().ToLowerInvariant()">
+    <button @onclick="Notify">Show notifications</button>
+    <SUIToastHost />
+</main>
+
+@code {
+    private void Notify()
+    {
+        Toast.Add("Upload started", durationMs: 4000);
+        Toast.Add("Upload interrupted", durationMs: 60000, actionLabel: "Retry",
+            onAction: () => Toast.Add("Retry requested"));
+    }
+}
