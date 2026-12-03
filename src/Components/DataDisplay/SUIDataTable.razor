@@ -22,7 +22,7 @@
             @if (LoadingContent != null) { @LoadingContent }
             else { <SUISkeletonLoader Rows="3" aria-label="@LoadingText" /> }
         }
-        else if (_hasResult || LoadPage == null)
+        else if (_hasResult || !ServerMode)
         {
             @if (NoRecordsContent != null) { @NoRecordsContent }
             else { <SUITableEmpty /> }

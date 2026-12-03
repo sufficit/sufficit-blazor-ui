@@ -96,6 +96,7 @@ B|Sufficit.Blazor.UI.Components.SUITableEmpty|Sufficit.Blazor.UI.Components.SUIC
 B|Sufficit.Blazor.UI.Components.SUITablePage<`0:TItem>|System.Object
 B|Sufficit.Blazor.UI.Components.SUITableQuery|System.Object
 B|Sufficit.Blazor.UI.Components.SUITableSortLabel<`0:TItem>|Sufficit.Blazor.UI.Components.SUIComponentBase
+B|Sufficit.Blazor.UI.Components.SUITableSource<`0:TItem>|System.Object
 B|Sufficit.Blazor.UI.Components.SUITabs|Sufficit.Blazor.UI.Components.SUIComponentBase
 B|Sufficit.Blazor.UI.Components.SUITd|Sufficit.Blazor.UI.Components.SUIComponentBase
 B|Sufficit.Blazor.UI.Components.SUITextField<`0:TValue>|Sufficit.Blazor.UI.Components.SUIComponentBase
@@ -982,6 +983,7 @@ M|Sufficit.Blazor.UI.Components.SUITableQuery|System.Boolean|Equals|(System.Obje
 M|Sufficit.Blazor.UI.Components.SUITableQuery|System.Int32|GetHashCode|()
 M|Sufficit.Blazor.UI.Components.SUITableQuery|System.String|ToString|()
 M|Sufficit.Blazor.UI.Components.SUITableQuery|System.Void|Deconstruct|(out System.Int32,out System.Int32,out System.String,out Sufficit.Blazor.UI.Components.SUISortDirection)
+M|Sufficit.Blazor.UI.Components.SUITableSource<`0:TItem>|Sufficit.Blazor.UI.Components.SUITableSource<`0:TItem>|Create``1|(`0:TFilter,System.Func<Sufficit.Blazor.UI.Components.SUITableQuery,`0:TFilter,System.Threading.CancellationToken,System.Threading.Tasks.Task<Sufficit.Blazor.UI.Components.SUITablePage<`0:TItem>>>)
 M|Sufficit.Blazor.UI.Components.SUITabs|System.Threading.Tasks.ValueTask|DisposeAsync|()
 M|Sufficit.Blazor.UI.Components.SUITextField<`0:TValue>|System.Threading.Tasks.ValueTask|FocusAsync|(System.Boolean)
 M|Sufficit.Blazor.UI.Components.SUITextField<`0:TValue>|System.Void|Dispose|()
@@ -1257,6 +1259,7 @@ Parameter|Sufficit.Blazor.UI.Components.SUIDataTable<`0:TItem>.RowTemplate
 Parameter|Sufficit.Blazor.UI.Components.SUIDataTable<`0:TItem>.ShowPagination
 Parameter|Sufficit.Blazor.UI.Components.SUIDataTable<`0:TItem>.SortDirection
 Parameter|Sufficit.Blazor.UI.Components.SUIDataTable<`0:TItem>.SortKey
+Parameter|Sufficit.Blazor.UI.Components.SUIDataTable<`0:TItem>.Source
 Parameter|Sufficit.Blazor.UI.Components.SUIDataTable<`0:TItem>.StackOnMobile
 Parameter|Sufficit.Blazor.UI.Components.SUIDataTable<`0:TItem>.StaleText
 Parameter|Sufficit.Blazor.UI.Components.SUIDateField.AriaDescribedBy
@@ -1997,6 +2000,7 @@ P|Sufficit.Blazor.UI.Components.SUIDataTable<`0:TItem>|Microsoft.AspNetCore.Comp
 P|Sufficit.Blazor.UI.Components.SUIDataTable<`0:TItem>|Microsoft.AspNetCore.Components.RenderFragment|NoRecordsContent|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIDataTable<`0:TItem>|Sufficit.Blazor.UI.Components.SUISortDirection|SortDirection|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIDataTable<`0:TItem>|Sufficit.Blazor.UI.Components.SUITablePage<`0:TItem>|InitialPage|[]|get;set;
+P|Sufficit.Blazor.UI.Components.SUIDataTable<`0:TItem>|Sufficit.Blazor.UI.Components.SUITableSource<`0:TItem>|Source|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIDataTable<`0:TItem>|System.Boolean|Dense|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIDataTable<`0:TItem>|System.Boolean|Hover|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIDataTable<`0:TItem>|System.Boolean|ShowPagination|[]|get;set;
@@ -2832,6 +2836,7 @@ T|class|Sufficit.Blazor.UI.Components.SUITableEmpty
 T|class|Sufficit.Blazor.UI.Components.SUITablePage<`0:TItem>
 T|class|Sufficit.Blazor.UI.Components.SUITableQuery
 T|class|Sufficit.Blazor.UI.Components.SUITableSortLabel<`0:TItem>
+T|class|Sufficit.Blazor.UI.Components.SUITableSource<`0:TItem>
 T|class|Sufficit.Blazor.UI.Components.SUITabs
 T|class|Sufficit.Blazor.UI.Components.SUITd
 T|class|Sufficit.Blazor.UI.Components.SUIText

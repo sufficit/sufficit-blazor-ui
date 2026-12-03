@@ -11,12 +11,16 @@ public partial class SUIDataTable<TItem>
     private bool _receivedParameters;
     private bool _rendered, _disposed, _loading, _hasResult, _wasServer;
     private Exception? _error;
-    private (int Index, int Size, string? Sort, SUISortDirection Direction, string? Key)? _lastQuery;
+    private (int Index, int Size, string? Sort, SUISortDirection Direction, string? Key, SUITableSource<TItem>? Source)? _lastQuery;
 
     /// <summary>Local records when no asynchronous loader is configured.</summary>
     [Parameter] public IEnumerable<TItem>? Items { get; set; }
     /// <summary>Optional server loader; receives an immutable query and a canceled-on-replacement token.</summary>
     [Parameter] public Func<SUITableQuery, CancellationToken, Task<SUITablePage<TItem>>>? LoadPage { get; set; }
+    /// <summary>Optional filtered loader. Replace this instance when applying criteria to restart at page zero.</summary>
+    [Parameter] public SUITableSource<TItem>? Source { get; set; }
+    private bool ServerMode => Source is not null || LoadPage is not null;
+
     /// <summary>Optional authorized result for the initial query. When supplied on first render, it renders
     /// immediately and replaces the first loader call. Supply the same page across prerender and hydration.</summary>
     [Parameter] public SUITablePage<TItem>? InitialPage { get; set; }
@@ -80,8 +84,8 @@ public partial class SUIDataTable<TItem>
 
     /// <summary>Total matching records from the last successful query or current local collection.</summary>
     public int TotalItems { get; private set; }
-    private bool Pending => LoadPage != null && (_loading || !_hasResult && _error == null);
-    private IEnumerable<TItem> VisibleItems => LoadPage != null ? _rows
+    private bool Pending => ServerMode && (_loading || !_hasResult && _error == null);
+    private IEnumerable<TItem> VisibleItems => ServerMode ? _rows
         : ShowPagination ? (Items ?? []).Skip(LocalPageIndex * PageSize).Take(PageSize) : Items ?? [];
     // The pager clamps an out-of-range index to the last page; the rows have
     // to follow, or the table is empty under a pager that shows records.
@@ -94,8 +98,9 @@ public partial class SUIDataTable<TItem>
         _receivedParameters = true;
         KeepPagingUnlessTheParentChangedIt();
         if (PageSize < 1 || PageIndex < 0) throw new ArgumentOutOfRangeException(nameof(PageSize));
-        var query = (PageIndex, PageSize, SortKey, SortDirection, QueryKey);
-        if (LoadPage == null)
+        if (Source is not null && LoadPage is not null)
+            throw new InvalidOperationException("Supply either Source or LoadPage.");
+        if (!ServerMode)
         {
             if (_wasServer)
             {
@@ -106,9 +111,13 @@ public partial class SUIDataTable<TItem>
             TotalItems = Items?.Count() ?? 0;
             return;
         }
+        bool applied = !firstParameters && Source is not null && !ReferenceEquals(Source, _lastQuery?.Source);
+        bool notifyPageReset = applied && PageIndex != 0;
+        if (notifyPageReset) PageIndex = _currentPageIndex = 0;
+        var query = (PageIndex, PageSize, SortKey, SortDirection, QueryKey, Source);
         _wasServer = true;
         if (_lastQuery == query) return;
-        var changedScope = _lastQuery?.Key != QueryKey;
+        var changedScope = _lastQuery?.Key != QueryKey || _lastQuery?.Source != Source;
         _lastQuery = query;
         _rows = Array.Empty<TItem>(); _hasResult = false;
         if (changedScope) TotalItems = 0;
@@ -117,7 +126,9 @@ public partial class SUIDataTable<TItem>
             AcceptPage(InitialPage);
             return;
         }
-        if (_rendered) await ReloadAsync();
+        var loading = _rendered ? ReloadAsync() : Task.CompletedTask;
+        if (notifyPageReset) await PageIndexChanged.InvokeAsync(0);
+        await loading;
     }
 
     /// <inheritdoc />
@@ -125,7 +136,7 @@ public partial class SUIDataTable<TItem>
     {
         if (!firstRender) return;
         _rendered = true;
-        if (LoadPage != null && !_hasResult) await ReloadAsync();
+        if (ServerMode && !_hasResult) await ReloadAsync();
     }
 
     private void AcceptPage(SUITablePage<TItem> page)
@@ -138,7 +149,9 @@ public partial class SUIDataTable<TItem>
     /// <summary>Refreshes the current immutable query, canceling an older request.</summary>
     public async Task ReloadAsync()
     {
-        if (_disposed || LoadPage == null) return;
+        var load = Source?.Load ?? LoadPage;
+        if (_disposed || load is null) return;
+        var query = new SUITableQuery(PageIndex, PageSize, SortKey, SortDirection);
         var generation = ++_generation;
         _pending?.Cancel();
         var request = new CancellationTokenSource();
@@ -147,7 +160,7 @@ public partial class SUIDataTable<TItem>
         await InvokeAsync(StateHasChanged);
         try
         {
-            var page = await LoadPage(new(PageIndex, PageSize, SortKey, SortDirection), request.Token);
+            var page = await load(query, request.Token);
             if (_disposed || generation != _generation || request.IsCancellationRequested) return;
             AcceptPage(page);
         }
@@ -186,11 +199,11 @@ public partial class SUIDataTable<TItem>
 
     private async Task RefreshChangedQuery()
     {
-        var query = (PageIndex, PageSize, SortKey, SortDirection, QueryKey);
+        var query = (PageIndex, PageSize, SortKey, SortDirection, QueryKey, Source);
         if (_lastQuery == query) return;
         _lastQuery = query;
         _rows = Array.Empty<TItem>(); _hasResult = false;
-        if (LoadPage != null) await ReloadAsync();
+        if (ServerMode) await ReloadAsync();
     }
 
     /// <inheritdoc />

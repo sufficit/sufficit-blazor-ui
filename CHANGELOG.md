@@ -9,6 +9,7 @@ definem a numeração das próximas publicações.
 ## [Unreleased]
 
 ### Added
+- `SUIDataTable.Source` binds immutable applied filters to paging, sorting, refreshes and retries. Replace the source on Apply to return to the first page.
 - `SUICheckbox.ErrorText`, matching the other fields.
 - `SUITexts`: the texts the library writes with no parameter in between (close
   buttons of alert and snackbar, confirmation dialog actions, clipboard

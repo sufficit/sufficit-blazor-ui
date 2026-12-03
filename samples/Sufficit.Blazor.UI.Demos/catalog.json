@@ -1075,6 +1075,14 @@
         "deprecated": false
       },
       {
+        "description": "Optional filtered loader. Replace this instance when applying criteria to restart at page zero.",
+        "name": "Source",
+        "type": "SUITableSource<TItem>?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
         "description": "Optional authorized result for the initial query. When supplied on first render, it renders immediately and replaces the first loader call. Supply the same page across prerender and hydration.",
         "name": "InitialPage",
         "type": "SUITablePage<TItem>?",
