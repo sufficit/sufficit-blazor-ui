@@ -33,6 +33,7 @@ concluído é arquivado em `activities/` com prefixo de timestamp
   runtime WASM e navegação Management explicitamente listadas no plano
 
 ## Avaliações
+- [Blazor competitors and their distinguishing features](evaluations/EVALUATION-2026-12-02-BLAZOR-COMPETITORS.md) — server-grid contracts and library profiles.
 
 - [Revisão da biblioteca — 2026-09-11](EVALUATION-LIBRARY-REVIEW-20260911.md) —
   nota por área, achados verificados (versão calendário perde para SemVer
