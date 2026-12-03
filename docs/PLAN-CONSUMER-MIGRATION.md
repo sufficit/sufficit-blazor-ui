@@ -93,8 +93,18 @@ Cada fase termina com build verde e pode parar sem deixar trabalho pela metade.
       framework compartilhado.
 - [x] Build e testes verdes (`Sufficit.Blazor.Tests`,
       `Sufficit.Blazor.Provisioning.Tests`, `Sufficit.Blazor.Zabbix.Tests`).
-- [ ] **Verificar em execução**, não só na build: os projetos WASM podem
-      compilar e falhar em runtime.
+- [x] Verify the deployed `Sufficit.Blazor.Client` in WebAssembly. On
+      2026-12-03, two visits to the public home page in the same Chromium
+      context returned HTTP 200. Both initialized the .NET WebAssembly runtime
+      with `Sufficit.Blazor.Client` as the entry assembly, resolved
+      `Sufficit.Blazor.UI.dll` through the runtime, and reported no page or
+      console errors. The first visit negotiated a Blazor Server circuit while
+      downloading the runtime. The second made no `/_blazor/negotiate`
+      request. The deployed stylesheet matched the one in the
+      `Sufficit.Blazor.UI 2.26.1203.1515` NuGet package byte for byte.
+      This check covered the public home page. Authenticated screens remain
+      part of the visual review below.
+      [Deployment of `3018374a`](https://github.com/sufficit/sufficit-blazor/actions/runs/47144409763).
 
 ### Fase 2 — trocar os componentes no `sufficit-blazor`
 
