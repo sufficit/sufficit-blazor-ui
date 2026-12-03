@@ -3,8 +3,10 @@
 
 <div id="@Id" class="@Classname" style="@Style"
      role="alert" aria-live="assertive" @attributes="AdditionalAttributes"
-     @onmouseenter="OnPause" @onmouseleave="OnResume"
-     @onfocusin="OnPause" @onfocusout="OnResume">
+     @onmouseenter="() => SetPauseReasonAsync(NotificationPauseReason.Pointer, active: true)"
+     @onmouseleave="() => SetPauseReasonAsync(NotificationPauseReason.Pointer, active: false)"
+     @onfocusin="() => SetPauseReasonAsync(NotificationPauseReason.Focus, active: true)"
+     @onfocusout="() => SetPauseReasonAsync(NotificationPauseReason.Focus, active: false)">
     <span class="sui-toast__icon" aria-hidden="true">@Icon</span>
 
     <div class="sui-toast__content">
@@ -33,11 +35,23 @@
     /// <summary>Raised when the close button is clicked. The toast does not hide itself; the owner removes it.</summary>
     [Parameter] public EventCallback OnDismiss { get; set; }
 
-    /// <summary>Raised when the pointer enters the toast (hosts pause the countdown).</summary>
+    /// <summary>Raised when the toast first becomes hovered or focused.</summary>
     [Parameter] public EventCallback OnPause { get; set; }
 
-    /// <summary>Raised when the pointer leaves the toast (hosts resume the countdown).</summary>
+    /// <summary>Raised when the toast is no longer hovered or focused.</summary>
     [Parameter] public EventCallback OnResume { get; set; }
+
+    private NotificationPauseReason _pauseReasons;
+
+    private Task SetPauseReasonAsync(NotificationPauseReason reason, bool active)
+    {
+        var wasPaused = _pauseReasons != NotificationPauseReason.None;
+        _pauseReasons = active ? _pauseReasons | reason : _pauseReasons & ~reason;
+        var isPaused = _pauseReasons != NotificationPauseReason.None;
+        if (wasPaused == isPaused) return Task.CompletedTask;
+
+        return isPaused ? OnPause.InvokeAsync() : OnResume.InvokeAsync();
+    }
 
     private string Classname
         => EffectiveClass($"sui-toast sui-toast--{Color.ToString().ToLowerInvariant()}");

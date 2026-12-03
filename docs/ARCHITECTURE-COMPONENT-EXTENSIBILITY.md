@@ -21,7 +21,7 @@ public sealed class CompactSnackbarHost : SUISnackbarHost
 }
 ```
 
-The host reads this positive limit when a notification arrives. With the default host, five messages can remain visible. With this override, the third message evicts the oldest. The derived component inherits the markup and close button, so users can still dismiss either remaining message. [Consumer-side regression test](../tests/Sufficit.Blazor.UI.Tests/RenderContractFeedbackTests.cs)
+The host reads this positive limit when a notification arrives. With the default host, five messages can remain visible. With this override, the third message evicts the oldest. The derived component inherits the markup and close button, so users can still dismiss either remaining message. [Consumer-side regression test](../tests/Sufficit.Blazor.UI.Tests/NotificationHostInteractionTests.cs)
 
 ## Reviewing the contract
 

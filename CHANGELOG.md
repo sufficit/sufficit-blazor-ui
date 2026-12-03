@@ -34,6 +34,7 @@ definem a numeração das próximas publicações.
   surface for cards placed over `SUIArtwork`.
 
 ### Fixed
+- Snackbar and toast expiration stays paused until both pointer hover and keyboard focus leave.
 - Snackbar close buttons and toast actions retain keyboard focus when an earlier notification expires.
 - Rail flyouts no longer coordinate through a process-wide static event. On
   Blazor Server one user opening a rail group closed the flyout of every other

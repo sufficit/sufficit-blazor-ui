@@ -79,27 +79,6 @@ public sealed class RenderContractFeedbackTests
     }
 
     [Fact]
-    public void DerivedSnackbarHost_KeepsNewestTwoMessagesAndInheritsDismissal()
-    {
-        using var context = new BunitContext();
-        context.Services.AddSufficitUI();
-        var host = context.Render<CompactSnackbarHost>();
-        var snackbar = context.Services.GetRequiredService<ISUISnackbar>();
-
-        foreach (var message in new[] { "First", "Second", "Third" })
-            snackbar.Add(message, durationMs: 60_000);
-
-        host.WaitForAssertion(() => Assert.Equal(
-            new[] { "Second", "Third" },
-            host.FindAll("[role=status]").Select(entry => entry.TextContent.Trim())));
-
-        host.Find("[role=status] button").Click();
-
-        host.WaitForAssertion(() =>
-            Assert.Equal("Third", Assert.Single(host.FindAll("[role=status]")).TextContent.Trim()));
-    }
-
-    [Fact]
     public void ToastHost_RendersAssertiveToastsWithToneAndAction()
     {
         using var context = new BunitContext();

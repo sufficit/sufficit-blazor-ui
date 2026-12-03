@@ -20,7 +20,7 @@ public abstract class SUINotificationHostBase<TEntry> : SUIComponentBase, IDispo
         public readonly CancellationTokenSource Lifetime = new();
         public CancellationTokenSource? Countdown;
         public TimeSpan? Remaining;
-        public bool Paused;
+        public NotificationPauseReason PauseReasons;
         public TaskCompletionSource Wake { get; private set; } = NewWake();
         public TaskCompletionSource SwapWake()
         {
@@ -114,7 +114,7 @@ public abstract class SUINotificationHostBase<TEntry> : SUIComponentBase, IDispo
                 {
                     if (slot.Lifetime.IsCancellationRequested) return;
 
-                    if (slot.Paused)
+                    if (slot.PauseReasons != NotificationPauseReason.None)
                     {
                         countdown = null;
                         wait = Task.WhenAny(slot.Wake.Task,
@@ -154,36 +154,41 @@ public abstract class SUINotificationHostBase<TEntry> : SUIComponentBase, IDispo
     }
 
     /// <summary>Pauses the expiry countdown, keeping the remaining time.</summary>
-    protected void Pause(Guid id)
-    {
-        lock (_gate)
-        {
-            if (!_slots.TryGetValue(id, out var slot)) return;
-            lock (slot)
-            {
-                var remaining = slot.Remaining ?? ExpiresAtOf(slot.Entry) - DateTime.UtcNow;
-                if (remaining <= TimeSpan.Zero) return;
-                slot.Remaining = remaining;
-                slot.Paused = true;
-                CancelCountdown(slot);
-                slot.SwapWake();
-            }
-        }
-    }
+    protected void Pause(Guid id) => SetPauseReason(id, NotificationPauseReason.Manual, active: true);
 
-    /// <summary>Resumes the countdown from the remaining time.</summary>
-    protected void Resume(Guid id)
+    /// <summary>Releases a manual pause and resumes when no other pause applies.</summary>
+    protected void Resume(Guid id) => SetPauseReason(id, NotificationPauseReason.Manual, active: false);
+
+    private protected void SetPauseReason(Guid id, NotificationPauseReason reason, bool active)
     {
         lock (_gate)
         {
             if (!_slots.TryGetValue(id, out var slot)) return;
             lock (slot)
             {
-                if (!slot.Paused) return;
-                if (slot.Remaining is { } remaining)
+                var wasPaused = slot.PauseReasons != NotificationPauseReason.None;
+                slot.PauseReasons = active ? slot.PauseReasons | reason : slot.PauseReasons & ~reason;
+                var isPaused = slot.PauseReasons != NotificationPauseReason.None;
+                if (wasPaused == isPaused) return;
+
+                if (isPaused)
+                {
+                    var remaining = ExpiresAtOf(slot.Entry) - DateTime.UtcNow;
+                    if (remaining <= TimeSpan.Zero)
+                    {
+                        slot.PauseReasons = NotificationPauseReason.None;
+                        return;
+                    }
+
+                    slot.Remaining = remaining;
+                    CancelCountdown(slot);
+                }
+                else if (slot.Remaining is { } remaining)
+                {
                     slot.Entry = WithExpiresAt(slot.Entry, DateTime.UtcNow + remaining);
-                slot.Remaining = null;
-                slot.Paused = false;
+                    slot.Remaining = null;
+                }
+
                 slot.SwapWake();
             }
         }
@@ -214,7 +219,7 @@ public abstract class SUINotificationHostBase<TEntry> : SUIComponentBase, IDispo
         {
             CancelCountdown(slot);
             slot.Remaining = null;
-            slot.Paused = false;
+            slot.PauseReasons = NotificationPauseReason.None;
             slot.SwapWake();
         }
         slot.Lifetime.Cancel();

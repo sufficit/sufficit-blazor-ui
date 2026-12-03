@@ -8,8 +8,10 @@
     {
         var id = entry.Id;
         <div @key="id" class="sui-snackbar sui-snackbar--@entry.Severity" role="status"
-             @onmouseenter="() => Pause(id)" @onmouseleave="() => Resume(id)"
-             @onfocusin="() => Pause(id)" @onfocusout="() => Resume(id)">
+             @onmouseenter="() => SetPauseReason(id, NotificationPauseReason.Pointer, active: true)"
+             @onmouseleave="() => SetPauseReason(id, NotificationPauseReason.Pointer, active: false)"
+             @onfocusin="() => SetPauseReason(id, NotificationPauseReason.Focus, active: true)"
+             @onfocusout="() => SetPauseReason(id, NotificationPauseReason.Focus, active: false)">
             <span class="sui-snackbar__message">@entry.Message</span>
             <button type="button" class="sui-snackbar__close" aria-label="@Texts.Close" @onclick="() => Dismiss(id)">
                 <SUIIcon Name="x" Size="16" />

@@ -3489,7 +3489,7 @@
         "deprecated": false
       },
       {
-        "description": "Raised when the pointer enters the toast (hosts pause the countdown).",
+        "description": "Raised when the toast first becomes hovered or focused.",
         "name": "OnPause",
         "type": "EventCallback",
         "default": "Padrão do tipo",
@@ -3497,7 +3497,7 @@
         "deprecated": false
       },
       {
-        "description": "Raised when the pointer leaves the toast (hosts resume the countdown).",
+        "description": "Raised when the toast is no longer hovered or focused.",
         "name": "OnResume",
         "type": "EventCallback",
         "default": "Padrão do tipo",
