@@ -161,6 +161,19 @@ passed. At the checkpoint the service requires a successful main WebKit job
 from December 23 or later before it archives the plan and pushes to main.
 An adverse or ambiguous result leaves B6 open for investigation.
 
+
+On 2026-12-03, the first-attempt audit counted 35 successful main Build
+WebKit jobs and eight successful tag-triggered Publish WebKit jobs since
+the style-settling fix. Two Build WebKit jobs were canceled. In the latest
+[canceled job](https://github.com/sufficit/sufficit-blazor-ui/actions/runs/47148498762/job/144404322354),
+the 25-minute limit expired during browser installation. Playwright and axe
+were skipped. Three additional Build runs stopped at the component-test
+gate, so the browser matrix did not run. The audit records these separately
+from WebKit results and flags WebKit failures for investigation. The
+[latest successful main WebKit job](https://github.com/sufficit/sufficit-blazor-ui/actions/runs/47142099587/job/144381286408)
+passed on December 3. The preview verified the archive and its links in a
+temporary clone, and the December 23 checkpoint remains scheduled.
+
 ## Closed as not adopted
 
 These were evaluated and deliberately not done; the reasons are in the
