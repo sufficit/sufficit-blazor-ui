@@ -1,5 +1,9 @@
 # Agent Instructions — Sufficit.Blazor.UI
 
+## Component design
+
+Keep the default component focused. Follow the [component extensibility guide](docs/ARCHITECTURE-COMPONENT-EXTENSIBILITY.md) when adding parameters, templates or protected hooks.
+
 ## Consumers that reference this repository as a local sibling
 
 Some consumer repositories (currently `sufficit-identity`) switch between two

@@ -71,6 +71,7 @@ concluído é arquivado em `activities/` com prefixo de timestamp
 
 ## Arquitetura
 
+- [Component simplicity, composition and inheritance](ARCHITECTURE-COMPONENT-EXTENSIBILITY.md)
 - [Versionamento, compatibilidade e TFMs](ARCHITECTURE-VERSIONING-AND-TFM.md) —
   calendário Sufficit, compatibilidade, política de retirada de framework e API baseline
 
