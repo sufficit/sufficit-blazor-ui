@@ -11,6 +11,23 @@ namespace Sufficit.Blazor.UI.BrowserTests;
 public sealed partial class CatalogBrowserTests
 {
     [Test]
+    public async Task SnackbarKeepsKeyboardFocusWhenAnOlderMessageExpires()
+    {
+        var trigger = Page.GetByRole(AriaRole.Button, new() { Name = "Mostrar snackbar" });
+        await trigger.ClickAsync();
+        await trigger.ClickAsync();
+
+        var closeButtons = Page.Locator(".sui-snackbar").GetByRole(AriaRole.Button);
+        await Expect(closeButtons).ToHaveCountAsync(2);
+        await closeButtons.Last.FocusAsync();
+        await Expect(closeButtons).ToHaveCountAsync(1, new() { Timeout = 10000 });
+        await Expect(closeButtons).ToBeFocusedAsync();
+
+        await Page.Keyboard.PressAsync("Enter");
+        await Expect(closeButtons).ToHaveCountAsync(0);
+    }
+
+    [Test]
     public async Task TabListsRecoverSelectionAndSkipDisabledTabs()
     {
         await Page.GotoAsync(BaseUrl.TrimEnd('/') + "/fixtures/tab-selection", new() { WaitUntil = WaitUntilState.NetworkIdle });
