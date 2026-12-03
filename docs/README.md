@@ -22,7 +22,6 @@ concluído é arquivado em `activities/` com prefixo de timestamp
 
 ## Planos ativos (trabalho pendente)
 
-- [Applied filters in server table requests](PLAN-TYPED-TABLE-FILTERS.md)
 - [Pendências deixadas pelo trabalho da avaliação de 2026-12-01](PLAN-POST-EVALUATION-BACKLOG.md) —
   consumer validation, follow-up work and remaining evidence
 - [Decisões restantes da antiga janela v3](PLAN-TYPOGRAPHY-DECISIONS.md) —
@@ -84,6 +83,8 @@ concluído é arquivado em `activities/` com prefixo de timestamp
   `rfc/AGENTS.md`
 
 ## Trabalho concluído (activities/)
+
+- [Applied filters in server table requests](activities/202612030011-typed-table-filters.md)
 
 - [Razor parameter compatibility](activities/202612022313-razor-parameter-contract.md)
 
