@@ -1,31 +1,31 @@
-# Vitrine: composição, tema e custo de carregamento
+# Display: composition, theme and loading cost
 
-A vitrine executa componentes reais em WebAssembly, com 68 exemplos independentes. A nova tela de operação em **Composições** combina resumo, busca, filtro, paginação, edição validada, preferências e estados de carregamento/erro/vazio. Os dados são fictícios; o código completo pode ser copiado para uma aplicação que registre os serviços e hosts SUI habituais.
+The display performs real components in WebAssembly, with 68 independent examples. The new **Operating screencompositions** combines summary, search, filter, pagination, validated editing, preferences and carregamento/erro/vazio states. The data are fictitious; the full code can be copied to an application that registers the usual SUI services and hosts.
 
-O playground parametrizado cobre `SUIButton`, `SUIIconButton`, `SUIChip` e `SUITabs`. Os demais componentes continuam com exemplos interativos e código completo; não possuem ainda editor genérico de parâmetros. A tabela de API extrai a descrição XML quando disponível e informa quando não há descrição no código-fonte. No celular usa rolagem local, preservando os nomes dos parâmetros.
+The parameterized playground covers `SUIButton`, `SUIIconButton`, `SUIChip` and `SUITabs`. The other components continue with interactive examples and complete code; they do not yet have generic parameter editor. The API table extracts XML description when available and informs when there is no description in the source code. On the cell phone it uses local scrolling, preserving the names of the parameters.
 
-Os tamanhos dos botões seguem `ControlHSm`, `ControlHMd` e `ControlHLg` do tema. Na vitrine confortável são 28, 40 e 44 px; botões de ícone permanecem quadrados e o glifo cresce junto. Em telas compactas ou ponteiros de toque, o alvo dos botões permanece com pelo menos 44 px, mesmo no tamanho pequeno. Chips têm alturas 24, 32 e 40 px para pequeno, médio e grande. A biblioteca aceita as classes completas emitidas pelos enums e preserva os aliases `sm`/`md`/`lg` existentes de botões e ícones.
+The sizes of the buttons follow `ControlHSm`, `ControlHMd` and `ControlHLg` of the theme. In the comfortable display are 28, 40 and 44 px; icon buttons remain square and the glyph grows together. On compact screens or touch pointers, the target of the buttons remains at least 44 px, even in small size. Chips have heights 24, 32 and 40 px for small, medium and large. The library accepts the full classes issued by the enums and preserves the existing `sm`/`md`/`lg` aliases of buttons and icons.
 
-O editor de temas permite paleta, aparência, densidade, fonte, tamanho base, espaçamento, raios e cores de sucesso/erro. Preferências são limitadas a intervalos válidos e persistidas por navegador. A comparação clara/escura usa dois iframes interativos isolados; não cria providers globais concorrentes na mesma árvore. A exportação C# reflete os tokens selecionados. `SUIColorContrast.TryGetRatio` calcula contraste sRGB para cores opacas de seis dígitos; não resolve CSS variables, transparência ou o contraste final de uma página inteira.
+The theme editor allows for palette, appearance, density, font, base size, spacing, sucesso/erro rays and colors. Preferences are limited to valid intervals and persisted by browser. The clara/escura comparison uses two isolated interactive iframes; does not create competing global suppliers in the same tree. The C# export reflects the selected tokens. `SUIColorContrast.TryGetRatio` calculates sRGB contrast for opaque six-digit colors; does not solve CSS variables, transparency or the final contrast of a whole page.
 
-## Versão e consumo
+## Version and consumption
 
-O rodapé usa a versão informacional da assembly compilada. Uma compilação de desenvolvimento é identificada como tal: a presença de uma API na vitrine não significa que ela já esteja no NuGet. Quando disponível, o link de origem aponta para o commit da compilação. A revisão introduz `SUITabs.Vertical`; consumidores por source reference podem usá-la imediatamente, e consumidores NuGet devem aguardar a publicação da versão que a contém.
+The footer uses the informational version of the compiled assembly. A development compilation is identified as such: the presence of an API in the showcase does not mean that it is already in NuGet. When available, the source link points to the build commit. The revision introduces `SUITabs.Vertical`; consumers by source reference can use it immediately, and NuGet consumers should wait for the publication of the version containing it.
 
-`SUITabs` anuncia a orientação e usa setas de acordo com ela. Home/End continuam disponíveis. A seleção é revelada dentro da faixa horizontal sem rolar o documento. Gavetas compactas fechadas ficam inertes e switches têm foco de teclado visível. O tema escuro usa um tom secundário mais claro para texto legível.
+`SUITabs` announces the orientation and uses arrows according to it. Home/End are still available. The selection is revealed within the horizontal range without scrolling the document. Closed compact drawers become inert and switches have visible keyboard focus. The dark theme uses a lighter secondary tone for readable text.
 
-## Medição reproduzível de WASM
+## WASM reproducible measurement
 
-Publique a vitrine e sirva sua saída estática; veja o [runbook da vitrine](RUNBOOK-SHOWCASE-PAGES.md#gerar-e-servir-o-artefato). Execute:
+Post the display and serve your static output; See the [runbook from the display](RUNBOOK-SHOWCASE-GITHUB-PAGES.md#gerar-e-servir-o-artefato). Run:
 
 ```sh
 SUI_SHOWCASE_URL=http://127.0.0.1:5287/ dotnet test tests/Sufficit.Blazor.UI.BrowserTests -c Release --filter FullyQualifiedName~ShowcaseBrowserTests
 ```
 
-`ColdWasmLoad_RecordsPayloadAndTimeToInteraction` abre um contexto Chromium novo, aguarda a marca `sui-interactive`, preenche o formulário e confirma seu cancelamento. Registra bytes transferidos/decodificados, tamanho do framework, requisições e tempos no artefato `showcase-wasm-performance.json` junto à saída dos testes.
+`ColdWasmLoad_RecordsPayloadAndTimeToInteraction` opens a new Chromium context, awaits the brand `sui-interactive`, completes the form and confirms its cancellation. Register bytes transferidos/decodificados, frame size, requests and times in the `showcase-wasm-performance.json` artifact next to the output of the tests.
 
-Referência local desta revisão: aproximadamente 8,65 MB decodificados, 58 requisições e 0,3–0,5 s até a interação verificada, em loopback sem limitação de rede. Esses números não representam uma conexão móvel nem o tempo de produção. Limites de regressão: menos de 11 MiB decodificados e 5 s até a marca de interatividade. Os budgets da biblioteca continuam independentes: CSS global 56 KiB bruto/10 KiB gzip/9 KiB Brotli; JavaScript agregado 9,5 KiB Brotli; CSS isolado 27 KiB. A revisão de 2026-09-11 inclui os incrementos numéricos independentes (roda, teclado e botões), mantendo margem de 233 B para JS e 276 B para CSS sobre a medição desta revisão.
+Local reference of this review: approximately 8,65 MB decoded, 58 requests and 0,3–0,5 s until verified interaction, in loopback without network limitation. These numbers do not represent a mobile connection or production time. Regression limits: less than 11 MiB decoded and 5 s up to the interactivity mark. Library budgets remain independent: global CSS 56 KiB bruto/10 KiB gzip/9 KiB Brotli; Aggregated JavaScript 9,5 KiB Brotli; CSS isolated 27 KiB. The 2026-09-11 revision includes independent numerical increments (wheel, keyboard and buttons), maintaining 233 B margin for JS and 276 B for CSS over the measurement of this review.
 
-Testes de navegador verificam controles, exportação enviada ao clipboard, persistência, isolamento, validação, alterações pendentes, overflow e axe em desktop/celular. Capturas só ocorrem após os controles reais e o fim de animações transitórias.
+Browser tests check controls, export sent to the clipboard, persistence, isolation, validation, pending changes, overflow and axe in desktop/celular. Captures only occur after the actual controls and the end of transient animations.
 
-O catálogo Server mede separadamente o CSS agregado do host e da biblioteca: 95 KiB sem compressão de transporte (97.014 B medidos no Chromium do CI em 2026-09-11). Os limites de requisições, DOM, transferência total, LCP e CLS permanecem inalterados.
+The Server catalogue measures separately the added CSS of the host and library: 95 KiB without transport compression (97.014 B measured in the Chromium of the IC in 2026-09-11). The limits of requests, DOM, total transfer, LCP and CLS remain unchanged.

@@ -1,5 +1,5 @@
 ---
-target: como estilizar melhor SUIButton e SUIIconButton
+target: Styling for SUIButton and SUIIconButton
 total_score: 13
 max_score: 20
 na_heuristics: 3,5,7,9,10
@@ -8,63 +8,63 @@ p1_count: 0
 timestamp: 2026-09-08T17-08-18Z
 slug: src-styles-sui-buttons-css
 ---
-# Proposta de acabamento dos botões Sufficit
+# Sufficit Button Finish Proposal
 
-Avaliação independente em duas frentes: A, revisão visual; B, detector e medidas de navegador. Alvo: src/styles/sui-buttons.css e as demonstrações SUIButton/SUIIconButton. Modo Operate; a vitrine é evidência dos componentes, não um produto operacional inteiro. Preferências adotadas do usuário: preservar laranja, evitar visual bruto ou tonal excessivamente pálido, manter proporções e organização automática. Nenhuma mudança de interface executada nesta avaliação.
+Independent evaluation on two fronts: A, visual review; B, detector and navigator measurements. Target: src/styles/sui-buttons.css and the SUIButton/SUIIconButton demonstrations. Operate Mode; the display is evidence of the components, not an entire operational product. User adopted preferences: preserve orange, avoid gross or tonal look excessively pale, maintain proportions and automatic organization. No interface changes performed in this evaluation.
 
-## Impressão e especificidade
+## Printing and specificity
 
-O laranja identifica a Sufficit, mas a família ainda apresenta variações de forma e peso que não correspondem às funções. O maior ganho está em uniformizar o acabamento e dar papéis claros às variantes. A ação principal pode manter o laranja preenchido e o gradiente existente; a suavidade deve vir também da geometria, hierarquia e resposta visual.
+The orange identifies Sufficit, but the family still has variations in shape and weight that do not correspond to the functions. The biggest gain is to standardize the finish and give clear roles to the variants. The main action can keep the orange filled and the existing gradient; the smoothness must also come from geometry, hierarchy and visual response.
 
-## Heurísticas aplicáveis
+## Applicable Heuristics
 
-| Heurística | Nota | Evidência |
+| Heuristics | Nota | Evidence |
 | --- | --- | --- |
-| 1. Visibilidade de estado | 3/4 | Contador, foco e disabled presentes; active de Outlined/Text igual ao hover |
-| 2. Correspondência com mundo real | 3/4 | Ações reconhecíveis; ícones dependem de contexto |
-| 3. Controle e liberdade | n/a | Sem fluxo reversível neste alvo |
-| 4. Consistência | 2/4 | Raios, pesos e cores diferentes na comparação de botões equivalentes |
-| 5. Prevenção de erros | n/a | Sem operação real |
-| 6. Reconhecimento | 3/4 | Texto claro; ícone isolado ganha com ajuda contextual |
-| 7. Eficiência | n/a | Fora da revisão visual restrita |
-| 8. Estética/minimalismo | 2/4 | Salto de intensidade entre Filled/Soft e variação de geometria |
-| 9. Recuperação de erros | n/a | Sem cenário observado |
-| 10. Ajuda/documentação | n/a | Fora do alvo visual |
-| Total | 13/20 | Avaliação heurística limitada aos controles, sem certificação do produto |
+| 1. Status visibility | 3/4 | Counter, focus and disabled present; Outlined/Text active equals hover |
+| 2. Correspondence with Real World | 3/4 | recognisable actions; icons depend on context |
+| 3. Control and freedom | n/a | No reversible flow on this target |
+| 4. Consistency | 2/4 | Different rays, weights and colors in comparison of equivalent buttons |
+| 5. Error prevention | n/a | No actual operation |
+| 6. Reconhecimento | 3/4 | Clear text; Isolated icon wins with contextual help |
+| 7. Efficiency | n/a | Out of restricted visual review |
+| 8. Estética/minimalismo | 2/4 | Intensity jump between Filled/Soft and geometry variation |
+| 9. Error recovery | n/a | No scenario observed |
+| 10. Help and documentation | n/a | Out of sight target |
+| Total | 13/20 | Heuristic evaluation limited to controls, without product certification |
 
-## O que preservar
+## What to preserve
 
-- Proporção: texto 14 px e ícone textual 17,5 px em Medium/Large; área desktop 40/44 px. IconButton usa 21 px para o desenho. Mobile respeita 44 px.
-- Espaçamento automático com gap/wrap; foco visível, disabled nativo e feedback no contador.
-- Cor principal configurada pelo tema, com contraste verificado no estado observado.
+- Proportion: text 14 px and textual icon 17,5 px in Medium/Large; 40/44 px desktop area. IconButton uses 21 px for drawing. Mobile respects 44 px.
+- Automatic spacing with gap/wrap; visible focus, native disabled and feedback on the counter.
+- Main color configured by the theme, with contrast verified in the observed state.
 
 ## Prioridades
 
-1. P2 — Unificar forma e peso. Filled/Soft/Outlined/Text do botão textual têm raios 10/14/8/8 px; IconButton fica em 8 px nas quatro variantes. Outlined/Text usam peso600 e Filled/Soft500, fazendo ações secundárias parecerem mais pesadas. Proposta: raio comum equivalente a10px no tema atual e peso500; manter escolhas circulares explícitas. Comando de execução sugerido: impeccable polish.
-2. P2 — Definir hierarquia e identidade. O Filled textual usa laranja #c2410c; o equivalente IconButton usa Default quase preto, pois o exemplo não passa Primary. Soft textual começa em12% de tinta, criando salto grande até o preenchido. Proposta: Primary explícito para a ação de marca no exemplo; utilitários neutros; fundo tonal mais presente, inicialmente18%, com borda discreta e texto escuro. Validar claro/escuro antes de fixar os novos valores. Comando: impeccable colorize.
-3. P2 — Completar o estado pressionado. Outlined/Text têm o mesmo fundo em hover e active. Proposta: resposta de pressão distinta usando cor/borda/sombra e a transição existente de160ms; preservar foco por teclado e movimento reduzido. Comando: impeccable animate, seguido de polish.
+1. P2 — Unify form and weight. Filled/Soft/Outlined/Text of the textual button has 10/14/8/8 px rays; IconButton is 8 px in the four variants. Outlined/Text use weight600 and Filled/Soft500, making secondary actions look heavier. Proposal: common radius equivalent to 10px in the current theme and weight500; Keep explicit circular choices. Suggested execution command: impeccable polish.
+2. P2 — Define hierarchy and identity. Filled text uses orange #c2410c; the equivalent IconButton uses Default almost black, because the example does not pass Primary. Soft textual starts at12% of ink, creating large jump until filled. Proposal: Explicit primary for brand action in the example; neutral utilities; tonal background more present, initially18%, with discrete edge and dark text. Validate claro/escuro before fixing the new values. Command: impeccable colorize.
+3. P2 — Complete the pressured state. Outlined/Text have the same bottom in hover and active. Proposal: Different pressure response using cor/borda/sombra and the existing transition of160ms; preserve focus by keyboard and reduced movement. Command: impeccable animate, followed by polish.
 
-## Receita visual proposta
+## Proposed visual recipe
 
 | Papel | Tratamento |
 | --- | --- |
-| Principal | Laranja da marca, gradiente discreto existente, sombra curta |
-| Secundária | Superfície neutra, contorno fino e texto com peso500 |
-| Tonal/Soft | Fundo laranja mais presente, borda discreta, texto laranja escuro |
-| Ícone | Mesma geometria e cor da ação equivalente; neutro para ferramenta auxiliar |
+| Principal | Brand Orange, existing discrete gradient, short shade |
+| Secundária | Neutral surface, fine contour and text weighing 500 |
+| Tonal/Soft | Orange background most present, discreet edge, dark orange text |
+| Icon | Same geometry and color of the equivalent action; neutral for auxiliary tool |
 
-A direção usa tokens SUI existentes. Open Props serve de referência para organizar escalas de raio, sombra e movimento (https://open-props.style/), sem introduzir dependência ou trocar a marca.
+The steering uses existing SUI tokens. Open Props serves as a reference for organizing radius, shadow and motion scales (https://open-props.style/), without introducing dependency or changing the brand.
 
-## Evidência B
+## Evidence B
 
-Medidas desktop: SUIButton Medium116×40px; IconButton40×40px. Mobile390px: ambos com altura44px. Soft textual: #f8e8e2 em repouso, #f4ddd3 em hover e #f2d5ca pressionado; texto #8c3415. Contrastes aproximados estáveis6,74/6,16/5,79:1. Filled textual: #c2410c com texto #fff7ed, razão aproximada4,88:1 antes do gradiente escurecedor. Esses dados justificam experimentar um tonal mais presente, não dispensam validação da proposta.
+Desktop measures: SUIButton Medium116×40px; IconButton40×40px. Mobile390px: both with height44px. Text Soft: #f8e8e2 at rest, #f4ddd3 at hover and #f2d5ca pressed; #8c3415 text. Stable approximate contrasts6,74/6,16/5,79:1. Textal Filled: #c2410c with #fff7ed text, approximate ratio4,88:1 before darkening gradient. These data justify experiencing a more present tonal, do not dispense validation of the proposal.
 
-Detector CLI em três Razor explícitos retornou zero achados. Limite: não há compreensão de Razor; a varredura de diretório não inclui essa extensão. Overlay executado em duas páginas gerou apenas um aviso genérico de fonte por página, sem evidência para mudar a tipografia. A leitura manual e as medidas sustentam os achados acima.
+CLI detector in three explicit Razor returned zero findings. Limit: there is no understanding of Razor; directory scan does not include this extension. Overlay run on two pages generated only one generic font warning per page, without evidence to change the typography. Manual reading and measurements support the above findings.
 
-## Personas e observações
+## Personalities and observations
 
-Para uso frequente, estados de pressão iguais reduzem a percepção de resposta. Para iniciante, o ícone isolado depende do contexto: tooltip e nome acessível devem acompanhar ações ambíguas. Para uso móvel, a área mínima já foi confirmada, sem defeito a corrigir neste aspecto. Carga cognitiva baixa no controle individual; não aplicar limites de opções de formulários à lista demonstrativa de variantes.
+For frequent use, equal pressure states reduce the perception of response. For beginners, the isolated icon depends on the context: tooltip and accessible name should follow ambiguous actions. For mobile use, the minimum area has already been confirmed, without defect to be corrected in this regard. Low cognitive load in individual control; do not apply form options limits to the variant demonstrative list.
 
-O rótulo de arquivo longo é fixture de resistência e deve continuar exercitando quebra; não é uma recomendação de copy para ações reais. As capturas B incluem foco: o anel nelas não é borda permanente.
+The long file label is fixture of resistance and must continue exercising breakage; It's not a copy recommendation for real actions. Catches B include focus: the ring in them is not a permanent edge.
 
-Perguntas dispensadas pela instrução explícita de autonomia e pelas preferências já definidas. A proposta não altera nem publica código.
+Questions dispensed by the explicit instruction of autonomy and the preferences already defined. The proposal does not alter or publish code.

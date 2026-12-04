@@ -1,71 +1,45 @@
-# Componentes SUI
+# SUI components
 
-Este diretório documenta a API pública da `Sufficit.Blazor.UI` por família e os
-componentes cujo lifecycle ou integração exigem um contrato próprio.
+This directory documents the public API of `Sufficit.Blazor.UI` per family and components whose lifecycle or integration requires a contract of their own.
 
-## Instalação comum
+## Common installation
 
-Follow the [host setup](../../README.md#instalação) to register `AddSufficitUI()`
-and load `_content/Sufficit.Blazor.UI/sufficit-ui.css` and the host's
-`{Assembly}.styles.css` bundle. Put the default `SUIThemeProvider` at the
-interactive root. See the [provider contract](theme-provider.md#provider-scope)
-for isolated themes. Leave `.razor.js` module loading to the components.
+Follow the [host setup](../../README.md#installation) to register `AddSufficitUI()` and load `_content/Sufficit.Blazor.UI/sufficit-ui.css` and the host's `{Assembly}.styles.css` bundle. Put the default `SUIThemeProvider` at the interactive root. See the [provider contract](REFERENCE-THEMES-PROVIDER.md#provider-scope) for isolated themes. Leave `.razor.js` module loading to the components.
 
-## Famílias
+## Component families
 
-- [Ações](actions.md)
-- [Formulários](forms.md)
-- [Exibição de dados](data-display.md)
-- [Feedback](feedback.md)
-- [Layout](layout.md)
-- [Navegação](navigation.md)
-- [Overlays](overlays.md)
-- [Tema](theming.md)
-- [Migração da API tipada](api-migration.md)
+- [Actions](REFERENCE-ACTIONS-OVERVIEW.md)
+- [Forms](REFERENCE-FORMS-OVERVIEW.md)
+- [Data display](REFERENCE-DATA-DISPLAY-OVERVIEW.md)
+- [Feedback](REFERENCE-FEEDBACK-OVERVIEW.md)
+- [Layout](REFERENCE-LAYOUT-OVERVIEW.md)
+- [Navigation](REFERENCE-NAVIGATION-OVERVIEW.md)
+- [Overlays](REFERENCE-OVERLAYS-OVERVIEW.md)
+- [Theming](REFERENCE-THEMES-OVERVIEW.md)
+- [Typed API migration](REFERENCE-MIGRATION-TYPED-API.md)
 
 ## Component contracts
 
-- [Dialog](dialog.md)
-- [Field action alignment](field-action-alignment.md)
-- [Form grid](form-grid.md)
-- [NavGroup](nav-group.md)
-- [Select](select.md)
-- [Stat](stat.md)
-- [ThemeProvider](theme-provider.md)
-- [Tooltip](tooltip.md)
+- [Dialog](REFERENCE-OVERLAYS-DIALOG.md)
+- [Field action alignment](REFERENCE-FORMS-FIELD-ACTION-ALIGNMENT.md)
+- [Form grid](REFERENCE-LAYOUT-FORM-GRID.md)
+- [NavGroup](REFERENCE-NAVIGATION-NAV-GROUP.md)
+- [Select](REFERENCE-FORMS-SELECT.md)
+- [Stat](REFERENCE-DATA-DISPLAY-STAT.md)
+- [ThemeProvider](REFERENCE-THEMES-PROVIDER.md)
+- [Tooltip](REFERENCE-OVERLAYS-TOOLTIP.md)
 
-## CSP estrita
+<a id="csp-estrita"></a>
 
-Hosts com `style-src-attr 'none'` (identity, por exemplo) fazem o navegador
-ignorar todo atributo `style`, pré-renderizado ou definido depois pelo Blazor.
-A SUI não escreve valores próprios nesse atributo:
+## Strict CSP
 
-- valores limitados viram classes: `SUISection.Gap` (`sui-section--gap-0…6`) e `ToneValue` (`sui-section--danger|warning`),
-  `SUIText.Color` (`sui-color-*`), colunas/gap de `SUIFormGrid`, label de
-  `SUILoadingButton`, grupo oculto de `SUIFilterTree` (atributo `hidden`);
-- valores livres vão em `data-sui-style="--sui-…:valor"` e o inicializador JS
-  do pacote (`Sufficit.Blazor.UI.lib.module.js`, carregado automaticamente
-  pelo Blazor) os aplica com `element.style.setProperty`, que a política não
-  bloqueia: `SUIFormGrid.ColumnTemplate`/`MinColumnWidth`, `SUIDrawer.Width`,
-  `SUIProgressLinear.Value`, `SUIStat.BackgroundImage`,
-  `SUISkeletonLoader.Size`, `SUIPopover.MaxWidth`, `SUINavGroup.MaxHeight`;
-  `SUISelect.MenuWidth`/`MenuMaxWidth` usam o módulo do próprio componente.
-  Antes do JS rodar, o CSS usa o padrão (a grade com `ColumnTemplate` divide
-  suas trilhas em colunas iguais; a barra de progresso começa vazia).
+Hosts with `style-src-attr 'none'` (identity, for example) make the browser ignore every `style` attribute, pre-rendered or later defined by Blazor. The SUI does not write own values in this attribute:
 
-`data-sui-style` só aceita custom properties `--sui-*`; os valores passam por
-uma allow-list de caracteres e funções (`SUIStyleBuilder.IsSafeValue`) no
-servidor e são revalidados no navegador, então o atributo não serve para
-injetar outras propriedades. Consumidores podem usá-lo para tokens
-(`data-sui-style="--sui-color-info:#0b6"`), montando o valor com
-`SUIStyleBuilder`.
+- limited values turn classes: `SUISection.Gap` (`sui-section--gap-0…6`) and `ToneValue` (`sui-section--danger|warning`), `SUIText.Color` (`sui-color-*`), `SUIFormGrid` columns and gap, `SUILoadingButton` label, `SUIFilterTree` hidden group (`hidden` attribute);
+- free values go to `data-sui-style="--sui-…:valor"` and the package's JavaScript initializer (`Sufficit.Blazor.UI.lib.module.js`, automatically loaded by Blazor) applies them with `element.style.setProperty`, which the policy does not block: `SUIFormGrid.ColumnTemplate`/`MinColumnWidth`, `SUIDrawer.Width`, `SUIProgressLinear.Value`, `SUIStat.BackgroundImage`, `SUISkeletonLoader.Size`, `SUIPopover.MaxWidth`, `SUINavGroup.MaxHeight`; `SUISelect.MenuWidth`/`MenuMaxWidth` use the component module itself. Before the JS runs, CSS uses the default (the `ColumnTemplate` grid divides its tracks into equal columns; the progress bar starts empty).
 
-O parâmetro `Style` (e `SUITable.RowStyleFunc`) é repasse do consumidor: sob
-CSP estrita ele **é ignorado**. Use `Class` com uma regra no CSS da aplicação.
-O teste `StrictCspBrowserTests` carrega o catálogo com essa política e falha
-se algum componente voltar a depender de `style`.
+`data-sui-style` only accepts custom properties `--sui-*`; values go through a list of characters and functions (`SUIStyleBuilder.IsSafeValue`) on the server and are revalidated in the browser, so the attribute is not used to inject other properties. Consumers can use it for tokens (`data-sui-style="--sui-color-info:#0b6"`), assembling the value with `SUIStyleBuilder`.
 
-Componentes com raiz semântica ou interativa encaminham atributos HTML não
-reconhecidos para essa raiz. APIs antigas chamadas `UserAttributes` ou
-`Attributes` continuam válidas por compatibilidade; componentes novos e os
-componentes endurecidos nesta versão usam `AdditionalAttributes`.
+The `Style` (and `SUITable.RowStyleFunc`) parameter is passed from the consumer: under strict CSP it **is ignored**. Use `Class` with a rule in the CSS of the application. The `StrictCspBrowserTests` test loads the catalog with this policy and fails if any component starts relying on `style` again.
+
+Components with semantic or interactive root forward unrecognized HTML attributes to this root. Old APIs called `UserAttributes` or `Attributes` remain supported for compatibility; new components and hardened components in this version use `AdditionalAttributes`.

@@ -1,143 +1,110 @@
 ---
 name: sui-design
-description: Projete, construa, critique e refine interfaces frontend em projetos Blazor da Sufficit que usam a biblioteca Sufficit.Blazor.UI (SUI). Use quando o usuário quiser criar ou refinar uma página, componente, formulário, layout, tema ou token de design em Blazor; detectar campos desalinhados em linhas horizontais; aplicar a marca Sufficit (âmbar #ee6321, modelo hex + color-mix, NÃO OKLCH); seguir as convenções SUI (prefixo SUI, tokens --sui-*, SUIThemeProvider, enums próprios); ou auditar acessibilidade, contraste, responsividade e lifecycle do Blazor. Consolida o sistema de marca Sufficit, o catálogo de componentes SUI, as regras editoriais anti-"AI slop" e o guia de do/don't de Blazor. Não serve para tarefas só de backend, não-Blazor ou deploy de infraestrutura/consumers.
+description: Design, build, critique, and refine Sufficit Blazor interfaces that use Sufficit.Blazor.UI. Use for pages, components, forms, layouts, themes, tokens, field alignment, accessibility, contrast, responsiveness, and Blazor lifecycle review. Apply the Sufficit amber palette, hex colors with color-mix, the SUI prefix, --sui-* tokens, SUIThemeProvider, and SUI enums. This skill includes the brand system, component catalog, editorial quality rules, and Blazor patterns. Its scope is Blazor UI work.
 ---
 
 # SUI Design
 
-Skill de frontend da Sufficit para UIs Blazor com
-**Sufficit.Blazor.UI (SUI)**. Reúne marca, contratos dos
-componentes, acessibilidade, responsividade e lifecycle.
+Sufficit frontend skill for Blazor UIs with **Sufficit.Blazor.UI (SUI)**. It gathers brand, component contracts, accessibility, responsiveness and lifecycle.
 
-## Como usar
+## How to use
 
-Invocável como skill. Sem subcomando, faça triagem (abaixo) e siga o fluxo. Com um verbo implícito, mapeie para um fluxo:
+Invocable as skill. Without subcommand, triage (below) and follow the flow. With an implicit verb, map into a stream:
 
-| Fluxo | Quando | Saída |
+| Workflow | When | Output |
 |---|---|---|
-| `craft [recurso]` | construir algo novo ponta a ponta | código production-grade |
-| `shape [recurso]` | planejar antes do código | brief de design (sem código) |
-| `audit [alvo]` | revisão técnica (a11y, perf, responsivo, theming, anti-patterns) | scorecard 0–20 + P0–P3 |
-| `critique [alvo]` | revisão de UX/heurística | avaliação editorial |
-| `polish [alvo]` | passada final pré-ship | detalhes que separam bom de ótimo |
-| `colorize` / `typeset` / `layout` / `animate` / `quieter` / `bolder` | realces focados | ajustes na dimensão escolhida |
+| `craft [recurso]` | build something new end to end | production-grade code |
+| `shape [recurso]` | plan before code | design brief (no code) |
+| `audit [alvo]` | technical review (a11y, perf, responsive, theming, anti-patterns) | scorecard 0–20 + P0–P3 |
+| `critique [alvo]` | UX and heuristic review | editorial evaluation |
+| `polish [alvo]` | final review before shipping | details that separate good from great |
+| `colorize` / `typeset` / `layout` / `animate` / `quieter` / `bolder` | Focused highlights | adjustments in the chosen dimension |
 
-Em fluxos de implementação, entregue código pronto para produção. Em `shape`,
-`audit` e `critique`, entregue o artefato descrito na tabela, com achados
-verificáveis e próximos passos concretos.
+In implementation flows, deliver code ready for production. In `shape`, `audit` and `critique`, deliver the artifact described in the table, with verifiable findings and next concrete steps.
 
-## Setup antes de projetar (sempre)
+## Setup before designing (always)
 
-1. **Identifique o consumer e a marca.** A biblioteca SUI é brand-agnóstica; cada app traz seu tema via `ISUITheme`. Confirme a cor primária do projeto-alvo (`sufficit-blazor` e `sufficit-cloud-mobile` = âmbar `#ee6321`; `Sufficit.Identity` = vermelho `#cc0000`). **Identity-preservation vence:** se o projeto já tem cor committed, NÃO reinvente a paleta.
-2. **Leia `references/brand-and-theme.md`** para os tokens committed (paleta, neutros, raio, tipografia) e como o `SUIThemeProvider` os emite.
-3. **Defina o registro:** `brand` (design É o produto: marketing, landing) ou `product` (design SERVE o produto: app, dashboard, painel). O registro muda as regras (cor, motion, densidade). Detalhe em `references/brand-and-theme.md`.
-4. **Leia pelo menos um arquivo real do projeto** (um `.razor`, o tema, o CSS). Não reinvente; use o que existe quando funciona.
-5. **Se o projeto é Blazor Server/interactive**, leia `references/blazor-patterns.md` (lifecycle, headings semânticos, contexto/auth).
-6. **Se houver formulário em duas ou mais colunas**, leia
-   `references/alignment-audit.md`. Para fields SUI, prefira `SUIFormGrid`, que
-   já emite `data-sui-align-row`; em layouts mistos/legados, marque cada linha
-   equivalente manualmente. Execute o gate geométrico em desktop e no último
-   viewport antes do empilhamento. Zero containers ou zero comparações é falha.
-7. **Confirme parâmetros na referência gerada, não de memória.**
-   `https://sufficit.github.io/sufficit-blazor-ui/llms.txt` traz setup, regras
-   e índice; `llms-full.txt` traz todos os parâmetros vigentes e um exemplo
-   compilado no CI por componente; `components.json` é o mesmo conteúdo em
-   JSON. Os três saem do catálogo a cada publicação da vitrine
-   (`scripts/generate_agent_docs.py`).
+1. **Identify consumer and brand.**The SUI library is brand-agnostic; each app brings its theme via `ISUITheme`. Confirm the primary design colour (`sufficit-blazor` and `sufficit-cloud-mobile` = amber `#ee6321`); `Sufficit.Identity` = red `#cc0000`).**Identity-preservation wins:** if the project already has committed color, DO NOT reinvent the palette.
+2. **Read `references/REFERENCE-THEMES-BRAND-AND-PALETTE.md`** for committed tokens (palette, neutral, radius, typography) and how `SUIThemeProvider` emits them.
+3. **Define registration:** `brand` (design It is the product: marketing, landing) or `product` (design SERVE product: app, dashboard, panel). The record changes the rules (color, motion, density). `references/REFERENCE-THEMES-BRAND-AND-PALETTE.md` detail.
+4. **Read at least one actual project file** (an `.razor`, theme, CSS). Do not reinvent; Use what's there when it works.
+5. **If the project is Blazor Server/interactive**, read `references/REFERENCE-COMPONENTS-BLAZOR-PATTERNS.md` (lifecycle, semantic headers, context and authorization).
+6. **If there is a form in two or more columns**, read `references/REFERENCE-LAYOUT-ALIGNMENT-AUDIT.md`. For SUI fields, prefer `SUIFormGrid`, which already emits `data-sui-align-row`; in mixed or legacy layouts, check each equivalent line manually. Run the geometric gate on desktop and the last viewport before stacking. Zero containers or zero comparisons is flawed.
+7. **Confirm parameters in the generated reference, not memory.** `https://sufficit.github.io/sufficit-blazor-ui/llms.txt` brings setup, rules and index; `llms-full.txt` brings all current parameters and an example compiled in CI per component; `components.json` is the same content in JSON. The three exit the catalogue each time the display is published (`scripts/generate_agent_docs.py`).
 
-## Marca Sufficit (resumo — detalhes em `references/brand-and-theme.md`)
+## Brand Sufficit (summary — details in `references/REFERENCE-THEMES-BRAND-AND-PALETTE.md`)
 
-- **Primária:** âmbar `#ee6321` (`--sufficit-amber`). Hover `#d1530e`, lighten `#f58a4b`.
-- **Papéis de ação:** preserve o âmbar vivo em acentos, foco, tabs e contornos.
-  Quando preto-sobre-âmbar deixar um botão preenchido visualmente pesado, use
-  `PrimaryAction`/`PrimaryActionContrast` no tema (ember profundo + branco
-  quente), nunca um hardcode por botão.
-- **Modelo de cor: hex + `color-mix(in srgb, …)`. NÃO use OKLCH** no CSS Sufficit — não existe lá; introduzir OKLCH cria inconsistência.
-- **Neutros (claro):** canvas `#f7f8fa`, surface `#ffffff`, surface-2 `#f4f5f7`, ink `#1f2226`, text-secondary `#475569`, muted `#6b7178`. Divisores tintados de âmbar (`#ebdbd5`).
-- **Raio:** default `0.75rem` (0.625–0.875rem por superfície). Escala CSS `--radius-sm 4 / -md 8 / -lg 12 / -full 9999`.
-- **Tipografia — armadilha conhecida:** o MudTheme referencia Poppins/Open Sans, mas o `App.razor` carrega de fato Roboto/Ubuntu/Montserrat; SUI defaulta pra system stack. **Nunca assuma que uma fonte referenciada está renderizando** — ou carregue-a ou alinhe o tema ao que está carregado.
-- **Dark mode:** `DefaultSUITheme` permanece azul e brand-agnostic. Consumers
-  âmbar devem fornecer `Primary` e, se aplicável, os tokens `PrimaryAction` no
-  próprio tema antes de ativar dark mode.
+- **Primary:** amber `#ee6321` (`--sufficit-amber`). Hover `#d1530e`, lighten `#f58a4b`.
+- **Roles.** preserve live amber in accents, focus, tabs and contours. When black-over-amber leaves a visually filled button heavy, use `PrimaryAction`/`PrimaryActionContrast` on the theme (deep & hot white) never a hardcode per button.
+- **Color model: hex + `color-mix(in srgb, …)`. DO NOT use OKLCH** in CSS Sufficit — does not exist there; Introducing OKLCH creates inconsistencies.
+- **Neutros (clear):** canvas `#f7f8fa`, surface `#ffffff`, surface-2 `#f4f5f7`, ink `#1f2226`, text-secondary `#475569`, muted `#6b7178`. Amber ink dividers (`#ebdbd5`).
+- **Ray:** default `0.75rem` (0.625–0.875rem per surface). CSS scale `--radius-sm 4 / -md 8 / -lg 12 / -full 9999`.
+- **Typegraphy — known trap:**the MudTheme reference Poppins/Open Sans, but the `App.razor` actually loads Roboto/Ubuntu/Montserrat; SUI defaults to system stack.**Never assume that a referenced font is rendering** — either load it or align the theme to what is loaded.
+- **Dark mode:** `DefaultSUITheme` remains blue and brand-agnostic. Amber consumers must provide `Primary` and, if applicable, `PrimaryAction` tokens on the theme itself before activating dark mode.
 
-## Convenções SUI (resumo — detalhes em `references/components.md`)
+## SUI Conventions (summary — `references/REFERENCE-COMPONENTS-COMPOSITION.md` details)
 
-- Prefixo **`SUI`** (`SUIButton`, `SUIPageHeader`, …); classes **`.sui-*`**; tokens **`--sui-*`** em `:root`.
-- **Não é Material Design:** flat, sombras suaves, raios generosos.
-- Enums **próprios** em `SUIColor`, `SUIVariant` (Text/Outlined/Filled), `SUISize`, `SUIButtonType`, `SUIEdge`, `SUITypo`, `SUIAlign`, `SUITone` — **nunca** os de outra biblioteca visual.
-- Tema via `services.AddSufficitUI(o => o.Theme = new MeuTema())` + `<SUIThemeProvider>`; sem provider, cai em `DefaultSUITheme` (azul claro). Dark via `[data-sui-theme="dark"]`; `.theme-dark` é somente alias legado.
+- **`SUI`**prefix (`SUIButton`, `SUIPageHeader`, ...); classes**`.sui-*`**; **`--sui-*`** in `:root`.
+- **Is Not Material Design:** flat, soft shadows, generous rays.
+- Enums **own**in `SUIColor`, `SUIVariant` (Text/Outlined/Filled), `SUISize`, `SUIButtonType`, `SUIEdge`, `SUITypo`, `SUIAlign`, `SUITone` —**never** in another visual library.
+- Theme via `services.AddSufficitUI(o => o.Theme = new MeuTema())` + `<SUIThemeProvider>`; without providing, falls in `DefaultSUITheme` (light blue). Dark via `[data-sui-theme="dark"]`; `.theme-dark` is only legacy aliases.
 - Class builder: `SUIClassBuilder.Default("sui-btn").AddClass(...).Slug(valor).Build()`.
-- Assets: carregue `_content/Sufficit.Blazor.UI/sufficit-ui.css` **e** o
-  `{Consumer}.styles.css`. Nunca inclua script SUI manualmente; Select,
-  Tooltip, NavGroup, Tabs e Dialog importam módulos `.razor.js` colocalizados.
-- Em APIs visuais novas use `ColorValue`, `VariantValue`, `SizeValue`,
-  `ButtonTypeValue`, `EdgeValue` e `ToneValue`. Os nomes antigos sem `Value`
-  são pontes `object`/string obsoletas até v2.
+- Assets: Load `_content/Sufficit.Blazor.UI/sufficit-ui.css` **e** the `{Consumer}.styles.css`. Never include SUI script manually; Select, Tooltip, NavGroup, Tabs and Dialog import placed `.razor.js` modules.
+- In new visual APIs use `ColorValue`, `VariantValue`, `SizeValue`, `ButtonTypeValue`, `EdgeValue` and `ToneValue`. The old names without `Value` are bridges `object`/string obsolete up to v2.
 
-## Registros (definem as regras)
+## Records (define the rules)
 
-- **Brand (design É o produto):** tipografia com personalidade, `clamp()` fluido (razão ≥1.25), cor committed/drenched permitida, motion ambicioso (porém com `prefers-reduced-motion`). Para marketing/landing.
-- **Product (design SERVE o produto):** uma família de fonte bem afinada, escala `rem` fixa (razão 1.125–1.2), cor contida (restringida ≤10% de acento), motion 150–250ms, alta densidade de informação. Para app/dashboard/painel — é o caso do `sufficit-cloud-mobile`.
+- **Brand (design It is the product):** personality typography, `clamp()` fluid (reason ≥1.25), committed/drenched color allowed, ambitious motion (but with `prefers-reduced-motion`). To marketing/landing.
+- **Product (design SERVE the product):** a well-tuned font family, `rem` fixed scale (1.125–1.2 ratio), colour contained (restring ≤10% accent), motion 150–250ms, high information density. For app/dashboard/painel — this is the case with `sufficit-cloud-mobile`.
 
-## Regras gerais
+## General rules
 
 **Cor**
-- Contraste: texto de corpo **≥4.5:1**; texto grande (≥18px ou bold ≥14px) ≥3:1. Placeholder precisa dos mesmos 4.5:1, não o cinza mutado default. Falha mais comum: cinza mutado sobre quase-branco tintado.
-- Cinza sobre fundo colorido fica lavado. Use tom mais escuro do próprio matiz do fundo, ou transparência da cor de texto.
+- Contrast: body text **?4.5:1**; large text (≥18px or bold ≥14px) ≥3:1. Placeholder needs the same 4.5:1, not the default mutated gray. Most common failure: gray mutated over almost white ink.
+- Gray on colored background gets washed. Use darker shade of the background's own hue, or text color transparency.
 
 **Tipografia**
-- Linha de corpo entre 65–75ch. `text-wrap: balance` em h1–h3; `pretty` em prosa.
-- Não case duas fontes parecidas (duas sans geométricas). Case num eixo de contraste (serif+sans) ou uma família em vários pesos.
+- Body line between 65–75ch. `text-wrap: balance` in h1–h3; `pretty` in prose.
+- Do not marry two similar sources (two geometric sans). Case in a contrast axis (serif+sans) or a family in several weights.
 - Heading de display: `clamp()` ≤6rem; letter-spacing ≥−0.04em.
 
 **Layout**
-- Varie espaçamento pra ter ritmo. **Cards são a resposta preguiçosa** — use só quando são a melhor affordance. Cards aninhados são sempre errado.
+- Variety of spacing for rhythm. **Cards are the lazy answer** — use only when they are the best affordance. Nested cards are always wrong.
 - Flexbox 1D, Grid 2D. Grid responsivo sem breakpoint: `repeat(auto-fit, minmax(280px, 1fr))`.
-- Em formulários SUI horizontais use `SUIFormGrid`; reserve CSS manual para
-  grids mistos ou relações que não sejam fields equivalentes.
-- Campos equivalentes lado a lado devem alinhar topo do wrapper, label, topo e
-  altura do controle. Use `align-items: start`, `min-width: 0`, elimine margens
-  verticais herdadas e reserve a mesma altura de label quando ele puder quebrar
-  linha. Valide a geometria renderizada; revisar apenas o CSS não fecha o gate.
-- Escala semântica de z-index (dropdown → sticky → modal-backdrop → modal → toast → tooltip). Nunca `999`/`9999` arbitrário.
+- in horizontal SUI forms use `SUIFormGrid`; reserve manual CSS for mixed grids or relationships that are not equivalent fields.
+- Equivalent fields side by side should align top of the wrapper, label, top and height of the control. Use `align-items: start`, `min-width: 0`, eliminate inherited vertical margins and reserve the same height label when it can break line. Validate rendered geometry; review only CSS does not close the gate.
+- Z-index semantic scale (dropdown → staticy → modal-backdrop → modal → toast → tooltip). Never arbitrary `999`/`9999`.
 
 **Motion**
-- Intencional, não reflexo. Não anime propriedades de layout. Ease-out exponencial (quart/quint/expo). Sem bounce/elastic.
-- **`prefers-reduced-motion` não é opcional** — toda animação precisa de alternativa (crossfade ou instantâneo).
-- Reveal deve realçar algo já visível por padrão; nunca gatear visibilidade de conteúdo numa transição triggerada por classe (pausa em aba oculta/renderer headless = section em branco).
+- Intentional, not reflex. Do not animate layout properties. Exponent Ease-out (quart/quint/expo). No bounce/elastic.
+- **`prefers-reduced-motion` is not optional** — all animation needs an alternative (crossfade or snapshot).
+- Reveal should highlight something already visible by default; never gate content visibility in a class-triggered transition (pause in oculta/renderer tab headless = blank section).
 
-**Interação**
-- Dropdowns com `position:absolute` dentro de `overflow:hidden/auto` são cortados. Use `<dialog>`/popover API, `position:fixed` ou portal.
+**Interaction**
+- Dropdowns with `position:absolute` inside `overflow:hidden/auto` are cut. Use `<dialog>`/popover API, `position:fixed` or portal.
 
-## Proibições absolutas (recuse e reescreva)
+## Absolute Prohibitions (refuse and rewrite)
 
-- **Side-stripe borders:** `border-left/right` >1px como acento colorido em cards/itens/alertas.
-- **Gradient text:** `background-clip:text` + gradiente. Use cor sólida; ênfase via peso/tamanho.
+- **Side-strip borders:** `border-left/right` >1px as color accent in cards/itens/alertas.
+- **Gradient text:** `background-clip:text` + gradient. Use solid color; emphasis via peso/tamanho.
 - **Glassmorphism como default:** blur/vidro decorativo. Só raro e proposital.
-- **Hero-metric template:** número grande + rótulo + stats + acento gradiente (clichê SaaS).
-- **Grid de cards idênticos** repetido (ícone + título + texto, igualzinho).
-- **Eyebrow uppercase tracked** acima de toda seção (`ABOUT`, `PROCESS`…). Um kicker deliberado é voz; em toda seção é gramática de IA.
-- **Marcadores numerados `01/02/03`** como scaffolding default — só quando a seção É uma sequência real.
-- **Texto que transborda o container** em algum breakpoint. Teste o copy em todos.
+- **Hero-metric template:** large number + label + stats + gradient accent (SaaS cliché).
+- **Grid of identical cards** repeated (icon + title + text, same).
+- **Eyebrow uppercase tracked** above all section (`ABOUT`, `PROCESS`...). A deliberate kicker is a voice; in every section is grammar of AI.
+- **Numbered Markers `01/02/03`** as scaffolding default — only when the section is a real sequence.
+- **Text overflowing the container** in some breakpoint. Test the copy on everyone.
 
 ## AI slop test
 
-Se alguém pode olhar e dizer "IA fez isso" sem dúvida, falhou. Cheque em duas altitudes: (1) o tema+paleta é adivinhável só pela categoria? (retrabalhe); (2) a família estética é adivinhável por categoria+anti-referências? (a armadilha um nível abaixo).
+If anyone can look and say "IA did it" without a doubt, it failed. Check at two altitudes: (1) is the theme+palette only guessable by category? (rework); (2) is the aesthetic family adivinable by category+anti-references? (the trap one level below).
 
-## Engenharia Blazor (resumo — detalhes em `references/blazor-patterns.md`)
+## Blazor Engineering (summary — `references/REFERENCE-COMPONENTS-BLAZOR-PATTERNS.md` details)
 
-- **Lifecycle:** não use `Task.Run` para I/O assíncrono. Faça `await` no hook
-  apropriado quando o primeiro render puder aguardar; quando o shell precisar
-  aparecer antes dos dados, inicie `LoadAsync` após o primeiro render, controle
-  loading/error e finalize via `InvokeAsync(StateHasChanged)`. Mostre skeleton
-  enquanto carrega e descadastre eventos no `Dispose`.
-- **Headings semânticos:** títulos de página devem ser `<h1>` reais.
-  `SUIText Typo="SUITypo.h1"`–`h6` já renderiza o heading correspondente com
-  `Tag=Auto`; use `Tag="SUITextTag.H1"` quando aparência e nível semântico
-  forem diferentes. `FocusOnNavigate Selector="h1"` precisa desse elemento.
-- **Naming:** "Manager" não "Admin" (`User.IsManager()`); Guid PKs; comentários/commits em inglês.
-- **Contexto multi-tenant (sufficit-cloud-mobile):** detail-by-id (instância/operação por id) deve buscar sempre em escopo agregado (`scope=all`); o id é o escopo, o server autoriza via `AccessibleTenantIds`/`CanSelectAnyTenant`. Coleções e mutações respeitam o contexto selecionado (`X-Sufficit-Context-Id`).
+- **Lifeficicle:** do not use `Task.Run` for asynchronous I/O. Make `await` in the appropriate hook when the first render can wait; when the shell needs to appear before the data, start `LoadAsync` after the first render, loading/error control and finish via `InvokeAsync(StateHasChanged)`. Show skeleton as you load and unchart events on `Dispose`.
+- **Headings semantics:** page titles must be real `<h1>`. `SUIText Typo="SUITypo.h1"`–`h6` already renders the corresponding header with `Tag=Auto`; use `Tag="SUITextTag.H1"` when appearance and semantic level are different. `FocusOnNavigate Selector="h1"` needs this element.
+- **Naming:** "Manager" not "Admin" (`User.IsManager()`); Guid PKs; comentários/commits in English.
+- **Multi-tenant context (suficit-cloud-mobile):** detail-by-id (instância/operação per id) should always search in aggregate scope (`scope=all`); the id is the scope, the server authorizes via `AccessibleTenantIds`/`CanSelectAnyTenant`. Collections and mutations respect the selected context (`X-Sufficit-Context-Id`).
 
-## Checklist de engenharia frontend
+## Frontend Engineering Checklist
 
-Princípios consolidados: lifecycle async, `StateHasChanged` via `InvokeAsync`, `Dispose`, skeletons, brand via `--sufficit-amber`, hex/`color-mix` não OKLCH, enums SUI, render-mode por rota, touch targets ≥44px. Ver `references/components.md` e `references/blazor-patterns.md`.
+Consolidated principles: lifecycle async, `StateHasChanged` via `InvokeAsync`, `Dispose`, skeletons, brand via `--sufficit-amber`, hex/`color-mix` not OKLCH, enums SUI, render mode per route, touch targets ≥44px. See `references/REFERENCE-COMPONENTS-COMPOSITION.md` and `references/REFERENCE-COMPONENTS-BLAZOR-PATTERNS.md`.

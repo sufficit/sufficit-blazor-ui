@@ -5,19 +5,19 @@
 web
 
 ## Users
-Desenvolvedores que usam Sufficit.Blazor.UI e precisam descobrir, experimentar e integrar seus componentes. Público inferido da finalidade da biblioteca e da vitrine aprovada.
+Developers who use Sufficit.Blazor.UI and need to discover, experiment and integrate their components. This audience follows from the approved library and showcase objectives.
 
 ## Product Purpose
-Biblioteca de componentes Blazor independente de frameworks visuais externos. O catálogo demonstra os componentes reais e documenta integração, estados, composição e temas.
+Blazor component library independent of external visual frameworks. The catalog demonstrates the actual components and documents integration, states, composition and themes.
 
 ## Capabilities and Constraints
-.NET 10; biblioteca Razor compartilhada; catálogo Server para validação e host WebAssembly para publicação estática via GitHub Pages. Dados dos exemplos são demonstrativos. API existente preservada. Idioma principal português brasileiro.
+.NET 10; shared Razor library; Server catalog for validation and webassembly host for static publication via GitHub Pages. Examples use demonstration data. Existing component APIs remain supported. The showcase UI uses Brazilian Portuguese.
 
 ## Evidence on Hand
-Código de src, documentação em docs/components, catálogo existente e suítes de componentes e navegador. A implementação foi autorizada após análise registrada em docs/ANALISE-CATALOGO-TEMAS-20260907.md.
+Evidence includes the source, [component reference](docs/components/README.md), catalog, component tests, and browser tests. The [catalog and theme analysis](docs/EVALUATION-SHOWCASE-CATALOG-AND-THEMES-20260907.md) records the decisions behind the approved implementation.
 
 ## Product Principles
-- Demonstrar o componente real junto do código utilizável.
-- Manter a identidade configurável por tema.
-- Preservar teclado, contraste e responsividade nos estados interativos.
-- Reutilizar exemplos entre os modos Server e WebAssembly.
+- Demonstrate the actual component with the usable code.
+- Keep identity configurable by theme.
+- Preserve keyboard, contrast and responsiveness in interactive states.
+- Reuse examples between Server and WebAssembly modes.

@@ -1,6 +1,6 @@
 ---
 name: Sufficit.Blazor.UI
-description: Sistema visual da biblioteca e da vitrine de componentes Blazor.
+description: Visual system for the Blazor component library and showcase.
 colors:
   library-primary: "#2563eb"
   library-primary-dark: "#93c5fd"
@@ -135,129 +135,129 @@ components:
 
 ## Overview
 
-**Creative North Star: "Bancada de componentes"**
+**Creative North Star: "Component database"**
 
-Descrição inferida da implementação, sem representar uma nova decisão de marca aprovada pelo usuário: uma interface de documentação sóbria, legível e operacional, em que os próprios controles demonstram o sistema. Acentos quentes pontuam ações e navegação; superfícies neutras, divisórias finas e títulos fortes organizam o conteúdo.
+Inferred description of the implementation, without representing a new brand decision approved by the user: a sober, readable and operational documentation interface, in which the controls themselves demonstrate the system. Hot accents score actions and navigation; neutral surfaces, thin partitions and strong titles organize the content.
 
-Este documento registra o sistema presente no código da biblioteca e da vitrine. A biblioteca mantém o tema padrão azul. A vitrine aplica um tema âmbar próprio e oferece presets azul e vermelho, modos claro, escuro e sistema, e densidades confortável e compacta. Os tokens de componentes no frontmatter representam a vitrine âmbar clara e confortável; os tokens com prefixo `library` ou `dark` identificam explicitamente outros contextos. A composição editorial da vitrine não é uma obrigação para aplicações consumidoras.
+This document records the system present in the library and window code. The library keeps the default theme blue. The showcase applies a proper amber theme and offers blue and red presets, light, dark and system modes, and comfortable and compact densities. The components tokens on the frontmatter represent the clear and comfortable amber window; `library` or `dark` prefix tokens explicitly identify other contexts. The editorial composition of the showcase is not an obligation for consumer applications.
 
-O preset opt-in `LinearInspiredLight`/`LinearInspiredDark` oferece outra direção para aplicações consumidoras: separadores suaves, superfícies neutras, sombra contida e foco de campo como contorno de 2 px visuais sem halo externo. A ação preenchida conserva cor e contraste próprios. O [contrato do tema](docs/THEME-LINEAR-INSPIRED.md) registra valores, referência e uso; ele não altera o padrão da biblioteca nem os presets da vitrine.
+The preset opt-in `LinearInspiredLight`/`LinearInspiredDark` offers another direction for consumer applications: soft separators, neutral surfaces, contained shadow, and field focus as 2 px contour visuals without external halo. The filled action retains its own color and contrast. The [contract theme](docs/DESIGN-THEMES-LINEAR-INSPIRED.md) records values, reference and use; It does not change the library pattern or the display presets.
 
 **Key Characteristics:**
 
-- Tipografia de sistema, sem dependência de fontes externas.
-- Contraste e hierarquia por cor, peso e espaçamento.
-- Exemplos reais acompanhados de código e contrato de API.
-- Tema global compartilhado pela interface, componentes e portais.
+- System typography, no dependency on external sources.
+- Contrast and hierarchy by color, weight and spacing.
+- Real examples accompanied by code and API contract.
+- Global theme shared by interface, components and portals.
 
-Fontes normativas da implementação: `src/Themes/SUIPalette.cs`, `SUITheme.cs`, `SUILayout.cs`, `SUITypography.cs`, `SUIThemeProvider.razor`, `src/wwwroot/styles/`, `samples/Sufficit.Blazor.UI.Showcase/ShowcaseTheme.cs` e `wwwroot/showcase.css`. Contexto: `PRODUCT.md` e `.impeccable/DIRECTION.md`. Os nomes descritivos abaixo são documentação inferida dessas fontes.
+Implementing normative sources: `src/Themes/SUIPalette.cs`, `SUITheme.cs`, `SUILayout.cs`, `SUITypography.cs`, `SUIThemeProvider.razor`, `src/wwwroot/styles/`, `samples/Sufficit.Blazor.UI.Showcase/ShowcaseTheme.cs` and `wwwroot/showcase.css`. Background: `PRODUCT.md` and `.impeccable/DIRECTION.md`. The descriptive names below are inferred documentation from these sources.
 
 ## Colors
 
 ### Primary
 
-O azul da biblioteca é a configuração de fallback, preservada para consumidores existentes. O âmbar queimado da vitrine marca links, foco e identidade. A ação preenchida usa `showcase-action` com seu próprio contraste; isso permite manter texto legível mesmo quando o acento do modo escuro fica mais luminoso.
+The blue library is the fallback configuration, preserved for existing consumers. The burned amber of the showcase marks links, focus and identity. The filled action uses `showcase-action` with its own contrast; this allows to keep text readable even when the accent of dark mode becomes brighter.
 
-O preset azul usa os mesmos primários claro/escuro da biblioteca. O vermelho usa `preset-red` e `preset-red-dark`. Nos presets azul e vermelho, ação preenchida acompanha o primário; no âmbar, a superfície da ação permanece estável nos dois modos. Contraste sobre primário é branco no claro e `text-primary` do tema claro no escuro. Contrastes semânticos seguem a mesma alternância; a ação âmbar tem seu contraste específico.
+The blue preset uses the same claro/escuro primary from the library. Red uses `preset-red` and `preset-red-dark`. In blue and red presets, filled action accompanies the primary; in amber, the surface of the action remains stable in both modes. Contrast about primary is white in the light and `text-primary` of the light theme in the dark. Semantic contrasts follow the same alternation; amber action has its specific contrast.
 
 ### Secondary
 
-A borda de um controle de formulário (campo, seleção, caixa de marcação, cartão de escolha) usa `--sui-control-border`, derivado em CSS de `border-strong` e `text-primary` (60/40 no claro, 80/20 no escuro) para alcançar 3:1 contra a superfície em qualquer paleta de consumidor (WCAG 1.4.11). `border-strong` continua sendo o tom de divisória de tabelas, painéis e avisos; um consumidor pode fixar `--sui-control-border` no próprio CSS.
+The edge of a form control (field, selection, marking box, choice card) uses `--sui-control-border`, derived in CSS from `border-strong` and `text-primary` (60/40 in the light, 80/20 in the dark) to reach 3:1 against the surface on any consumer palette (WCAG 1.4.11). `border-strong` remains the dividing tone of tables, panels and notices; a consumer can fix `--sui-control-border` on the CSS itself.
 
-O cinza azulado `secondary` oferece ênfase secundária no claro. No escuro, `dark-secondary` e seu contraste próprio preservam a leitura de ações secundárias. Informação, sucesso, aviso e erro têm papéis semânticos próprios e variantes claras para superfícies escuras. Vermelho de marca e erro podem compartilhar um valor, mas continuam sendo tokens com responsabilidades distintas.
+The blue grey `secondary` offers secondary emphasis on the light. In the dark, `dark-secondary` and its own contrast preserve the reading of secondary actions. Information, success, warning and error have their own semantic roles and clear variants for dark surfaces. Brand red and error may share a value, but they remain tokens with distinct responsibilities.
 
 ### Neutral
 
-Superfície branca, planos recuados frios e texto azul quase preto sustentam o modo claro. No escuro, os planos passam para azul profundo e o texto fica claro. As bordas seguem o plano correspondente. Texto auxiliar usa `text-secondary`; a menor importância não implica usar o token desabilitado. A seleção e a navegação ativa empregam acento e mistura suave, respectivamente.
+White surface, cold back planes and almost black blue text support the clear mode. In the dark, the plans pass to deep blue and the text becomes clear. The edges follow the corresponding plane. Auxiliary text uses `text-secondary`; the minor importance does not imply using disabled token. The selection and active navigation employ accent and smooth mix, respectively.
 
-**The Tema Global Rule.** Consumir as variáveis `--sui-*` em superfícies novas. `SUIThemeProvider` publica valores em `:root` e `.sui-root[data-sui-theme]`, incluindo `color-scheme`; portais ligados ao body recebem a mesma paleta. O contrato atual é global: providers aninhados não constituem temas locais isolados. A comparação clara/escura usa documentos em iframes separados para obter isolamento real.
+**The Global Theme Rule.** Consume `--sui-*` variables on new surfaces. `SUIThemeProvider` publishes values in `:root` and `.sui-root[data-sui-theme]`, including `color-scheme`; portals linked to the body receive the same palette. The current contract is global: nested providers do not constitute isolated local themes. The clara/escura comparison uses documents in separate iframes to get real isolation.
 
 ## Typography
 
-A família principal de sistema serve títulos, corpo e controles no preset padrão. O editor permite escolher família de sistema, Georgia ou monoespaçada; essa opção de demonstração não muda o padrão da biblioteca. Código usa a família monoespaçada do frontmatter; rótulos da biblioteca podem usar `FontFamilyLabel`, cujo padrão referencia a família principal.
+The main family of system serves titles, body and controls in the standard preset. The editor allows you to choose system family, Georgia or monospaced; this demo option does not change the library pattern. Code uses the monospaced family of the frontmatter; library labels can use `FontFamilyLabel`, whose default references the main family.
 
-Na vitrine, o título principal é responsivo (`display`) e passa para tamanho fixo de 2.15rem até 640px. Títulos de seção usam `headline`; subtítulos menores usam 1rem. Texto corrido usa `body`, com leitura limitada a 70ch; introduções usam 1.05rem e limite de 62ch. Rótulos de navegação usam .8rem, enquanto código de blocos usa `mono` e código inline usa .85em.
+In the showcase, the main title is responsive (`display`) and passes to fixed size from 2.15rem to 640px. Section titles use `headline`; smaller subtitles use 1rem. Text run uses `body`, with reading limited to 70ch; introductions use 1.05rem and 62ch limit. Navigation labels use .8rem, while block code uses `mono` and inline code uses .85em.
 
-A biblioteca tem sua própria escala semântica, representada parcialmente pelos tokens `library-*`, e preserva a escala histórica h1–h6. Não aplicar a escala de títulos da vitrine globalmente aos componentes. Botões usam .875rem e peso 500; o texto de apoio dos campos usa .75rem e itálico, e erros usam peso 600.
+The library has its own semantic scale, partially represented by `library-*` tokens, and preserves the historical scale h1–h6. Do not apply the display security scale globally to the components. Buttons use .875rem and weight 500; the support text of the fields uses .75rem and italics, and errors use weight 600.
 
 ## Layout
 
-A vitrine usa cabeçalho fixo durante a rolagem (76px), navegação lateral (260px) e documento em grade. O conjunto tem largura máxima de 1600px, e o documento limita-se a 1200px, com respiro vertical de 3.5rem e horizontal responsivo entre 1.5rem e 5rem. A lateral rola independentemente e ocupa a altura disponível abaixo do cabeçalho.
+The display uses fixed header during scrolling (76px), side navigation (260px) and grid document. The set has a maximum width of 1600px, and the document is limited to 1200px, with vertical breath of 3.5rem and horizontal responsive between 1.5rem and 5rem. The side rolls independently and occupies the available height below the header.
 
-Até 900px, a lateral cai para 220px; grupos do índice e editor de temas passam a uma coluna. Até 640px, cabeçalho e navegação entram no fluxo, a lateral ocupa o topo com altura máxima de 16rem e os grupos detalhados aparecem durante a busca. Conteúdo recebe 2rem por 1rem; o índice fica em uma coluna, e amostras de cores ficam em duas. Código e tabelas de API mantêm rolagem própria. A tabela de parâmetros preserva largura mínima de 760px, inclusive no mobile, dentro do contêiner rolável acessível por teclado. A comparação de temas passa de duas colunas para uma até 700px.
+Up to 900px, the side drops to 220px; index groups and theme editor move to a column. Up to 640px, header and navigation enter the stream, the side occupies the top with maximum height of 16rem and the detailed groups appear during the search. Content receives 2rem by 1rem; the index is in one column, and color samples are in two. Code and API tables keep scrolling themselves. The parameter table preserves minimum width of 760px, including on mobile, within the keyboard-accessible scroll container. The comparison of themes goes from two columns to one up to 700px.
 
-O ritmo da biblioteca usa a escala `space-1` a `space-6`. Controles médios têm 36px por padrão na biblioteca, 40px na vitrine confortável e 32px na compacta. Botões e campos recebem alvo de pelo menos 44px em ponteiro grosso ou largura até 599.98px. Até 599.98px, os diálogos (telas modais que abrem ao centro, `SUIDialogHost`) ocupam a tela cheia sobre `--sui-overlay-compact-background`, que o produto usa para um fundo temático suave. Menus de contexto e demais popovers continuam ancorados como balões. A navegação móvel da vitrine também usa 44px. Densidade compacta não elimina esses ajustes de toque.
+The library's rhythm uses the `space-1` scale to `space-6`. Average controls have 36px by default in the library, 40px in the comfortable window and 32px in the compact. Buttons and fields receive target of at least 44px in thick hand or width up to 599.98px. Up to 599.98px, the dialogs (modal screens that open to the center, `SUIDialogHost`) occupy the full screen on `--sui-overlay-compact-background`, which the product uses for a smooth theme background. Context menus and other popovers remain anchored as balloons. Mobile window navigation also uses 44px. Compact density does not eliminate these touch adjustments.
 
 ## Elevation & Depth
 
-A vitrine organiza planos principalmente com cor de superfície e bordas de 1px. Pré-visualizações e blocos documentais não recebem sombra decorativa. A biblioteca oferece três níveis de sombra para cards e elementos elevados, além da opção sem sombra; valores exatos estão nas extensões do sidecar.
+The showcase organizes plans mainly with surface color and 1px edges. Previews and documentary blocks do not receive decorative shade. The library offers three shade levels for high cards and elements, in addition to the shadowless option; exact values are in the sidecar extensions.
 
-Sobreposições usam `Overlay` da paleta, distinto para claro e escuro. Foco de campo combina borda primária com anel suave (3px). Foco visível geral usa contorno de 2px com afastamento de 3px; botões SUI usam afastamento de 2px.
+Overlays use `Overlay` of the palette, distinguished for light and dark. Field focus combines primary edge with soft ring (3px). General visible focus uses 2px contour with 3px remote; SUI buttons use 2px remote.
 
 ## Shapes
 
-Cantos discretamente arredondados caracterizam os controles. A biblioteca usa raios pequeno, padrão, grande e circular conforme o frontmatter. Cards SUI usam o raio grande; painéis demonstrativos da vitrine usam `showcase-panel`. Links de ação, busca e blocos de código da vitrine usam `showcase-control`. Seletores do cabeçalho e editor de temas usam o SUISelect e seus tokens, inclusive no menu aberto. Chips são cápsulas. Bordas delimitam estados e agrupamentos sem exigir sombra.
+Discreetly rounded corners characterize the controls. The library uses small, standard, large, circular rays according to the frontmatter. SUI cards use the big radius; display panels use `showcase-panel`. Action links, search and window code blocks use `showcase-control`. Theme header and editor selectors use SUISelect and its tokens, including in the open menu. Chips are capsules. Borders delimit states and groupings without requiring shadow.
 
 ## Components
 
 ### Buttons
 
-Botões preenchidos comunicam a ação principal; outlined e text mantêm a cor do acento em graus menores de ênfase. O filled escurece sua superfície com mistura de 94% da cor original no hover e 88% no estado ativo. Outlined e text recebem mistura do acento a 8% no hover e 14% ao pressionar. Soft usa fundo tonal de 18%, 22% no hover e 26% ao pressionar, texto derivado do acento e borda discreta a 20%. Todas as variantes, incluindo IconButton sem Edge, usam raio 1,25×base e peso 500. Desabilitados têm opacidade .55 e cursor indisponível. Transições de cor, borda e sombra usam o token padrão; a preferência por movimento reduzido remove a transição desses botões.
+Filled buttons communicate the main action; outlined and text keep the accent color in smaller degrees of emphasis. Filled darken its surface with mixing of 94% da cor original no hover e 88% in active state. Outlined and text receive mixing from accent to 8% no hover e 14% while pressing. Soft uses tonal background 18%, 22% no hover e 26% by pressing, text derived from accent and discrete border to 20%. All variants, including IconButton without Edge, use radius 1,25×base e peso 500. Disabled have opacity .55 and unavailable cursor. Color, border and shadow transitions use the standard token; the preference for reduced motion removes the transition of these buttons.
 
 ### Inputs / Fields
 
-Campos SUI usam superfície base, borda forte, raio padrão e preenchimento horizontal de `space-3`. O foco destaca borda e anel; estado inválido usa borda de erro e mensagem textual. Desabilitados usam superfície secundária e texto desabilitado. O campo nativo da busca segue as regras específicas da vitrine, incluindo altura mínima de 44px. O cabeçalho organiza o label e o SUISelect horizontalmente; os seletores do editor seguem o layout de campos da biblioteca. Não presumir que toda entrada tenha exatamente a altura do token médio.
+SUI fields use base surface, strong edge, standard radius and horizontal `space-3` fill. The focus highlights edge and ring; invalid status uses error border and text message. Disabled use secondary surface and disabled text. The native search field follows the specific rules of the display, including minimum height of 44px. The header organizes the label and SUISelect horizontally; editor selectors follow the library field layout. Do not assume that every entry is exactly the height of the medium token.
 
 ### Cards / Containers
 
-Cards SUI têm superfície base, borda e espaçamento `space-4`; slots de cabeçalho, conteúdo e ações assumem o espaçamento quando presentes. Pré-visualizações da vitrine têm legenda superior separada por borda e conteúdo com 2rem de respiro, reduzido no mobile. O formulário de abertura usa superfície secundária para distinguir a área operável. A amostra do editor de temas acompanha a altura do próprio conteúdo, alinhada ao topo; a coluna de controles não estica a amostra.
+SUI cards have base surface, edge and spacing `space-4`; header, content and actions slots take up spacing when present. Previews of the display have upper caption separated by edge and content with 2rem of breath, reduced in the mobile. The opening form uses secondary surface to distinguish the operable area. The theme editor sample follows the height of the content itself, aligned to the top; the control column does not stretch the sample.
 
 ### Chips
 
-Chips neutros usam superfície secundária, texto principal e formato circular. A altura padrão é 32px e a pequena é 24px. Variantes semânticas combinam texto de estado com fundo tonal a 16%. Variantes outlined e text removem preenchimento. Chips acionáveis mantêm foco visível; remoção é um controle próprio.
+Neutral chips use secondary surface, main text, and circular format. The default height is 32px and the small is 24px. Semantic variables combine state text with tonal background to 16%. Variants outlined and text remove fillout. Actionable chips maintain visible focus; removal is a control of its own.
 
 ### Navigation
 
-A navegação lateral usa rótulos compactos agrupados por família. Hover altera a superfície e o texto; item atual combina fundo primário suave e peso 650, com `aria-current`. A busca tem rótulo visível. No mobile, os atalhos gerais permanecem acima do documento e a busca revela as famílias correspondentes.
+Side navigation uses compact labels grouped by family. Hover changes the surface and text; current item combines soft primary background and weight 650, with `aria-current`. The search has a visible label. On mobile, the general shortcuts remain above the document and the search reveals the corresponding families.
 
-### Abas e controles de estado
+### Tabs and status controls
 
-`SUITabs.Vertical` dispõe lista e painel em grade, com coluna lateral de 140–180px; a orientação horizontal mantém a faixa rolável. Seleção vertical usa fundo suave e borda inicial, enquanto a horizontal usa sublinhado. Setas acompanham a orientação e Home/End alcançam os extremos. Ao mudar a seleção horizontal, a faixa revela a aba ativa sem deslocar a página. Foco do switch contorna o controle completo quando sua entrada interna recebe foco visível. Gaveta compacta fechada fica inerte, evitando foco nos controles ocultos.
+`SUITabs.Vertical` has a list and grid panel, with a side column of 140–180px; the horizontal orientation keeps the track rollable. Vertical selection uses soft background and initial edge, while horizontal uses underlined. Arrows follow orientation and Home/End reach extremes. When changing the horizontal selection, the track reveals the active tab without moving the page. Switch focus bypasses complete control when your internal input gets visible focus. Closed compact drawer becomes inert, avoiding focus on hidden controls.
 
-### Demonstração, código e temas
+### Demonstration, code and themes
 
-Cada página combina pré-visualização real, código Razor expansível, ação de copiar e tabela de parâmetros. A área de código tem fundo secundário e altura máxima de 24rem, com rolagem. O playground permite ajustar botão, botão de ícone, chip e abas e copiar a configuração Razor correspondente. Copiar código e exportar tema usam o conteúdo gerado, incluindo as expressões Razor dos ícones.
+Each page combines real preview, expandable Razor code, copy action and parameter table. The code area has secondary background and maximum height of 24rem, with scrolling. The playground allows you to adjust the button, icon button, chip and tabs and copy the corresponding Razor configuration. Copy code and export theme use generated content, including the Razor expressions of icons.
 
-O editor combina presets, aparência, densidade, família tipográfica, tamanho do texto, unidade de espaçamento, raios e cores semânticas de sucesso/erro. A amostra preenchível conserva seus valores ao trocar a aparência. Cores inválidas recebem mensagem junto ao campo. A verificação apresenta razões de contraste para pares opacos definidos, não uma certificação da tela inteira. Pré-visualizações clara e escura ficam em iframes isolados; cada documento inclui seu provider e hosts. A exportação C# representa a aparência atual.
+The editor combines presets, appearance, density, typographical family, text size, spacing unit, sucesso/erro semantic rays and colors. The fillable sample retains its values by changing appearance. Invalid colors receive a message next to the field. The verification presents contrast ratios for defined opaque pairs, not a whole screen certification. Light and dark previews are in isolated iframes; each document includes its provider and hosts. C# export represents the current appearance.
 
-A composição operacional demonstra busca, seleção, abas, edição e feedback usando dados fictícios. Campos exibem validação própria; a barra de alterações pendentes aparece somente quando há diferença em relação ao valor salvo. Salvar e cancelar encerram esse estado. A documentação identifica a versão informativa do assembly da biblioteca e distingue builds locais de desenvolvimento. Esses padrões pertencem à vitrine; aplicações consumidoras mantêm seus próprios fluxos e dados.
+The operational composition demonstrates search, selection, tabs, editing and feedback using fictitious data. Fields display their own validation; the pending changes bar appears only when there is a difference in relation to the saved value. Saving and canceling end this state. The documentation identifies the assembly information version of the library and distinguishes local development builds. These patterns belong to the window; consumer applications maintain their own flows and data.
 
 ## Do's and Don'ts
 
 ### Do:
 
-- **Do** usar tokens de tema para cores e controles, mantendo interface e portais coerentes.
-- **Do** preservar a diferença entre acento primário e superfície de ação preenchida.
-- **Do** mostrar foco, erro textual e estados desabilitados nos exemplos reais.
-- **Do** manter código e tabelas acessíveis por teclado e com rolagem local.
-- **Do** respeitar as regras de toque e movimento reduzido ao variar a densidade.
+- **Do** use theme tokens for colors and controls, maintaining consistent interface and portals.
+- **Do** preserve the difference between primary accent and filled action surface.
+- **Do** show focus, textual error and states disabled in real examples.
+- **Do** keep code and tables accessible by keyboard and with local scrolling.
+- **Do** respect the rules of touch and movement reduced by varying density.
 
 ### Don't:
 
-- **Don't** substituir o padrão azul da biblioteca pelo âmbar específico da vitrine.
-- **Don't** tratar tokens de um preset como cores fixas para todos os modos.
-- **Don't** apresentar providers aninhados como isolamento local de temas.
-- **Don't** usar texto desabilitado para reduzir a ênfase de instruções legíveis.
-- **Don't** transformar a composição documental ou as descrições inferidas em regras de marca aprovadas.
+- **Don't** replace the blue library pattern with the window-specific amber.
+- **Don't** treat preset tokens as fixed colors for all modes.
+- **Don't** present nested providers as local theme isolation.
+- **Don't** use disabled text to reduce the emphasis of readable instructions.
+- **Don't** transform document composition or inferred descriptions into approved brand rules.
 
-### Proporção dos botões
+### Button ratio
 
-Large aumenta alvo e espaçamento interno, mantendo a tipografia de Medium. No preset da vitrine: Small 28 px, Medium 40 px e Large 44 px; texto 12/14/14 px e ícone automático 15/17,5/17,5 px. Em toque, prevalece alvo mínimo de 44 px. IconSizeValue explícito no SUIButton permanece independente. IconButton limita o desenho a 1,5em; a escala do SUIIcon isolado permanece disponível.
+Large increases target and internal spacing, maintaining medium typography. in the display preset: Small 28 px, Medium 40 px and Large 44 px; 12/14/14 px text and automatic icon 15/17,5/17,5 px. In touch, minimum target of 44 px prevails. IconSizeExplicit Value in SUIButton remains independent. IconButton limits the design to 1,5em; the scale of the isolated SUIIcon remains available.
 
-Filled mantém preenchimento opaco com gradiente discreto, peso 500, raio 1,25×base, sombra curta e borda derivada da ação e de seu contraste. O laranja da vitrine não substitui cores dos consumidores. Soft continua como opção tonal separada, com mais presença. O playground usa Primary explicitamente no IconButton de criar item; o padrão neutro da API permanece disponível.
+Filled maintains opaque filling with discrete gradient, 500 weight, 1,25×base radius, short shadow and edge derived from action and its contrast. The orange in the window does not replace the colours of consumers. Soft continues as a separate tonal option, with more presence. The playground uses Primary explicitly in IconButton to create item; the API neutral pattern remains available.
 
-### Identidade e composição das ações
+### Identity and composition of actions
 
-O preenchido conserva o laranja de identidade da vitrine (`#c2410c`), com gradiente vertical discreto da própria cor até uma sobreposição preta de 6,67%. Hover/active conservam o gradiente e o contraste é verificado nos dois extremos. Outras marcas seguem seus tokens.
+The filled keeps the window identity orange (`#c2410c`), with discrete vertical gradient of the color itself until a black overlap of 6,67%. Hover/active conserves gradient and contrast is verified at both extremes. Other brands follow his tokens.
 
-Conjuntos de ações usam `SUIStack Row Wrap`, que mantém gap ao quebrar linhas. Uma pilha externa separa grupos relacionados: a demonstração SUIButton usa Spacing=4 entre grupos e o gap padrão dentro da linha. Não adicionar margens globais aos botões nem compensações por item.
+Action sets use `SUIStack Row Wrap`, which keeps gap when breaking lines. An external stack separates related groups: the SUIButton demo uses Spacing=4 between groups and the default gap within the line. Do not add global margins to buttons or item compensations.

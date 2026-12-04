@@ -1,52 +1,41 @@
-# Avaliação da biblioteca Sufficit.Blazor.UI — 2026-09-11
+# Sufficit.Blazor.UI library evaluation — 2026-09-11
 
-Revisão independente do repositório em `main` (`2a32690`), feita para responder
-três perguntas: em que estado a biblioteca está, o que a evidência mostra de
-errado e quais atualizações valem o esforço. Tudo que está aqui foi verificado
-localmente ou na API pública do GitHub/NuGet na data da avaliação; nada foi
-inferido de documentação sem conferência.
+Independent revision of the `main` (`2a32690`) repository, asked to answer three questions: what state the library is in, what evidence shows wrong and what updates are worth the effort. Everything that is here has been checked locally or in the public API of GitHub/NuGet on the date of the evaluation; nothing was inferred from documentation without conference.
 
-## Resumo executivo
+## Executive summary
 
-**Nota geral: 7,8 / 10.** A engenharia interna é acima da média: biblioteca sem
-dependência visual de terceiros, 67 componentes com prefixo consistente, CSS
-tokenizado, módulos JavaScript colocalizados, três camadas de teste que falham
-o build, release por tag com OIDC e vitrine estática publicada. O problema
-principal não está no código: está na **distribuição**. O esquema de versão
-por calendário (`1.yy.MMdd.HHmm`) perde para as versões SemVer legadas ainda
-listadas no NuGet, então a maioria dos consumidores recebe hoje um pacote de
-agosto com 89 commits e 18 mil linhas de atraso. Enquanto isso não for
-resolvido, cada correção feita aqui não chega a quem a pediu.
+**General Note: 7,8 / 10.**Internal engineering is above average: library without third party visual dependency, 67 components with consistent prefix, tokenized CSS, placed JavaScript modules, three test layers that fail build, release by tag with OIDC and published static display. The main problem is not in the code: it is in the** distribution**. The calendar version scheme (`1.yy.MMdd.HHmm`) loses to the Legacy-Free versions still listed in NuGet, so most consumers today receive an August package with 89 commits and 18 thousand delay lines. As long as it's not.
+resolved, every correction made here does not reach the person who asked for it.
 
-| Área | Nota | Justificativa curta |
+| Área | Nota | Short justification |
 | --- | --- | --- |
-| Arquitetura e código | 9 | Famílias, enums próprios, `SUIClassBuilder`, descarte de listeners, budgets de tamanho de arquivo com lista de débito que só encolhe |
-| Testes e gates | 8 | 605 bUnit + 106 testes de navegador em 3 engines + Lighthouse; perde ponto por 22 componentes sem bUnit e por budgets sem folga que geram falha intermitente |
-| Distribuição e versionamento | 4 | Versão calendário é menor que 1.28.0/2.2.1 listadas; `1.*` e `2.*` resolvem pacotes obsoletos; deslistagem bloqueada por credencial |
-| Documentação | 7 | Muita documentação e boa convenção de nomes, mas README lista 51 de 67 componentes e `docs/components` não cobre 36 |
-| Higiene de repositório | 6 | 16 worktrees e 15 ramos já integrados em `main` ainda vivos (removidos em 2026-09-11); alteração de CSS não commitada; mensagens `[Obsolete]` apontam para uma "v2.0.0" que já foi publicada com outro significado |
-| Empacotamento | 6 | Sem XML docs, sem símbolos/SourceLink, `PackageIconUrl` obsoleto; versão exata e determinística são pontos positivos |
+| Architecture and code | 9 | Families, own enums, `SUIClassBuilder`, listeners disposal, file size budgets with debt list that only shrinks |
+| Tests and gates | 8 | 605 bUnit + 106 browser tests on 3 engines + Lighthouse; loses point by 22 components without bUnit and by unlathed budgets that generate intermittent failure |
+| Distribution and versioning | 4 | Calendar version is smaller than listed 1.28.0/2.2.1; `1.*` and `2.*` solve obsolete packages; listing blocked by credential |
+| Documentation | 7 | Lots of documentation and good name convention, but README 51 list of 67 components and `docs/components` does not cover 36 |
+| Repository hygiene | 6 | 16 worktrees and 15 branches already integrated into `main` still alive (removed in 2026-09-11); change of uncommitted CSS; `[Obsolete]` messages point to a "v2.0.0" that has already been published with other meaning |
+| Empacotamento | 6 | No XML docs, no símbolos/SourceLink, obsolete `PackageIconUrl`; exact and deterministic version are positive points |
 
-## Estado verificado
+## State verified
 
-| Verificação | Resultado |
+| Verification | Result |
 | --- | --- |
-| `dotnet build src -c Release -warnaserror` | 0 avisos, 0 erros |
-| `dotnet test tests/Sufficit.Blazor.UI.Tests` | 605 aprovados, 0 falhas, 271 ms |
+| `dotnet build src -c Release -warnaserror` | 0 warnings, 0 errors |
+| `dotnet test tests/Sufficit.Blazor.UI.Tests` | 605 approved, 0 failures, 271 ms |
 | `npm run check:css` | bundle sincronizado: raw 54.751, gzip 10.098, brotli 8.840 bytes |
-| CI `main` (Build, Component showcase, CodeQL) | verde no último push (`2a32690`) |
-| Alertas Dependabot abertos | 0 |
-| PRs e issues abertos | 0 e 0 |
-| Componentes `.razor` em `src/Components` | 67, mais `SUIThemeProvider` em `src/Themes` (68 no README) |
-| Módulos JavaScript colocalizados | 10 |
-| Linhas autorais (`.cs`, `.razor`, `.css`, `.js`, sem `wwwroot`) | 12.822 |
-| Tipos com pontes `[Obsolete]` | 10 componentes |
-| Último pacote corporativo publicado | `1.26.908.2020` (2026-09-08) |
-| Commits em `main` desde a tag `v2.2.1` | 89 (336 arquivos, +18.337/-3.903) |
+| CI `main` (Build, Component showcase, CodeQL) | green on last push (`2a32690`) |
+| Dependabot alerts open | 0 |
+| PRs and open issues | 0 e 0 |
+| `.razor` components in `src/Components` | 67, plus `SUIThemeProvider` in `src/Themes` (68 in README) |
+| JavaScript Modules Placed | 10 |
+| Copyright (`.cs`, `.razor`, `.css`, `.js`, without `wwwroot`) | 12.822 |
+| Types with `[Obsolete]` bridges | 10 components |
+| Last published corporate package | `1.26.908.2020` (2026-09-08) |
+| Commits em `main` desde a tag `v2.2.1` | 89 (336 files, +18.337/-3.903) |
 
-### Consumidores encontrados em `/mnt/sufficit`
+### Consumers found in `/mnt/sufficit`
 
-| Repositório | Referência | O que resolve hoje |
+| Repositório | Reference | What solves today |
 | --- | --- | --- |
 | sufficit-identity | `1.26.908.2020` (CPM) | correto |
 | sufficit-fleet | `1.26.908.2020` | correto |
@@ -57,274 +46,142 @@ resolvido, cada correção feita aqui não chega a quem a pediu.
 | sufficit-services-run | `1.*` | **1.28.0** |
 | sufficit-ai/web | `2.2.1` | **2.2.1** (30/08) |
 | sufficit-ai-genius (UI, Desktop, Mobile) | `2.*` | **2.2.1** |
-| sufficit-checkout, sufficit-telephony-panel, sufficit-cloud-mobile | `ProjectReference` ou caminho legado | depende do checkout local |
+| sufficit-checkout, sufficit-telephony-panel, sufficit-cloud-mobile | `ProjectReference` or legacy path | depende do checkout local |
 
-Nove caminhos de produção resolvem um pacote sem as correções de setembro
-(helper de campos, alinhamento de botões, variante `Soft`, fix de rolagem do
-`SUISelect` no WebKit, contraste do `SUISwitch`). O próprio README ainda ensina
-`Version="1.*"`, que hoje entrega o pacote errado.
+Nine production paths solve a package without September fixes (field helper, button alignment, `Soft` variant, `SUISelect` scroll fix on WebKit, `SUISwitch` contrast). README itself still teaches `Version="1.*"`, which today delivers the wrong package.
 
-## Pontos fortes
+## Strengths
 
-- **Independência real de terceiros.** Não há pacote nem fonte vendorizada de
-  framework visual; um teste de contrato garante isso e o Lighthouse exige
-  zero requisições third-party.
-- **Gates que mordem.** Orçamentos de linhas por arquivo, de bytes do bundle,
-  de transferência em runtime, de API pública (`PublicApiBaseline.txt` com
-  1.586 linhas) e de convenção de nomes. As listas de débito só podem encolher,
-  e há teste que falha se uma entrada da lista deixa de ser ofensora.
-- **Acessibilidade tratada como requisito.** axe em três engines, light/dark,
-  mobile/desktop, forced-colors, RTL, zoom 200%, alvos de 44 px, focus trap.
-- **Release determinística.** Tag → validação do artefato exato → instalação em
-  RCL e app temporárias na raiz e sob `PathBase` → OIDC → publicação. Nada de
-  chave estática.
-- **Documentação operacional.** Runbooks de release e de Pages, plano de
-  migração de consumidores com gates, 36 atividades concluídas arquivadas com
-  timestamp.
-- **Vitrine publicada** em GitHub Pages com busca, exemplos copiáveis e editor
-  de tema.
+- **Real third-party independence.** There is no package or sold source of visual framework; a contract test guarantees this and the Lighthouse requires zero third-party requests.
+- **Gates that bite.** Lines per file, bundle bytes, runtime transfer, public API (`PublicApiBaseline.txt` with 1.586 lines) and name convention. Debit lists can only shrink, and there is a test that fails if a list entry ceases to be offensive.
+- **Accessibility treated as requirement.** axe in three engines, light/dark, mobile/desktop, forced-colors, RTL, 200% zoom, targets of 44 px, focus trap.
+- **Deterministic Release.** Tag → Exact Artefact Validation → Installation in RCL and temporary app at the root and under `PathBase` → OIDC → Publication. No static key.
+- **Operational documentation.** Release and Page Runbooks, Consumer Migration Plan with Gates, 36 activities completed archived with timestamp.
+- **Vitrine published** in GitHub Pages with search, copyable examples and theme editor.
 
 ## Achados
 
-### Críticos
+### Critics
 
-**C1. A versão calendário perde para as SemVer legadas listadas.**
-`1.26.908.2020 < 1.27.0 < 1.28.0 < 2.0.0 < 2.1.1 < 2.2.1`. Enquanto
-`1.27.0`, `1.28.0`, `2.0.0`, `2.1.1` e `2.2.1` estiverem listadas, todo range
-flutuante (`1.*`, `2.*`, `[1.26.814.1643,2.0.0)`) resolve para agosto. O plano
-em `.worktrees/sufficit-versioning/PLAN-sufficit-versioning.md` registra que a
-deslistagem via `maintenance.yml` recebeu HTTP 403 (chave sem permissão
-*Unlist*) e que nenhuma das cinco foi deslistada. Confirmado hoje na API de
-registro do NuGet: as cinco continuam `listed=true`.
+**C1. The calendar version loses to the listed Legadas SemVer.** `1.26.908.2020 < 1.27.0 < 1.28.0 < 2.0.0 < 2.1.1 < 2.2.1`. While `1.27.0`, `1.28.0`, `2.0.0`, `2.1.1`, and `2.2.1` are listed, every floating range (`1.*`, `2.*`, `[1.26.814.1643,2.0.0)`) resolves for August. The `.worktrees/sufficit-versioning/PLAN-sufficit-versioning.md` plan records that the `maintenance.yml` list received HTTP 403 (key without permission *Unlist*) and that none of the five were unlisted. Confirmed today in the NuGet log API: the five continue `listed=true`.
 
-Consequência: a linha `1.26.*` nunca vence `1.28.0` até 2029, e a linha `2.*`
-nunca receberá nada. Isso não é um débito de documentação; é uma quebra
-silenciosa da entrega para nove projetos.
+Consequence: the `1.26.*` line never wins `1.28.0` until 2029, and the `2.*` line will never get anything. This is not a documentation debit; It's a silent breach of delivery for nine projects.
 
-**Deslistar não resolve o range flutuante.** Verificado em 2026-09-11 com
-`dotnet restore` (SDK 10) contra pacotes públicos cuja versão mais alta de
-uma linha está deslistada: `Dapper` `1.*` resolveu `1.60.9` (unlisted),
-`MediatR` `8.*` resolveu `8.2.0` (unlisted), `Refit` `6.*` resolveu `6.5.1`
-(unlisted). A política do NuGet.org confirma: "unlisted packages may still be
-discovered in package restore using floating versions". NuGet.org não apaga
-versões a pedido do dono fora de violação de política. Portanto `1.*` só
-volta a funcionar quando a versão calendário ultrapassar `1.28.0` (ano 2029),
-quando o esquema mudar, ou se o suporte do NuGet aceitar apagar as cinco.
+**Deslist does not solve the floating range.** Checked in 2026-09-11 with `dotnet restore` (SDK 10) against public packages whose highest version of a line is deslisted: `Dapper` `1.*` resolved `1.60.9` (unlisted), `MediatR` `8.*` resolved `8.2.0` (unlisted), `Refit` `6.*` resolved `6.5.1` (unlisted). NuGet.org's policy confirms: "unlisted packages may still be discovered in package restore using floating versions". NuGet.org does not delete versions on request from the owner outside of policy violation. Therefore `1.*` will only work again when the calendar version exceeds `1.28.0` (year 2029),
+when the scheme changes, or if NuGet support agrees to delete all five.
 
-Em 2026-09-11 as tags Git `v1.27.0`, `v1.28.0`, `v2.0.0`, `v2.1.1`, `v2.2.0`
-e `v2.2.1` foram removidas do repositório; o CI já rejeita tags SemVer.
+In 2026-09-11 the Git `v1.27.0`, `v1.28.0`, `v2.0.0`, `v2.1.1`, `v2.2.0` and `v2.2.1` tags were removed from the repository; IC already rejects SemVer tags.
 
 ### Altos
 
-**A1. Mensagens `[Obsolete]` prometem remoção "in v2.0.0".** As dez pontes
-`object`/`string` (`SUIButton.Color`, `SUIAlert.Severity`, etc.) dizem que
-serão removidas na `v2.0.0`. Essa versão já foi publicada em 27/08 *com as
-pontes*, e o esquema atual não tem major. Consumidor que lê o aviso conclui que
-já está seguro ou que a remoção não vai acontecer. `PLAN-SUI-V2.md` também
-carrega o nome "v2" que colide com a série SemVer publicada.
+**A1. `[Obsolete]` messages promise "in v2.0.0" removal.** The ten `object`/`string` bridges (`SUIButton.Color`, `SUIAlert.Severity`, etc.) say they will be removed on `v2.0.0`. This version has already been published in 27/08 * with * bridges, and the current scheme has no major. Consumer reading the notice concludes that it is already safe or that the removal will not happen. `PLAN-SUI-V2.md` also carries the name "v2" that collides with the published SemVer series.
 
-**A2. Worktrees e ramos órfãos.** 16 worktrees em `.worktrees/` (mais um
-`prunable` em `/tmp`) e 15 ramos locais, todos com `0 ahead` de `main`, ou seja,
-já integrados por squash/rebase. Três têm apenas arquivos não rastreados
-(`packages.lock.json`, `Directory.*.props` de isolamento e o plano de
-versionamento). Cada worktree carrega `bin/`, `obj/` e `node_modules/` próprios.
+**A2. Worktrees and orphaned branches.** 16 worktrees in `.worktrees/` (plus one `prunable` in `/tmp`) and 15 local branches, all with `0 ahead` of `main`, i.e. already integrated by squash/rebase. Three have only untraceable files (`packages.lock.json`, `Directory.*.props` isolation and the versioning plan). Each worktree loads its own `bin/`, `obj/` and `node_modules/`.
 
-**A3. Budgets sem folga geram falhas intermitentes no CI.** Os comentários em
-`AssetBudgetTests` documentam folgas de 233 B (JS Brotli) e 276 B (CSS
-isolado). Em 11/09 às 20:49 o job Chromium falhou em
-`Catalog_MatchesCommittedVisualBaselines` e no orçamento de transferência de
-CSS (97.014 > 96.256 bytes); um re-run às 20:54 passou sem mudança de código.
-Em 10/09 e 11/09 14:38 os testes de componente falharam em
-`AllJsModulesTogether_FitTheTransferBudget` e `ScopedComponentCss_StaysSmall`.
-O orçamento cumpre seu papel de teto, mas sem margem vira ruído e treina o time
-a re-rodar em vez de investigar.
+**A3. Unlaundered budgets generate intermittent faults in CI.** Comments on `AssetBudgetTests` document 233 B (JS Brotli) and 276 B (CSS alone). In 11/09 to 20:49 the Chromium job failed in `Catalog_MatchesCommittedVisualBaselines` and in the CSS transfer budget (97.014 > 96.256 bytes); a re-run at 20:54 passed without code change. In 10/09 and 11/09 14:38 component tests failed in `AllJsModulesTogether_FitTheTransferBudget` and `ScopedComponentCss_StaysSmall`. The budget fulfills its role as a ceiling, but without margins it becomes noise and trains the team to re-round instead of investigating.
 
-### Médios
+### Medium
 
-**M1. README e `docs/components` desatualizados.** A tabela de famílias do
-README omite 16 componentes: `SUIAvatar`, `SUICardActions`, `SUICardContent`,
-`SUICardHeader`, `SUICheckbox`, `SUICopyToClipboard`, `SUIDateField`,
-`SUIDecisionDialog`, `SUIFilterScope`, `SUIFilterTree`, `SUIPagination`,
-`SUIPendingChangesBar`, `SUIProgressCircular`, `SUIProgressSteps`,
-`SUISection`, `SUITableSortLabel`. `docs/components` não menciona 36 dos 67
-(layout inteiro, cards, timeline, tabs, toasts, dialogs de decisão, filtros,
-progress). Os "68 componentes" do README incluem o `SUIThemeProvider`, que
-vive em `src/Themes`; a contagem está certa, apenas a tabela está incompleta.
+**M1. README and `docs/components` outdated.** The README family table omits 16 components: `SUIAvatar`, `SUICardActions`, `SUICardContent`, `SUICardHeader`, `SUICheckbox`, `SUICopyToClipboard`, `SUIDateField`, `SUIDecisionDialog`, `SUIFilterScope`, `SUIFilterTree`, `SUIPagination`, `SUIPendingChangesBar`, `SUIProgressCircular`, `SUIProgressSteps`, `SUISection`, `SUITableSortLabel`. `docs/components` does not mention 36 of 67 (whole layout, cards, timeline, tabs, toasts, decision dialogs, filters, progress). The "68 components" of the README include the `SUIThemeProvider`, which lives in `src/Themes`; The count is right, only the table is incomplete.
 
-**M2. 22 componentes sem nenhum teste bUnit.** `SUISwitchButton`, `SUIGrid`,
-`SUIContainer`, `SUISpacer`, `SUIAppBar`, `SUILink`, `SUIList`, `SUIListItem`,
-`SUIStat`, `SUITableSortLabel`, `SUITimeline`, `SUITableEmpty`, `SUITd`,
-`SUITooltip`, `SUIDecisionDialog`, `SUINavGroup`, `SUIStatusBanner`,
-`SUISnackbarHost`, `SUIProgressCircular`, `SUISkeletonLoader`, `SUIToast`,
-`SUIEmptyState`. Vários são cobertos indiretamente pelos testes de navegador,
-mas o contrato de render, atributos encaminhados e ARIA fica sem guarda rápida.
+**M2. 22 components without any bUnit test.** `SUISwitchButton`, `SUIGrid`, `SUIContainer`, `SUISpacer`, `SUIAppBar`, `SUILink`, `SUIList`, `SUIListItem`, `SUIStat`, `SUITableSortLabel`, `SUITimeline`, `SUITableEmpty`, `SUITd`, `SUITooltip`, `SUIDecisionDialog`, `SUINavGroup`, `SUIStatusBanner`, `SUISnackbarHost`, `SUIProgressCircular`, `SUISkeletonLoader`, `SUIToast`, `SUIEmptyState`. Several are indirectly covered by browser tests, but the surrender contract, forwarded attributes and ARIA runs out of quick guard.
 
-**M3. Pacote sem metadados de desenvolvedor.** O `.csproj` não gera XML docs
-(`GenerateDocumentationFile`), não publica símbolos (`.snupkg`), não configura
-SourceLink (`PublishRepositoryUrl`, `EmbedUntrackedSources`) e usa
-`PackageIconUrl`, obsoleto desde o NuGet 5.3. `ContinuousIntegrationBuild` só
-vem pela linha de comando do CI. Os `/// <summary>` já escritos nos componentes
-não chegam ao IntelliSense do consumidor.
+**M3. Package without developer metadata.** `.csproj` does not generate XML docs (`GenerateDocumentationFile`), does not publish symbols (`.snupkg`), does not configure SourceLink (`PublishRepositoryUrl`, `EmbedUntrackedSources`) and uses `PackageIconUrl`, obsolete since NuGet 5.3. `ContinuousIntegrationBuild` only comes through the IC command line. The `/// <summary>` already written on the components do not reach the IntelliSense of the consumer.
 
-**M4. `SUIThemeProvider` emite `<style>` inline.** Qualquer consumidor com
-`Content-Security-Policy: style-src 'self'` precisa abrir `'unsafe-inline'` ou
-o tema não é aplicado. Não há caminho para nonce nem alternativa por atributo.
+**M4. `SUIThemeProvider` issues `<style>` inline.** Any consumer with `Content-Security-Policy: style-src 'self'` needs to open `'unsafe-inline'` or the theme is not applied. There is no path to nonce or alternative by attribute.
 
 ### Baixos
 
-**B1. Alteração não commitada** em `src/styles/sui-shared-autocomplete.css`
-(`display: flex` no ícone) com bundle já regenerado e sincronizado. Passa no
-`check:css`, mas não tem dono nem commit.
+**B1. Uncommitted change** in `src/styles/sui-shared-autocomplete.css` (`display: flex` on icon) with bundle already regenerated and synchronized. Passes `check:css`, but has no owner or commit.
 
-**B2. Dependências levemente atrasadas.** `Microsoft.AspNetCore.Components`
-está em `10.0.11`; `10.0.12` já está no NuGet. `Microsoft.NET.Test.Sdk` diverge
-entre projetos de teste (`17.14.0` e `17.14.1`). Dependabot deve tratar na
-segunda-feira, mas a divergência interna é manual.
+**B2. Dependencies slightly delayed.** `Microsoft.AspNetCore.Components` is in `10.0.11`; `10.0.12` is already in NuGet. `Microsoft.NET.Test.Sdk` differs between test projects (`17.14.0` and `17.14.1`). Dependabot should do it on Monday, but the internal divergence is manual.
 
-**B3. `PLAN-SUI-V2.md` com estável "não antes de 2026-11-11"** e checklist do
-framework já concluída. O plano ativo mistura itens feitos e pendentes; a
-convenção do próprio `docs/README.md` pede "apenas itens pendentes".
+**B3. `PLAN-SUI-V2.md` with stable "not before 2026-11-11"** and framework checklist already completed. The active plan mixes items made and pending; the convention of `docs/README.md` itself asks for "only pending items".
 
-**B4. `FileSizeBudgetTests.Debt` congela `CatalogBrowserTests.cs` em 976
-linhas** com comentário reconhecendo que não há folga. Próxima asserção obriga
-a subir de novo ou dividir a classe.
+**B4. `FileSizeBudgetTests.Debt` freezes `CatalogBrowserTests.cs` on 976 lines** with comment recognizing that there is no slack. Next assertion forces you to go up again or divide the class.
 
-**B5. `SUICopyToClipboard.razor.js`** usa `document.execCommand("copy")` como
-fallback. É o comportamento correto para contextos inseguros, mas a API está
-marcada como obsoleta; vale registrar o motivo no próprio módulo.
+**B5. `SUICopyToClipboard.razor.js`** uses `document.execCommand("copy")` as fallback. It is the correct behavior for unsafe contexts, but the API is marked as obsolete; it is worth recording the motive in the module itself.
 
-## Atualizações propostas
+## Proposed updates
 
-Ordenadas por impacto sobre quem consome a biblioteca. Cada item tem gate de
-conclusão para virar `PLAN-` ou `activities/` depois.
+Ordered by impact on the person who consumes the library. Each item has completion gate to turn `PLAN-` or `activities/` after.
 
-### P0 — Distribuição (resolver antes de qualquer outra publicação)
+### P0 — Distribution (resolve before any other publication)
 
-1. **Escolher como `1.*` volta a resolver o pacote certo.** Decisão do dono
-   do pacote, porque deslistar não basta (ver C1). Alternativas:
-   - **(a) range anual** `1.26.*` nos consumidores agora, `1.27.*` em janeiro
-     de 2027, `1.28.*` em 2028 e `1.*` de 2029 em diante. Mantém o esquema
-     corporativo; custa uma edição por ano em cada consumidor.
-   - **(b) pedido ao suporte do NuGet** para apagar `1.27.0`, `1.28.0`,
-     `2.0.0`, `2.1.1` e `2.2.1` como publicação acidental. Sem garantia; se
-     aceito, `1.*` funciona sem mais nada.
-   - **(c) mudar o esquema** deste pacote para algo que ordene acima de
-     `1.28.0` dentro do major 1 (por exemplo `1.yyMM.dd.HHmm`). Resolve para
-     sempre, mas descola do padrão `1.yy.MMdd.HHmm` compartilhado com
+1. **Choose as `1.*` resolves the right package.** Decision of the package owner, because unlisting is not enough (see C1). Alternatives:
+   - **annual range** `1.26.*` in consumers now, `1.27.*` in January
+     2027, `1.28.*` in 2028, and `1.*` from 2029 onward. This preserves the
+     corporate; costs one edition per year for each consumer.
+   - **(b) NuGet** support to delete `1.27.0`, `1.28.0`,
+     `2.0.0`, `2.1.1` and `2.2.1` as accidental publication. No warranty; if
+     accepted, `1.*` works without further changes.
+   - **(c) change the ** schema of this package to something that orders above
+     `1.28.0` within Major 1 (e.g. `1.yyMM.dd.HHmm`).
+     always, but take off the standard `1.yy.MMdd.HHmm` shared with
      `Sufficit.Identity.Core`.
-   Recomendação: (a) imediatamente e (b) em paralelo; (c) só se o dono aceitar
-   dois esquemas na organização.
-   **Decisão (2026-09-11, dono do pacote): variante de (c) com major 2,
-   `2.yy.MMdd.HHmm`.** Mantém o formato corporativo, ordena acima de `2.2.1` e
-   `2.*` resolve sempre o calendário. Aplicado no csproj, `release_version.py`,
-   testes, workflows e docs; consumidores migram para `Version="2.*"`.
-   Primeira release da linha: tag `v2.26.911.2250`, todos os gates verdes
-   (CSS, .NET 10, pack, bUnit, Chromium/Firefox/WebKit, Lighthouse, publish).
-   Consumidores atualizados para `2.*` no mesmo dia: sufficit-blazor (client e
-   server), sufficit-background, sufficit-network-control, sufficit-services-run,
-   sufficit-ai/web, sufficit-fleet, sufficit-cloud-mobile-google-accounts
-   (ramo de feature; `main` desse repositório usa só `ProjectReference`) e
-   sufficit-identity (`Directory.Packages.props` + lock files). Genius já
-   estava em `2.*`.
-2. **Deslistar as cinco versões SemVer legadas mesmo assim.** Tira da busca,
-   impede adoção nova e deixa claro no catálogo qual linha é a viva. Exige
-   chave com escopo *Unlist* em `NUGET_API_KEY` (a chave OIDC do Trusted
-   Publishing só tem escopo de push). Gate: `listed=false` nas cinco; os doze
-   pacotes calendário continuam listados.
-3. **Migrar todos os consumidores para a linha 1.x.** Genius (`2.*`), AI Web
-   (`2.2.1`) e Cloud Mobile Google Accounts (`[…,2.0.0)`) passam para o range
-   escolhido no item 1; Blazor, Background, Network Control e Services Run
-   ajustam de `1.*` para o mesmo range; Identity e Fleet podem manter versão
-   exata ou aderir. Gate: nenhum `.csproj` em `/mnt/sufficit` referencia `2.*`
-   ou `2.2.1`; cada consumidor compila e passa nos próprios testes com
-   `1.26.9xx`.
-4. **Corrigir o README.** Trocar o exemplo `Version="1.*"` pelo range
-   escolhido e explicar em uma frase por que `1.*` puro não serve até 2029.
-   Gate: README, `docs/CONSUMER-ROLLOUT.md` e o runbook de release alinhados.
+   Recommendation: (a) immediately and (b) in parallel; (c) only if the owner accepts two schemes in the organization. **Decision (2026-09-11, package owner): Major variant 2, `2.yy.MMdd.HHmm`.** Maintains corporate format, orders above `2.2.1` and `2.*` always solves the calendar. applied in csproj, `release_version.py`, tests, workflows and docs; consumers migrate to `Version="2.*"`. First line release: `v2.26.911.2250` tag, all green gates (CSS, .NET 10, pack, bUnit, Chromium/Firefox/WebKit, Lighthouse, publish). Consumers updated to `2.*` on the same day: sufficit-blazor (client and
+   server), sufficit-background, sufficit-network-control, sufficit-services-run, sufficit-ai/web, sufficit-fleet, sufficit-cloud-mobile-google-accounts (ramo de feature; `main` desse repositório usa só `ProjectReference`) e sufficit-identity (`Directory.Packages.props` + lock files). Genius já estava em `2.*`.
+2. **Delist the five versions WithoutView legacyed anyway.** Takes it from the search, prevents new adoption and makes it clear in the catalog which line is alive. Requires *Unlist* scope key in `NUGET_API_KEY` (Trusted Publishing's OIDC key only has push scope). Gate: `listed=false` in the five; the twelve calendar packages remain listed.
+3. **Migrate all consumers to the 1.x.** Genius (`2.*`), AI Web (`2.2.1`) and Cloud Mobile Google Accounts (`[…,2.0.0)`) line to the range chosen in the 1 item; Blazor, Background, Network Control and Services Run adjust from `1.*` to the same range; Identity and Fleet can maintain exact version or adhere. Gate: no `.csproj` in `/mnt/sufficit` reference `2.*` or `2.2.1`; each consumer compiles and passes the own tests with `1.26.9xx`.
+4. **Correct README.** Swap `Version="1.*"` for the range chosen and explain in a sentence why pure `1.*` does not serve up to 2029. Gate: README, `docs/RUNBOOK-CONSUMERS-ROLLOUT.md` and the release runbook aligned.
 
-### P1 — Higiene e sinais confiáveis
+### P1 — Hygiene and reliable signals
 
-5. **Limpar worktrees e ramos integrados.** Feito em 2026-09-11 (commit
-   `553e441`): 16 worktrees e 15 ramos removidos, plano de versionamento
-   arquivado em `docs/activities/`, `Directory.Build.props` e
-   `Directory.Packages.props` vazios na raiz isolam o build de um checkout
-   irmão do Identity. Falta o passo "remover worktree ao integrar" no
-   `RUNBOOK-RELEASE.md`.
-6. **Reescrever as mensagens `[Obsolete]`.** Trocar "will be removed in
-   v2.0.0" por uma data-alvo do calendário Sufficit ("removida a partir de
-   1.26.11xx") e renomear `PLAN-SUI-V2.md` para `PLAN-API-CLEANUP.md`, com o
-   plano contendo só o pendente. Gate: nenhum texto "v2.0.0" em `src/`;
-   `PublicApiBaseline.txt` regenerado com review.
-7. **Dar folga mínima aos budgets.** Definir regra explícita: teto = valor
-   medido × 1,03 arredondado para KiB, ratchet apenas para baixo em commit
-   dedicado. Registrar o valor medido no teste junto com o teto. Gate: os
-   quatro testes de orçamento com folga ≥ 3 % e nenhuma falha intermitente em
-   dez execuções consecutivas do CI.
-8. **Commitar ou descartar** a alteração pendente do autocomplete (B1) após
-   confirmar visualmente o ícone no Showcase. Gate: `git status` limpo.
+5. **Limpar worktrees and integrated branches.** Written in 2026-09-11 (commit `553e441`): 16 worktrees and 15 removed branches, version plan filed in `docs/activities/`, `Directory.Build.props` and `Directory.Packages.props` empty at the root isolate the build of a brother checkout of Identity. The "remove worktree" step when integrating is missing in the `RUNBOOK-RELEASE-PACKAGE-PUBLICATION.md`.
+6. **Rewrite `[Obsolete]`.** messages Switch "will be removed in v2.0.0" for a target date from the Sufficit calendar ("removed from 1.26.11xx") and rename `PLAN-SUI-V2.md` to `PLAN-API-CLEANUP.md`, with the plan containing only the pending. Gate: no v2.0.0 text in `src/`; `PublicApiBaseline.txt` regenerated with review.
+7. **Give minimum clearance to budgets.** Set explicit rule: ceiling = measured value × 1,03 rounded to KiB, ratchet only down on dedicated commit. Record the value measured in the test along with the ceiling. Gate: the four budget tests with clearance ≥ 3 % and no intermittent failure in ten consecutive IC executions.
+8. **Commit or discard** the pending change of autocomplete (B1) after visually confirming the icon in Showcase. Gate: `git status` clear.
 
-### P2 — Documentação e cobertura
+### P2 — Documentation and coverage
 
-9. **Gerar a tabela do README a partir do código.** Estender
-   `scripts/generate-catalog.py` (já existe) para emitir a tabela de famílias e
-   adicionar teste que compara README com `src/Components`. Gate: teste
-   `ReadmeCatalog_MatchesComponents` verde; contagem "67" derivada, não
-   digitada.
-10. **Cobrir os 36 componentes ausentes em `docs/components`.** Um arquivo por
-   família já existe; faltam as seções. Priorizar layout (`SUILayout`,
-   `SUIAppBar`, `SUIDrawer`, `SUIGrid`, `SUIContainer`) porque são os que todo
-   consumidor novo usa primeiro. Gate: teste de convenção que exige menção de
-   cada componente público em `docs/components`.
-11. **bUnit mínimo para os 22 componentes sem teste.** Um teste de contrato
-    por componente: renderiza, encaminha atributos, aplica classe e, quando há
-    ARIA, expõe o papel. Reaproveitar o padrão dos testes existentes. Gate:
-    teste de convenção que falha para componente público sem arquivo de teste.
+9. **Generate the README table from the code.** Extender `scripts/generate-catalog.py` (already exists) to emit the family table and add test that compares README with `src/Components`. Gate: green `ReadmeCatalog_MatchesComponents` test; Count "67" derivative, not typed.
+10. **Cover 36 missing components in `docs/components`.** One file per family already exists; Sections are missing. Prioritize layout (`SUILayout`, `SUIAppBar`, `SUIDrawer`, `SUIGrid`, `SUIContainer`) because they are the ones that every new consumer uses first. Gate: Convention test requiring mention of each public component in `docs/components`.
+11. **bUnit minimum for 22 components without test.** A contract test
+    by component: renders, forwards attributes, applies class and, when there are
+    ARIA, expose the paper. Reuse the pattern of existing tests. Gate:
+    Convention test that fails for public component without test file.
 
-### P3 — Empacotamento e hardening
+### P3 — Packaging and hatching
 
-12. **Metadados de pacote.** Adicionar `GenerateDocumentationFile`,
+12. **Packaging Metadata.** Add `GenerateDocumentationFile`,
     `IncludeSymbols` + `SymbolPackageFormat=snupkg`, `PublishRepositoryUrl`,
     `EmbedUntrackedSources`, `ContinuousIntegrationBuild` condicionado a
-    `GITHUB_ACTIONS`, e trocar `PackageIconUrl` por apenas `PackageIcon`.
+    `GITHUB_ACTIONS`, and exchange `PackageIconUrl` for `PackageIcon` only.
     Publicar o `.snupkg` no mesmo passo do `build.yml`. Gate:
     `validate-package.sh` verifica `lib/net10.0/Sufficit.Blazor.UI.xml` e o
-    símbolo; `dotnet build` continua com zero avisos (os `/// <summary>`
+    symbol; `dotnet build` continues with zero warnings (`/// <summary>`
     faltantes viram CS1591 e precisam ser escritos ou suprimidos com critério).
-13. **Suporte a CSP no `SUIThemeProvider`.** Aceitar parâmetro `Nonce` que é
-    emitido no `<style>` e documentar a alternativa de publicar os tokens por
+13. **Support CSP in `SUIThemeProvider`.** Accept `Nonce` parameter that is
+    issued on `<style>` and document the alternative of publishing tokens by
     `style` attribute no wrapper para quem bloqueia `style-src` inline.
-    Gate: teste bUnit que verifica o atributo `nonce`; exemplo no Showcase.
-14. **Alinhar dependências.** Aceitar o bump para `10.0.12` e unificar
-    `Microsoft.NET.Test.Sdk` nos dois projetos de teste. Gate: CI verde.
+    Gate on a bUnit check for the `nonce` attribute and a showcase example.
+14. **Align dependencies.** Accept Bump for `10.0.12` and unify
+    `Microsoft.NET.Test.Sdk` in both test projects. Gate: Green CI.
 
-### P4 — Evolução da API (depois do P0 e P1)
+### P4 — Evolution of API (after P0 and P1)
 
-15. **Executar o plano de limpeza de API** (antigo "v2"): remover as 23 pontes
-    `object` e 2 `string`, renomear `NavAccordionScope`, `SUIItem.xs..xl` e
-    `SUIAlert.CloseIconClicked`, esvaziar `LegacyParameterNames`. Só depois de
-    todos os consumidores compilarem sem `CS0618` na versão exata. Gate: os
-    nove gates já listados em `PLAN-SUI-V2.md`, com changelog contendo guia de
-    migração e versão de rollback.
+15. **Execute API** cleaning plan (formerly "v2"): remove 23 bridges
+    `object` and 2 `string` bridges, rename `NavAccordionScope`, `SUIItem.xs..xl`, and
+    `SUIAlert.CloseIconClicked`, and empty `LegacyParameterNames`. Proceed after
+    all consumers compile without `CS0618` in the exact version. Gate:
+    the nine gates already listed in `PLAN-SUI-V2.md`. The changelog must include a
+    migration and rollback version.
 
-## Esforço estimado
+## Estimated effort
 
-| Bloco | Esforço | Dependência |
+| Block | Effort | Dependence |
 | --- | --- | --- |
-| P0 (itens 1–4) | 1 dia após a decisão do item 1; item 2 espera chave com *Unlist* | decisão do dono do pacote |
-| P1 (itens 5–8) | meio dia (item 5 já feito) | nenhuma |
-| P2 (itens 9–11) | 2 a 3 dias | nenhuma |
-| P3 (itens 12–14) | 1 dia | item 12 pode gerar CS1591 em volume |
-| P4 (item 15) | 2 dias mais canário nos consumidores | P0 concluído |
+| P0 (itens 1–4) | 1 day after decision of item 1; 2 key waiting item with *Unlist* | decision of the owner of the package |
+| P1 (itens 5–8) | half day (item 5 already done) | nenhuma |
+| P2 (itens 9–11) | 2 to 3 days | nenhuma |
+| P3 (itens 12–14) | 1 dia | item 12 can generate CS1591 in volume |
+| P4 (item 15) | 2 more canary days in consumers | P0 completed |
 
-## Método
+## Method
 
-- Leitura de README, PRODUCT, CHANGELOG, `docs/`, `.csproj`, workflows,
-  `scripts/`, testes de convenção e amostras de componentes.
-- Build Release com `-warnaserror`, suíte bUnit completa e `check:css`.
-- Consulta a `gh run list`, logs dos jobs que falharam em 10 e 11/09, PRs,
-  issues e alertas Dependabot.
-- Consulta à API de registro do NuGet para versões e estado `listed`.
-- Varredura de `/mnt/sufficit` por referências a `Sufficit.Blazor.UI` em
-  `.csproj` e `.props`.
-- Contagem de componentes, módulos, linhas, testes e cruzamento com README,
-  `docs/components` e `tests/Sufficit.Blazor.UI.Tests`.
+- README, PRODUCT, CHANGELOG, `docs/`, `.csproj`, workflows, `scripts/`, convention tests and component samples.
+- Build Release with `-warnaserror`, complete bUnit suite and `check:css`.
+- Query `gh run list`, jobs logs that failed in 10 and 11/09, PRs, issues and Dependabot alerts.
+- Query the NuGet registry API for `listed` versions and status.
+- `/mnt/sufficit` scan by reference to `Sufficit.Blazor.UI` in `.csproj` and `.props`.
+- Counting of components, modules, lines, tests and crossing with README, `docs/components` and `tests/Sufficit.Blazor.UI.Tests`.

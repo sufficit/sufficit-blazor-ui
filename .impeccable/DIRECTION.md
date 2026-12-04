@@ -1,12 +1,11 @@
-# Direção da vitrine SUI
+# SUI window direction
 
-Modo: documentação e operação. Público: desenvolvedores Blazor.
-Preservar a identidade âmbar da vitrine existente, o contrato de temas e a tipografia de sistema da biblioteca. Implementação direta em código autorizada após a análise.
+Mode: documentation and operation. Public: Blazor developers. Preserve the amber identity of the existing window, the theme contract and the library system typography. Direct implementation in authorized code after analysis.
 
-Primeira tela: cabeçalho compacto, busca e navegação por famílias, título direto e um formulário composto de componentes reais. O próprio tema da interface é a demonstração; sem imagens decorativas ou alegações de marketing.
+First screen: compact header, search and navigation by families, direct title and a form composed of real components. The interface theme itself is demonstration; no decorative images or marketing claims.
 
-Interação principal: encontrar um componente, testar o exemplo e copiar código Razor completo. Interação distintiva: trocar tema e densidade mantendo o estado da demonstração, e exportar a configuração C#.
+Main interaction: find a component, test the example and copy full Razor code. Distinctive interaction: exchange theme and density while maintaining the state of the demonstration, and export the C# configuration.
 
-Desktop: navegação lateral rolável e documento com largura de leitura. Mobile: busca e atalhos no topo, índice em uma coluna e exemplos sem overflow horizontal. Código e API podem rolar, acessíveis por teclado.
+Desktop: scrollable side navigation and read width document. Mobile: search and shortcuts at the top, index in a column and examples without horizontal overflow. Code and API can roll, accessible by keyboard.
 
-Estados cobertos: carregamento WASM, busca sem resultado, componente desconhecido, claro/escuro/sistema, controles desabilitados, erros de formulário, notificações, diálogos e paginação.
+Covered states: WASM loading, resultless search, unknown component, claro/escuro/sistema, disabled controls, form errors, notifications, dialogues and pagination.

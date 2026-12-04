@@ -1,0 +1,9 @@
+# Title icon Cancel service
+
+Request: Cancellation icon next to the title of the operation. Added SUIIcons.Cancel (diagonal circle) and icon option in the SUI host header; application uses this value in Cancel Service. Reasons continue without icons, background of the secondary service and separate footer. No business change, publication, release/tag or actual cancellation.
+
+Additive extension in sufficit-blazor-ui: SUIDialogOptions.Icon, overload ShowAsync(title, parameters, options) and optional presentation property in the request. Previous call's still working. Interface includes fallback for old implementations; standard service forwards option to host. SUIIcon-rendered icon with alinhamento/gap in isolated CSS without DOM hacks or application-specific global style. Constant and documented public members.
+
+Validation: 20 flow tests passed in tests/ServiceCancellation/Sufficit.Blazor.ServiceCancellation.Tests.csproj; 6 overlay tests passed sufficit-blazor-ui/tests/Sufficit.Blazor.UI.Tests (RenderContractOverlaysTests filter), including no icon in old calls, título/ícone in new calls and result of preserved confirmation. Chromium 1280 and mobile touch 390 validated circle/path drawing in the title, reasons without SVG, peso/tamanho title, footer and absence of horizontal overflow. Capture of the actual componente/host rendered in bUnit with example data; not authenticated session in production.
+
+Evidence: /mnt/workspaces/sufficit/tmp/cancellation-title-icon-preview/{dialog-1280.png,dialog-390.png,browser-results.json}, /mnt/workspaces/sufficit/tmp/cancellation-title-icon-tests.log and /mnt/workspaces/sufficit/tmp/dialog-title-icon-ui-tests.log. git diff --check on both repositories without errors. For future delivery, include library and consumer (change of library still without release).

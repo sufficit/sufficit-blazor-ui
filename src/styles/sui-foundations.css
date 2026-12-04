@@ -278,7 +278,7 @@
   width: 100%;
   min-width: 0;
 }
-/* Hierarquia do campo — docs/DESIGN-VISUAL-HIERARCHY.md. O rótulo é frase, não
+/* Hierarquia do campo — docs/DESIGN-LAYOUT-VISUAL-HIERARCHY.md. O rótulo é frase, não
    etiqueta: caixa alta em rótulo longo grita e desproporciona. Quem muda de
    espécie é a DICA, que ganha ícone e recuo. */
 .sui-field__label {

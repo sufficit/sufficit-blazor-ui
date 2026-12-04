@@ -1,85 +1,73 @@
 # Sufficit.Blazor.UI
 
-> **Worktrees (padrão Sufficit):** toda árvore de trabalho deste projeto (humanos ou agentes de IA) deve ser criada dentro da pasta do próprio projeto: `git worktree add .worktrees/<nome>`. A pasta `.worktrees/` é ignorada pelo git (`.gitignore` → `**/.worktrees/`) e nunca deve ser versionada ou criada fora da raiz do repositório.
+Create all project worktrees under the repository's ignored `.worktrees/`
+directory, for example `git worktree add .worktrees/<name>`. The `.gitignore`
+rule `**/.worktrees/` keeps those checkouts out of tracked files.
 
+Sufficit User Interface (SUI) is a Razor class library built with Blazor,
+HTML, CSS, and JavaScript ES modules. It ships its own component source
+and visual styles.
 
-Razor Class Library dos componentes **Sufficit User Interface (SUI)**. A
-biblioteca usa Blazor puro, HTML, CSS e módulos JavaScript ES; não depende de
-nenhuma biblioteca visual de terceiros nem contém código-fonte vendorizado.
-
-## Compatibilidade e distribuição
+## Compatibility and distribution
 
 - Target framework: `net10.0`.
 - Package ID: `Sufficit.Blazor.UI`.
-- Distribuição: pacote NuGet e `ProjectReference` local.
-- Namespace dos componentes: `Sufficit.Blazor.UI.Components`.
-- Namespace de temas: `Sufficit.Blazor.UI.Themes`.
-- Namespace de artes geradas: `Sufficit.Blazor.UI.Artwork`.
+- Distribution: NuGet package or local `ProjectReference`.
+- Components namespace: `Sufficit.Blazor.UI.Components`.
+- Themes namespace: `Sufficit.Blazor.UI.Themes`.
+- Generated artwork namespace: `Sufficit.Blazor.UI.Artwork`.
 
-A linha de desenvolvimento atual é `net10.0`-only. A retirada de um TFM exige
-migração explícita dos consumidores. O número do pacote segue o calendário
-Sufficit, sem major/minor de SemVer. Veja a
-[política de versionamento e TFMs](docs/ARCHITECTURE-VERSIONING-AND-TFM.md) e o
-[registro da limpeza da API](docs/activities/202609120330-completed-api-cleanup.md).
+The development line targets `net10.0`. Removing a target framework requires
+an explicit consumer migration. SUI uses Sufficit calendar versioning.
+See the [versioning policy](docs/ARCHITECTURE-RELEASE-VERSIONING-AND-TFM.md)
+and the [API cleanup record](docs/activities/202609120330-ACTIVITY-ARCHITECTURE-API-CLEANUP.md).
 
-O CI compila `net10.0` com warnings tratados como erros, gera o `.nupkg`,
-inspeciona seus assets e instala o pacote em uma RCL e uma Blazor Web App
-temporárias `net10.0`. A app é iniciada na raiz e sob `PathBase`, validando
-markup SSR, CSS global/isolation e módulos. As dependências ASP.NET Core usam versões de
-servicing exatas; o Dependabot mantém a atualização semanal, evitando que dois
-restores do mesmo commit escolham versões diferentes.
+CI builds with warnings treated as errors, inspects the `.nupkg`, and installs it
+in a temporary Razor class library and Blazor Web App. The smoke app checks
+server-rendered markup, global and isolated CSS, and JavaScript assets at
+the root and under `PathBase`. Dependabot proposes weekly servicing updates.
+The locked restore keeps the library dependency graph stable between builds.
 
-Debug usa `2.99.0.0`; Release/Packing usam `2.yy.MMdd.HHmm` em UTC, o mesmo
-formato de calendário de `Sufficit.Identity.Core` com major 2. O major 2 é
-deliberado: as versões SemVer `1.27.0`, `1.28.0`, `2.0.0`, `2.1.1` e `2.2.1`
-foram publicadas por engano em agosto de 2026, o NuGet.org não as apaga e
-qualquer `1.yy` ficaria abaixo delas em um range flutuante. Uma release nasce
-de uma tag `v2.yy.MMdd.HHmm`;
-o NuGet normaliza zeros à esquerda dos segmentos. O pacote só é enviado ao
-NuGet.org depois dos gates de .NET 10, bUnit, Playwright/axe e validação do
-artefato exato. Veja o [runbook de release](docs/RUNBOOK-RELEASE.md) e o
-[changelog](CHANGELOG.md).
+Debug uses `2.99.0.0`. Release and Packing use `2.yy.MMdd.HHmm` in UTC, the
+Sufficit calendar format also used by `Sufficit.Identity.Core`. The major stays at 2
+because legacy versions `1.27.0`, `1.28.0`, `2.0.0`, `2.1.1`, and `2.2.1`
+were published by mistake in August 2026. NuGet.org retains them, and
+a floating range could rank a new `1.yy` below them. Releases start from a
+`v2.yy.MMdd.HHmm` tag. NuGet removes leading zeroes in numeric segments.
+Publication follows the .NET 10, component, Playwright/axe, and exact-package
+checks. See the [release runbook](docs/RUNBOOK-RELEASE-PACKAGE-PUBLICATION.md)
+and the [changelog](CHANGELOG.md).
 
-Uma varredura local encontra referências à biblioteca em 11 projetos de
-aplicação/biblioteca e em um projeto de testes. Dez caminhos de produção já
-resolvem a estrutura atual; o `sufficit-checkout` ainda usa o caminho legado e
-permanece como débito explícito do rollout de consumidores.
+The recorded consumer scan found references in 11 application or library projects
+and one test project. Ten production paths resolved the current structure.
+The remaining legacy path in `sufficit-checkout` was tracked in the consumer rollout.
 
-## Instalação
+<a id="instalação"></a>
 
-Por pacote:
+## Installation
+
+Install the NuGet package:
 
 ```xml
 <PackageReference Include="Sufficit.Blazor.UI" Version="2.*" />
 ```
 
-Durante desenvolvimento conjunto, um consumidor também pode apontar para
-`src/Sufficit.Blazor.UI.csproj` com `ProjectReference`.
+During joint development, a consumer can also point to `src/Sufficit.Blazor.UI.csproj` with `ProjectReference`.
 
-Inclua no `<head>` tanto o entrypoint global da RCL quanto o bundle de CSS
-isolation gerado para a aplicação consumidora:
+Include in the `<head>` both the global entrypoint of RCL and the bundle of CSS isolation generated for the consumer application:
 
 ```html
 <link href="_content/Sufficit.Blazor.UI/sufficit-ui.css" rel="stylesheet" />
-<link href="MinhaAplicacao.styles.css" rel="stylesheet" />
+<link href="MyApplication.styles.css" rel="stylesheet" />
 ```
 
-Substitua `MinhaAplicacao` pelo assembly do projeto host. O primeiro arquivo é
-gerado e minificado a partir de fontes modulares; sem `@import` em runtime, ele
-carrega tokens, primitives compartilhadas, portais e as regras globais ainda
-em migração; o segundo reúne os `.razor.css` da aplicação e das RCLs
-referenciadas. Carregar apenas um deles deixa parte dos componentes sem estilo.
-O entrypoint `sufficit-ui.css` permanece compatível durante a janela de
-migração dos consumidores.
+Replace `MyApplication` with the host project assembly. The first file is generated and minified from modular sources; without `@import` in runtime, it carries tokens, shared primitives, portals and global rules still in migration; the second brings together the application `.razor.css` and referenced RCLs. Loading only one of them leaves part of the components unstyled. The `sufficit-ui.css` entrypoint remains compatible during the consumer migration window.
 
-Não inclua scripts SUI manualmente. Cada componente com interop importa seu
-módulo JavaScript colocalizado de forma assíncrona e remove listeners no
-descarte.
+Let components load their own JavaScript modules and release their event listeners during disposal.
 
-### Desenvolvimento do CSS
+### CSS Development
 
-Os fontes autorais ficam em `src/styles`: foundations, portals, regras globais
-de compatibilidade e o entrypoint de build. Depois de alterá-los, execute:
+Edit the authored foundations, portal styles, compatibility rules, and entry point in `src/styles`. After editing them, run the following commands.
 
 ```bash
 npm ci
@@ -87,14 +75,9 @@ npm run build:css
 npm run check:css
 ```
 
-O primeiro comando instala a versão travada do Lightning CSS; o segundo gera o
-bundle público `src/wwwroot/sufficit-ui.css` e sincroniza os CSS de
-compatibilidade em `src/wwwroot/styles`; o terceiro confirma que o
-artefato está atualizado e dentro dos budgets bruto, gzip e Brotli. O output é
-minificado, portanto diagnósticos devem ser rastreados aos arquivos autorais,
-não editados diretamente no arquivo gerado.
+The first command installs the locked version of Lightning CSS; the second generates the public bundle `src/wwwroot/sufficit-ui.css` and synchronizes the compatibility CSS to `src/wwwroot/styles`; the third confirms that the artifact is up-to-date and inside the raw budgets, gzip and Brotli. Trace CSS diagnostics to the source modules and make the correction there.
 
-Registre os serviços no `Program.cs`:
+Register services in `Program.cs`:
 
 ```csharp
 using Sufficit.Blazor.UI;
@@ -102,7 +85,7 @@ using Sufficit.Blazor.UI;
 builder.Services.AddSufficitUI();
 ```
 
-E instale o provider uma única vez na raiz interativa da aplicação:
+And install the provider once at the interactive root of the application:
 
 ```razor
 @using Sufficit.Blazor.UI.Themes
@@ -112,19 +95,18 @@ E instale o provider uma única vez na raiz interativa da aplicação:
 </SUIThemeProvider>
 ```
 
-## Tema
+## Theme
 
-O contrato público usa o casing real do código: `ISUITheme`, `SUIPalette`,
-`SUITypography`, `SUILayout`, `DefaultSUITheme` e `SUIThemeProvider`.
+The public contract uses the actual code casing: `ISUITheme`, `SUIPalette`, `SUITypography`, `SUILayout`, `DefaultSUITheme` and `SUIThemeProvider`.
 
-Uma aplicação pode fornecer seu tema pelo DI:
+An application can provide your theme by DI:
 
 ```csharp
 builder.Services.AddSufficitUI(options =>
     options.Theme = new IdentitySUITheme());
 ```
 
-Ou diretamente no provider:
+Or directly to the provider:
 
 ```razor
 <SUIThemeProvider Theme="Theme">
@@ -132,95 +114,54 @@ Ou diretamente no provider:
 </SUIThemeProvider>
 ```
 
-O provider publica os tokens `--sui-*` globalmente, inclusive `color-scheme`,
-para que menus, dialogs, tooltips e toasts anexados ao `body` recebam a mesma
-paleta. `ISUITheme.IsDark` seleciona o esquema; a paleta continua pertencendo
-ao tema consumidor. Sem configuração, `DefaultSUITheme` fornece o fallback
-claro azul.
+The provider publishes the `--sui-*` tokens globally, including `color-scheme`, so that menus, dialogs, tooltips and toasts attached to `body` receive the same palette. `ISUITheme.IsDark` selects the scheme; the palette continues to belong to the consumer theme. Without configuration, `DefaultSUITheme` provides light blue fallback.
 
-Hosts com `Content-Security-Policy` estrita passam o nonce da resposta em
-`<SUIThemeProvider Nonce="…">`; ele é copiado para o `<style>` inline que
-publica os tokens. Veja o [contrato do provider](docs/components/theme-provider.md).
+Hosts with strict `Content-Security-Policy` pass the nonce of the response in `<SUIThemeProvider Nonce="…">`; it is copied to the inline `<style>` that publishes the tokens. See the [contract provider](docs/components/REFERENCE-THEMES-PROVIDER.md).
 
-Com `style-src-attr 'none'` (ou `style-src` sem `'unsafe-inline'`) o navegador
-ignora todo atributo `style`, no HTML pré-renderizado e quando o Blazor o
-define depois. Os componentes SUI não dependem dele: valores limitados viram
-classes (gap de `SUISection`, cor de `SUIText`) e valores livres
-(`ColumnTemplate`, `MinColumnWidth`, larguras, progresso) vão em
-`data-sui-style` e são aplicados via CSSOM pelo inicializador JS do pacote
-(`Sufficit.Blazor.UI.lib.module.js`, carregado automaticamente pelo
-`blazor.web.js`). O parâmetro `Style` de qualquer componente (e
-`RowStyleFunc` de `SUITable`) é do consumidor e **é ignorado** sob essa
-política: use `Class` com uma regra de folha de estilo. Detalhes em
-[CSP estrita](docs/components/README.md#csp-estrita).
+With `style-src-attr 'none'` (or `style-src` without `'unsafe-inline'`) the browser ignores every `style` attribute in pre-rendered HTML and when Blazor defines it later. The SUI components do not depend on it: limited values turn classes (`SUISection` gap, `SUIText` color) and free values (`ColumnTemplate`, `MinColumnWidth`, widths, progress) go to `data-sui-style` and are applied via CSSOM by the package's JS booter (`Sufficit.Blazor.UI.lib.module.js`, automatically loaded by `blazor.web.js`). The `Style` parameter of any component (and `RowStyleFunc` of `SUITable`) is from the consumer and **is ignored** under that
+policy: use `Class` with a style sheet rule. Details in [CSP strict](docs/components/README.md#csp-estrita).
 
-Use `SUITheme.Light` e `SUITheme.Dark` como presets completos e `with` para
-personalizar paleta, tipografia e layout. Alterar apenas `IsDark` não recalcula
-as cores de um tema arbitrário. `InfoContrast`, `SuccessContrast`,
-`WarningContrast` e `ErrorContrast` definem o texto sobre fundos semânticos.
+Use `SUITheme.Light` and `SUITheme.Dark` as complete presets and `with` to customize palette, typography and layout. Change only `IsDark` does not recalculate the colors of an arbitrary theme. `InfoContrast`, `SuccessContrast`, `WarningContrast` and `ErrorContrast` define the text on semantic funds.
 
 Exemplos de tokens:
 
-- cores: `--sui-color-primary`, `--sui-color-primary-contrast`,
-  `--sui-color-primary-action`, `--sui-color-primary-action-contrast`,
-  `--sui-surface`, `--sui-text-primary`, `--sui-border`;
+- cores: `--sui-color-primary`, `--sui-color-primary-contrast`, `--sui-color-primary-action`, `--sui-color-primary-action-contrast`, `--sui-surface`, `--sui-text-primary`, `--sui-border`;
 - tipografia: `--sui-font`, `--sui-fs-body`, `--sui-lh-body`;
-- layout: `--sui-space-*`, `--sui-radius-*`, `--sui-shadow-*` e
-  `--sui-control-h-*`.
+- layout: `--sui-space-*`, `--sui-radius-*`, `--sui-shadow-*` e `--sui-control-h-*`.
 
-Na `SUIPalette`, `Primary` continua sendo o acento de marca. Os campos
-opcionais `PrimaryAction`/`PrimaryActionContrast` permitem uma superfície
-própria para botões primários preenchidos; quando omitidos, o provider recua
-para `Primary`/`PrimaryContrast` e preserva temas existentes.
+At `SUIPalette`, `Primary` remains the brand accent. Optional fields `PrimaryAction`/`PrimaryActionContrast` allow a surface suitable for filled primary buttons; when omitted, the provider retreats to `Primary`/`PrimaryContrast` and preserves existing themes.
 
-## Vitrine estática
+## Static showcase
 
-**[Abrir a vitrine publicada](https://sufficit.github.io/sufficit-blazor-ui/)**
+**[Open the published showcase](https://sufficit.github.io/sufficit-blazor-ui/)**
 
-A vitrine em `samples/Sufficit.Blazor.UI.Showcase` executa os **86 componentes**
-em Blazor WebAssembly. Inclui busca, exemplos Razor copiáveis, parâmetros
-públicos, composições e editor de temas claro/escuro/sistema com persistência,
-três paletas, duas densidades e exportação C#. Todos os dados são locais.
+The `samples/Sufficit.Blazor.UI.Showcase` display executes the **86 components** in Blazor WebAssembly. Includes search, examples copyable Razor, public parameters, compositions and theme editor with persistent light, dark, and system preferences, three palettes, two densities and C# export. All the data is local.
 
 ```bash
 dotnet run --project samples/Sufficit.Blazor.UI.Showcase
 ```
 
-O host Server de regressão permanece em `samples/Sufficit.Blazor.UI.Catalog`.
-Os dois referenciam a RCL `samples/Sufficit.Blazor.UI.Demos`. O workflow
-`.github/workflows/pages.yml` valida e publica a vitrine no GitHub Pages após
-push em `main`; no repositório, configure Pages com origem **GitHub Actions**.
-Veja o [runbook da vitrine](docs/RUNBOOK-SHOWCASE-PAGES.md) para publicar em
-raiz/subpasta, manter exemplos e executar os testes do artefato.
+The regression server host remains in `samples/Sufficit.Blazor.UI.Catalog`. The two refer to RCL `samples/Sufficit.Blazor.UI.Demos`. Workflow `.github/workflows/pages.yml` validates and publishes the display in GitHub Pages after push in `main`; in the repository, configure Pages from **GitHub Actions**. See the [runbook of the display](docs/RUNBOOK-SHOWCASE-GITHUB-PAGES.md) to publish in the root or a subpath, maintain examples and run the artifact tests.
 
-## Catálogo de componentes
+## Component catalog
 
-A referência por família, contratos de forms e páginas de Select, Tooltip,
-NavGroup, Dialog e ThemeProvider ficam em
-[`docs/components`](docs/components/README.md).
+The reference by family, form contracts and pages of Select, Tooltip, NavGroup, Dialog and ThemeProvider are in [`docs/components`](docs/components/README.md).
 
-Todos os componentes públicos usam o prefixo `SUI`. A tabela abaixo é
-derivada de `src/Components/<Família>/` e conferida por
-`ReadmeCatalogTests`; `SUIThemeProvider` vive em `src/Themes` e `SUIArtwork` em `src/Artwork`.
+All public components use the `SUI` prefix. The table below is derived from `src/Components/<Family>/` and checked by `ReadmeCatalogTests`; `SUIThemeProvider` lives in `src/Themes` and `SUIArtwork` in `src/Artwork`.
 
-| Família | Componentes |
+| Family | Components |
 | --- | --- |
-| Ações | `SUIActionGroup`, `SUIButton`, `SUICopyToClipboard`, `SUIIconButton`, `SUILink`, `SUILoadingButton` |
-| Formulários | `SUIAutocomplete`, `SUICheckbox`, `SUIChoiceCard`, `SUIDateField`, `SUIForm`, `SUIValidatedField`, `SUIFormGrid`, `SUINumericField`, `SUISelect`, `SUISelectItem`, `SUISwitch`, `SUISwitchButton`, `SUIFileUpload`, `SUITextField` |
+| Actions | `SUIActionGroup`, `SUIButton`, `SUICopyToClipboard`, `SUIIconButton`, `SUILink`, `SUILoadingButton` |
+| Forms | `SUIAutocomplete`, `SUICheckbox`, `SUIChoiceCard`, `SUIDateField`, `SUIForm`, `SUIValidatedField`, `SUIFormGrid`, `SUINumericField`, `SUISelect`, `SUISelectItem`, `SUISwitch`, `SUISwitchButton`, `SUIFileUpload`, `SUITextField` |
 | Layout | `SUIAppBar`, `SUICard`, `SUICardActions`, `SUICardContent`, `SUICardHeader`, `SUIContainer`, `SUIDivider`, `SUIDrawer`, `SUIGrid`, `SUIItem`, `SUILayout`, `SUIPageHeader`, `SUIResponsive`, `SUISection`, `SUISpacer`, `SUIStack` |
-| Navegação | `SUIFilterScope`, `SUIFilterTree`, `SUINavGroup`, `SUINavLink`, `SUIProgressSteps`, `SUISlidingTabPanel`, `SUISlidingTabs`, `SUITabPanel`, `SUITabs` |
-| Exibição de dados | `SUIAudioPlayer`, `SUIAvatar`, `SUIChip`, `SUIDataTable`, `SUIDateTime`, `SUIIcon`, `SUIList`, `SUIListItem`, `SUIPagination`, `SUIRecordTable`, `SUIStat`, `SUITable`, `SUITableEmpty`, `SUITableSortLabel`, `SUITd`, `SUIText`, `SUITh`, `SUITimeline`, `SUITimelineItem` |
+| Navigation | `SUIFilterScope`, `SUIFilterTree`, `SUINavGroup`, `SUINavLink`, `SUIProgressSteps`, `SUISlidingTabPanel`, `SUISlidingTabs`, `SUITabPanel`, `SUITabs` |
+| Data display | `SUIAudioPlayer`, `SUIAvatar`, `SUIChip`, `SUIDataTable`, `SUIDateTime`, `SUIIcon`, `SUIList`, `SUIListItem`, `SUIPagination`, `SUIRecordTable`, `SUIStat`, `SUITable`, `SUITableEmpty`, `SUITableSortLabel`, `SUITd`, `SUIText`, `SUITh`, `SUITimeline`, `SUITimelineItem` |
 | Feedback | `SUIAlert`, `SUIEmptyState`, `SUIExpansionPanel`, `SUIPendingChangesBar`, `SUIProgressCircular`, `SUIProgressLinear`, `SUISkeletonLoader`, `SUISnackbarHost`, `SUIStatusBadge`, `SUIStatusBanner`, `SUIToast`, `SUIToastHost` |
 | Overlays | `SUIConfirmDialog`, `SUIContextMenu`, `SUIDecisionDialog`, `SUIDialogHost`, `SUIMenu`, `SUIPopover`, `SUIPopup`, `SUITooltip` |
 
-### Artwork (fora do catálogo de controles)
+### Artwork (outside the control catalog)
 
-`SUIArtwork` não é um controle: é uma camada decorativa desenhada por
-matemática (SVG inline, sem arquivo de imagem e sem `style` gerado, seguro sob
-CSP estrita), colocada como primeiro filho de uma área de destaque. O elemento
-que a contém vira a caixa de posicionamento e recorte, e os outros filhos ficam
-por cima. Por isso vive em namespace próprio (`Sufficit.Blazor.UI.Artwork`) e
-exige `@using` explícito.
+`SUIArtwork` is not a control: it is a decorative layer designed by mathematics (SVG inline, without image file and without generated `style`, safe under strict CSP), placed as the first child of a prominent area. The element that contains it turns the positioning and cutting box, and the other children are on top. That's why you live in your own namespace (`Sufficit.Blazor.UI.Artwork`) and require explicit `@using`.
 
 ```razor
 @using Sufficit.Blazor.UI.Artwork
@@ -232,21 +173,13 @@ exige `@using` explícito.
 </section>
 ```
 
-Regras: no máximo um por tela, só em áreas de destaque (hero, login, painel de
-TV), nunca atrás de texto corrido. `Calm` define o lado que fica calmo para o
-texto; cards sobre o desenho usam `SUIVariant.Glass`. As linhas usam a cor de
-texto do elemento que contém a arte e a linha de destaque usa `--sui-primary`.
-O movimento ao passar o ponteiro é desligado sob `prefers-reduced-motion`, e a
-arte some em `forced-colors`.
+Rules: at most one per screen, only in highlighted areas (hero, login, TV panel), never behind run text. `Calm` defines the side that stays calm for the text; cards about the drawing use `SUIVariant.Glass`. The lines use the text color of the element containing the art and the highlight line uses `--sui-primary`. The movement when passing the pointer is turned off under `prefers-reduced-motion`, and the art disappears in `forced-colors`.
 
-Enums como `SUIColor`, `SUIVariant`, `SUISize`, `SUIButtonType`, `SUIEdge`,
-`SUITypo`, `SUIAlign`, `SUIOrigin` e `SUITone` evitam dependência de tipos
-visuais externos. Algumas APIs ainda aceitam valores legados por uma ponte de
-compatibilidade; código novo deve usar os enums SUI.
+Enums such as `SUIColor`, `SUIVariant`, `SUISize`, `SUIButtonType`, `SUIEdge`, `SUITypo`, `SUIAlign`, `SUIOrigin`, and `SUITone` avoid dependence on external visual types. Some APIs still accept values legacy by a compatibility bridge; New code should use the enums SUI.
 
-## Exemplos
+## Examples
 
-### Ação e feedback
+### Action and feedback
 
 ```razor
 <SUIButton ColorValue="SUIColor.Primary" OnClick="SaveAsync">
@@ -284,10 +217,7 @@ compatibilidade; código novo deve usar os enums SUI.
 </SUISelect>
 ```
 
-O menu do `SUISelect` usa a top layer quando disponível, reposiciona-se nas
-bordas da viewport e suporta `ArrowUp`, `ArrowDown`, `Home`, `End`, `Enter`,
-`Space` e `Escape`. Use `<select>` nativo quando postagem HTML ou o seletor do
-sistema operacional forem requisitos.
+The `SUISelect` menu uses the top layer when available, repositions on the edge of the viewport and supports `ArrowUp`, `ArrowDown`, `Home`, `End`, `Enter`, `Space` and `Escape`. Use native `<select>` when HTML posting or operating system selector are required.
 
 ### Tooltip
 
@@ -299,45 +229,41 @@ sistema operacional forem requisitos.
 </SUITooltip>
 ```
 
-## Testes
+## Tests
 
-A suíte é dividida em três camadas. Todas rodam no CI e falham o build.
+The suite is divided into three layers. They all run in the I.C. and fail the build.
 
-| Camada | Projeto/gate | Cobre |
+| Layer | Project or gate | Coverage |
 | --- | --- | --- |
-| Contrato de código | `tests/Sufficit.Blazor.UI.Tests` | bUnit (render, lifecycle, forward de atributos, acessibilidade de formulário), compatibilidade de API pública, convenções de nome e namespace, tamanho de arquivo, contrato de CSS, budgets de bytes e guarda anti-biblioteca-de-terceiros |
-| Navegador | `tests/Sufficit.Blazor.UI.BrowserTests` | Playwright + axe em chromium/firefox/webkit: WCAG 2.2 AA em desktop/mobile e light/dark, teclado, foco visível, focus trap, forced-colors, RTL, zoom 200%, alvos de 44px, baselines visuais, budgets de runtime (requests, DOM, bytes, LCP, CLS) |
-| Página completa | job `lighthouse` | `eng/lighthouse-budget.json` + `scripts/check-lighthouse.mjs`: categorias performance/accessibility/best-practices/SEO e métricas FCP, LCP, TBT, CLS, Speed Index |
+| Code contract | `tests/Sufficit.Blazor.UI.Tests` | bUnit (render, lifecycle, forward attributes, form accessibility), public API compatibility, name and namespace conventions, file size, CSS contract, byte budgets, and third-party anti-library guard |
+| Browser | `tests/Sufficit.Blazor.UI.BrowserTests` | Playwright and axe on Chromium, Firefox, and WebKit. Desktop and mobile coverage includes light and dark themes, keyboard and visible focus, focus traps, forced colors, RTL, 200% zoom, 44 px targets, visual baselines, and runtime budgets for requests, DOM, transferred bytes, LCP, and CLS. |
+| Full Page | job `lighthouse` | `eng/lighthouse-budget.json` + `scripts/check-lighthouse.mjs`: categories performance/accessibility/best-practices/SEO and metrics FCP, LCP, TBT, CLS, Speed Index |
 
 ```bash
 dotnet test tests/Sufficit.Blazor.UI.Tests/Sufficit.Blazor.UI.Tests.csproj
 
-# o catálogo precisa estar no ar para as camadas 2 e 3
+# Start the catalog before running the browser and Lighthouse checks.
 dotnet run --project samples/Sufficit.Blazor.UI.Catalog/Sufficit.Blazor.UI.Catalog.csproj \
   -c Release --urls http://127.0.0.1:5180 &
-BROWSER=chromium dotnet test tests/Sufficit.Blazor.UI.BrowserTests/Sufficit.Blazor.UI.BrowserTests.csproj
-npx --yes lighthouse@12 http://127.0.0.1:5180 --preset=desktop --output=json \
+dotnet test tests/Sufficit.Blazor.UI.BrowserTests/Sufficit.Blazor.UI.BrowserTests.csproj -- Playwright.BrowserName=chromium
+npm ci --prefix scripts/lighthouse
+scripts/lighthouse/node_modules/.bin/lighthouse http://127.0.0.1:5180 --preset=desktop --output=json \
   --output-path=artifacts/lighthouse/report.json --budget-path=eng/lighthouse-budget.json
 node scripts/check-lighthouse.mjs artifacts/lighthouse/report.json
 ```
 
-Budgets são teto, não meta móvel: quando um arquivo ou payload estoura, a
-correção é dividir ou reduzir. Os poucos casos herdados ficam congelados em
-listas de débito explícitas (`FileSizeBudgetTests.Debt`,
-`NamingConventionTests.LegacyParameterNames`) que só podem encolher.
+Budgets are ceiling, don't move: when a file or payload pops, the fix is split or reduce. The few inherited cases are frozen in explicit debit lists (`FileSizeBudgetTests.Debt`, `NamingConventionTests.LegacyParameterNames`) that can only shrink.
 
-## Engenharia e documentação
+## Engineering and documentation
 
-- [Atividade concluída de arquitetura e hardening](docs/activities/202608141316-completed-sui-architecture-hardening.md)
-- [Rollout e rollback dos consumidores](docs/CONSUMER-ROLLOUT.md)
-- [Índice de documentação](docs/README.md)
-- [Skill e convenções SUI](skills/sui-design/SKILL.md)
-- [Sufficit Frontend](https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-frontend) — frontend geral, integração SUI e validação, distribuído pelo catálogo público de skills.
+- [Completed architecture and hardening activity](docs/activities/202608141316-ACTIVITY-ARCHITECTURE-SUI-ARCHITECTURE-HARDENING.md)
+- [Rollout and consumer rollback](docs/RUNBOOK-CONSUMERS-ROLLOUT.md)
+- [Documentation Index](docs/README.md)
+- [SUI skill and conventions](skills/sui-design/SKILL.md)
+- [Sufficit Frontend](https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-frontend) — general frontend, SUI integration and validation, distributed by the public skill catalog.
 
-A atividade registra a migração para organização por famílias, CSS híbrido,
-módulos JavaScript colocalizados, catálogo executável, testes de componentes,
-gates de acessibilidade, pacote final e validação nos consumidores.
+The activity records migration to organization by families, hybrid CSS, JavaScript modules placed, executable catalog, component testing, accessibility gates, final package and consumer validation.
 
-## Licença
+## License
 
-MIT-0 — veja [LICENSE](LICENSE).
+MIT-0. See [LICENSE](LICENSE).

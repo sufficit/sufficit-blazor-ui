@@ -1,0 +1,3 @@
+# Integrated dialog header for cancellation
+
+integrado/enviado code in main: d33d9ae and 8673fb6. Full local suite: 970 tests passed. intentionally revised public baseline: 14 expected additive signatures, none removed; registers optional overload, SUIDialogOptions, request.Options and SUIIcons.Cancel. Interface Fallback preserves previous implementations. Changelog updated. Consumer Blazor makes direct reference and passed 49 tests; Local release package completed. No release/tag NuGet on this delivery. CI 39497355455 still in progress at the conference; Do not declare remote success. Evidence and operational blocking of consumer publication described in sufficit-blazor/docs/activities/202610201807-cancellation-approved-delivery.md

@@ -19,9 +19,9 @@ public sealed class BreakingWindowContractTests
         var guide = File.ReadAllText(Path.Combine(RepositoryLayout.Root, "docs", "DESIGN-TYPOGRAPHY-RAMP.md"));
         foreach (var component in new[] { "SUIDrawer", "SUIPagination", "SUIStat", "SUITableEmpty" })
             Assert.Contains(component, guide);
-        Assert.Contains("preserva a família Material", guide);
+        Assert.Contains("preserves the Material family", guide);
 
-        var compatibility = File.ReadAllText(Path.Combine(RepositoryLayout.Root, "docs", "ARCHITECTURE-VERSIONING-AND-TFM.md"));
+        var compatibility = File.ReadAllText(Path.Combine(RepositoryLayout.Root, "docs", "ARCHITECTURE-RELEASE-VERSIONING-AND-TFM.md"));
         Assert.Contains("SUISelectItem.Value", compatibility);
     }
 }

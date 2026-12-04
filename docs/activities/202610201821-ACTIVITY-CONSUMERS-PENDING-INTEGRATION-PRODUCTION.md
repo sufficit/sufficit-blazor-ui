@@ -1,0 +1,3 @@
+# Consolidated consumer published
+
+Sufficit.Blazor.UI from the main 7f63b81 included in the Blazor server/publish-20261020181542 package, published by official deploy.py on EVEO. Health Healthy in version1.26.1020.2115+c6546157; hash of DLL IU equal to local artifact: ddf6874d4a93e3c0dfa01d74ca077226a91efae2d1552194a29706b8edd7bf7f. Library: 970 local tests + CI39497355455 success; integrated application:134 tests passed. There was no tag or NuGet publication; consumer reference library via ProjectReference. Full sufficit-blazor/docs/activities/202610201821-pending-integration-production.md log

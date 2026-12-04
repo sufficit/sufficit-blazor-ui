@@ -12,11 +12,11 @@ public sealed class ReadmeCatalogTests
 {
     private static readonly Dictionary<string, string> FamilyLabels = new(StringComparer.Ordinal)
     {
-        ["Actions"] = "Ações",
-        ["Forms"] = "Formulários",
+        ["Actions"] = "Actions",
+        ["Forms"] = "Forms",
         ["Layout"] = "Layout",
-        ["Navigation"] = "Navegação",
-        ["DataDisplay"] = "Exibição de dados",
+        ["Navigation"] = "Navigation",
+        ["DataDisplay"] = "Data display",
         ["Feedback"] = "Feedback",
         ["Overlays"] = "Overlays",
     };
@@ -69,8 +69,8 @@ public sealed class ReadmeCatalogTests
             + RepositoryLayout.Files(Path.Combine(RepositoryLayout.Src, "Themes"), "*.razor").Count()
             + RepositoryLayout.Files(Path.Combine(RepositoryLayout.Src, "Artwork"), "*.razor").Count();
 
-        var advertised = Regex.Match(Readme, @"\*\*(\d+) componentes\*\*");
-        Assert.True(advertised.Success, "README must advertise the component count in bold (\"**N componentes**\").");
+        var advertised = Regex.Match(Readme, @"\*\*(\d+) components\*\*");
+        Assert.True(advertised.Success, "README must advertise the component count in bold (\"**N components**\").");
         Assert.Equal(components, int.Parse(advertised.Groups[1].Value));
     }
 }
