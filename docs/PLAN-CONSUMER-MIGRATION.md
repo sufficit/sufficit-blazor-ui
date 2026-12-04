@@ -153,15 +153,17 @@ Cada fase termina com build verde e pode parar sem deixar trabalho pela metade.
         registered the existing `CallRecordingClient` and returned an empty
         tag list from its loopback API.
         [Preview projects and browser checks](https://github.com/sufficit/sufficit-blazor/tree/353a73a9/validation).
-  - [ ] Complete the authenticated production review. On 2026-12-04, the
-        Genius extension opened the Extensions dashboard, Call Trace, and
-        Outbound Assignment using the existing signed-in browser session.
-        The Extensions dashboard showed the customer picker and Call Trace
-        showed the guidance for a missing call selection. Review with a
-        designated customer context and call remains pending.
-        Protocols reproduced the production error page on repeated direct
-        visits. Example request ID
-        `00-8c86c998a435aa1a01318fb7a414e53e-b915009241124ed4-00`.
+  - [x] Review live data in the designated Sufficit customer context
+        (2026-12-04, signed-in Genius browser). Extensions rendered 28 rows
+        with a 357 px table at a 390 px viewport. The Calls listing exposed
+        a trace link scoped to the same customer. Its detail page showed
+        channel records and expanded a record. Outbound Assignment opened,
+        and the customer Outbound Routes page loaded and opened the simulator.
+        This check was read-only.
+  - [ ] Complete the authenticated production review of Protocols. The
+        error page reproduced both without and with the selected Sufficit
+        context. Example request ID with the customer selected
+        `00-46b66183f390cc7212c161f6dd62f4dd-de6fae038525efdd-00`.
         The source injects `ITelephonyDestinationSource` on the Protocols
         page, and the local preview registers a fixture for that interface.
         No corresponding registration was found in the production startup
