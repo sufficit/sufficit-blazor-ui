@@ -8,6 +8,7 @@ For current procedures and contracts, use the documentation index.
 
 ## 2026-12
 
+- 2026-12-04 · [Locked release tooling](202612041402-reproducible-release-tools.md)
 - 2026-12-04 · [Shared modal behavior for dialogs and drawers](202612041347-shared-modal-behavior.md)
 - 2026-12-04 · [Documentation consolidation](202612041304-documentation-consolidation.md)
 - 2026-12-04 · [Dialog recovery after Blazor Server circuit loss](202612040430-dialog-circuit-recovery.md)

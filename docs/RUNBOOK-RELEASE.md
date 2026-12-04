@@ -91,7 +91,7 @@ indexing, repeat the command after the registration lists the version.
 
 ```bash
 python3 scripts/finalize_release.py "$release_tag" --run "$publish_run_id"
-dotnet restore src/Sufficit.Blazor.UI.csproj --no-cache --force
+dotnet restore src/Sufficit.Blazor.UI.csproj --no-cache --force --locked-mode
 dotnet pack src/Sufficit.Blazor.UI.csproj -c Release --no-restore
 ```
 
@@ -101,6 +101,24 @@ predating the evidence artifacts, run the two catalog axe tests on each
 engine against the exact tagged application, setting `GITHUB_SHA` to the
 tag commit and `SUI_AXE_REPORT_DIR` to an empty directory. Pass that
 directory with `--evidence` instead of `--run`.
+
+## Update release dependency locks
+
+The build, package inspection, and publication jobs restore the library
+with `src/packages.lock.json` in locked mode. After an intentional NuGet
+dependency change, regenerate and verify the lock before committing it.
+
+```bash
+dotnet restore src/Sufficit.Blazor.UI.csproj --force-evaluate
+dotnet restore src/Sufficit.Blazor.UI.csproj --locked-mode
+```
+
+The Lighthouse gate installs its own toolchain with
+`npm ci --prefix scripts/lighthouse`. For an intentional Lighthouse
+dependency update, update its manifest and regenerate
+`scripts/lighthouse/package-lock.json` with
+`npm install --prefix scripts/lighthouse --package-lock-only`. Use the
+installed `scripts/lighthouse/node_modules/.bin/lighthouse` for local audits.
 
 ## Corrigir versões antigas
 

@@ -143,7 +143,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Restore
-        run: dotnet restore src/Sufficit.Blazor.UI.csproj
+        run: dotnet restore src/Sufficit.Blazor.UI.csproj --locked-mode
 
       - name: Pack exact release artifact
         run: |
