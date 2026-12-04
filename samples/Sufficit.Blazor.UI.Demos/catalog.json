@@ -7919,6 +7919,14 @@
         "deprecated": false
       },
       {
+        "description": "Accessible name of the close button shown when the menu opens full screen on compact screens.",
+        "name": "CloseLabel",
+        "type": "string",
+        "default": "\"Fechar\"",
+        "required": false,
+        "deprecated": false
+      },
+      {
         "description": "When true, Escape and Tab no longer dismiss the menu and Escape keeps propagating, so the caller decides how to close it (e.g. in OnKeyDown).",
         "name": "DeferEscape",
         "type": "bool",

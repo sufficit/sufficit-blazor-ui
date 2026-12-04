@@ -9,6 +9,7 @@ definem a numeração das próximas publicações.
 ## [Unreleased]
 
 ### Added
+- Compact screens (up to 599.98px) open every popup full screen: `SUIDialogHost` dialogs and `SUIContextMenu` (which gains a title and a close button there, `CloseLabel`, default "Fechar", raising `OnDismiss`). Products give these screens a soft themed background through `--sui-overlay-compact-background` (default: surface).
 - `SUIDataTable.Source` binds immutable applied filters to paging, sorting, refreshes and retries. Replace the source on Apply to return to the first page.
 - `SUICheckbox.ErrorText`, matching the other fields.
 - `SUITexts`: the texts the library writes with no parameter in between (close

@@ -42,3 +42,7 @@ when an action completes as well. The menu clamps to the visible viewport,
 supports arrow and Home/End navigation, and restores focus to the trigger
 when appropriate. A click on another focusable element keeps focus there.
 The default uses the normal SUI opaque surface. See `SUIContextMenuExample.razor`.
+
+## Tela cheia em telas compactas
+
+Até 599.98px, `SUIContextMenu` abre em tela cheia, sem ancoragem, com título (`Label`) e botão de fechar (`CloseLabel`, padrão "Fechar") que dispara `OnDismiss`. O fundo vem de `--sui-overlay-compact-background`, o mesmo dos dialogs.

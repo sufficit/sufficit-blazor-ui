@@ -94,7 +94,9 @@ public sealed class FileSizeBudgetTests
         // 61,251 B → 63,232 (same ceiling as AssetBudgetTests).
         // 2026-11-17: opt-in chip wrapping, measured 63,741 B. Existing
         // measured×1.03/256 B rule → 65,792; compressed limits unchanged.
-        const int budget = 65_792;
+        // 2026-12-04: compact full-screen popups (dialogs and context menus open full screen on phones),
+        // measured 66,637 B → same ceiling as AssetBudgetTests.BundleRawBudget (66,816).
+        const int budget = 66_816;
         Assert.True(bytes <= budget,
             $"sufficit-ui.css is {bytes} bytes, budget is {budget}. See AssetBudgetTests for the compressed budgets.");
     }

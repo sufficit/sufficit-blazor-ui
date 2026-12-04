@@ -7,6 +7,13 @@
      popover="manual" role="menu" aria-label="@Label" tabindex="-1"
      data-sui-defer-escape="@(DeferEscape ? "" : null)" @attributes="AdditionalAttributes"
      @onkeydown="OnKeyDown" @onclick:stopPropagation @oncontextmenu:preventDefault @oncontextmenu:stopPropagation>
+    @* Shown only on compact screens, where the menu opens full screen and there is no "outside" to tap. *@
+    <div class="sui-context-menu__compact-header">
+        <span class="sui-context-menu__title">@Label</span>
+        <button type="button" class="sui-context-menu__close" aria-label="@CloseLabel" title="@CloseLabel" @onclick="DismissAsync">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        </button>
+    </div>
     @ChildContent
 </div>
 
@@ -26,6 +33,8 @@
     [Parameter] public EventCallback OnDismiss { get; set; }
     /// <summary>Raised for every <c>keydown</c> inside the menu.</summary>
     [Parameter] public EventCallback<KeyboardEventArgs> OnKeyDown { get; set; }
+    /// <summary>Accessible name of the close button shown when the menu opens full screen on compact screens.</summary>
+    [Parameter] public string CloseLabel { get; set; } = "Fechar";
     /// <summary>When true, Escape and Tab no longer dismiss the menu and Escape keeps propagating, so the caller decides how to close it (e.g. in <see cref="OnKeyDown"/>).</summary>
     [Parameter] public bool DeferEscape { get; set; }
 
@@ -81,6 +90,13 @@
         _openedId = null;
         try { await _module.InvokeVoidAsync("close", id); }
         catch (JSDisconnectedException) { }
+    }
+
+    /// <summary>The compact close button: closes the menu and raises the dismiss callback, like a browser dismissal.</summary>
+    private async Task DismissAsync()
+    {
+        await CloseAsync();
+        await OnDismiss.InvokeAsync();
     }
 
     /// <summary>Moves keyboard focus to the first element of the open menu that matches <paramref name="selector"/>.</summary>
