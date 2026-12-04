@@ -6,6 +6,7 @@ These dated records describe decisions, implementation, validation, and delivery
 
 ## 2026-12
 
+- 2026-12-04 · [Canonical documentation paths](202612041438-ACTIVITY-DOCUMENTATION-CANONICAL-PATHS.md)
 - 2026-12-04 · [English documentation and file naming](202612041424-ACTIVITY-DOCUMENTATION-ENGLISH-AND-NAMING.md)
 - 2026-12-04 · [Locked release tooling](202612041402-ACTIVITY-RELEASE-REPRODUCIBLE-TOOLS.md)
 - 2026-12-04 · [Shared modal behavior for dialogs and drawers](202612041347-ACTIVITY-OVERLAYS-SHARED-MODAL-BEHAVIOR.md)

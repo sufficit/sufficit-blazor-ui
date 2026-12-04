@@ -34,7 +34,7 @@ three browsers, CodeQL and Component showcase).
 - **Consecutive pushes to main cancel the previous CI run.** Wait for a run to
   finish before pushing again when a full result is needed.
 - **Release:** tag from a green main (`python3 scripts/release_version.py`,
-  [RUNBOOK-RELEASE.md](../RUNBOOK-RELEASE-PACKAGE-PUBLICATION.md)). The push prints "creations being
+  [release runbook](../RUNBOOK-RELEASE-PACKAGE-PUBLICATION.md)). The push prints "creations being
   restricted" and still succeeds for a repository admin (ruleset `Release
   tags`). NuGet.org can take from three to forty minutes to list a version.
   Move `PackageValidationBaselineVersion` only after the nuspec answers 200,

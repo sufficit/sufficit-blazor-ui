@@ -4,7 +4,7 @@ Source: [EVALUATION-2026-12-01-claude-fable-5-2.md](../evaluations/EVALUATION-LI
 
 **Completed on 2026-12-02.** Every item below is either done, with its evidence in the Evidence section, or closed as not adopted with the reason in its row. This file was the plan `docs/PLAN-EVALUATION-20261201-FOLLOWUP.md` until then. Releases that carry the work: `v2.26.1201.1701`, `v2.26.1202.503`, `v2.26.1202.611`, `v2.26.1202.1743` and `v2.26.1202.1812`. Finding ids (S, C, A, T) and improvement ids (I) are the ones used there.
 
-Rule for every checkpoint: a regression test first or together with the fix, unit suite and catalog checks green, commit and push to main. Nothing here is released by a tag from this plan; releases keep following [RUNBOOK-RELEASE.md](../RUNBOOK-RELEASE-PACKAGE-PUBLICATION.md).
+Rule for every checkpoint: a regression test first or together with the fix, unit suite and catalog checks green, commit and push to main. Nothing here is released by a tag from this plan; releases keep following [release runbook](../RUNBOOK-RELEASE-PACKAGE-PUBLICATION.md).
 
 ## Step 1 — small fixes, no API break
 

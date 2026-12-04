@@ -23,3 +23,5 @@ instructions. Indexes and internal references use the canonical names.
   contents and consumer smoke tests at the root and under a path base.
 
 [Naming conventions](../README.md#documentation-conventions)
+
+[Follow-up removing the forwarding pages](202612041438-ACTIVITY-DOCUMENTATION-CANONICAL-PATHS.md).

@@ -88,8 +88,8 @@ Archive completed work in
 `activities/YYYYMMDDHHmm-ACTIVITY-FAMILY-SUBJECT.md`. Historical records dated
 only to the day retain their date-only prefixes. Keep standard entry points
 such as `README.md`, `AGENTS.md`, and `SKILL.md` at their expected paths.
-Compatibility pages link existing consumers to the canonical names.
-Update links when archiving a plan or renaming a document.
+Update inbound links when archiving a plan or renaming a document. Use the
+canonical filename in links from other repositories.
 
 | Prefix | Purpose |
 | --- | --- |

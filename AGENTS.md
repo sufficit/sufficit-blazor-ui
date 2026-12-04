@@ -10,8 +10,7 @@ Write documentation in English. Name topical files
 `TYPE-FAMILY-SUBJECT.md` in uppercase kebab-case. In `docs/activities/`,
 prefix completed records with their timestamp and use
 `YYYYMMDDHHmm-ACTIVITY-FAMILY-SUBJECT.md`. Keep conventional entry points
-and published compatibility links at their expected paths. Update
-references when renaming a document. Follow the
+at their expected paths. Update inbound links when renaming a document. Follow the
 [documentation conventions](docs/README.md#documentation-conventions).
 
 ## Consumers that reference this repository as a local sibling
