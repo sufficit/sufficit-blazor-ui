@@ -243,14 +243,17 @@ public sealed class NamingConventionTests
         // colocated module from, and a strict CSP ignores the style attribute.
         // The initializer's code lives in sui-style.js, whose stable name lets
         // hosts without Blazor initializers import it.
-        string[] initializer =
+        // The shared modal module is imported only by its two component
+        // modules, with the same version query as those imports.
+        string[] sharedAssets =
         [
             "src/wwwroot/Sufficit.Blazor.UI.lib.module.js",
             "src/wwwroot/sui-style.js",
+            "src/wwwroot/sui-modal.js",
         ];
         var offenders = RepositoryLayout.Files(RepositoryLayout.Src, "*.js")
             .Where(file => !file.EndsWith(".razor.js", StringComparison.Ordinal))
-            .Where(file => !initializer.Contains(RepositoryLayout.Relative(file)))
+            .Where(file => !sharedAssets.Contains(RepositoryLayout.Relative(file)))
             .Select(RepositoryLayout.Relative)
             .ToArray();
 

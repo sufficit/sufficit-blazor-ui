@@ -33,6 +33,7 @@ required_entries=(
   "readme.md"
   "icon.png"
   "staticwebassets/sufficit-ui.css"
+  "staticwebassets/sui-modal.js"
 )
 
 # Every collocated interop module must ship. This list used to be hand-written
@@ -228,6 +229,12 @@ for framework in net10.0; do
       "${app_base}_content/Sufficit.Blazor.UI/Components/Forms/SUIDateField.razor.js" \
       >"$date_module"
     grep -Fq 'export function' "$date_module"
+
+    modal_module="$validation_root/$app_name-$mode.sui-modal.js"
+    curl --fail --silent \
+      "${app_base}_content/Sufficit.Blazor.UI/sui-modal.js" \
+      >"$modal_module"
+    grep -Fq 'export function attachModal' "$modal_module"
 
     styles_href="$(grep -oE 'href="[^"]+\.styles[^" ]*\.css"' "$app_html" \
       | head -n 1 \

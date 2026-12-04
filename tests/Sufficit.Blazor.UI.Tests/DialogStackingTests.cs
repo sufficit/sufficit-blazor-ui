@@ -90,8 +90,10 @@ public sealed class DialogStackingTests
         var module = File.ReadAllText(Path.Combine(
             RepositoryLayout.Src, "Components", "Overlays", "SUIDialogHost.razor.js"));
 
-        Assert.Contains("dialog.closest('[inert]')", module, StringComparison.Ordinal);
-        Assert.Contains("lockPageScroll()", module, StringComparison.Ordinal);
-        Assert.Contains("unlockPageScroll()", module, StringComparison.Ordinal);
+        var behavior = File.ReadAllText(Path.Combine(RepositoryLayout.WebRoot, "sui-modal.js"));
+        Assert.Contains("lockScroll: true", module, StringComparison.Ordinal);
+        Assert.Contains("root.closest('[inert]')", behavior, StringComparison.Ordinal);
+        Assert.Contains("lockPageScroll()", behavior, StringComparison.Ordinal);
+        Assert.Contains("unlockPageScroll()", behavior, StringComparison.Ordinal);
     }
 }

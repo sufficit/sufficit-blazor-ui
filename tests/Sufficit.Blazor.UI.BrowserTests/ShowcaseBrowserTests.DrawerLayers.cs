@@ -32,10 +32,13 @@ public sealed partial class ShowcaseBrowserTests
         await trigger.ClickAsync();
         var dialog = Page.GetByRole(AriaRole.Dialog, new() { Name = "Confirmação sobre a navegação", Exact = true });
         await Expect(dialog).ToBeVisibleAsync();
+        await Expect(dialog.Locator(":focus")).ToHaveCountAsync(1);
+        await Page.WaitForFunctionAsync("document.documentElement.style.overflow === 'hidden'");
         await Page.Keyboard.PressAsync("Escape");
         await Expect(dialog).Not.ToBeVisibleAsync();
         await Expect(drawer).ToBeVisibleAsync();
         await Expect(trigger).ToBeFocusedAsync();
+        await Page.WaitForFunctionAsync("document.documentElement.style.overflow !== 'hidden'");
         await Page.Keyboard.PressAsync("Escape");
         await Expect(drawer).Not.ToBeVisibleAsync();
     }

@@ -49,7 +49,9 @@ public sealed class AssetBudgetTests
     // SUIContextMenu shares top-layer, viewport and focus logic across consumers.
     // 2026-12-02: dialog stacking and page scroll lock, tooltip hover/Escape,
     // null guards and the browser's own "today": measured 18,105 B; x1.03 -> 18,688 B.
-    private const int JsTotalBrotliBudget = 18_688; // measured 17,206 B with 3% headroom rounded up
+    // The shared modal module counts toward the same budget. It is loaded
+    // once for both hosts and detaches browser handlers on DOM removal.
+    private const int JsTotalBrotliBudget = 19_456;
     // Raw bytes of every .razor.css (source/parse cost of CSS isolation).
     // Raised 2026-09-13 for SUISlidingTabs (pill track + sliding indicator,
     // micro-interactions, responsive collapse, reduced-motion) — measured
@@ -86,7 +88,7 @@ public sealed class AssetBudgetTests
     [Fact]
     public void EveryJsModule_FitsTheParseBudget()
     {
-        var offenders = RepositoryLayout.Files(RepositoryLayout.Src, "*.razor.js")
+        var offenders = ComponentModules()
             .Select(file => (Path: RepositoryLayout.Relative(file), Size: new FileInfo(file).Length))
             .Where(module => module.Size > JsModuleRawBudget)
             .Select(module => $"{module.Path}: {module.Size} B > {JsModuleRawBudget} B")
@@ -98,12 +100,16 @@ public sealed class AssetBudgetTests
     [Fact]
     public void AllJsModulesTogether_FitTheTransferBudget()
     {
-        var total = RepositoryLayout.Files(RepositoryLayout.Src, "*.razor.js")
+        var total = ComponentModules()
             .Sum(file => Brotli(File.ReadAllBytes(file)));
 
         Assert.True(total <= JsTotalBrotliBudget,
             $"Colocated JS modules total {total} B brotli, budget {JsTotalBrotliBudget} B.");
     }
+
+    private static IEnumerable<string> ComponentModules() =>
+        RepositoryLayout.Files(RepositoryLayout.Src, "*.razor.js")
+            .Append(Path.Combine(RepositoryLayout.WebRoot, "sui-modal.js"));
 
     [Fact]
     public void ScopedComponentCss_StaysSmall()
