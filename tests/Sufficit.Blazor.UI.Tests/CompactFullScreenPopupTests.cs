@@ -29,7 +29,7 @@ public sealed class CompactFullScreenPopupTests
     [Theory]
     [InlineData("src/styles/sui-shared-dialog-host.css", ".sui-dialog {")]
     [InlineData("src/wwwroot/styles/sui-shared-dialog-host.css", ".sui-dialog {")]
-    [InlineData("src/styles/sui-shared-dialog-host.css", ".sui-context-menu {")]
+    [InlineData("src/styles/sui-shared-dialog-host.css", ":root .sui-context-menu[popover] {")]
     public void PopupsOpenFullScreenWithTheProductBackgroundOnCompactScreens(string file, string rule)
     {
         var css = File.ReadAllText(Path.Combine(RepositoryLayout.Root, file));

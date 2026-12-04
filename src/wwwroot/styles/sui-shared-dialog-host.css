@@ -50,7 +50,8 @@
     padding: max(var(--sui-space-4), env(safe-area-inset-top)) var(--sui-space-4) max(var(--sui-space-4), env(safe-area-inset-bottom));
     background: var(--sui-overlay-compact-background, var(--sui-surface));
   }
-  .sui-context-menu {
+  /* :root + [popover] outranks the component's scoped rule (.sui-context-menu[b-…]), which loads later. */
+  :root .sui-context-menu[popover] {
     inset: 0;
     width: 100vw; height: 100dvh;
     min-width: 0; max-width: none; max-height: none;
