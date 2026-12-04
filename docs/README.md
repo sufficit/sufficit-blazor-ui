@@ -20,11 +20,6 @@ concluído é arquivado em `activities/` com prefixo de timestamp
 | `EVALUATION-` | Instruções de avaliação ou avaliação datada |
 | `INVESTIGATION-` | Evidência com limite de tempo, diagnóstico e conclusões |
 
-## Planos ativos (trabalho pendente)
-
-- [Pendências deixadas pelo trabalho da avaliação de 2026-12-01](PLAN-POST-EVALUATION-BACKLOG.md) —
-  consumer validation, follow-up work and remaining evidence
-
 ## Avaliações
 - [Blazor competitors and their distinguishing features](evaluations/EVALUATION-2026-12-02-BLAZOR-COMPETITORS.md) — server-grid contracts and library profiles.
 
@@ -79,6 +74,8 @@ concluído é arquivado em `activities/` com prefixo de timestamp
 
 ## Trabalho concluído (activities/)
 
+- [Post-evaluation backlog follow-up](activities/202612040401-post-evaluation-backlog.md) —
+  completed items and the final WebKit review.
 - [SUI component adoption across consumers](activities/202612040352-consumer-migration.md) —
   implementation and verification across Blazor, Identity, Genius, and Cloud Mobile.
 - [Select icons in SUI and voicemail](activities/202612031521-select-icons.md)
