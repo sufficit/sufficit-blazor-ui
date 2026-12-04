@@ -187,9 +187,13 @@ MudBlazor — adoção é construção.
       antigos (`AppIcon`/`EmptyState`/`PageHeader`/`StatusBadge`) foram **removidos**
       do projeto `Sufficit.Identity.UI.Components`. Detalhes em
       [atividade 202608092140](activities/202608092140-completed-vault-adoption.md).
-- [ ] Navegação SUI completa no Management (`SUINavLink`/`SUINavGroup`) — o
-      NavMenu continua com classes CSS próprias (`.nav-item`); só os ícones
-      foram trocados. Requer reconciliação com o `app.css` do Management.
+- [x] Adopt `SUINavLink` and `SUINavGroup` in Management. The module
+      sections start expanded and preserve the permission filter and order.
+      The authenticated local browser check passed at 1440 and 390 px,
+      including active links, keyboard disclosure, and closing the mobile
+      drawer after following a link or pressing Escape. The solution passed
+      2,355 tests against the published SUI package in locked mode.
+      [Identity implementation and verification](https://github.com/sufficit/sufficit-identity/blob/a499ecfa/docs/activities/202612040318-management-sui-navigation.md).
 - [x] Confirmar o framework (`net10.0`) e o `ProjectReference` em cada projeto;
       um RCL Razor não atravessa diferença de framework.
 - [ ] Conferir visualmente as telas afetadas — a build não detecta regressão de
