@@ -196,7 +196,7 @@ MudBlazor — adoção é construção.
       [Identity implementation and verification](https://github.com/sufficit/sufficit-identity/blob/a499ecfa/docs/activities/202612040318-management-sui-navigation.md).
 - [x] Confirmar o framework (`net10.0`) e o `ProjectReference` em cada projeto;
       um RCL Razor não atravessa diferença de framework.
-- [ ] Complete the visual review of the affected Identity surfaces.
+- [x] Complete the visual review of the affected Identity surfaces.
   - [x] Check the public sign-in page in production (2026-12-04, Chromium
         at 1440 and 390 px). The SUI and product stylesheets loaded, the
         password field remained visible, and the page fit both widths.
@@ -206,9 +206,11 @@ MudBlazor — adoção é construção.
         Genius extension at 1440 and 390 px). The SUI page header and status
         badges rendered. At 390 px the shell and page header measured 366 px
         wide. The review was read-only.
-  - [ ] Check the new Management navigation in production. The signed-in
-        page still rendered `.nav-item` links on 2026-12-04. The local browser
-        check for Identity commit `a499ecfa` is complete.
+  - [x] Check the new Management navigation in production. The signed-in
+        page rendered four SUI navigation groups after the Identity rollout
+        on 2026-12-04. The Vault stylesheet included the new desktop
+        scrollbar, and the signed-in page measured a 12 px scrollbar gutter
+        at 1440 px.
     - [x] Confirm cluster health, active revision, and CI for the candidate.
           On 2026-12-04 all three application nodes reported readiness at
           `3c059067`. The candidate `a499ecfa` passed the
@@ -218,15 +220,16 @@ MudBlazor — adoção é construção.
     - [x] Package and verify the Identity candidate locally.
           Archive `20261204T062357Z-a499ecf.tar.gz`, SHA-256
           `6e96777041d86560a0f6eed51678b2664ef435cb8a1fa46b6d67da8c591af96f`.
-    - [ ] Restore the supported release layout, then prepare and activate the
-          release one host at a time. All three nodes currently have a regular
-          directory at `/opt/sufficit-identity`. The cluster wrappers require
-          the active path to resolve below `/opt/sufficit-identity.releases`
-          for rollback. The previous
-          [layout conversion](https://github.com/sufficit/sufficit-identity/blob/a499ecfa/docs/activities/202611061222-production-publication.md)
-          used an atomic exchange and kept the running revision as a fallback.
-          Production was inspected read-only.
-    - [ ] Verify cluster uniformity and the Management menu in the signed-in browser.
+    - [x] Verify CI and package the updated candidate `c185c19b`, including
+          the Vault scrollbar fix. The deployment used archive
+          `20261204T063151Z-c185c19.tar.gz`.
+    - [x] Restore the supported release layout, then prepare and activate the
+          release one host at a time. The original live directory on each node
+          became the rollback release under `/opt/sufficit-identity.releases`
+          by atomic exchange. The layout conversion preserved each running
+          service PID. The subsequent activation deployed `c185c19b` to all
+          three nodes and verified readiness, certificate, and JWKS uniformity.
+          [Production rollout and browser evidence](https://github.com/sufficit/sufficit-identity/blob/f1f52895/docs/activities/202612040339-management-vault-production-rollout.md).
 
 ### Fase 3 (concluída) — `sufficit-ai-genius`
 
