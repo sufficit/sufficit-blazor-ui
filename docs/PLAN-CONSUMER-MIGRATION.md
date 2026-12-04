@@ -139,6 +139,24 @@ Cada fase termina com build verde e pode parar sem deixar trabalho pela metade.
 - [ ] Conferir visualmente as telas afetadas — a build não detecta regressão de
       estilo. O visual dos componentes SUI mudou (tokens próprios, não
       Material Design).
+  - [x] Review representative Sufficit.Blazor screens with synthetic data
+        (2026-12-04, Chromium, 1440/768/390 px). Reference the consumer's
+        `DESIGN.md` collection and editor rules and the existing SUI styling.
+        All four previews passed their browser checks. Protocols kept the
+        list and editor on separate views and the save/discard footer visible
+        on mobile, including dark mode. Outbound Routes passed search,
+        URL-driven editing, simulation, and keyboard reordering. Extensions
+        kept the action column usable without horizontal scrolling and passed
+        the keyboard and filtering checks. Call Trace passed light and dark
+        layouts, the empty and retry states, role-based visibility, and the
+        200% zoom check. That preview needed a temporary fixture copy that
+        registered the existing `CallRecordingClient` and returned an empty
+        tag list from its loopback API.
+        [Preview projects and browser checks](https://github.com/sufficit/sufficit-blazor/tree/353a73a9/validation).
+  - [ ] Review the rendered screens in an authenticated production session.
+        Requests to Protocols, Call Trace, and the Extensions dashboard
+        returned HTTP 302 to Identity from an anonymous session. The local
+        preview results cover the sampled views and synthetic data.
 
 ### Fase 3 — adotar nas UIs do `sufficit-identity`
 
