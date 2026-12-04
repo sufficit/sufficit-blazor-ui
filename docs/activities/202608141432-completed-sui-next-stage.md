@@ -105,7 +105,7 @@ Decisões desta implementação:
 - [x] reavaliar `Sufficit.Identity.UI` e seus limites de framework/tema;
 - [x] migrar somente se não houver decisão de produto bloqueante;
 - [x] executar build, testes e smoke de assets do consumer;
-- [x] atualizar `PLAN-CONSUMER-MIGRATION.md` com evidência real.
+- [x] atualizar o [registro de adoção dos componentes SUI](202612040352-consumer-migration.md) com evidência real.
 
 ## Evidências e diário
 

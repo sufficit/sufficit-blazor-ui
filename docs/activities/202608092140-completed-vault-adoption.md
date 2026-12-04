@@ -2,7 +2,7 @@
 
 **Data:** 2026-08-09
 **Status:** concluída, build verde (solução identity completa)
-**Plano de origem:** [`PLAN-CONSUMER-MIGRATION.md`](../PLAN-CONSUMER-MIGRATION.md)
+**Plano de origem:** [SUI component adoption across consumers](202612040352-consumer-migration.md)
 
 ## Contexto
 

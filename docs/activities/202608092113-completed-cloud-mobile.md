@@ -4,7 +4,7 @@
 **Status:** **CONCLUÍDA**. MudBlazor removido por completo; biblioteca SUI
 expandida para cobertura total; 9 páginas + 3 shared + shell migrados. Build
 verde limpo (sem MudBlazor).
-**Plano de origem:** [`PLAN-CONSUMER-MIGRATION.md`](../PLAN-CONSUMER-MIGRATION.md)
+**Plano de origem:** [SUI component adoption across consumers](202612040352-consumer-migration.md)
 
 ## Contexto
 

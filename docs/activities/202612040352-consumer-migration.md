@@ -1,8 +1,9 @@
-# Plano — adoção dos componentes `SUI*`
+# SUI component adoption across consumers
 
 **Status:** Implementado em `sufficit-blazor`, `sufficit-ai-genius`, nas três
 superfícies de `sufficit-identity` e em `sufficit-cloud-mobile`
-**Criado:** 2026-08-09
+**Opened:** 2026-08-09
+**Closed:** 2026-12-04
 **Escopo:** `sufficit-blazor`, `sufficit-ai-genius`, `sufficit-identity`,
 `sufficit-cloud-mobile`
 
@@ -12,7 +13,7 @@ Adotar os componentes `SUI*` desta biblioteca nas aplicações Sufficit que têm
 UI Blazor, substituindo os componentes locais (e, onde couber, reduzindo a
 dependência do MudBlazor), sem quebrar o que funciona hoje.
 
-## Situação atual
+## Consumer status at the time of adoption
 
 | Projeto | Framework | UI | Status |
 | --- | --- | --- | --- |
@@ -176,7 +177,7 @@ MudBlazor — adoção é construção.
       linkado, 4 componentes promovidos (`SUIIcon`/`SUIEmptyState`/
       `SUIPageHeader`/`SUIStatusBadge`), 30 páginas + 2 layouts migrados.
       Detalhes em
-      [atividade 202608092045](activities/202608092045-completed-identity-management-adoption.md).
+      [atividade 202608092045](202608092045-completed-identity-management-adoption.md).
 - [x] `Sufficit.Identity.UI` (UI pública) — `net10.0`, referência direta à SUI,
       `sufficit-ui.css`, bundle `Sufficit.Identity.Server.styles.css` e
       `SUISelect` no seletor de cultura. Os formulários de autenticação mantêm
@@ -186,7 +187,7 @@ MudBlazor — adoção é construção.
       `AddSufficitUI` registado, `SUIThemeProvider` no `App.razor`. Os componentes
       antigos (`AppIcon`/`EmptyState`/`PageHeader`/`StatusBadge`) foram **removidos**
       do projeto `Sufficit.Identity.UI.Components`. Detalhes em
-      [atividade 202608092140](activities/202608092140-completed-vault-adoption.md).
+      [atividade 202608092140](202608092140-completed-vault-adoption.md).
 - [x] Adopt `SUINavLink` and `SUINavGroup` in Management. The module
       sections start expanded and preserve the permission filter and order.
       The authenticated local browser check passed at 1440 and 390 px,
@@ -244,8 +245,19 @@ MudBlazor — adoção é construção.
       Cada consumidor implementa o seu tema (ex.: `IdentitySuiTheme` com
       `#cc0000`) e regista via `AddSufficitUI`. Substitui a ponte CSS frágil
       anterior. Detalhes na mesma atividade da Fase 3 do Management.
-- [ ] `sufficit-blazor` migrar do `ThemeService`/`MudThemeContainer` para o
-      `ISuiTheme` (opcional — a ponte CSS de uma linha ainda funciona).
+- [x] `sufficit-blazor` uses `SUIThemeProvider` in `SufficitThemeContainer`.
+      `SufficitSuiTheme` defines the light and dark palettes, and `ThemeService`
+      resolves and persists the user's preference. The native theme was
+      [introduced in `d2ce37db`](https://github.com/sufficit/sufficit-blazor/commit/d2ce37db),
+      and the legacy MudBlazor runtime and assets were
+      [removed in `c1056ee7`](https://github.com/sufficit/sufficit-blazor/commit/c1056ee7).
+      On 2026-12-04, the production health endpoint reported
+      `Healthy` for `1.26.1204.0553+7ddd028189178d6478c3d21dbf7a573da6c117ac`.
+      Both migration commits are ancestors of that revision, which contains
+      no `MudThemeContainer` references in the app source or tests.
+      [Production deployment](https://github.com/sufficit/sufficit-blazor/actions/runs/47275614977).
+      Both `SufficitSuiThemeTests` contrast cases passed locally after a fresh
+      restore, covering light and dark primary actions and body text.
 
 ## Riscos
 

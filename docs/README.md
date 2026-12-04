@@ -24,9 +24,6 @@ concluído é arquivado em `activities/` com prefixo de timestamp
 
 - [Pendências deixadas pelo trabalho da avaliação de 2026-12-01](PLAN-POST-EVALUATION-BACKLOG.md) —
   consumer validation, follow-up work and remaining evidence
-- [Adoção dos componentes `SUI*`](PLAN-CONSUMER-MIGRATION.md) —
-  adoção básica concluída nos consumers; permanecem verificações visuais,
-  runtime WASM e navegação Management explicitamente listadas no plano
 
 ## Avaliações
 - [Blazor competitors and their distinguishing features](evaluations/EVALUATION-2026-12-02-BLAZOR-COMPETITORS.md) — server-grid contracts and library profiles.
@@ -82,6 +79,8 @@ concluído é arquivado em `activities/` com prefixo de timestamp
 
 ## Trabalho concluído (activities/)
 
+- [SUI component adoption across consumers](activities/202612040352-consumer-migration.md) —
+  implementation and verification across Blazor, Identity, Genius, and Cloud Mobile.
 - [Select icons in SUI and voicemail](activities/202612031521-select-icons.md)
 - [Full-width form fields](activities/202610141515-form-grid-full-width.md)
 - [Tabs interop lifecycle](activities/202610141545-tabs-interop-lifecycle.md)
