@@ -75,7 +75,8 @@ public sealed partial class ShowcaseBrowserTests
         var dialog = Page.GetByRole(AriaRole.Dialog, new() { Name = "Editor de demonstração", Exact = true });
         await Expect(dialog).ToBeVisibleAsync();
         var box = await dialog.BoundingBoxAsync();
-        Assert.That(box!.Width, Is.EqualTo(Math.Min(width * .92, 960)).Within(2));
+        // Compact screens (below 600 px) open dialogs full screen (owner, 2026-12-04).
+        Assert.That(box!.Width, Is.EqualTo(width < 600 ? width : Math.Min(width * .92, 960)).Within(2));
         await Page.Keyboard.PressAsync("Escape");
         await Expect(dialog).ToBeVisibleAsync();
         await dialog.GetByRole(AriaRole.Button, new() { Name = "Cancelar", Exact = true }).ClickAsync();
