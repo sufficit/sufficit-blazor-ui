@@ -136,9 +136,7 @@ Cada fase termina com build verde e pode parar sem deixar trabalho pela metade.
 - [x] Remover de `src/Components` os componentes que passaram a vir da
       biblioteca, mantendo os de domínio (`DIDTable`, `UserRolesTable`,
       `ClientView`, `Features/*`).
-- [ ] Conferir visualmente as telas afetadas — a build não detecta regressão de
-      estilo. O visual dos componentes SUI mudou (tokens próprios, não
-      Material Design).
+- [x] Review representative migrated screens in local previews and in production.
   - [x] Review representative Sufficit.Blazor screens with synthetic data
         (2026-12-04, Chromium, 1440/768/390 px). Reference the consumer's
         `DESIGN.md` collection and editor rules and the existing SUI styling.
@@ -160,15 +158,13 @@ Cada fase termina com build verde e pode parar sem deixar trabalho pela metade.
         channel records and expanded a record. Outbound Assignment opened,
         and the customer Outbound Routes page loaded and opened the simulator.
         This check was read-only.
-  - [ ] Complete the authenticated production review of Protocols. The
-        error page reproduced both without and with the selected Sufficit
-        context. Example request ID with the customer selected
-        `00-46b66183f390cc7212c161f6dd62f4dd-de6fae038525efdd-00`.
-        The source injects `ITelephonyDestinationSource` on the Protocols
-        page, and the local preview registers a fixture for that interface.
-        No corresponding registration was found in the production startup
-        source during this review. Confirm the cause against server logs or
-        a test using production service registrations.
+  - [x] Verify Protocols in the signed-in Sufficit customer context
+        (2026-12-04). A startup regression reproduced the missing
+        `ITelephonyDestinationSource` registration. After deploying
+        `7ddd0281`, the Genius browser loaded the list, opened the editor,
+        verified the name field at 390 px, and returned to the same list
+        after discarding the unsaved draft.
+        [Fix and validation](https://github.com/sufficit/sufficit-blazor/blob/ea32fedf/docs/activities/202612040307-protocols-production-render.md).
 
 ### Fase 3 — adotar nas UIs do `sufficit-identity`
 
