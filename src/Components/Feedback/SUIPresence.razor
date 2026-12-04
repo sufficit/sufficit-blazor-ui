@@ -16,7 +16,8 @@
     [Parameter] public TimeSpan ShowDelay { get; set; }
     /// <summary>How the content leaves. Defaults to <see cref="SUIPresenceExit.Normal"/>.</summary>
     [Parameter] public SUIPresenceExit Exit { get; set; } = SUIPresenceExit.Normal;
-    /// <summary>The content; it keeps its last render while fading out.</summary>
+    /// <summary>The content. It stays rendered while fading out and still follows its parent: keep the last
+    /// state yourself (for example the final status text) if it would change once the work ends.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
     /// <summary>Raised when the content has left the DOM after fading out.</summary>
     [Parameter] public EventCallback OnExited { get; set; }

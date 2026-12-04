@@ -63,9 +63,10 @@ New animated components should expose `SUIAnimation? Animation` and resolve with
 
 `SUIPresence` shows its content while `Visible` is true. `ShowDelay` keeps a state that ends quickly from
 flashing on screen: the content appears only if `Visible` is still true after the delay. When `Visible`
-turns false the content keeps its last render, fades out for the `Exit` step (`None`, `Fast` 200 ms,
+turns false the content stays rendered, fades out for the `Exit` step (`None`, `Fast` 200 ms,
 `Normal` 600 ms, `Slow` 1.5 s) and then leaves the DOM, raising `OnExited`. The steps are classes, not
 inline styles, so the motion survives a strict Content-Security-Policy; reduced motion turns it off.
+The content still follows its parent while fading: keep the final text yourself if it would change.
 
 ```razor
 <SUIPresence Visible="@_transcribing" ShowDelay="TimeSpan.FromMilliseconds(800)" Exit="SUIPresenceExit.Slow">

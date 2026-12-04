@@ -3047,7 +3047,7 @@
         "deprecated": false
       },
       {
-        "description": "The content; it keeps its last render while fading out.",
+        "description": "The content. It stays rendered while fading out and still follows its parent: keep the last state yourself (for example the final status text) if it would change once the work ends.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
