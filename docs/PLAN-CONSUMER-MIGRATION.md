@@ -89,8 +89,15 @@ Cada fase termina com build verde e pode parar sem deixar trabalho pela metade.
 - [x] Subir `<TargetFramework>` dos 6 projetos.
 - [x] Fixar `MudBlazor` em `9.8.0` durante a transição.
 - [x] Substituir os tetos incompatíveis `[*,10.0.0)` por referências `10.*`.
-- [ ] Remover os `Microsoft.AspNetCore.*` em `2.*` que forem redundantes com o
-      framework compartilhado.
+- [x] Remove redundant ASP.NET Core 2.x dependencies. Sufficit.Blazor commit
+      [`353a73a9`](https://github.com/sufficit/sufficit-blazor/commit/353a73a9)
+      removed six direct authentication references. The shared library now
+      declares `WebUtilities` 10.0.15 and retains the HTTP packages needed
+      to register and use `IHttpContextAccessor`. The Release suite passed
+      2,760 tests, the published Packing artifact passed 12 authenticated
+      transport tests, and Chromium initialized the client in WebAssembly
+      against that artifact on loopback.
+      [Dependency review](https://github.com/sufficit/sufficit-blazor/blob/353a73a9/docs/activities/202612032355-aspnetcore-dependency-review.md).
 - [x] Build e testes verdes (`Sufficit.Blazor.Tests`,
       `Sufficit.Blazor.Provisioning.Tests`, `Sufficit.Blazor.Zabbix.Tests`).
 - [x] Verify the deployed `Sufficit.Blazor.Client` in WebAssembly. On
