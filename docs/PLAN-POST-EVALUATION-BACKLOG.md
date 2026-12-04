@@ -174,6 +174,16 @@ from WebKit results and flags WebKit failures for investigation. The
 passed on December 3. The preview verified the archive and its links in a
 temporary clone, and the December 23 checkpoint remains scheduled.
 
+On 2026-12-04, the first-attempt jobs API showed six successful main Build
+WebKit jobs and three canceled WebKit jobs in the jobs sampled
+since midnight São Paulo time. There were no tag-triggered Publish runs in
+that interval. Two cancellations occurred during browser installation,
+before Playwright and axe started. The third interrupted the Playwright and
+axe step, leaving no completed assertion result. The
+[latest completed WebKit job](https://github.com/sufficit/sufficit-blazor-ui/actions/runs/47284825448/job/144879475107)
+passed Playwright and axe. The December 23 timer was verified as enabled
+and scheduled for 18:00 São Paulo time.
+
 ## Closed as not adopted
 
 These were evaluated and deliberately not done; the reasons are in the
