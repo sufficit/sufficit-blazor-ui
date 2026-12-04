@@ -209,6 +209,24 @@ MudBlazor — adoção é construção.
   - [ ] Check the new Management navigation in production. The signed-in
         page still rendered `.nav-item` links on 2026-12-04. The local browser
         check for Identity commit `a499ecfa` is complete.
+    - [x] Confirm cluster health, active revision, and CI for the candidate.
+          On 2026-12-04 all three application nodes reported readiness at
+          `3c059067`. The candidate `a499ecfa` passed the
+          [Identity CI workflow](https://github.com/sufficit/sufficit-identity/actions/runs/47280284511).
+          The intervening source changes affect the Management navigation
+          and its tests. No database migration files changed.
+    - [x] Package and verify the Identity candidate locally.
+          Archive `20261204T062357Z-a499ecf.tar.gz`, SHA-256
+          `6e96777041d86560a0f6eed51678b2664ef435cb8a1fa46b6d67da8c591af96f`.
+    - [ ] Restore the supported release layout, then prepare and activate the
+          release one host at a time. All three nodes currently have a regular
+          directory at `/opt/sufficit-identity`. The cluster wrappers require
+          the active path to resolve below `/opt/sufficit-identity.releases`
+          for rollback. The previous
+          [layout conversion](https://github.com/sufficit/sufficit-identity/blob/a499ecfa/docs/activities/202611061222-production-publication.md)
+          used an atomic exchange and kept the running revision as a fallback.
+          Production was inspected read-only.
+    - [ ] Verify cluster uniformity and the Management menu in the signed-in browser.
 
 ### Fase 3 (concluída) — `sufficit-ai-genius`
 
