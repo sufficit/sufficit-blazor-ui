@@ -27,15 +27,7 @@ export function open(panel, anchorId, x, y, dotnet, generation) {
     const items = () => [...panel.querySelectorAll('[role="menuitem"], summary')]
         .filter(item => !item.matches(':disabled, [aria-disabled="true"]') && item.getClientRects().length > 0);
 
-    // Compact screens open the menu full screen (sui-shared-dialog-host.css): no anchoring there.
-    const compact = window.matchMedia('(max-width: 599.98px)');
-
     function position() {
-        if (compact.matches) {
-            panel.style.removeProperty('left'); panel.style.removeProperty('top');
-            panel.style.removeProperty('max-width'); panel.style.removeProperty('max-height');
-            return;
-        }
         const rect = anchor?.getBoundingClientRect();
         const left = viewport?.offsetLeft ?? 0;
         const top = viewport?.offsetTop ?? 0;

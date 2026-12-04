@@ -1217,7 +1217,6 @@ Parameter|Sufficit.Blazor.UI.Components.SUIConfirmDialog.Message
 Parameter|Sufficit.Blazor.UI.Components.SUIContainer.ChildContent
 Parameter|Sufficit.Blazor.UI.Components.SUIContainer.MaxWidth
 Parameter|Sufficit.Blazor.UI.Components.SUIContextMenu.ChildContent
-Parameter|Sufficit.Blazor.UI.Components.SUIContextMenu.CloseLabel
 Parameter|Sufficit.Blazor.UI.Components.SUIContextMenu.DeferEscape
 Parameter|Sufficit.Blazor.UI.Components.SUIContextMenu.Label
 Parameter|Sufficit.Blazor.UI.Components.SUIContextMenu.MenuId
@@ -1981,7 +1980,6 @@ P|Sufficit.Blazor.UI.Components.SUIContextMenu|Microsoft.AspNetCore.Components.E
 P|Sufficit.Blazor.UI.Components.SUIContextMenu|Microsoft.AspNetCore.Components.RenderFragment|ChildContent|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIContextMenu|Sufficit.Blazor.UI.Components.SUIContextMenuRequest|Request|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIContextMenu|System.Boolean|DeferEscape|[]|get;set;
-P|Sufficit.Blazor.UI.Components.SUIContextMenu|System.String|CloseLabel|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIContextMenu|System.String|Label|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIContextMenu|System.String|MenuId|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUICopyToClipboard|Microsoft.AspNetCore.Components.RenderFragment|ChildContent|[]|get;set;

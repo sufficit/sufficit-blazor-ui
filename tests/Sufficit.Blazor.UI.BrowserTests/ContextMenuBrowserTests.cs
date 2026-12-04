@@ -12,8 +12,7 @@ public sealed class ContextMenuBrowserTests : PageTest
         while (root is not null && !File.Exists(Path.Combine(root.FullName, relativePath))) root = root.Parent;
         Assert.That(root, Is.Not.Null);
         var source = await File.ReadAllTextAsync(Path.Combine(root!.FullName, relativePath));
-        // Anchoring is a non-compact behaviour: below 600 px the menu opens full screen (no inline position).
-        await Page.SetViewportSizeAsync(640, 260);
+        await Page.SetViewportSizeAsync(380, 260);
         await Page.SetContentAsync("""
             <div style="overflow:hidden;height:40px">
               <button id="anchor">Open menu</button>
@@ -56,20 +55,15 @@ public sealed class ContextMenuBrowserTests : PageTest
         var keyboardBounds = await panel.BoundingBoxAsync();
         var anchorBounds = await anchor.BoundingBoxAsync();
         Assert.That(keyboardBounds!.Y, Is.EqualTo(anchorBounds!.Y + anchorBounds.Height).Within(1));
-        await Page.EvaluateAsync("openAt(639, 259, 3)");
+        await Page.EvaluateAsync("openAt(379, 259, 3)");
         var pointerBounds = await panel.BoundingBoxAsync();
-        Assert.That(pointerBounds!.X + pointerBounds.Width, Is.LessThanOrEqualTo(633));
+        Assert.That(pointerBounds!.X + pointerBounds.Width, Is.LessThanOrEqualTo(373));
         Assert.That(pointerBounds.Y + pointerBounds.Height, Is.LessThanOrEqualTo(253));
         await Page.Locator("#outside").ClickAsync();
         await Expect(panel).ToBeHiddenAsync();
         await Expect(Page.Locator("#outside")).ToBeFocusedAsync();
         await Page.WaitForFunctionAsync("dismissed.length === 2");
         Assert.That(await Page.EvaluateAsync<int[]>("dismissed"), Is.EqualTo(new[] { 1, 3 }));
-        // Compact screens: the menu is left to the full-screen stylesheet, with no inline anchoring.
-        await Page.SetViewportSizeAsync(380, 640);
-        await Page.EvaluateAsync("openAt(10, 10, 5)");
-        Assert.That(await Page.EvaluateAsync<string>("document.querySelector('#panel').style.left + document.querySelector('#panel').style.top"), Is.Empty);
-        await Page.EvaluateAsync("contextMenu.close('panel')");
         await Page.EvaluateAsync("openAt(null, null, 4); document.querySelector('#panel').remove(); contextMenu.close('panel')");
         await Expect(anchor).ToBeFocusedAsync();
     }
