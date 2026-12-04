@@ -196,9 +196,19 @@ MudBlazor — adoção é construção.
       [Identity implementation and verification](https://github.com/sufficit/sufficit-identity/blob/a499ecfa/docs/activities/202612040318-management-sui-navigation.md).
 - [x] Confirmar o framework (`net10.0`) e o `ProjectReference` em cada projeto;
       um RCL Razor não atravessa diferença de framework.
-- [ ] Conferir visualmente as telas afetadas — a build não detecta regressão de
-      estilo. Reconciliação entre `.sui-*` e as classes existentes do Identity
-      (`.button`, `.panel`, `.data-table`, ...) só se confirma em runtime.
+- [ ] Complete the visual review of the affected Identity surfaces.
+  - [x] Check the public sign-in page in production (2026-12-04, Chromium
+        at 1440 and 390 px). The SUI and product stylesheets loaded, the
+        password field remained visible, and the page fit both widths.
+        The culture selector opened with Enter, returned focus on Escape,
+        and switched the page to English in an isolated browser context.
+  - [x] Check the authenticated personal Vault in production (2026-12-04,
+        Genius extension at 1440 and 390 px). The SUI page header and status
+        badges rendered. At 390 px the shell and page header measured 366 px
+        wide. The review was read-only.
+  - [ ] Check the new Management navigation in production. The signed-in
+        page still rendered `.nav-item` links on 2026-12-04. The local browser
+        check for Identity commit `a499ecfa` is complete.
 
 ### Fase 3 (concluída) — `sufficit-ai-genius`
 
