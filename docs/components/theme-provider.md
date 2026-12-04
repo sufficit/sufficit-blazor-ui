@@ -41,9 +41,17 @@ opcionais de estrutura mais discreta. Eles separam cor de foco e de ação com
 `SUIPalette.Focus`/`PrimaryAction` e substituem o halo de campos pelo
 `SUILayout.FocusShadow` interno. [Contrato visual e uso](../THEME-LINEAR-INSPIRED.md).
 
-O provider é global: instâncias simultâneas com temas diferentes disputam os
-mesmos tokens. Claro/escuro/sistema e persistência pertencem ao host. A vitrine
-implementa essa política em `ShowcaseTheme.cs` e `wwwroot/theme.js`.
+## Provider scope
+
+Use one global provider per application. Global providers with different
+themes compete for the same tokens. Use `<SUIThemeProvider Scoped>` for
+isolated previews. Each scoped provider publishes tokens for its own subtree
+and its detached tooltips. The [catalog example](../../samples/Sufficit.Blazor.UI.Catalog/Components/Pages/ScopedThemes.razor)
+shows sibling and nested scopes.
+
+The host owns the light, dark, and system preference and its persistence.
+The showcase implements that policy in `ShowcaseTheme.cs` and
+`wwwroot/theme.js`.
 
 ## Content Security Policy
 

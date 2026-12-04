@@ -16,7 +16,7 @@ O rodapé usa a versão informacional da assembly compilada. Uma compilação de
 
 ## Medição reproduzível de WASM
 
-Publique a vitrine e sirva sua saída estática; veja `RUNBOOK-SHOWCASE-PAGES.md`. Execute:
+Publique a vitrine e sirva sua saída estática; veja o [runbook da vitrine](RUNBOOK-SHOWCASE-PAGES.md#gerar-e-servir-o-artefato). Execute:
 
 ```sh
 SUI_SHOWCASE_URL=http://127.0.0.1:5287/ dotnet test tests/Sufficit.Blazor.UI.BrowserTests -c Release --filter FullyQualifiedName~ShowcaseBrowserTests

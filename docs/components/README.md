@@ -5,10 +5,11 @@ componentes cujo lifecycle ou integração exigem um contrato próprio.
 
 ## Instalação comum
 
-Todo host carrega `_content/Sufficit.Blazor.UI/sufficit-ui.css` e o seu bundle
-`{Assembly}.styles.css`, registra `AddSufficitUI()` e mantém um único
-`SUIThemeProvider` na raiz interativa. Módulos `.razor.js` são importados pelos
-componentes e nunca devem ser adicionados manualmente.
+Follow the [host setup](../../README.md#instalação) to register `AddSufficitUI()`
+and load `_content/Sufficit.Blazor.UI/sufficit-ui.css` and the host's
+`{Assembly}.styles.css` bundle. Put the default `SUIThemeProvider` at the
+interactive root. See the [provider contract](theme-provider.md#provider-scope)
+for isolated themes. Leave `.razor.js` module loading to the components.
 
 ## Famílias
 
@@ -22,9 +23,16 @@ componentes e nunca devem ser adicionados manualmente.
 - [Tema](theming.md)
 - [Migração da API tipada](api-migration.md)
 
-Páginas detalhadas: [Select](select.md), [Tooltip](tooltip.md),
-[NavGroup](nav-group.md), [Dialog](dialog.md), [Stat](stat.md) e
-[ThemeProvider](theme-provider.md).
+## Component contracts
+
+- [Dialog](dialog.md)
+- [Field action alignment](field-action-alignment.md)
+- [Form grid](form-grid.md)
+- [NavGroup](nav-group.md)
+- [Select](select.md)
+- [Stat](stat.md)
+- [ThemeProvider](theme-provider.md)
+- [Tooltip](tooltip.md)
 
 ## CSP estrita
 
