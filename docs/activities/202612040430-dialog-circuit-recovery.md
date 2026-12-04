@@ -23,5 +23,11 @@ Chromium, Firefox, and WebKit. The Release component suite passed 1,530
 tests, and the catalog check compiled all 86 examples. These results cover
 the local Interactive Server catalog.
 
+The [first hosted WebKit run](https://github.com/sufficit/sufficit-blazor-ui/actions/runs/47289746880/job/144895828810)
+rendered the reopened dialog before its keyboard handler was ready. The test
+now waits for the dialog to take focus and acquire its scroll lock before
+pressing Escape. The same assertions still verify dismissal, focus restoration
+and actual page scrolling.
+
 [Browser tests](../../tests/Sufficit.Blazor.UI.BrowserTests/DialogCircuitRecoveryBrowserTests.cs)
 · [Catalog host](../../samples/Sufficit.Blazor.UI.Catalog/Program.cs)

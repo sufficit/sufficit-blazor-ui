@@ -38,6 +38,7 @@ public sealed class DialogCircuitRecoveryBrowserTests : PageTest
         await opener.PressAsync("Enter");
         await review.PressAsync("Enter");
         await Expect(confirmation).ToBeVisibleAsync();
+        await Expect(confirmation.Locator(":focus")).ToHaveCountAsync(1);
         await Page.WaitForFunctionAsync("document.documentElement.style.overflow === 'hidden'");
 
         Volatile.Write(ref disconnected, true);
@@ -76,6 +77,8 @@ public sealed class DialogCircuitRecoveryBrowserTests : PageTest
 
             await opener.PressAsync("Enter");
             await Expect(editor).ToBeVisibleAsync();
+            await Expect(editor.Locator(":focus")).ToHaveCountAsync(1);
+            await Page.WaitForFunctionAsync("document.documentElement.style.overflow === 'hidden'");
         }
         else
         {
