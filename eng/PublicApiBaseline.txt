@@ -66,6 +66,8 @@ B|Sufficit.Blazor.UI.Components.SUIPagination|Sufficit.Blazor.UI.Components.SUIC
 B|Sufficit.Blazor.UI.Components.SUIPendingChangesBar|Sufficit.Blazor.UI.Components.SUIComponentBase
 B|Sufficit.Blazor.UI.Components.SUIPopover|Sufficit.Blazor.UI.Components.SUIComponentBase
 B|Sufficit.Blazor.UI.Components.SUIPopup|Sufficit.Blazor.UI.Components.SUIComponentBase
+B|Sufficit.Blazor.UI.Components.SUIPresenceExit|System.Enum
+B|Sufficit.Blazor.UI.Components.SUIPresence|Sufficit.Blazor.UI.Components.SUIComponentBase
 B|Sufficit.Blazor.UI.Components.SUIProgressCircular|Sufficit.Blazor.UI.Components.SUIComponentBase
 B|Sufficit.Blazor.UI.Components.SUIProgressLinear|Sufficit.Blazor.UI.Components.SUIComponentBase
 B|Sufficit.Blazor.UI.Components.SUIProgressSteps|Sufficit.Blazor.UI.Components.SUIComponentBase
@@ -192,6 +194,7 @@ C|Sufficit.Blazor.UI.Components.SUIPagination|()
 C|Sufficit.Blazor.UI.Components.SUIPendingChangesBar|()
 C|Sufficit.Blazor.UI.Components.SUIPopover|()
 C|Sufficit.Blazor.UI.Components.SUIPopup|()
+C|Sufficit.Blazor.UI.Components.SUIPresence|()
 C|Sufficit.Blazor.UI.Components.SUIProgressCircular|()
 C|Sufficit.Blazor.UI.Components.SUIProgressLinear|()
 C|Sufficit.Blazor.UI.Components.SUIProgressSteps|()
@@ -428,6 +431,11 @@ F|Sufficit.Blazor.UI.Components.SUIOrigin|Sufficit.Blazor.UI.Components.SUIOrigi
 F|Sufficit.Blazor.UI.Components.SUIOrigin|Sufficit.Blazor.UI.Components.SUIOrigin|TopLeft
 F|Sufficit.Blazor.UI.Components.SUIOrigin|Sufficit.Blazor.UI.Components.SUIOrigin|TopRight
 F|Sufficit.Blazor.UI.Components.SUIOrigin|System.Int32|value__
+F|Sufficit.Blazor.UI.Components.SUIPresenceExit|Sufficit.Blazor.UI.Components.SUIPresenceExit|Fast
+F|Sufficit.Blazor.UI.Components.SUIPresenceExit|Sufficit.Blazor.UI.Components.SUIPresenceExit|None
+F|Sufficit.Blazor.UI.Components.SUIPresenceExit|Sufficit.Blazor.UI.Components.SUIPresenceExit|Normal
+F|Sufficit.Blazor.UI.Components.SUIPresenceExit|Sufficit.Blazor.UI.Components.SUIPresenceExit|Slow
+F|Sufficit.Blazor.UI.Components.SUIPresenceExit|System.Int32|value__
 F|Sufficit.Blazor.UI.Components.SUISize|Sufficit.Blazor.UI.Components.SUISize|Large
 F|Sufficit.Blazor.UI.Components.SUISize|Sufficit.Blazor.UI.Components.SUISize|Medium
 F|Sufficit.Blazor.UI.Components.SUISize|Sufficit.Blazor.UI.Components.SUISize|Small
@@ -720,6 +728,14 @@ I|Sufficit.Blazor.UI.Components.SUIPopup|Microsoft.AspNetCore.Components.ICompon
 I|Sufficit.Blazor.UI.Components.SUIPopup|Microsoft.AspNetCore.Components.IHandleAfterRender
 I|Sufficit.Blazor.UI.Components.SUIPopup|Microsoft.AspNetCore.Components.IHandleEvent
 I|Sufficit.Blazor.UI.Components.SUIPopup|System.IAsyncDisposable
+I|Sufficit.Blazor.UI.Components.SUIPresenceExit|System.IComparable
+I|Sufficit.Blazor.UI.Components.SUIPresenceExit|System.IConvertible
+I|Sufficit.Blazor.UI.Components.SUIPresenceExit|System.IFormattable
+I|Sufficit.Blazor.UI.Components.SUIPresenceExit|System.ISpanFormattable
+I|Sufficit.Blazor.UI.Components.SUIPresence|Microsoft.AspNetCore.Components.IComponent
+I|Sufficit.Blazor.UI.Components.SUIPresence|Microsoft.AspNetCore.Components.IHandleAfterRender
+I|Sufficit.Blazor.UI.Components.SUIPresence|Microsoft.AspNetCore.Components.IHandleEvent
+I|Sufficit.Blazor.UI.Components.SUIPresence|System.IDisposable
 I|Sufficit.Blazor.UI.Components.SUIProgressCircular|Microsoft.AspNetCore.Components.IComponent
 I|Sufficit.Blazor.UI.Components.SUIProgressCircular|Microsoft.AspNetCore.Components.IHandleAfterRender
 I|Sufficit.Blazor.UI.Components.SUIProgressCircular|Microsoft.AspNetCore.Components.IHandleEvent
@@ -962,6 +978,8 @@ M|Sufficit.Blazor.UI.Components.SUINumericField<`0:TValue>|System.Void|Dispose|(
 M|Sufficit.Blazor.UI.Components.SUIPopover|System.Threading.Tasks.ValueTask|DisposeAsync|()
 M|Sufficit.Blazor.UI.Components.SUIPopup|System.Threading.Tasks.Task|DismissAsync|()
 M|Sufficit.Blazor.UI.Components.SUIPopup|System.Threading.Tasks.ValueTask|DisposeAsync|()
+M|Sufficit.Blazor.UI.Components.SUIPresence|System.TimeSpan|ExitDuration|(Sufficit.Blazor.UI.Components.SUIPresenceExit)
+M|Sufficit.Blazor.UI.Components.SUIPresence|System.Void|Dispose|()
 M|Sufficit.Blazor.UI.Components.SUISelect<`0:TValue>|System.Threading.Tasks.ValueTask|DisposeAsync|()
 M|Sufficit.Blazor.UI.Components.SUISelectItem|System.Void|Dispose|()
 M|Sufficit.Blazor.UI.Components.SUISlidingTabPanel|System.Void|Dispose|()
@@ -1551,6 +1569,11 @@ Parameter|Sufficit.Blazor.UI.Components.SUIPopup.Offset
 Parameter|Sufficit.Blazor.UI.Components.SUIPopup.Open
 Parameter|Sufficit.Blazor.UI.Components.SUIPopup.OpenChanged
 Parameter|Sufficit.Blazor.UI.Components.SUIPopup.Placement
+Parameter|Sufficit.Blazor.UI.Components.SUIPresence.ChildContent
+Parameter|Sufficit.Blazor.UI.Components.SUIPresence.Exit
+Parameter|Sufficit.Blazor.UI.Components.SUIPresence.OnExited
+Parameter|Sufficit.Blazor.UI.Components.SUIPresence.ShowDelay
+Parameter|Sufficit.Blazor.UI.Components.SUIPresence.Visible
 Parameter|Sufficit.Blazor.UI.Components.SUIProgressCircular.AriaLabel
 Parameter|Sufficit.Blazor.UI.Components.SUIProgressCircular.ColorValue
 Parameter|Sufficit.Blazor.UI.Components.SUIProgressCircular.Indeterminate
@@ -2321,6 +2344,12 @@ P|Sufficit.Blazor.UI.Components.SUIPopup|System.Int32|MaxWidth|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIPopup|System.Int32|Offset|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIPopup|System.String|Label|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIPopup|System.String|PanelId|[]|get;
+P|Sufficit.Blazor.UI.Components.SUIPresence|Microsoft.AspNetCore.Components.EventCallback|OnExited|[]|get;set;
+P|Sufficit.Blazor.UI.Components.SUIPresence|Microsoft.AspNetCore.Components.RenderFragment|ChildContent|[]|get;set;
+P|Sufficit.Blazor.UI.Components.SUIPresence|Sufficit.Blazor.UI.Components.SUIPresenceExit|Exit|[]|get;set;
+P|Sufficit.Blazor.UI.Components.SUIPresence|System.Boolean|Leaving|[]|get;
+P|Sufficit.Blazor.UI.Components.SUIPresence|System.Boolean|Visible|[]|get;set;
+P|Sufficit.Blazor.UI.Components.SUIPresence|System.TimeSpan|ShowDelay|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIProgressCircular|Sufficit.Blazor.UI.Components.SUISpinDirection|SpinDirection|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIProgressCircular|System.Boolean|Indeterminate|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIProgressCircular|System.Double|Value|[]|get;set;
@@ -2811,6 +2840,7 @@ T|class|Sufficit.Blazor.UI.Components.SUIPagination
 T|class|Sufficit.Blazor.UI.Components.SUIPendingChangesBar
 T|class|Sufficit.Blazor.UI.Components.SUIPopover
 T|class|Sufficit.Blazor.UI.Components.SUIPopup
+T|class|Sufficit.Blazor.UI.Components.SUIPresence
 T|class|Sufficit.Blazor.UI.Components.SUIProgressCircular
 T|class|Sufficit.Blazor.UI.Components.SUIProgressLinear
 T|class|Sufficit.Blazor.UI.Components.SUIProgressSteps
@@ -2879,6 +2909,7 @@ T|enum|Sufficit.Blazor.UI.Components.SUIButtonType
 T|enum|Sufficit.Blazor.UI.Components.SUIColor
 T|enum|Sufficit.Blazor.UI.Components.SUIEdge
 T|enum|Sufficit.Blazor.UI.Components.SUIOrigin
+T|enum|Sufficit.Blazor.UI.Components.SUIPresenceExit
 T|enum|Sufficit.Blazor.UI.Components.SUISize
 T|enum|Sufficit.Blazor.UI.Components.SUISkeletonType
 T|enum|Sufficit.Blazor.UI.Components.SUISortDirection

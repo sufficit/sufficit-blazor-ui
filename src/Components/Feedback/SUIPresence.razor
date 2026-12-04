@@ -1,0 +1,84 @@
+@namespace Sufficit.Blazor.UI.Components
+@inherits SUIComponentBase
+@implements IDisposable
+
+@if (_rendered)
+{
+    <div class="@Classname" style="@Style" @attributes="AdditionalAttributes">@ChildContent</div>
+}
+
+@code {
+    /// <summary>Whether the content should be on screen. Turning true shows it after <see cref="ShowDelay"/>;
+    /// turning false fades it out (<see cref="Exit"/>) and then removes it.</summary>
+    [Parameter] public bool Visible { get; set; }
+    /// <summary>The content appears only if <see cref="Visible"/> is still true after this delay, so a state that
+    /// ends quickly never flashes on screen (for example 800 ms for a progress status). Defaults to none.</summary>
+    [Parameter] public TimeSpan ShowDelay { get; set; }
+    /// <summary>How the content leaves. Defaults to <see cref="SUIPresenceExit.Normal"/>.</summary>
+    [Parameter] public SUIPresenceExit Exit { get; set; } = SUIPresenceExit.Normal;
+    /// <summary>The content; it keeps its last render while fading out.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    /// <summary>Raised when the content has left the DOM after fading out.</summary>
+    [Parameter] public EventCallback OnExited { get; set; }
+
+    private bool _rendered;
+    private bool _leaving;
+    private bool _wasVisible;
+    private int _generation;
+    private CancellationTokenSource? _pending;
+
+    /// <summary>True while the content is fading out.</summary>
+    public bool Leaving => _leaving;
+
+    protected override void OnParametersSet()
+    {
+        if (Visible == _wasVisible) return;
+        _wasVisible = Visible;
+        var generation = ++_generation;
+        CancelPending();
+        if (Visible)
+        {
+            _leaving = false;
+            if (_rendered || ShowDelay <= TimeSpan.Zero) _rendered = true;
+            else _ = AfterAsync(ShowDelay, generation, () => _rendered = true);
+        }
+        else if (_rendered)
+        {
+            if (Exit == SUIPresenceExit.None) { _rendered = false; _ = OnExited.InvokeAsync(); return; }
+            _leaving = true;
+            _ = AfterAsync(ExitDuration(Exit), generation, () => { _rendered = false; _leaving = false; }, exited: true);
+        }
+    }
+
+    /// <summary>The fade-out length of each step; the transitions in sui-shared-toast-transient-feedback.css match these.</summary>
+    public static TimeSpan ExitDuration(SUIPresenceExit exit) => exit switch
+    {
+        SUIPresenceExit.Fast => TimeSpan.FromMilliseconds(200),
+        SUIPresenceExit.Normal => TimeSpan.FromMilliseconds(600),
+        SUIPresenceExit.Slow => TimeSpan.FromMilliseconds(1500),
+        _ => TimeSpan.Zero,
+    };
+
+    private async Task AfterAsync(TimeSpan delay, int generation, Action apply, bool exited = false)
+    {
+        var cancellation = _pending = new CancellationTokenSource();
+        try { await Task.Delay(delay, cancellation.Token); }
+        catch (OperationCanceledException) { return; }
+        if (generation != _generation) return;
+        apply();
+        await InvokeAsync(StateHasChanged);
+        if (exited) await OnExited.InvokeAsync();
+    }
+
+    private void CancelPending()
+    {
+        _pending?.Cancel();
+        _pending = null;
+    }
+
+    private string Classname => EffectiveClass(
+        $"sui-presence sui-presence--exit-{Exit.ToString().ToLowerInvariant()}{(_leaving ? " sui-presence--leaving" : string.Empty)}");
+
+    /// <summary>Cancels a pending entrance or exit.</summary>
+    public void Dispose() => CancelPending();
+}

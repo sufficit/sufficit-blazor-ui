@@ -58,3 +58,18 @@ The component parameter beats the application pattern.
 - `SUIStat` (all types).
 
 New animated components should expose `SUIAnimation? Animation` and resolve with `SUIAnimationPolicy.Resolve(...)`.
+
+## Delayed entrance and fading exit (`SUIPresence`)
+
+`SUIPresence` shows its content while `Visible` is true. `ShowDelay` keeps a state that ends quickly from
+flashing on screen: the content appears only if `Visible` is still true after the delay. When `Visible`
+turns false the content keeps its last render, fades out for the `Exit` step (`None`, `Fast` 200 ms,
+`Normal` 600 ms, `Slow` 1.5 s) and then leaves the DOM, raising `OnExited`. The steps are classes, not
+inline styles, so the motion survives a strict Content-Security-Policy; reduced motion turns it off.
+
+```razor
+<SUIPresence Visible="@_transcribing" ShowDelay="TimeSpan.FromMilliseconds(800)" Exit="SUIPresenceExit.Slow">
+    <div class="my-progress-toast">Transcribing…</div>
+</SUIPresence>
+```
+

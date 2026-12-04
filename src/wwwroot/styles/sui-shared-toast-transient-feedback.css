@@ -124,3 +124,10 @@
     width: auto;
   }
 }
+
+/* SUIPresence: delayed entrance and fading exit; durations match SUIPresence.ExitDuration. */
+.sui-presence { animation: sui-presence-in .18s ease-out; opacity: 1; transition: opacity var(--sui-presence-exit, .6s) ease; }
+.sui-presence--exit-fast { --sui-presence-exit: .2s; }
+.sui-presence--exit-slow { --sui-presence-exit: 1.5s; }
+.sui-presence--leaving { opacity: 0; pointer-events: none; }
+@keyframes sui-presence-in { from { opacity: 0; } }

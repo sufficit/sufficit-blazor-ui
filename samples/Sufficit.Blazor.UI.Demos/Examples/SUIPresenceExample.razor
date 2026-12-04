@@ -1,0 +1,13 @@
+@inherits DemoBase
+
+<SUIStack Spacing="3">
+    <SUIButton VariantValue="SUIVariant.Outlined" OnClick="Toggle">@(_working ? "Concluir" : "Iniciar tarefa")</SUIButton>
+    <SUIPresence Visible="_working" ShowDelay="TimeSpan.FromMilliseconds(800)" Exit="SUIPresenceExit.Slow">
+        <SUIToast Color="SUIColor.Info" Icon="" Dismissible="false">Processando… aparece só após 800 ms e desvanece ao concluir.</SUIToast>
+    </SUIPresence>
+</SUIStack>
+
+@code {
+    private bool _working;
+    private void Toggle() => _working = !_working;
+}

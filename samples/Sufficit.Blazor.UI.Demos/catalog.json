@@ -3018,6 +3018,77 @@
     ]
   },
   {
+    "name": "SUIPresence",
+    "family": "Feedback",
+    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIStack Spacing=\"3\">\n    <SUIButton VariantValue=\"SUIVariant.Outlined\" OnClick=\"Toggle\">@(_working ? \"Concluir\" : \"Iniciar tarefa\")</SUIButton>\n    <SUIPresence Visible=\"_working\" ShowDelay=\"TimeSpan.FromMilliseconds(800)\" Exit=\"SUIPresenceExit.Slow\">\n        <SUIToast Color=\"SUIColor.Info\" Icon=\"\" Dismissible=\"false\">Processando… aparece só após 800 ms e desvanece ao concluir.</SUIToast>\n    </SUIPresence>\n</SUIStack>\n\n@code {\n    private bool _working;\n    private void Toggle() => _working = !_working;\n}\n",
+    "parameters": [
+      {
+        "description": "Whether the content should be on screen. Turning true shows it after ShowDelay; turning false fades it out (Exit) and then removes it.",
+        "name": "Visible",
+        "type": "bool",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "The content appears only if Visible is still true after this delay, so a state that ends quickly never flashes on screen (for example 800 ms for a progress status). Defaults to none.",
+        "name": "ShowDelay",
+        "type": "TimeSpan",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "How the content leaves. Defaults to SUIPresenceExit.Normal.",
+        "name": "Exit",
+        "type": "SUIPresenceExit",
+        "default": "SUIPresenceExit.Normal",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "The content; it keeps its last render while fading out.",
+        "name": "ChildContent",
+        "type": "RenderFragment?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Raised when the content has left the DOM after fading out.",
+        "name": "OnExited",
+        "type": "EventCallback",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Optional user CSS classes appended to component-owned classes.",
+        "name": "Class",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Optional per-instance inline styles (consumer supplied), rendered as a style attribute. A Content-Security-Policy with style-src-attr 'none' (or a style-src without 'unsafe-inline') makes the browser ignore it: prefer Class with a stylesheet rule, or data-sui-style for --sui-* custom properties. SUI never puts its own computed values here.",
+        "name": "Style",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Unmatched HTML attributes. Components decide which element receives them via @attributes=\"AdditionalAttributes\".",
+        "name": "AdditionalAttributes",
+        "type": "Dictionary<string, object?>",
+        "default": "new()",
+        "required": false,
+        "deprecated": false
+      }
+    ]
+  },
+  {
     "name": "SUIProgressCircular",
     "family": "Feedback",
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIProgressCircular Indeterminate />\n",

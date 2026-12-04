@@ -34,6 +34,7 @@ public static partial class DemoCatalog
         "SUIEmptyState" => typeof(Examples.SUIEmptyStateExample),
         "SUIExpansionPanel" => typeof(Examples.SUIExpansionPanelExample),
         "SUIPendingChangesBar" => typeof(Examples.SUIPendingChangesBarExample),
+        "SUIPresence" => typeof(Examples.SUIPresenceExample),
         "SUIProgressCircular" => typeof(Examples.SUIProgressCircularExample),
         "SUIProgressLinear" => typeof(Examples.SUIProgressLinearExample),
         "SUISkeletonLoader" => typeof(Examples.SUISkeletonLoaderExample),
