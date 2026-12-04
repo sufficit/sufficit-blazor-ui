@@ -1,12 +1,16 @@
 # Dialog recovery after Blazor Server circuit loss
 
-The catalog now exercises two real connection-loss paths with stacked
+The catalog now exercises three real connection-loss paths with stacked
 `SUIDialogHost` dialogs. The browser test closes the native SignalR WebSocket
 and temporarily blocks new SignalR requests.
 
 - A short interruption reconnects to the same circuit. Escape closes the
   confirmation and the editor in order, restores focus to both openers, and
   releases the page scroll lock.
+- When only the original circuit has expired, Blazor resumes from persisted
+  state in the same browser document. The page component gets a new instance,
+  the old dialogs are gone, and a new dialog can open and close with Escape.
+  The page can scroll after that dialog closes.
 - When the server has evicted both the disconnected circuit and its
   persisted state, the catalog reloads. The old dialogs are gone and a new
   dialog opens and closes normally. The test uses a mouse wheel on a
@@ -18,7 +22,7 @@ ASP.NET Core's persisted-state resume rather than its reload path. The
 browser suite now waits for both retention periods before reconnecting in the
 expiry case. The runtime library and its public API required no changes.
 
-The two recovery cases and three existing dialog regressions passed on
+The three recovery cases and three existing dialog regressions passed on
 Chromium, Firefox, and WebKit. The Release component suite passed 1,530
 tests, and the catalog check compiled all 86 examples. These results cover
 the local Interactive Server catalog.

@@ -14,7 +14,7 @@ builder.Services.AddRazorComponents()
     {
         // Keep both expiry stages short for the browser tests.
         options.DisconnectedCircuitRetentionPeriod = TimeSpan.FromSeconds(8);
-        options.PersistedCircuitInMemoryRetentionPeriod = TimeSpan.FromSeconds(2);
+        options.PersistedCircuitInMemoryRetentionPeriod = TimeSpan.FromSeconds(18);
     });
 builder.Services.AddSufficitUI();
 

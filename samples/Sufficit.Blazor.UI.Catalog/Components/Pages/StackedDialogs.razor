@@ -1,11 +1,14 @@
 @page "/stacked-dialogs"
 @inject ISUIDialogService Dialogs
 
-<SUIButton OnClick="OpenEditor" data-interactive="@(RendererInfo.IsInteractive ? "true" : "false")">Abrir editor</SUIButton>
+<SUIButton OnClick="OpenEditor" data-interactive="@(RendererInfo.IsInteractive ? "true" : "false")"
+           data-page-instance="@_pageInstance">Abrir editor</SUIButton>
 <SUIButton OnClick="OpenFocusFixture">Focus fixture</SUIButton>
 <SUIDialogHost />
 
 @code {
+    private readonly string _pageInstance = Guid.NewGuid().ToString("N");
+
     private Task OpenFocusFixture() => Dialogs.ShowAsync<DialogFocusFixture>("Focus fixture", null,
         new SUIDialogOptions { ShowCloseButton = false });
 

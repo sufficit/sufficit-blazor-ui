@@ -6,9 +6,19 @@ namespace Sufficit.Blazor.UI.BrowserTests;
 
 public sealed class DialogCircuitRecoveryBrowserTests : PageTest
 {
-    [TestCase(false, TestName = "StackedDialogsResumeAndRestoreFocusAfterCircuitReconnects")]
-    [TestCase(true, TestName = "ExpiredDialogCircuitReloadsWithScrollAndFreshDialogs")]
-    public async Task StackedDialogsRecoverAfterCircuitLoss(bool expireCircuit)
+    [Test]
+    public Task StackedDialogsResumeAndRestoreFocusAfterCircuitReconnects()
+        => VerifyRecoveryAsync(Recovery.OriginalCircuit);
+
+    [Test]
+    public Task PersistedCircuitRemountsDialogsWithoutReloadingThePage()
+        => VerifyRecoveryAsync(Recovery.PersistedCircuit);
+
+    [Test]
+    public Task ExpiredDialogCircuitReloadsWithScrollAndFreshDialogs()
+        => VerifyRecoveryAsync(Recovery.ReloadedPage);
+
+    private async Task VerifyRecoveryAsync(Recovery recovery)
     {
         var catalog = Environment.GetEnvironmentVariable("SUI_CATALOG_URL") ?? "http://127.0.0.1:5180";
         var circuitEndpoint = new Regex(@"/_blazor(?:[/?]|$)");
@@ -35,6 +45,8 @@ public sealed class DialogCircuitRecoveryBrowserTests : PageTest
         var reconnectModal = Page.Locator("#components-reconnect-modal");
 
         await Expect(opener).ToHaveAttributeAsync("data-interactive", "true");
+        var originalInstance = await opener.GetAttributeAsync("data-page-instance");
+        Assert.That(originalInstance, Is.Not.Null.And.Not.Empty);
         await opener.PressAsync("Enter");
         await review.PressAsync("Enter");
         await Expect(confirmation).ToBeVisibleAsync();
@@ -52,14 +64,19 @@ public sealed class DialogCircuitRecoveryBrowserTests : PageTest
             }
             """);
         await Expect(reconnectModal).ToBeVisibleAsync();
-        if (expireCircuit)
+        if (recovery == Recovery.PersistedCircuit)
+        {
+            // Retire the original circuit before the persisted state expires.
+            await Task.Delay(TimeSpan.FromSeconds(9));
+        }
+        else if (recovery == Recovery.ReloadedPage)
         {
             // Allow the live circuit and its persisted state to expire in the catalog.
-            await Task.Delay(TimeSpan.FromSeconds(12));
+            await Task.Delay(TimeSpan.FromSeconds(28));
         }
         Volatile.Write(ref disconnected, false);
 
-        if (expireCircuit)
+        if (recovery == Recovery.ReloadedPage)
         {
             try
             {
@@ -70,7 +87,25 @@ public sealed class DialogCircuitRecoveryBrowserTests : PageTest
                 TestContext.Out.WriteLine(await reconnectModal.EvaluateAsync<string>("modal => modal.outerHTML"));
                 throw;
             }
-            await Expect(opener).ToHaveAttributeAsync("data-interactive", "true");
+        }
+        else
+        {
+            await Expect(reconnectModal).ToBeHiddenAsync(new() { Timeout = 15_000 });
+            Assert.That(await Page.EvaluateAsync<bool>("window.suiDialogTestDocument === true"), Is.True);
+        }
+
+        await Expect(opener).ToHaveAttributeAsync("data-interactive", "true");
+        if (recovery == Recovery.OriginalCircuit)
+        {
+            await Expect(opener).ToHaveAttributeAsync("data-page-instance", originalInstance!);
+            await Expect(confirmation).ToBeVisibleAsync();
+            await Page.Keyboard.PressAsync("Escape");
+            await Expect(confirmation).ToHaveCountAsync(0);
+            await Expect(review).ToBeFocusedAsync();
+        }
+        else
+        {
+            await Expect(opener).Not.ToHaveAttributeAsync("data-page-instance", originalInstance!);
             await Expect(editor).ToHaveCountAsync(0);
             await Expect(confirmation).ToHaveCountAsync(0);
             await Page.WaitForFunctionAsync("document.documentElement.style.overflow !== 'hidden'");
@@ -79,15 +114,6 @@ public sealed class DialogCircuitRecoveryBrowserTests : PageTest
             await Expect(editor).ToBeVisibleAsync();
             await Expect(editor.Locator(":focus")).ToHaveCountAsync(1);
             await Page.WaitForFunctionAsync("document.documentElement.style.overflow === 'hidden'");
-        }
-        else
-        {
-            await Expect(reconnectModal).ToBeHiddenAsync(new() { Timeout = 15_000 });
-            Assert.That(await Page.EvaluateAsync<bool>("window.suiDialogTestDocument === true"), Is.True);
-            await Expect(confirmation).ToBeVisibleAsync();
-            await Page.Keyboard.PressAsync("Escape");
-            await Expect(confirmation).ToHaveCountAsync(0);
-            await Expect(review).ToBeFocusedAsync();
         }
 
         await Page.Keyboard.PressAsync("Escape");
@@ -98,5 +124,12 @@ public sealed class DialogCircuitRecoveryBrowserTests : PageTest
         await Page.Mouse.MoveAsync(100, 200);
         await Page.Mouse.WheelAsync(0, 500);
         await Page.WaitForFunctionAsync("document.scrollingElement.scrollTop > 0");
+    }
+
+    private enum Recovery
+    {
+        OriginalCircuit,
+        PersistedCircuit,
+        ReloadedPage
     }
 }
