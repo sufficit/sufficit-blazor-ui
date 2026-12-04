@@ -153,10 +153,20 @@ Cada fase termina com build verde e pode parar sem deixar trabalho pela metade.
         registered the existing `CallRecordingClient` and returned an empty
         tag list from its loopback API.
         [Preview projects and browser checks](https://github.com/sufficit/sufficit-blazor/tree/353a73a9/validation).
-  - [ ] Review the rendered screens in an authenticated production session.
-        Requests to Protocols, Call Trace, and the Extensions dashboard
-        returned HTTP 302 to Identity from an anonymous session. The local
-        preview results cover the sampled views and synthetic data.
+  - [ ] Complete the authenticated production review. On 2026-12-04, the
+        Genius extension opened the Extensions dashboard, Call Trace, and
+        Outbound Assignment using the existing signed-in browser session.
+        The Extensions dashboard showed the customer picker and Call Trace
+        showed the guidance for a missing call selection. Review with a
+        designated customer context and call remains pending.
+        Protocols reproduced the production error page on repeated direct
+        visits. Example request ID
+        `00-8c86c998a435aa1a01318fb7a414e53e-b915009241124ed4-00`.
+        The source injects `ITelephonyDestinationSource` on the Protocols
+        page, and the local preview registers a fixture for that interface.
+        No corresponding registration was found in the production startup
+        source during this review. Confirm the cause against server logs or
+        a test using production service registrations.
 
 ### Fase 3 — adotar nas UIs do `sufficit-identity`
 
