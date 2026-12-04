@@ -74,6 +74,7 @@ concluído é arquivado em `activities/` com prefixo de timestamp
 
 ## Trabalho concluído (activities/)
 
+- [Dialog recovery after Blazor Server circuit loss](activities/202612040430-dialog-circuit-recovery.md)
 - [Post-evaluation backlog follow-up](activities/202612040401-post-evaluation-backlog.md) —
   completed items and the final WebKit review.
 - [SUI component adoption across consumers](activities/202612040352-consumer-migration.md) —

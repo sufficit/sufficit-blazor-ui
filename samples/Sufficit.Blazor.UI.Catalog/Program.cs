@@ -10,7 +10,12 @@ builder.WebHost.UseStaticWebAssets();
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
-    .AddInteractiveServerComponents();
+    .AddInteractiveServerComponents(options =>
+    {
+        // Keep both expiry stages short for the browser tests.
+        options.DisconnectedCircuitRetentionPeriod = TimeSpan.FromSeconds(8);
+        options.PersistedCircuitInMemoryRetentionPeriod = TimeSpan.FromSeconds(2);
+    });
 builder.Services.AddSufficitUI();
 
 var app = builder.Build();

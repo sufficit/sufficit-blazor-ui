@@ -1,7 +1,7 @@
 @page "/stacked-dialogs"
 @inject ISUIDialogService Dialogs
 
-<SUIButton OnClick="OpenEditor">Abrir editor</SUIButton>
+<SUIButton OnClick="OpenEditor" data-interactive="@(RendererInfo.IsInteractive ? "true" : "false")">Abrir editor</SUIButton>
 <SUIButton OnClick="OpenFocusFixture">Focus fixture</SUIButton>
 <SUIDialogHost />
 
