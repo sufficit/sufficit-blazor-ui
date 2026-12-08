@@ -71,8 +71,11 @@
   transition-delay: 0s;
 }
 .sui-drawer--responsive.sui-drawer--ready:not(.sui-drawer--compact) {
-  position: relative; inset: auto; transform: none;
-  visibility: visible; pointer-events: auto;
+  /* Beside the content, the drawer stays in view while the page scrolls and its
+     content scrolls on its own, like a permanent drawer. */
+  position: sticky; inset: auto; inset-block-start: 0; align-self: flex-start;
+  height: 100vh; height: 100dvh;
+  transform: none; visibility: visible; pointer-events: auto;
 }
 .sui-drawer--responsive:not(.sui-drawer--compact):not(.sui-drawer--open) { display: none; }
 .sui-drawer--temporary:dir(rtl),

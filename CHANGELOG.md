@@ -18,6 +18,7 @@ The project follows the `1.yy.MMdd.HHmm` Sufficit calendar in UTC, derived from 
 - `SUIVariant.Glass` and `SUICard.VariantValue`: a translucent, blurred card surface for cards placed over `SUIArtwork`.
 
 ### Fixed
+- `SUIDrawer Variant="responsive"`: beside the content (wider than the breakpoint) it now stays in view while the page scrolls, full viewport height, and its links scroll inside it, as the permanent drawer already did. It used to scroll away with the page, and a long menu could not be reached on short screens.
 - Snackbar and toast expiration stays paused until both pointer hover and keyboard focus leave.
 - Snackbar close buttons and toast actions retain keyboard focus when an earlier notification expires.
 - Rail flyouts no longer coordinate through a process-wide static event. On Blazor Server one user opening a rail group closed the flyout of every other user and touched their components outside their dispatcher. Coordination is now scoped to the session.
