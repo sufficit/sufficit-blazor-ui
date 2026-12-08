@@ -111,6 +111,19 @@ body:has(.sui-drawer--compact.sui-drawer--fullscreen-compact.sui-drawer--open) {
 .sui-container--xxl { max-width: 1920px; }
 .sui-container--false { max-width: none; }
 
+/* Before its script reports the viewport (prerender, slow or dropped circuit) a responsive
+   drawer follows the default 900px breakpoint in CSS: beside the content on wide screens,
+   hidden on narrow ones, never an overlay without its backdrop. */
+@media (min-width: 900px) {
+  .sui-drawer--responsive:not(.sui-drawer--ready) {
+    position: sticky; inset: auto; inset-block-start: 0; align-self: flex-start;
+    height: 100vh; height: 100dvh;
+    transform: none; visibility: visible; pointer-events: auto;
+  }
+}
+@media (max-width: 899.98px) {
+  .sui-drawer--responsive:not(.sui-drawer--ready) { visibility: hidden; transform: translateX(-100%); }
+}
 /* desktop layout: drawer beside content (≥900px). Mobile: drawer is overlay. */
 @media (min-width: 900px) {
   .sui-layout { flex-direction: row; }
