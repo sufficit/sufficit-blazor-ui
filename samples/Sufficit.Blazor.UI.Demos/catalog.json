@@ -2802,6 +2802,14 @@
         "deprecated": false
       },
       {
+        "description": "Inline variant for an empty list inside a card or section: one start-aligned line with a small icon and no large padding, instead of the centred illustration block. Defaults to false.",
+        "name": "Dense",
+        "type": "bool",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
         "description": "Optional user CSS classes appended to component-owned classes.",
         "name": "Class",
         "type": "string?",

@@ -1,6 +1,4 @@
-/* ------------------------------------------------------------------ *
- * Empty state
- * ------------------------------------------------------------------ */
+/* Empty state; --dense is the inline line used inside cards. */
 
 .sui-empty {
   display: flex;
@@ -19,6 +17,7 @@
 .sui-empty__title   { font-size: var(--sui-fs-h6); font-weight: 600; color: var(--sui-text-primary); }
 .sui-empty__description { font-size: var(--sui-fs-body2); margin-top: var(--sui-space-1); max-width: 44ch; }
 .sui-empty__action { margin-top: var(--sui-space-4); }
+.sui-empty__actions { width: auto; margin-top: 0; justify-content: flex-start; }
 .sui-empty__actions {
   display: flex;
   width: 100%;
@@ -44,3 +43,5 @@
     width: 100%;
   }
 }
+.sui-empty--dense{flex-flow:row wrap;justify-content:start;text-align:start;gap:var(--sui-space-2);padding:var(--sui-space-2) 0}
+.sui-empty--dense>*{margin:0;max-width:none}

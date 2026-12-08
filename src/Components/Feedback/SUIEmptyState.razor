@@ -12,7 +12,7 @@
     else if (!string.IsNullOrEmpty(Icon))
     {
         <span class="sui-empty__icon">
-            <SUIIcon Name="@Icon" Size="48" />
+            <SUIIcon Name="@Icon" Size="@(Dense ? 18 : 48)" />
         </span>
     }
 
@@ -73,10 +73,17 @@
     [Parameter]
     public SUITone? ToneValue { get; set; }
 
+    /// <summary>
+    /// Inline variant for an empty list inside a card or section: one start-aligned line with a
+    /// small icon and no large padding, instead of the centred illustration block. Defaults to false.
+    /// </summary>
+    [Parameter]
+    public bool Dense { get; set; }
+
     private string Classname
-        => EffectiveClass(ToneValue is { } tone
+        => EffectiveClass((ToneValue is { } tone
             ? $"sui-empty sui-empty--{SUIClassBuilder.Slug(tone)}"
-            : "sui-empty");
+            : "sui-empty") + (Dense ? " sui-empty--dense" : ""));
 
     // Common raw SVG paths (Heroicons outline) for direct IconPath usage.
     public static class Icons
