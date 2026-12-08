@@ -159,7 +159,9 @@ public static partial class SUIIcons
 
     /// <summary>Data usage / pie chart.</summary>
     public const string DataUsage =
-        "<path d=\"M12 2a10 10 0 1 0 10 10h-10V2Z\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/>";
+        "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\">" +
+        "<path d=\"M10.75 4.25a8 8 0 1 0 9 9h-9v-9Z\"/><path d=\"M14.25 2.75a7 7 0 0 1 7 7h-7v-7Z\"/>" +
+        "</g>";
 
     /// <summary>Glyph: magnifier. Generic search affordance; no component uses it as a default.</summary>
     public const string Search =
