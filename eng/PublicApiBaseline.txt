@@ -1647,6 +1647,7 @@ Parameter|Sufficit.Blazor.UI.Components.SUISelectItem.Icon
 Parameter|Sufficit.Blazor.UI.Components.SUISelectItem.IconColorValue
 Parameter|Sufficit.Blazor.UI.Components.SUISelectItem.Selected
 Parameter|Sufficit.Blazor.UI.Components.SUISelectItem.Value
+Parameter|Sufficit.Blazor.UI.Components.SUISkeletonLoader.Label
 Parameter|Sufficit.Blazor.UI.Components.SUISkeletonLoader.Rows
 Parameter|Sufficit.Blazor.UI.Components.SUISkeletonLoader.Size
 Parameter|Sufficit.Blazor.UI.Components.SUISkeletonLoader.Type
@@ -2425,6 +2426,7 @@ P|Sufficit.Blazor.UI.Components.SUISelectItem|System.Object|Value|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUISelectItem|System.String|Icon|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUISkeletonLoader|Sufficit.Blazor.UI.Components.SUISkeletonType|Type|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUISkeletonLoader|System.Int32|Rows|[]|get;set;
+P|Sufficit.Blazor.UI.Components.SUISkeletonLoader|System.String|Label|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUISkeletonLoader|System.String|Size|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUISlidingTabPanel|Microsoft.AspNetCore.Components.RenderFragment|ChildContent|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUISlidingTabPanel|System.Boolean|Disabled|[]|get;set;

@@ -3276,6 +3276,14 @@
         "deprecated": false
       },
       {
+        "description": "What is loading, announced to assistive technology (\"Carregando canais…\"). When set, the loader becomes a polite role=\"status\" region with the text visually hidden, so it can replace a visible \"Carregando…\" paragraph without going silent for screen readers. Null (default) keeps the loader purely decorative.",
+        "name": "Label",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
         "description": "Optional user CSS classes appended to component-owned classes.",
         "name": "Class",
         "type": "string?",

@@ -7,6 +7,7 @@ The project follows the `1.yy.MMdd.HHmm` Sufficit calendar in UTC, derived from 
 ## [Unreleased]
 
 ### Added
+- `SUISkeletonLoader.Label`: names what is loading ("Carregando canais…"). With it the loader is a busy `role="status"` region whose text is visually hidden, so it can replace a visible "Carregando…" paragraph without going silent for screen readers. Without it the loader stays decorative.
 - `SUIPresence` (Feedback): shows its content after an optional `ShowDelay` and fades it out on exit (`SUIPresenceExit`: `None`, `Fast`, `Normal`, `Slow`) before removing it, raising `OnExited`. For progress statuses that should not flash when quick and should leave smoothly when done.
 - Compact screens (up to 599.98px) open `SUIDialogHost` dialogs (the modal screens that open in the centre) full screen. Products give them a soft themed background through `--sui-overlay-compact-background` (default: surface). Context menus and other popovers stay anchored popovers (`SUIContextMenu.CloseLabel`, which 2.26.1204.1554 added for a full-screen menu, is removed again; no consumer used it).
 - `SUIDataTable.Source` binds immutable applied filters to paging, sorting, refreshes and retries. Replace the source on Apply to return to the first page.

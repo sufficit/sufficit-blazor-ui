@@ -2,7 +2,11 @@
 @namespace Sufficit.Blazor.UI.Components
 @inherits SUIComponentBase
 
-<div class="@Classname" style="@Style" @attributes="AdditionalAttributes">
+<div class="@Classname" style="@Style" role="@(HasLabel ? "status" : null)" aria-busy="@(HasLabel ? "true" : null)" @attributes="AdditionalAttributes">
+    @if (HasLabel)
+    {
+        <span class="sui-sr-only">@Label</span>
+    }
     @if (Type == SUISkeletonType.Card)
     {
         <div class="sui-skeleton sui-skeleton-card"></div>
@@ -42,6 +46,17 @@
     /// </summary>
     [Parameter]
     public string Size { get; set; } = "48px";
+
+    /// <summary>
+    /// What is loading, announced to assistive technology ("Carregando canais…"). When set, the
+    /// loader becomes a polite <c>role="status"</c> region with the text visually hidden, so it can
+    /// replace a visible "Carregando…" paragraph without going silent for screen readers.
+    /// Null (default) keeps the loader purely decorative.
+    /// </summary>
+    [Parameter]
+    public string? Label { get; set; }
+
+    private bool HasLabel => !string.IsNullOrWhiteSpace(Label);
 
     private string Classname
         => EffectiveClass("sui-skeleton-loader");
