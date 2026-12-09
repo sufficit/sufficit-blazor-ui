@@ -71,6 +71,7 @@ B|Sufficit.Blazor.UI.Components.SUIPresence|Sufficit.Blazor.UI.Components.SUICom
 B|Sufficit.Blazor.UI.Components.SUIProgressCircular|Sufficit.Blazor.UI.Components.SUIComponentBase
 B|Sufficit.Blazor.UI.Components.SUIProgressLinear|Sufficit.Blazor.UI.Components.SUIComponentBase
 B|Sufficit.Blazor.UI.Components.SUIProgressSteps|Sufficit.Blazor.UI.Components.SUIComponentBase
+B|Sufficit.Blazor.UI.Components.SUIReasonConfirmDialog|Sufficit.Blazor.UI.Components.SUIComponentBase
 B|Sufficit.Blazor.UI.Components.SUIRecordTable<`0:TItem>|Sufficit.Blazor.UI.Components.SUIComponentBase
 B|Sufficit.Blazor.UI.Components.SUIResponsive|Sufficit.Blazor.UI.Components.SUIComponentBase
 B|Sufficit.Blazor.UI.Components.SUISection|Sufficit.Blazor.UI.Components.SUIComponentBase
@@ -122,6 +123,7 @@ B|Sufficit.Blazor.UI.Services.SUIDialogOptions|System.Object
 B|Sufficit.Blazor.UI.Services.SUIDialogReference|System.Object
 B|Sufficit.Blazor.UI.Services.SUIDialogRequest|System.Object
 B|Sufficit.Blazor.UI.Services.SUIDialogService|System.Object
+B|Sufficit.Blazor.UI.Services.SUIReasonConfirmExtensions|System.Object
 B|Sufficit.Blazor.UI.Services.SUISnackbarEntry|System.Object
 B|Sufficit.Blazor.UI.Services.SUISnackbarService|System.Object
 B|Sufficit.Blazor.UI.Services.SUITexts|System.Object
@@ -198,6 +200,7 @@ C|Sufficit.Blazor.UI.Components.SUIPresence|()
 C|Sufficit.Blazor.UI.Components.SUIProgressCircular|()
 C|Sufficit.Blazor.UI.Components.SUIProgressLinear|()
 C|Sufficit.Blazor.UI.Components.SUIProgressSteps|()
+C|Sufficit.Blazor.UI.Components.SUIReasonConfirmDialog|()
 C|Sufficit.Blazor.UI.Components.SUIRecordTable<`0:TItem>|()
 C|Sufficit.Blazor.UI.Components.SUIResponsive|()
 C|Sufficit.Blazor.UI.Components.SUISection|()
@@ -745,6 +748,9 @@ I|Sufficit.Blazor.UI.Components.SUIProgressLinear|Microsoft.AspNetCore.Component
 I|Sufficit.Blazor.UI.Components.SUIProgressSteps|Microsoft.AspNetCore.Components.IComponent
 I|Sufficit.Blazor.UI.Components.SUIProgressSteps|Microsoft.AspNetCore.Components.IHandleAfterRender
 I|Sufficit.Blazor.UI.Components.SUIProgressSteps|Microsoft.AspNetCore.Components.IHandleEvent
+I|Sufficit.Blazor.UI.Components.SUIReasonConfirmDialog|Microsoft.AspNetCore.Components.IComponent
+I|Sufficit.Blazor.UI.Components.SUIReasonConfirmDialog|Microsoft.AspNetCore.Components.IHandleAfterRender
+I|Sufficit.Blazor.UI.Components.SUIReasonConfirmDialog|Microsoft.AspNetCore.Components.IHandleEvent
 I|Sufficit.Blazor.UI.Components.SUIRecordTable<`0:TItem>|Microsoft.AspNetCore.Components.IComponent
 I|Sufficit.Blazor.UI.Components.SUIRecordTable<`0:TItem>|Microsoft.AspNetCore.Components.IHandleAfterRender
 I|Sufficit.Blazor.UI.Components.SUIRecordTable<`0:TItem>|Microsoft.AspNetCore.Components.IHandleEvent
@@ -1037,6 +1043,7 @@ M|Sufficit.Blazor.UI.Services.SUIDialogRequest|System.Void|Deconstruct|(out Syst
 M|Sufficit.Blazor.UI.Services.SUIDialogService|System.Threading.Tasks.Task<Sufficit.Blazor.UI.Services.SUIDialogReference>|ShowAsync``1|(System.String,System.Collections.Generic.IDictionary<System.String,System.Object>)
 M|Sufficit.Blazor.UI.Services.SUIDialogService|System.Threading.Tasks.Task<Sufficit.Blazor.UI.Services.SUIDialogReference>|ShowAsync``1|(System.String,System.Collections.Generic.IDictionary<System.String,System.Object>,Sufficit.Blazor.UI.Services.SUIDialogOptions)
 M|Sufficit.Blazor.UI.Services.SUIDialogService|System.Threading.Tasks.Task<System.Boolean>|ConfirmAsync|(System.String,System.String)
+M|Sufficit.Blazor.UI.Services.SUIReasonConfirmExtensions|System.Threading.Tasks.Task<System.String>|ConfirmWithReasonAsync|(Sufficit.Blazor.UI.Services.ISUIDialogService,System.String,System.String,System.String,System.String,Sufficit.Blazor.UI.Components.SUITone,System.String,Sufficit.Blazor.UI.Components.SUIColor,System.String,System.String,System.String)
 M|Sufficit.Blazor.UI.Services.SUISnackbarEntry|Sufficit.Blazor.UI.Services.SUISnackbarEntry|<Clone>$|()
 M|Sufficit.Blazor.UI.Services.SUISnackbarEntry|System.Boolean|Equals|(Sufficit.Blazor.UI.Services.SUISnackbarEntry)
 M|Sufficit.Blazor.UI.Services.SUISnackbarEntry|System.Boolean|Equals|(System.Object)
@@ -1596,6 +1603,17 @@ Parameter|Sufficit.Blazor.UI.Components.SUIProgressSteps.MaxReachableIndex
 Parameter|Sufficit.Blazor.UI.Components.SUIProgressSteps.PendingStatusLabel
 Parameter|Sufficit.Blazor.UI.Components.SUIProgressSteps.StepPositionLabel
 Parameter|Sufficit.Blazor.UI.Components.SUIProgressSteps.Steps
+Parameter|Sufficit.Blazor.UI.Components.SUIReasonConfirmDialog.CancelText
+Parameter|Sufficit.Blazor.UI.Components.SUIReasonConfirmDialog.ConfirmColor
+Parameter|Sufficit.Blazor.UI.Components.SUIReasonConfirmDialog.ConfirmText
+Parameter|Sufficit.Blazor.UI.Components.SUIReasonConfirmDialog.Consequence
+Parameter|Sufficit.Blazor.UI.Components.SUIReasonConfirmDialog.ConsequenceTone
+Parameter|Sufficit.Blazor.UI.Components.SUIReasonConfirmDialog.Description
+Parameter|Sufficit.Blazor.UI.Components.SUIReasonConfirmDialog.Message
+Parameter|Sufficit.Blazor.UI.Components.SUIReasonConfirmDialog.ReasonHelperText
+Parameter|Sufficit.Blazor.UI.Components.SUIReasonConfirmDialog.ReasonLabel
+Parameter|Sufficit.Blazor.UI.Components.SUIReasonConfirmDialog.ReasonMaxLength
+Parameter|Sufficit.Blazor.UI.Components.SUIReasonConfirmDialog.ReasonPlaceholder
 Parameter|Sufficit.Blazor.UI.Components.SUIRecordTable<`0:TItem>.Actions
 Parameter|Sufficit.Blazor.UI.Components.SUIRecordTable<`0:TItem>.ActiveSelector
 Parameter|Sufficit.Blazor.UI.Components.SUIRecordTable<`0:TItem>.EmptyText
@@ -2374,6 +2392,17 @@ P|Sufficit.Blazor.UI.Components.SUIProgressSteps|System.String|AriaLabel|[]|get;
 P|Sufficit.Blazor.UI.Components.SUIProgressSteps|System.String|CompletedStatusLabel|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIProgressSteps|System.String|CurrentStatusLabel|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIProgressSteps|System.String|PendingStatusLabel|[]|get;set;
+P|Sufficit.Blazor.UI.Components.SUIReasonConfirmDialog|Sufficit.Blazor.UI.Components.SUIColor|ConfirmColor|[]|get;set;
+P|Sufficit.Blazor.UI.Components.SUIReasonConfirmDialog|Sufficit.Blazor.UI.Components.SUITone|ConsequenceTone|[]|get;set;
+P|Sufficit.Blazor.UI.Components.SUIReasonConfirmDialog|System.Int32|ReasonMaxLength|[]|get;set;
+P|Sufficit.Blazor.UI.Components.SUIReasonConfirmDialog|System.String|CancelText|[]|get;set;
+P|Sufficit.Blazor.UI.Components.SUIReasonConfirmDialog|System.String|ConfirmText|[]|get;set;
+P|Sufficit.Blazor.UI.Components.SUIReasonConfirmDialog|System.String|Consequence|[]|get;set;
+P|Sufficit.Blazor.UI.Components.SUIReasonConfirmDialog|System.String|Description|[]|get;set;
+P|Sufficit.Blazor.UI.Components.SUIReasonConfirmDialog|System.String|Message|[]|get;set;
+P|Sufficit.Blazor.UI.Components.SUIReasonConfirmDialog|System.String|ReasonHelperText|[]|get;set;
+P|Sufficit.Blazor.UI.Components.SUIReasonConfirmDialog|System.String|ReasonLabel|[]|get;set;
+P|Sufficit.Blazor.UI.Components.SUIReasonConfirmDialog|System.String|ReasonPlaceholder|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIRecordTable<`0:TItem>|Microsoft.AspNetCore.Components.RenderFragment<`0:TItem>|Actions|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIRecordTable<`0:TItem>|Microsoft.AspNetCore.Components.RenderFragment<`0:TItem>|StatusTemplate|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIRecordTable<`0:TItem>|System.Collections.Generic.IEnumerable<`0:TItem>|Items|[]|get;set;
@@ -2848,6 +2877,7 @@ T|class|Sufficit.Blazor.UI.Components.SUIPresence
 T|class|Sufficit.Blazor.UI.Components.SUIProgressCircular
 T|class|Sufficit.Blazor.UI.Components.SUIProgressLinear
 T|class|Sufficit.Blazor.UI.Components.SUIProgressSteps
+T|class|Sufficit.Blazor.UI.Components.SUIReasonConfirmDialog
 T|class|Sufficit.Blazor.UI.Components.SUIRecordTable<`0:TItem>
 T|class|Sufficit.Blazor.UI.Components.SUIResponsive
 T|class|Sufficit.Blazor.UI.Components.SUISection
@@ -2888,6 +2918,7 @@ T|class|Sufficit.Blazor.UI.Services.SUIDialogOptions
 T|class|Sufficit.Blazor.UI.Services.SUIDialogReference
 T|class|Sufficit.Blazor.UI.Services.SUIDialogRequest
 T|class|Sufficit.Blazor.UI.Services.SUIDialogService
+T|class|Sufficit.Blazor.UI.Services.SUIReasonConfirmExtensions
 T|class|Sufficit.Blazor.UI.Services.SUISnackbarEntry
 T|class|Sufficit.Blazor.UI.Services.SUISnackbarService
 T|class|Sufficit.Blazor.UI.Services.SUITexts

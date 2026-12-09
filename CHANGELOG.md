@@ -7,6 +7,7 @@ The project follows the `1.yy.MMdd.HHmm` Sufficit calendar in UTC, derived from 
 ## [Unreleased]
 
 ### Added
+- `SUIReasonConfirmDialog` and `ISUIDialogService.ConfirmWithReasonAsync`: a confirmation that needs a written reason (audited or destructive writes), with an optional consequence alert next to the actions. It completes with the trimmed reason, or null when cancelled or dismissed.
 - Default spacing for stacked form controls: inside a vertical flow container (`section`, `fieldset`, card content, expansion panel, dialog body), a field or checkbox followed by another field, a button, an action group or an alert gets `--sui-field-stack-gap` (space-3) above it. Grids and rows of fields (filter bars, `SUIFormGrid`, `SUIStack`) are untouched. Zero specificity, so any class or the variable overrides it.
 - `SUISkeletonLoader.Label`: names what is loading ("Carregando canais…"). With it the loader is a busy `role="status"` region whose text is visually hidden, so it can replace a visible "Carregando…" paragraph without going silent for screen readers. Without it the loader stays decorative.
 - `SUIEmptyState.Dense`: the inline variant for an empty list inside a card or section, one start-aligned line with an 18px icon and no block padding, instead of the centred illustration.

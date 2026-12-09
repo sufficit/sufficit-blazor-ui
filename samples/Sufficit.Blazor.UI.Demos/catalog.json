@@ -8475,6 +8475,125 @@
     ]
   },
   {
+    "name": "SUIReasonConfirmDialog",
+    "family": "Overlays",
+    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIButton OnClick=\"ConfirmWithReason\">Pausar com motivo</SUIButton>\n\n@code {\n    [Inject] protected ISUISnackbar Snackbar { get; set; } = default!;\n    [Inject] protected ISUIDialogService Dialogs { get; set; } = default!;\n    protected async Task ConfirmWithReason()\n    {\n        var reason = await Dialogs.ConfirmWithReasonAsync(\"Pausar fila\", consequence: \"Novas chamadas aguardam até a fila ser retomada.\",\n            confirmText: \"Pausar\", confirmColor: SUIColor.Error, reasonHelperText: \"Vai para a auditoria, com o seu nome.\");\n        Snackbar.Info(reason is null ? \"Cancelado.\" : $\"Pausada: {reason}\");\n    }\n}\n",
+    "parameters": [
+      {
+        "description": "Optional statement shown first in the body. Omitted when null or blank.",
+        "name": "Message",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Optional supporting paragraph below Message. Omitted when null or blank.",
+        "name": "Description",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Label of the required reason field. Defaults to \"Motivo\".",
+        "name": "ReasonLabel",
+        "type": "string",
+        "default": "\"Motivo\"",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Placeholder of the reason field. Null (default) renders none.",
+        "name": "ReasonPlaceholder",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Helper text under the reason field, usually why it is required. Null (default) renders none.",
+        "name": "ReasonHelperText",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Maximum reason length. Defaults to 400.",
+        "name": "ReasonMaxLength",
+        "type": "int",
+        "default": "400",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "What confirming will do, shown as an alert next to the actions. Omitted when null or blank.",
+        "name": "Consequence",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Tone of the consequence alert. Defaults to SUITone.Warning.",
+        "name": "ConsequenceTone",
+        "type": "SUITone",
+        "default": "SUITone.Warning",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Text of the confirm button. Null (default) uses SUITexts.Confirm.",
+        "name": "ConfirmText",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Text of the cancel button. Null (default) uses SUITexts.Cancel.",
+        "name": "CancelText",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Color of the confirm button; SUIColor.Error for destructive actions. Defaults to SUIColor.Primary.",
+        "name": "ConfirmColor",
+        "type": "SUIColor",
+        "default": "SUIColor.Primary",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Optional user CSS classes appended to component-owned classes.",
+        "name": "Class",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Optional per-instance inline styles (consumer supplied), rendered as a style attribute. A Content-Security-Policy with style-src-attr 'none' (or a style-src without 'unsafe-inline') makes the browser ignore it: prefer Class with a stylesheet rule, or data-sui-style for --sui-* custom properties. SUI never puts its own computed values here.",
+        "name": "Style",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Unmatched HTML attributes. Components decide which element receives them via @attributes=\"AdditionalAttributes\".",
+        "name": "AdditionalAttributes",
+        "type": "Dictionary<string, object?>",
+        "default": "new()",
+        "required": false,
+        "deprecated": false
+      }
+    ]
+  },
+  {
     "name": "SUITooltip",
     "family": "Overlays",
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUITooltip Text=\"Atualizar dados de demonstração\">\n<SUIIconButton Icon=\"@SUIIcons.Restart\" Title=\"Atualizar\" OnClick=\"Notify\" />\n</SUITooltip>\n\n@code {\n    [Inject] protected ISUISnackbar Snackbar { get; set; } = default!;\n    protected string? Text { get; set; } = \"Operação Sudeste\";\n    protected void Notify() => Snackbar.Success(\"Exemplo executado com sucesso.\");\n}\n",

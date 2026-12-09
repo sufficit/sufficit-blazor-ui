@@ -1,0 +1,89 @@
+@namespace Sufficit.Blazor.UI.Components
+@inherits SUIComponentBase
+@using Microsoft.AspNetCore.Components
+@using Sufficit.Blazor.UI.Services
+
+@* Confirmation that needs a written reason (audited writes, destructive actions). The reason
+   is required, the consequence sits next to the confirm button, and the dialog completes with
+   the trimmed reason, or null when it is cancelled or dismissed. *@
+<div class="sui-dialog__body">
+    @if (!string.IsNullOrWhiteSpace(Message))
+    {
+        <p class="sui-dialog__message">@Message</p>
+    }
+    @if (!string.IsNullOrWhiteSpace(Description))
+    {
+        <p class="sui-dialog__description">@Description</p>
+    }
+    <SUITextField TValue="string" Id="@_reasonId" Label="@ReasonLabel" Placeholder="@ReasonPlaceholder"
+                  HelperText="@ReasonHelperText" Immediate="true" MaxLength="@ReasonMaxLength" @bind-Value="_reason" />
+    @if (!string.IsNullOrWhiteSpace(Consequence))
+    {
+        <SUIAlert ToneValue="@ConsequenceTone" Icon="alert">@Consequence</SUIAlert>
+    }
+</div>
+<div class="sui-dialog__actions">
+    <SUIButton VariantValue="SUIVariant.Text" OnClick="Cancel">@(CancelText ?? Texts.Cancel)</SUIButton>
+    <SUIButton VariantValue="SUIVariant.Filled" ColorValue="@ConfirmColor" Disabled="@string.IsNullOrWhiteSpace(_reason)"
+               OnClick="Confirm">@(ConfirmText ?? Texts.Confirm)</SUIButton>
+</div>
+
+@code {
+    private readonly string _reasonId = $"sui-reason-{Guid.NewGuid():N}";
+    private string? _reason;
+
+    /// <summary>Optional statement shown first in the body. Omitted when null or blank.</summary>
+    [Parameter]
+    public string? Message { get; set; }
+
+    /// <summary>Optional supporting paragraph below <see cref="Message"/>. Omitted when null or blank.</summary>
+    [Parameter]
+    public string? Description { get; set; }
+
+    /// <summary>Label of the required reason field. Defaults to "Motivo".</summary>
+    [Parameter]
+    public string ReasonLabel { get; set; } = "Motivo";
+
+    /// <summary>Placeholder of the reason field. Null (default) renders none.</summary>
+    [Parameter]
+    public string? ReasonPlaceholder { get; set; }
+
+    /// <summary>Helper text under the reason field, usually why it is required. Null (default) renders none.</summary>
+    [Parameter]
+    public string? ReasonHelperText { get; set; }
+
+    /// <summary>Maximum reason length. Defaults to 400.</summary>
+    [Parameter]
+    public int ReasonMaxLength { get; set; } = 400;
+
+    /// <summary>What confirming will do, shown as an alert next to the actions. Omitted when null or blank.</summary>
+    [Parameter]
+    public string? Consequence { get; set; }
+
+    /// <summary>Tone of the consequence alert. Defaults to <c>SUITone.Warning</c>.</summary>
+    [Parameter]
+    public SUITone ConsequenceTone { get; set; } = SUITone.Warning;
+
+    /// <summary>Text of the confirm button. Null (default) uses <c>SUITexts.Confirm</c>.</summary>
+    [Parameter]
+    public string? ConfirmText { get; set; }
+
+    /// <summary>Text of the cancel button. Null (default) uses <c>SUITexts.Cancel</c>.</summary>
+    [Parameter]
+    public string? CancelText { get; set; }
+
+    /// <summary>Color of the confirm button; <c>SUIColor.Error</c> for destructive actions. Defaults to <c>SUIColor.Primary</c>.</summary>
+    [Parameter]
+    public SUIColor ConfirmColor { get; set; } = SUIColor.Primary;
+
+    [CascadingParameter]
+    internal SUIDialogReference? Dialog { get; set; }
+
+    private void Confirm()
+    {
+        if (string.IsNullOrWhiteSpace(_reason)) return;
+        Dialog?.Complete(_reason.Trim());
+    }
+
+    private void Cancel() => Dialog?.Complete(null);
+}

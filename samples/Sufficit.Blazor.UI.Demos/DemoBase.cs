@@ -34,6 +34,12 @@ public abstract class DemoBase : ComponentBase
         var result = await reference.Result;
         Snackbar.Info(result is true ? "Salvo." : result is false ? "Descartado." : "Cancelado.");
     }
+    protected async Task ConfirmWithReason()
+    {
+        var reason = await Dialogs.ConfirmWithReasonAsync("Pausar fila", consequence: "Novas chamadas aguardam até a fila ser retomada.",
+            confirmText: "Pausar", confirmColor: SUIColor.Error, reasonHelperText: "Vai para a auditoria, com o seu nome.");
+        Snackbar.Info(reason is null ? "Cancelado." : $"Pausada: {reason}");
+    }
     protected async Task<IEnumerable<string>> Search(string text, CancellationToken token)
     {
         await Task.Delay(150, token);

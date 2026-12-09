@@ -89,6 +89,7 @@ public static partial class DemoCatalog
         "SUIMenu" => typeof(Examples.SUIMenuExample),
         "SUIPopover" => typeof(Examples.SUIPopoverExample),
         "SUIPopup" => typeof(Examples.SUIPopupExample),
+        "SUIReasonConfirmDialog" => typeof(Examples.SUIReasonConfirmDialogExample),
         "SUITooltip" => typeof(Examples.SUITooltipExample),
         "SUIThemeProvider" => typeof(Examples.SUIThemeProviderExample),
         _ => throw new ArgumentOutOfRangeException(nameof(name)),
