@@ -170,6 +170,64 @@ jobs:
             --source https://api.nuget.org/v3/index.json \
             --api-key "$NUGET_API_KEY"
 
+  deploy-consumers:
+    name: Deploy consumers on the new release
+    # Apps restore the floating 2.* only when they build, so a release reached
+    # production only on the consumer's next push (or a manual deploy). Once the
+    # package is served by nuget.org this dispatches each consumer's deploy
+    # workflow. It needs a token that can run workflows in those repositories
+    # (GITHUB_TOKEN cannot reach another repository); without it the job only
+    # leaves a notice and the release itself is unaffected.
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    env:
+      DISPATCH_TOKEN: ${{ secrets.SUI_CONSUMER_DISPATCH_TOKEN }}
+      # One "owner/repo workflow-file" per line; override with the repository variable.
+      CONSUMERS: ${{ vars.SUI_CONSUMER_DEPLOYS || 'sufficit/sufficit-fleet deploy.yml' }}
+    steps:
+      - name: Explain a missing dispatch token
+        if: env.DISPATCH_TOKEN == ''
+        run: echo "::notice::SUI_CONSUMER_DISPATCH_TOKEN is not set; consumers pick up this release on their next deploy."
+
+      - name: Checkout
+        if: env.DISPATCH_TOKEN != ''
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Wait until nuget.org serves the package
+        if: env.DISPATCH_TOKEN != ''
+        id: served
+        shell: bash
+        run: |
+          version="$(python3 scripts/release_version.py "$GITHUB_REF_NAME")"
+          channel="$(python3 scripts/release_version.py --channel "$GITHUB_REF_NAME")"
+          if [[ "$channel" == "prerelease" ]]; then
+            echo "Pre-release $version: floating 2.* consumers do not resolve it; nothing to deploy."
+            echo "deploy=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          lower="${version,,}"
+          url="https://api.nuget.org/v3-flatcontainer/sufficit.blazor.ui/$lower/sufficit.blazor.ui.$lower.nupkg"
+          for attempt in $(seq 1 40); do
+            if curl -sfI "$url" >/dev/null; then echo "deploy=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+            echo "nuget.org does not serve $version yet ($attempt/40)"; sleep 60
+          done
+          echo "::error::nuget.org did not serve $version within 40 minutes; consumers were not dispatched."; exit 1
+
+      - name: Dispatch consumer deploys
+        if: env.DISPATCH_TOKEN != '' && steps.served.outputs.deploy == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ env.DISPATCH_TOKEN }}
+        run: |
+          while read -r repo workflow; do
+            [[ -z "$repo" ]] && continue
+            gh workflow run "$workflow" --repo "$repo" --ref main
+            echo "- dispatched \`$workflow\` in \`$repo\`" >> "$GITHUB_STEP_SUMMARY"
+          done <<< "$CONSUMERS"
+
   unlist-legacy:
     name: Unlist legacy versions
     # One-time, bounded cleanup. It lives here because unlisting needs the same

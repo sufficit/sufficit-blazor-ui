@@ -14,5 +14,8 @@
     `unlist_legacy_packages.py` handle release versions, site preparation,
     example validation, and legacy NuGet packages. Release script tests use
     `test_*.py`.
-- **Shell**. `validate-package.sh` inspects a built NuGet package and verifies
-  it with temporary consumers.
+- **Shell**
+  - `validate-package.sh` inspects a built NuGet package and verifies it with
+    temporary consumers.
+  - `tag-release.sh` tags a release only from a clean, pushed `main` whose push
+    Build is green (`--wait` polls while it runs).
