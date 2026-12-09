@@ -2,6 +2,6 @@
   "name": "sufficit-blazor-ui-lighthouse",
   "private": true,
   "devDependencies": {
-    "lighthouse": "12.8.2"
+    "lighthouse": "13.7.0"
   }
 }
