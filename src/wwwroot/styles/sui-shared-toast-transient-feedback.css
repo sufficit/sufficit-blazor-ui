@@ -104,8 +104,15 @@
 }
 .sui-toast-host .sui-toast {
   position: relative;
-  inset-inline-end: auto;
-  inset-block-end: auto;
+  inset-inline: auto;
+  inset-block: auto;
+  box-sizing: border-box;
+  width: 100%;
+  animation-name: sui-toast-fade-in;
+}
+
+@keyframes sui-toast-fade-in {
+  from { opacity: 0; }
 }
 
 @keyframes sui-toast-in {

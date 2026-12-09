@@ -21,6 +21,7 @@ The project follows the `1.yy.MMdd.HHmm` Sufficit calendar in UTC, derived from 
 - `SUIVariant.Glass` and `SUICard.VariantValue`: a translucent, blurred card surface for cards placed over `SUIArtwork`.
 
 ### Fixed
+- Toasts inside `SUIToastHost` fill the stack width on desktop and mobile and fade in without moving into adjacent rows.
 - `SUIDrawer Variant="responsive"`: before its script reports the viewport (prerender, slow or dropped circuit) the open drawer was a fixed overlay with no backdrop, covering the page. It now follows the default 900px breakpoint in CSS until the script is ready: beside the content on wide screens, hidden on narrow ones.
 - `SUIIcons.DataUsage` drew a filled circle over its slice, so it showed as a solid dot. It is now an outlined pie chart in the same stroke style as the other line icons.
 - `SUIDrawer Variant="responsive"`: beside the content (wider than the breakpoint) it now stays in view while the page scrolls, full viewport height, and its links scroll inside it, as the permanent drawer already did. It used to scroll away with the page, and a long menu could not be reached on short screens.
