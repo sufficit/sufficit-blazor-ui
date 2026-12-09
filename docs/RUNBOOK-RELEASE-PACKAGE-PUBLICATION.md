@@ -65,14 +65,8 @@ gh workflow run publish.yml --repo sufficit/sufficit-blazor-ui --ref main \
    `Publish tagged package` job recreates and inspects the exact package. It tests that
    artifact in minimal consumers before pushing it to NuGet. A push to
    `main` runs CI.
-4. The `Deploy consumers on the new release` job waits until nuget.org serves a
-   stable version and dispatches each consumer's deploy workflow, so apps that
-   float on `2.*` pick the release up without a push of their own. It reads one
-   `owner/repo workflow-file` per line from the repository variable
-   `SUI_CONSUMER_DEPLOYS` (default `sufficit/sufficit-fleet deploy.yml`) and runs
-   with the secret `SUI_CONSUMER_DISPATCH_TOKEN`, a token allowed to run Actions
-   workflows in those repositories. Without the secret it leaves a notice and does
-   nothing else. Pre-releases are not dispatched.
+4. Consumers that float on `2.*` pick the release up on their own next build;
+   the release never triggers a consumer deploy.
 5. Verify the published version. Update consumers to the exact version and
    refresh their lockfiles. A historical major-1 version does not establish
    support for any historical target framework.
