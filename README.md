@@ -135,7 +135,7 @@ At `SUIPalette`, `Primary` remains the brand accent. Optional fields `PrimaryAct
 
 **[Open the published showcase](https://sufficit.github.io/sufficit-blazor-ui/)**
 
-The `samples/Sufficit.Blazor.UI.Showcase` display executes the **88 components** in Blazor WebAssembly. Includes search, examples copyable Razor, public parameters, compositions and theme editor with persistent light, dark, and system preferences, three palettes, two densities and C# export. All the data is local.
+The `samples/Sufficit.Blazor.UI.Showcase` display executes the **90 components** in Blazor WebAssembly. Includes search, examples copyable Razor, public parameters, compositions and theme editor with persistent light, dark, and system preferences, three palettes, two densities and C# export. All the data is local.
 
 ```bash
 dotnet run --project samples/Sufficit.Blazor.UI.Showcase
@@ -155,7 +155,7 @@ All public components use the `SUI` prefix. The table below is derived from `src
 | Forms | `SUIAutocomplete`, `SUICheckbox`, `SUIChoiceCard`, `SUIDateField`, `SUIForm`, `SUIValidatedField`, `SUIFormGrid`, `SUINumericField`, `SUISelect`, `SUISelectItem`, `SUISwitch`, `SUISwitchButton`, `SUIFileUpload`, `SUITextField` |
 | Layout | `SUIAppBar`, `SUICard`, `SUICardActions`, `SUICardContent`, `SUICardHeader`, `SUIContainer`, `SUIDivider`, `SUIDrawer`, `SUIGrid`, `SUIItem`, `SUILayout`, `SUIPageHeader`, `SUIResponsive`, `SUISection`, `SUISpacer`, `SUIStack` |
 | Navigation | `SUIFilterScope`, `SUIFilterTree`, `SUINavGroup`, `SUINavLink`, `SUIProgressSteps`, `SUISlidingTabPanel`, `SUISlidingTabs`, `SUITabPanel`, `SUITabs` |
-| Data display | `SUIAudioPlayer`, `SUIAvatar`, `SUIChip`, `SUIDataTable`, `SUIDateTime`, `SUIIcon`, `SUIList`, `SUIListItem`, `SUIPagination`, `SUIRecordTable`, `SUIStat`, `SUITable`, `SUITableEmpty`, `SUITableSortLabel`, `SUITd`, `SUIText`, `SUITh`, `SUITimeline`, `SUITimelineItem` |
+| Data display | `SUIAudioPlayer`, `SUIAvatar`, `SUIChip`, `SUIDataTable`, `SUIDateTime`, `SUIFact`, `SUIFactList`, `SUIIcon`, `SUIList`, `SUIListItem`, `SUIPagination`, `SUIRecordTable`, `SUIStat`, `SUITable`, `SUITableEmpty`, `SUITableSortLabel`, `SUITd`, `SUIText`, `SUITh`, `SUITimeline`, `SUITimelineItem` |
 | Feedback | `SUIAlert`, `SUIEmptyState`, `SUIExpansionPanel`, `SUIPendingChangesBar`, `SUIPresence`, `SUIProgressCircular`, `SUIProgressLinear`, `SUISkeletonLoader`, `SUISnackbarHost`, `SUIStatusBadge`, `SUIStatusBanner`, `SUIToast`, `SUIToastHost` |
 | Overlays | `SUIConfirmDialog`, `SUIContextMenu`, `SUIDecisionDialog`, `SUIDialogHost`, `SUIMenu`, `SUIPopover`, `SUIPopup`, `SUIReasonConfirmDialog`, `SUITooltip` |
 

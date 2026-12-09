@@ -1,20 +1,91 @@
 @namespace Sufficit.Blazor.UI.Components
 @inherits SUIComponentBase
+@implements IAsyncDisposable
+@using Sufficit.Blazor.UI.Utilities
+@using Microsoft.JSInterop
+@inject IJSRuntime JS
 
-<ol class="@Classname" style="@Style" @attributes="AdditionalAttributes">@ChildContent</ol>
+@if (FollowLatest)
+{
+    @* A live log: its own scroll area that stays on the newest entry unless the reader
+       scrolled up, and a polite log region so assistive technology hears new entries. *@
+    <div @ref="_viewport" class="sui-timeline__viewport" role="log" aria-live="polite" aria-label="@ScrollLabel"
+         tabindex="0" data-sui-style="@ViewportStyle">
+        <ol class="@Classname" style="@Style" @attributes="AdditionalAttributes">@ChildContent</ol>
+    </div>
+}
+else
+{
+    <ol class="@Classname" style="@Style" @attributes="AdditionalAttributes">@ChildContent</ol>
+}
 
 @code {
+    private ElementReference _viewport;
+    private IJSObjectReference? _module;
+
     /// <summary>"start" (default) or "end" — places markers on the left/right.</summary>
     [Parameter]
     public string TimelinePosition { get; set; } = "start";
+
+    /// <summary>Compact rows for activity logs: small gaps and markers. Off by default.</summary>
+    [Parameter]
+    public bool Dense { get; set; }
+
+    /// <summary>
+    /// Renders the timeline in its own scroll area (see <see cref="MaxHeight"/>) that keeps the
+    /// newest entry in view as entries arrive, unless the reader scrolled up to read; it resumes
+    /// when they scroll back to the end or call <see cref="ScrollToLatestAsync"/>. Off by default.
+    /// </summary>
+    [Parameter]
+    public bool FollowLatest { get; set; }
+
+    /// <summary>Maximum height of the scroll area when <see cref="FollowLatest"/> is on, as a CSS length. Defaults to "60vh".</summary>
+    [Parameter]
+    public string MaxHeight { get; set; } = "60vh";
+
+    /// <summary>Accessible name of the scroll area when <see cref="FollowLatest"/> is on. Defaults to "Atividade".</summary>
+    [Parameter]
+    public string ScrollLabel { get; set; } = "Atividade";
 
     /// <summary>Timeline entries, normally <c>SUITimelineItem</c> components; rendered inside an <c>ol</c>.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    /// <summary>Jumps to the newest entry and resumes following. No-op unless <see cref="FollowLatest"/> is on.</summary>
+    public async Task ScrollToLatestAsync()
+    {
+        if (_module is null) return;
+        try { await _module.InvokeVoidAsync("latest", _viewport); }
+        catch (Exception ex) when (SUIInterop.IsBrowserGone(ex)) { }
+    }
+
+    /// <summary>Loads the follow module on first render and keeps the newest entry in view after every render.</summary>
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!FollowLatest) return;
+        try
+        {
+            _module ??= await JS.InvokeAsync<IJSObjectReference>("import", SUIInterop.Module("Components/DataDisplay/SUITimeline.razor.js"));
+            await _module.InvokeVoidAsync("follow", _viewport);
+        }
+        catch (Exception ex) when (SUIInterop.IsBrowserGone(ex)) { }
+    }
+
+    /// <summary>Releases the JS module; safe when the circuit is already gone.</summary>
+    public async ValueTask DisposeAsync()
+    {
+        if (_module is null) return;
+        try { await _module.DisposeAsync(); }
+        catch (Exception ex) when (SUIInterop.IsBrowserGone(ex)) { }
+    }
+
+    private string? ViewportStyle
+        => SUIStyleBuilder.Default().Add("--sui-timeline-max-height", MaxHeight, MaxHeight != "60vh").Build();
+
     private string Classname
         => SUIClassBuilder.Default("sui-timeline")
             .AddClass($"sui-timeline--{TimelinePosition?.ToLowerInvariant()}", !string.IsNullOrWhiteSpace(TimelinePosition))
+            .AddClass("sui-timeline--dense", Dense)
             .AddClass(Class)
             .Build();
 }

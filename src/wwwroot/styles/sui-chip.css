@@ -123,3 +123,17 @@
 .sui-chip--text.sui-chip--info { background: transparent; color: var(--sui-color-info); }
 .sui-chip--outlined.sui-chip--secondary,
 .sui-chip--text.sui-chip--secondary { background: transparent; color: var(--sui-color-secondary); }
+
+/* Filter toggle: a selected chip reads as on (tinted, primary border) next to the off ones. */
+.sui-chip--selected {
+  --_chip-bg: color-mix(in srgb, var(--sui-color-primary) 14%, var(--sui-surface));
+  --_chip-bd: var(--sui-color-primary);
+  --_chip-fg: var(--sui-text-primary);
+}
+/* Accent: a consumer colour tints the chip without a new semantic colour. */
+.sui-chip--accent {
+  --_chip-bg: color-mix(in srgb, var(--sui-chip-accent) 18%, var(--sui-surface));
+  --_chip-bd: color-mix(in srgb, var(--sui-chip-accent) 45%, transparent);
+  --_chip-fg: var(--sui-text-primary);
+}
+.sui-chip--accent .sui-chip__leading { color: var(--sui-chip-accent); }

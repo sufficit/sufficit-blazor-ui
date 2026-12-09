@@ -30,6 +30,6 @@ while true; do
 done
 
 version=$(python3 scripts/release_version.py)
-git tag -a "v$version" -m "Sufficit.Blazor.UI $version"
+git tag -a "v$version" -m "Sufficit.Blazor.UI $version" "$head"
 git push --quiet origin "v$version"
 echo "Tagged v$version from ${head:0:7}; the Publish workflow takes it from here."

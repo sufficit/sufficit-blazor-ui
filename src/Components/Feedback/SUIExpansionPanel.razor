@@ -82,6 +82,14 @@
     [Parameter]
     public RenderFragment? HeaderContent { get; set; }
 
+    /// <summary>
+    /// Inline disclosure for "Ver detalhes" inside a row or a log entry: a small text toggle
+    /// with no divider, background or padding block, instead of the full-width panel header.
+    /// Off by default.
+    /// </summary>
+    [Parameter]
+    public bool Dense { get; set; }
+
     private readonly string _contentId = $"sui-expansion-{Guid.NewGuid():N}";
     private string ContentId => $"{_contentId}-content";
 
@@ -91,9 +99,9 @@
         => ExpandedState ? "sui-expansion__chevron sui-expansion__chevron--expanded" : "sui-expansion__chevron";
 
     private string Classname
-        => EffectiveClass(ExpandedState
+        => EffectiveClass((ExpandedState
             ? "sui-expansion sui-expansion--expanded"
-            : "sui-expansion");
+            : "sui-expansion") + (Dense ? " sui-expansion--dense" : ""));
 
     private async Task ToggleAsync()
     {

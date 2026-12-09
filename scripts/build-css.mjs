@@ -12,6 +12,9 @@ const outputPath = path.join(repositoryRoot, "src", "wwwroot", "sufficit-ui.css"
 const checkOnly = process.argv.includes("--check");
 
 const budgets = {
+  // Ratcheted 2026-12-09 for the consumer-migration wave (Fleet on SUI): form rhythm,
+  // responsive-drawer pre-script rules, SUIFactList, selectable/accent SUIChip.
+  // Measured 67,739 / 12,310 / 10,741 B; budgets = measured x 1.03 rounded up.
   // Soft buttons add 235 B raw / 41 B gzip after removing redundant rules.
   // Includes viewport-safe autocomplete and semantic action contrasts (2026-09 review).
   // Includes the accessible responsive drawer, focus-safe full-screen mode,
@@ -76,9 +79,9 @@ const budgets = {
   // hover drift) and the SUICard Glass surface add 1,108 B raw / 186 B gzip /
   // 188 B Brotli. Measured 64,849 / 11,826 / 10,327 B; documented 3% rule
   // rounded up to 256 B.
-  raw: 66_816,
-  gzip: 12_288,
-  brotli: 10_752,
+  raw: 69_888,
+  gzip: 12_800,
+  brotli: 11_264,
 };
 
 const result = bundle({

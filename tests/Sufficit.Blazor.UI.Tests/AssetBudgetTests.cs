@@ -25,9 +25,11 @@ public sealed class AssetBudgetTests
     // Compressed ceilings remain unchanged (11,640 gzip / 10,139 Brotli).
     // 2026-11-23: SUIArtwork (decorative generated layer) and the SUICard
     // Glass surface; 3%/256 B rule.
-    private const int BundleRawBudget = 66_816;               // measured 64,849 B
-    private const int BundleGzipBudget = 12_288;              // measured 11,826 B (2026-11-23)
-    private const int BundleBrotliBudget = 10_752;            // measured 10,327 B (2026-11-23)
+    // 2026-12-09: consumer-migration wave (form rhythm, responsive drawer before its
+    // script, SUIFactList, selectable/accent SUIChip); 3% rule.
+    private const int BundleRawBudget = 69_888;               // measured 67,739 B
+    private const int BundleGzipBudget = 12_800;              // measured 12,310 B (2026-12-09)
+    private const int BundleBrotliBudget = 11_264;            // measured 10,741 B (2026-12-09)
     private const int JsModuleRawBudget = 12 * 1024;
     // Every colocated module together, Brotli. Numeric interop remains opt-in;
     // this ceiling measures all of them at once. Raised 2026-09-13 for the
@@ -70,7 +72,9 @@ public sealed class AssetBudgetTests
     // ExpansionPanel mounted content/header slot. Measured 49,106 B; +3%.
     // 2026-11-16: file chooser and native audio player share scoped CSS instead
     // of consumer styles. Measured 51,792 B; documented 3%/256 B headroom.
-    private const int IsolatedCssRawBudget = 53_504; // measured 51,792 B
+    // 2026-12-09: timeline appearances, dense rows and live-log viewport; dense
+    // expansion panel. Measured 55,457 B; 3% rule.
+    private const int IsolatedCssRawBudget = 57_344; // measured 55,457 B
 
     [Fact]
     public void GlobalStylesheet_FitsTheTransferBudget()

@@ -16,6 +16,8 @@ public static partial class DemoCatalog
         "SUIChip" => typeof(Examples.SUIChipExample),
         "SUIDataTable" => typeof(Examples.SUIDataTableExample),
         "SUIDateTime" => typeof(Examples.SUIDateTimeExample),
+        "SUIFact" => typeof(Examples.SUIFactExample),
+        "SUIFactList" => typeof(Examples.SUIFactListExample),
         "SUIIcon" => typeof(Examples.SUIIconExample),
         "SUIList" => typeof(Examples.SUIListExample),
         "SUIListItem" => typeof(Examples.SUIListItemExample),

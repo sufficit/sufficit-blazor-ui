@@ -28,10 +28,11 @@ public sealed class SUIStyleBuilder
 
     private const int MaximumValueLength = 256;
 
-    /// <summary>Functions a geometry value may call; none fetches a resource.</summary>
+    /// <summary>Functions a geometry or colour value may call; none fetches a resource.</summary>
     private static readonly HashSet<string> AllowedFunctions = new(StringComparer.OrdinalIgnoreCase)
     {
         "var", "calc", "min", "max", "clamp", "minmax", "repeat", "fit-content",
+        "rgb", "rgba", "hsl", "hsla", "hwb", "lab", "lch", "oklab", "oklch", "color-mix",
     };
 
     private readonly StringBuilder _value = new();

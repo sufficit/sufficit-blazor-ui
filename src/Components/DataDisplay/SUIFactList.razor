@@ -1,0 +1,22 @@
+@namespace Sufficit.Blazor.UI.Components
+@inherits SUIComponentBase
+
+@* Key/value facts (pod, node, image, memory…) as a description list: label column and value
+   column on wide screens, label above value on narrow ones. *@
+<dl class="@Classname" style="@Style" @attributes="AdditionalAttributes">@ChildContent</dl>
+
+@code {
+    /// <summary>The facts; normally <c>SUIFact</c> elements.</summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Keeps the two columns on narrow screens instead of stacking label over value. Off by default.</summary>
+    [Parameter]
+    public bool Inline { get; set; }
+
+    private string Classname
+        => SUIClassBuilder.Default("sui-facts")
+            .AddClass("sui-facts--inline", Inline)
+            .AddClass(Class)
+            .Build();
+}

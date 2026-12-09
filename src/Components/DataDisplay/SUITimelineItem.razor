@@ -44,6 +44,9 @@
     /// <summary>Visual variant of the marker dot. Null (default) renders <c>SUIVariant.Filled</c>.</summary>
     [Parameter] public SUIVariant? VariantValue { get; set; }
 
+    /// <summary>How the entry reads (code, note, highlight). Defaults to <c>SUITimelineAppearance.Default</c>.</summary>
+    [Parameter] public SUITimelineAppearance Appearance { get; set; }
+
     /// <summary>Optional structured title. Existing free-form child content remains supported.</summary>
     [Parameter]
     public string? Title { get; set; }
@@ -80,6 +83,7 @@
     private string Classname
         => SUIClassBuilder.Default("sui-timeline__item")
             .AddClass($"sui-timeline__item--{SizeSlug}")
+            .AddClass($"sui-timeline__item--{SUIClassBuilder.Slug(Appearance)} sui-timeline__item--tone-{ToneSlug}", Appearance != SUITimelineAppearance.Default)
             .AddClass(Class)
             .Build();
 }

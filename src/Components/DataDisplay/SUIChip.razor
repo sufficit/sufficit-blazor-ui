@@ -1,11 +1,12 @@
 @namespace Sufficit.Blazor.UI.Components
 @inherits SUIComponentBase
 
-<span class="@Classname" style="@Style" @attributes="AdditionalAttributes">
+<span class="@Classname" style="@Style" data-sui-style="@CssomStyle" @attributes="AdditionalAttributes">
     @if (OnClick.HasDelegate)
     {
         <button type="button"
                 class="sui-chip__action"
+                aria-pressed="@(Selected is { } pressed ? (pressed ? "true" : "false") : null)"
                 aria-label="@EffectiveActionLabel"
                 title="@EffectiveActionLabel"
                 @onclick="ClickAsync">
@@ -80,6 +81,22 @@
     [Parameter]
     public EventCallback OnRemove { get; set; }
 
+    /// <summary>
+    /// Toggle state of an actionable chip used as a filter. Null (default) renders a plain
+    /// action; true/false adds <c>aria-pressed</c> and the selected look, so a row of chips works
+    /// as a set of filter toggles.
+    /// </summary>
+    [Parameter]
+    public bool? Selected { get; set; }
+
+    /// <summary>
+    /// Any CSS colour that tints the chip (background, border, leading icon) when the semantic
+    /// colours do not fit, e.g. a colour derived from an id so a tenant looks the same on every
+    /// screen. Applied through data-sui-style (CSP-safe). Null (default) keeps <see cref="ColorValue"/>.
+    /// </summary>
+    [Parameter]
+    public string? Accent { get; set; }
+
     /// <summary>Accessible label and tooltip for the remove action.</summary>
     [Parameter]
     public string RemoveLabel { get; set; } = "Remover";
@@ -95,8 +112,13 @@
             .AddClass("sui-chip--wrap", Wrap)
             .AddClass("sui-chip--actionable", OnClick.HasDelegate)
             .AddClass("sui-chip--removable", OnRemove.HasDelegate)
+            .AddClass("sui-chip--selected", Selected == true)
+            .AddClass("sui-chip--accent", !string.IsNullOrWhiteSpace(Accent))
             .AddClass(Class)
             .Build();
+
+    private string? CssomStyle
+        => SUIStyleBuilder.Default().Add("--sui-chip-accent", Accent, !string.IsNullOrWhiteSpace(Accent)).Build();
 
     private bool IsSmall => SUIClassBuilder.Slug(EffectiveSize) == "small";
     private bool IsLarge => SUIClassBuilder.Slug(EffectiveSize) == "large";

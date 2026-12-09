@@ -35,7 +35,10 @@ public sealed class PerformanceBudgetBrowserTests : PageTest
     // 2026-12-01: evaluation follow-up (control boundary token, :checked switch,
     // hoverable tooltip, context menu and artwork since the last measure).
     // Chromium measured 138,498 B locally; ×1.03 = 142,653 B -> 139 KiB.
-    private const long CssTransferBudget = 139 * 1024; // measured 138,498 B
+    // 2026-12-09: consumer-migration wave (form rhythm, responsive drawer before its script,
+    // SUIFactList, selectable/accent SUIChip, timeline appearances and live log, dense
+    // expansion panel). Chromium measured 143,387 B locally; ×1.03 = 147,689 B -> 145 KiB.
+    private const long CssTransferBudget = 145 * 1024; // measured 143,387 B
     private const long TotalTransferBudget = 900 * 1024;
     private const double LargestContentfulPaintBudgetMs = 2500;
     private const double CumulativeLayoutShiftBudget = 0.1;
