@@ -1,0 +1,33 @@
+@namespace Sufficit.Blazor.UI.Components
+@using Microsoft.AspNetCore.Components.Sections
+@inherits SUIComponentBase
+
+<CascadingValue Value="this" IsFixed="true">
+    @ChildContent
+</CascadingValue>
+
+<div class="@EffectiveClass("sui-toast-host sui-toast-stack")" style="@Style" hidden="@(_toasts.Count == 0)" @attributes="AdditionalAttributes">
+    @foreach (var toast in _toasts)
+    {
+        <SectionOutlet @key="toast" SectionId="toast" />
+    }
+</div>
+
+@code {
+    /// <summary>Application content containing toasts whose display and actions are owned by their producer.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private readonly List<SUIToast> _toasts = [];
+
+    internal void Add(SUIToast toast)
+    {
+        _toasts.Insert(0, toast);
+        StateHasChanged();
+    }
+
+    internal void Remove(SUIToast toast)
+    {
+        _toasts.Remove(toast);
+        StateHasChanged();
+    }
+}

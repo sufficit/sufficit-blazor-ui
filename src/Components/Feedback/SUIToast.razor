@@ -1,25 +1,41 @@
 @namespace Sufficit.Blazor.UI.Components
 @inherits SUIComponentBase
+@using Microsoft.AspNetCore.Components.Sections
+@implements IDisposable
 
-<div id="@Id" class="@Classname" style="@Style"
-     role="alert" aria-live="assertive" @attributes="AdditionalAttributes"
-     @onmouseenter="() => SetPauseReasonAsync(NotificationPauseReason.Pointer, active: true)"
-     @onmouseleave="() => SetPauseReasonAsync(NotificationPauseReason.Pointer, active: false)"
-     @onfocusin="() => SetPauseReasonAsync(NotificationPauseReason.Focus, active: true)"
-     @onfocusout="() => SetPauseReasonAsync(NotificationPauseReason.Focus, active: false)">
-    <span class="sui-toast__icon" aria-hidden="true">@Icon</span>
-
-    <div class="sui-toast__content">
-        @ChildContent
-    </div>
-    @if (Dismissible)
-    {
-        <button class="sui-toast__dismiss dismiss" type="button" aria-label="@DismissLabel"
-                @onclick="DismissAsync">×</button>
-    }
-</div>
+@if (Stack is null)
+{
+    @ToastContent
+}
+else
+{
+    <SectionContent SectionId="this">
+        @ToastContent
+    </SectionContent>
+}
 
 @code {
+    [CascadingParameter] private SUIToastStack? Stack { get; set; }
+
+    private RenderFragment ToastContent =>
+    @<div id="@Id" class="@Classname" style="@Style"
+         role="alert" aria-live="assertive" @attributes="AdditionalAttributes"
+         @onmouseenter="() => SetPauseReasonAsync(NotificationPauseReason.Pointer, active: true)"
+         @onmouseleave="() => SetPauseReasonAsync(NotificationPauseReason.Pointer, active: false)"
+         @onfocusin="() => SetPauseReasonAsync(NotificationPauseReason.Focus, active: true)"
+         @onfocusout="() => SetPauseReasonAsync(NotificationPauseReason.Focus, active: false)">
+        <span class="sui-toast__icon" aria-hidden="true">@Icon</span>
+
+        <div class="sui-toast__content">
+            @ChildContent
+        </div>
+        @if (Dismissible)
+        {
+            <button class="sui-toast__dismiss dismiss" type="button" aria-label="@DismissLabel"
+                    @onclick="DismissAsync">×</button>
+        }
+    </div>;
+
     /// <summary>HTML <c>id</c> of the toast element. Omitted when null.</summary>
     [Parameter] public string? Id { get; set; }
     /// <summary>Severity colour, applied as the <c>sui-toast--*</c> class. Defaults to <c>SUIColor.Error</c>.</summary>
@@ -57,4 +73,8 @@
         => EffectiveClass($"sui-toast sui-toast--{Color.ToString().ToLowerInvariant()}");
 
     private Task DismissAsync() => OnDismiss.InvokeAsync();
+
+    protected override void OnInitialized() => Stack?.Add(this);
+
+    void IDisposable.Dispose() => Stack?.Remove(this);
 }

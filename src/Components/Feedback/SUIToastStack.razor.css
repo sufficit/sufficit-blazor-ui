@@ -1,0 +1,30 @@
+.sui-toast-host.sui-toast-stack {
+  --_edge: var(--sui-space-2);
+  --_inline-start: max(var(--_edge), var(--sui-toast-stack-safe-start, env(safe-area-inset-left, 0px)));
+  --_inline-end: max(var(--_edge), var(--sui-toast-stack-safe-end, env(safe-area-inset-right, 0px)));
+  --_block-start: max(var(--_edge), var(--sui-toast-stack-safe-top, env(safe-area-inset-top, 0px)));
+  --_block-end: max(var(--_edge), var(--sui-toast-stack-safe-bottom, env(safe-area-inset-bottom, 0px)));
+  inset-inline: auto var(--_inline-end);
+  inset-block-end: var(--_block-end);
+  box-sizing: border-box;
+  width: min(calc(var(--sui-toast-stack-width, 420px) + 2 * var(--_edge)),
+             calc(100vw - var(--_inline-start) - var(--_inline-end)));
+  max-height: calc(100dvh - var(--_block-start) - var(--_block-end));
+  padding: var(--_edge);
+  overflow-y: auto;
+  pointer-events: none;
+}
+.sui-toast-stack[hidden] { display: none; }
+.sui-toast-stack ::deep > .sui-toast {
+  flex: none;
+  width: 100%;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+}
+
+@media (max-width: 520px) {
+  .sui-toast-host.sui-toast-stack {
+    inset-inline: var(--_inline-start) var(--_inline-end);
+    width: auto;
+  }
+}

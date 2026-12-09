@@ -74,7 +74,8 @@ public sealed class AssetBudgetTests
     // of consumer styles. Measured 51,792 B; documented 3%/256 B headroom.
     // 2026-12-09: timeline appearances, dense rows and live-log viewport; dense
     // expansion panel. Measured 55,457 B; 3% rule.
-    private const int IsolatedCssRawBudget = 57_344; // measured 55,457 B
+    // Safe-area placement and scrolling for application-owned toast stacks.
+    private const int IsolatedCssRawBudget = 58_368; // measured 56,636 B
 
     [Fact]
     public void GlobalStylesheet_FitsTheTransferBudget()

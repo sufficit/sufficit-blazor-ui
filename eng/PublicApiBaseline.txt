@@ -112,6 +112,7 @@ B|Sufficit.Blazor.UI.Components.SUITimelineAppearance|System.Enum
 B|Sufficit.Blazor.UI.Components.SUITimelineItem|Sufficit.Blazor.UI.Components.SUIComponentBase
 B|Sufficit.Blazor.UI.Components.SUITimeline|Sufficit.Blazor.UI.Components.SUIComponentBase
 B|Sufficit.Blazor.UI.Components.SUIToastHost|Sufficit.Blazor.UI.Components.SUINotificationHostBase<Sufficit.Blazor.UI.Services.SUIToastEntry>
+B|Sufficit.Blazor.UI.Components.SUIToastStack|Sufficit.Blazor.UI.Components.SUIComponentBase
 B|Sufficit.Blazor.UI.Components.SUIToast|Sufficit.Blazor.UI.Components.SUIComponentBase
 B|Sufficit.Blazor.UI.Components.SUITone|System.Enum
 B|Sufficit.Blazor.UI.Components.SUITooltipPlacement|System.Enum
@@ -236,6 +237,7 @@ C|Sufficit.Blazor.UI.Components.SUITh|()
 C|Sufficit.Blazor.UI.Components.SUITimelineItem|()
 C|Sufficit.Blazor.UI.Components.SUITimeline|()
 C|Sufficit.Blazor.UI.Components.SUIToastHost|()
+C|Sufficit.Blazor.UI.Components.SUIToastStack|()
 C|Sufficit.Blazor.UI.Components.SUIToast|()
 C|Sufficit.Blazor.UI.Components.SUITooltip|()
 C|Sufficit.Blazor.UI.Components.SUIValidatedField<`0:TValue>|()
@@ -896,9 +898,13 @@ I|Sufficit.Blazor.UI.Components.SUIToastHost|Microsoft.AspNetCore.Components.ICo
 I|Sufficit.Blazor.UI.Components.SUIToastHost|Microsoft.AspNetCore.Components.IHandleAfterRender
 I|Sufficit.Blazor.UI.Components.SUIToastHost|Microsoft.AspNetCore.Components.IHandleEvent
 I|Sufficit.Blazor.UI.Components.SUIToastHost|System.IDisposable
+I|Sufficit.Blazor.UI.Components.SUIToastStack|Microsoft.AspNetCore.Components.IComponent
+I|Sufficit.Blazor.UI.Components.SUIToastStack|Microsoft.AspNetCore.Components.IHandleAfterRender
+I|Sufficit.Blazor.UI.Components.SUIToastStack|Microsoft.AspNetCore.Components.IHandleEvent
 I|Sufficit.Blazor.UI.Components.SUIToast|Microsoft.AspNetCore.Components.IComponent
 I|Sufficit.Blazor.UI.Components.SUIToast|Microsoft.AspNetCore.Components.IHandleAfterRender
 I|Sufficit.Blazor.UI.Components.SUIToast|Microsoft.AspNetCore.Components.IHandleEvent
+I|Sufficit.Blazor.UI.Components.SUIToast|System.IDisposable
 I|Sufficit.Blazor.UI.Components.SUITone|System.IComparable
 I|Sufficit.Blazor.UI.Components.SUITone|System.IConvertible
 I|Sufficit.Blazor.UI.Components.SUITone|System.IFormattable
@@ -1879,6 +1885,7 @@ Parameter|Sufficit.Blazor.UI.Components.SUIToast.Id
 Parameter|Sufficit.Blazor.UI.Components.SUIToast.OnDismiss
 Parameter|Sufficit.Blazor.UI.Components.SUIToast.OnPause
 Parameter|Sufficit.Blazor.UI.Components.SUIToast.OnResume
+Parameter|Sufficit.Blazor.UI.Components.SUIToastStack.ChildContent
 Parameter|Sufficit.Blazor.UI.Components.SUITooltip.BackgroundColor
 Parameter|Sufficit.Blazor.UI.Components.SUITooltip.BorderColor
 Parameter|Sufficit.Blazor.UI.Components.SUITooltip.BorderRadius
@@ -2680,6 +2687,7 @@ P|Sufficit.Blazor.UI.Components.SUITimeline|System.Boolean|FollowLatest|[]|get;s
 P|Sufficit.Blazor.UI.Components.SUITimeline|System.String|MaxHeight|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUITimeline|System.String|ScrollLabel|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUITimeline|System.String|TimelinePosition|[]|get;set;
+P|Sufficit.Blazor.UI.Components.SUIToastStack|Microsoft.AspNetCore.Components.RenderFragment|ChildContent|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIToast|Microsoft.AspNetCore.Components.EventCallback|OnDismiss|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIToast|Microsoft.AspNetCore.Components.EventCallback|OnPause|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIToast|Microsoft.AspNetCore.Components.EventCallback|OnResume|[]|get;set;
@@ -2965,6 +2973,7 @@ T|class|Sufficit.Blazor.UI.Components.SUITimeline
 T|class|Sufficit.Blazor.UI.Components.SUITimelineItem
 T|class|Sufficit.Blazor.UI.Components.SUIToast
 T|class|Sufficit.Blazor.UI.Components.SUIToastHost
+T|class|Sufficit.Blazor.UI.Components.SUIToastStack
 T|class|Sufficit.Blazor.UI.Components.SUITooltip
 T|class|Sufficit.Blazor.UI.Components.SUIValidatedField<`0:TValue>
 T|class|Sufficit.Blazor.UI.ServiceCollectionExtensions

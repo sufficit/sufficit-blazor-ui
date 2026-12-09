@@ -3831,6 +3831,45 @@
     ]
   },
   {
+    "name": "SUIToastStack",
+    "family": "Feedback",
+    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIToastStack>\n    <SUIButton OnClick=\"@(() => _connection = true)\">Avisar sobre a conexão</SUIButton>\n    <SUIButton OnClick=\"@(() => _update = true)\">Mostrar atualização</SUIButton>\n    @if (_connection)\n    {\n        <SUIToast Color=\"SUIColor.Warning\" OnDismiss=\"@(() => _connection = false)\">\n            A conexão oscilou. Suas conversas continuam seguras.\n        </SUIToast>\n    }\n    @if (_update)\n    {\n        <SUIToast Color=\"SUIColor.Info\" Icon=\"↑\" OnDismiss=\"@(() => _update = false)\">\n            <strong>Instalando atualização…</strong>\n            <span>Aguarde a instalação terminar.</span>\n        </SUIToast>\n    }\n</SUIToastStack>\n\n@code {\n    private bool _connection;\n    private bool _update;\n}\n",
+    "parameters": [
+      {
+        "description": "Application content containing toasts whose display and actions are owned by their producer.",
+        "name": "ChildContent",
+        "type": "RenderFragment?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Optional user CSS classes appended to component-owned classes.",
+        "name": "Class",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Optional per-instance inline styles (consumer supplied), rendered as a style attribute. A Content-Security-Policy with style-src-attr 'none' (or a style-src without 'unsafe-inline') makes the browser ignore it: prefer Class with a stylesheet rule, or data-sui-style for --sui-* custom properties. SUI never puts its own computed values here.",
+        "name": "Style",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Unmatched HTML attributes. Components decide which element receives them via @attributes=\"AdditionalAttributes\".",
+        "name": "AdditionalAttributes",
+        "type": "Dictionary<string, object?>",
+        "default": "new()",
+        "required": false,
+        "deprecated": false
+      }
+    ]
+  },
+  {
     "name": "SUIAutocomplete",
     "family": "Formulários",
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIAutocomplete TValue=\"string\" Label=\"Cidade\" SearchFuncAsync=\"Search\" MinCharacters=\"1\" Placeholder=\"Digite para buscar\" Clearable />\n\n<SUIAutocomplete TValue=\"string\" Label=\"Selected customer (read-only)\" Value=\"@(\"Sufficit\")\" ReadOnly=\"true\" />\n\n@code {\n    protected string[] Cities { get; } = [\"São Paulo\", \"Rio de Janeiro\", \"Curitiba\", \"Porto Alegre\"];\n    protected async Task<IEnumerable<string>> Search(string text, CancellationToken token)\n    {\n        await Task.Delay(150, token);\n        return Cities.Where(city => city.Contains(text, StringComparison.OrdinalIgnoreCase));\n    }\n}\n",

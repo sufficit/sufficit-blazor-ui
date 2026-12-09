@@ -30,3 +30,20 @@ Show the default use and one realistic extension from a consumer's perspective. 
 Document what a derived component may override, when the hook runs, whether it must call the base implementation, and which responsibilities stay with the base. Exercise the default and customized paths in tests, including keyboard, focus or disposal behavior when the extension can affect them.
 
 Treat documented templates, callbacks and protected hooks as compatibility commitments. Preserve existing defaults when adding a hook. To replace one, introduce the new contract, migrate consumers, and retire the old member only after checking all consumer repositories and worktrees for remaining use. [Versioning and compatibility](ARCHITECTURE-RELEASE-VERSIONING-AND-TFM.md)
+
+## Stack toasts owned by application components
+
+Wrap the application shell in `SUIToastStack` to position its `SUIToast`
+components in one scrollable viewport stack. The newest appears first.
+Each producer controls visibility, progress, custom markup and dismissal
+through the normal `SUIToast` parameters. The stack leaves surrounding UI
+interactive and uses the SUI spacing and entrance motion.
+
+For product layout, set `--sui-toast-stack-width` to the desktop card width
+through a class on the stack. It defaults to 420 px and cards fill the
+available width on compact screens. Applications that supply their own
+safe-area values can set `--sui-toast-stack-safe-start`,
+`--sui-toast-stack-safe-end`, `--sui-toast-stack-safe-top` and
+`--sui-toast-stack-safe-bottom` on the same class. Use a single stack for a
+viewport slot. The service-driven `SUIToastHost` remains available for
+timed text messages with a single action.

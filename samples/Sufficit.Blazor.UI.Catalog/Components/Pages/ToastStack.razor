@@ -1,0 +1,29 @@
+@page "/fixtures/toast-stack"
+
+<main data-interactive="@RendererInfo.IsInteractive.ToString().ToLowerInvariant()">
+    <SUIToastStack>
+        <SUIButton OnClick="@(() => _connection = true)">Drop connection</SUIButton>
+        <SUIButton OnClick="@(() => _update = true)">Show update</SUIButton>
+        <SUIButton OnClick="@(() => _complete = true)">Complete update</SUIButton>
+
+        @if (_connection)
+        {
+            <SUIToast Color="SUIColor.Warning" DismissLabel="Dismiss connection" OnDismiss="@(() => _connection = false)">
+                The connection dropped briefly. Your conversations remain safe and the list will update automatically.
+            </SUIToast>
+        }
+        @if (_update)
+        {
+            <SUIToast Icon="↑" Color="SUIColor.Info" DismissLabel="Dismiss update" OnDismiss="@(() => _update = false)">
+                <strong>@(_complete ? "Update installed" : "Installing update…")</strong>
+                <span>Wait for installation to finish.</span>
+            </SUIToast>
+        }
+    </SUIToastStack>
+</main>
+
+@code {
+    private bool _connection;
+    private bool _update;
+    private bool _complete;
+}

@@ -45,6 +45,7 @@ public static partial class DemoCatalog
         "SUIStatusBanner" => typeof(Examples.SUIStatusBannerExample),
         "SUIToast" => typeof(Examples.SUIToastExample),
         "SUIToastHost" => typeof(Examples.SUIToastHostExample),
+        "SUIToastStack" => typeof(Examples.SUIToastStackExample),
         "SUIAutocomplete" => typeof(Examples.SUIAutocompleteExample),
         "SUICheckbox" => typeof(Examples.SUICheckboxExample),
         "SUIChoiceCard" => typeof(Examples.SUIChoiceCardExample),

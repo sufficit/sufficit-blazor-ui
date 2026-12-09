@@ -1,0 +1,22 @@
+<SUIToastStack>
+    <SUIButton OnClick="@(() => _connection = true)">Avisar sobre a conexão</SUIButton>
+    <SUIButton OnClick="@(() => _update = true)">Mostrar atualização</SUIButton>
+    @if (_connection)
+    {
+        <SUIToast Color="SUIColor.Warning" OnDismiss="@(() => _connection = false)">
+            A conexão oscilou. Suas conversas continuam seguras.
+        </SUIToast>
+    }
+    @if (_update)
+    {
+        <SUIToast Color="SUIColor.Info" Icon="↑" OnDismiss="@(() => _update = false)">
+            <strong>Instalando atualização…</strong>
+            <span>Aguarde a instalação terminar.</span>
+        </SUIToast>
+    }
+</SUIToastStack>
+
+@code {
+    private bool _connection;
+    private bool _update;
+}
