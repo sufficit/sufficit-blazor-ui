@@ -55,3 +55,11 @@ li.sui-progress-steps__item { flex: 1 1 8rem; }
   padding: var(--sui-space-2);
 }
 
+/* Narrow screens: one row of markers; only the current step keeps its visible label
+   (the others stay in the accessible name), instead of wrapping into a tall grid. */
+@media (max-width: 599.98px) {
+  .sui-progress-steps__list { flex-wrap: nowrap; gap: var(--sui-space-1); }
+  li.sui-progress-steps__item { flex: 1 1 0; min-width: 0; }
+  li.sui-progress-steps__item:not(.is-active) .sui-progress-steps__step > .sui-text { display: none; }
+  li.sui-progress-steps__item.is-active { flex: 3 1 0; }
+}
