@@ -7,6 +7,7 @@ The project follows the `1.yy.MMdd.HHmm` Sufficit calendar in UTC, derived from 
 ## [Unreleased]
 
 ### Added
+- Default spacing for stacked form controls: a field (or checkbox) followed by another field, a button, an action group or an alert gets `--sui-field-stack-gap` (space-3) above it. Zero specificity, so any class or the variable overrides it; `SUIStack`, `SUIFormGrid`, `SUIGrid` and `SUIActionGroup` keep spacing through their own gap.
 - `SUISkeletonLoader.Label`: names what is loading ("Carregando canais…"). With it the loader is a busy `role="status"` region whose text is visually hidden, so it can replace a visible "Carregando…" paragraph without going silent for screen readers. Without it the loader stays decorative.
 - `SUIEmptyState.Dense`: the inline variant for an empty list inside a card or section, one start-aligned line with an 18px icon and no block padding, instead of the centred illustration.
 - `SUIPresence` (Feedback): shows its content after an optional `ShowDelay` and fades it out on exit (`SUIPresenceExit`: `None`, `Fast`, `Normal`, `Slow`) before removing it, raising `OnExited`. For progress statuses that should not flash when quick and should leave smoothly when done.

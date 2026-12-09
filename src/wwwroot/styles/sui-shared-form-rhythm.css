@@ -1,0 +1,10 @@
+/* Default rhythm for form controls stacked in normal flow: a field followed by another
+   control, an action or a notice gets --sui-field-stack-gap (space-3) above it. Zero
+   specificity (:where), so any class or the variable overrides it; containers that already
+   space their children with gap (stack, form grid, grid, action group) reset it. */
+:where(.sui-field, .sui-checkbox) + :where(.sui-field, .sui-checkbox, .sui-btn, .sui-action-group, .sui-alert) {
+  margin-block-start: var(--sui-field-stack-gap, var(--sui-space-3));
+}
+:where(.sui-stack, .sui-form-grid, .sui-grid, .sui-action-group) > :where(.sui-field, .sui-checkbox, .sui-btn, .sui-action-group, .sui-alert) {
+  margin-block-start: 0;
+}
