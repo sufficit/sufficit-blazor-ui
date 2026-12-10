@@ -57,25 +57,34 @@ public partial class SUIDialogHost
 
         try
         {
-            _module ??= await JS.InvokeAsync<IJSObjectReference>(
+            var module = _module ?? await JS.InvokeAsync<IJSObjectReference>(
                 "import",
                 SUIInterop.Module("Components/Overlays/SUIDialogHost.razor.js"));
+            if (_disposed || (_module is not null && !ReferenceEquals(_module, module)))
+            {
+                // Disposed while importing (DisposeAsync saw no module), or a
+                // concurrent render already holds one: release this copy.
+                await SUIInterop.DisposeQuietlyAsync(module);
+                return;
+            }
+            _module = module;
             _dotNetReference ??= DotNetObjectReference.Create(this);
             if (!_hostInteropConnected)
             {
-                await _module.InvokeVoidAsync("connectDialogHost");
                 _hostInteropConnected = true;
+                await module.InvokeVoidAsync("connectDialogHost");
             }
 
             // A copy: a layer can be added or removed while a call is awaited.
             foreach (var layer in _layers.ToArray())
             {
+                if (_disposed) return;
                 if (layer.Opened || !_layers.Contains(layer)) continue;
                 layer.Opened = true;
-                await _module.InvokeVoidAsync("openDialog", layer.Element, _dotNetReference);
+                await module.InvokeVoidAsync("openDialog", layer.Element, _dotNetReference);
             }
         }
-        catch (Exception ex) when (SUIInterop.IsBrowserGone(ex)) { }
+        catch (Exception ex) when (SUIInterop.IsTeardown(ex, _disposed)) { }
     }
 
     private void OnShow(SUIDialogRequest request)
@@ -141,7 +150,7 @@ public partial class SUIDialogHost
         {
             await _module.InvokeVoidAsync("closeDialog", layer.Element);
         }
-        catch (Exception ex) when (SUIInterop.IsBrowserGone(ex))
+        catch (Exception ex) when (SUIInterop.IsTeardown(ex, _disposed))
         {
             // The browser circuit is already gone; no focus can be restored there.
         }
@@ -164,20 +173,22 @@ public partial class SUIDialogHost
         foreach (var layer in layers)
             await CloseInteropAsync(layer);
 
-        if (_module is not null)
+        var module = _module;
+        _module = null;
+        if (module is not null)
         {
             try
             {
                 if (_hostInteropConnected)
                 {
-                    await _module.InvokeVoidAsync("disconnectDialogHost");
+                    await module.InvokeVoidAsync("disconnectDialogHost");
                 }
-                await _module.DisposeAsync();
             }
-            catch (JSDisconnectedException)
+            catch (Exception ex) when (SUIInterop.IsDisposalNoise(ex))
             {
                 // The browser circuit already released the module.
             }
+            await SUIInterop.DisposeQuietlyAsync(module);
         }
 
         _dotNetReference?.Dispose();

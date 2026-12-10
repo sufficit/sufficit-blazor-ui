@@ -44,7 +44,33 @@ public sealed class InteropResilienceTests
         var start = source.IndexOf("OnAfterRenderAsync", StringComparison.Ordinal);
 
         Assert.True(start >= 0);
-        Assert.Contains("SUIInterop.IsBrowserGone", source[start..], StringComparison.Ordinal);
+        Assert.Matches(@"SUIInterop\.Is(BrowserGone|Teardown)", source[start..]);
+    }
+
+    /// <summary>
+    /// Every component that imports a browser module keeps a disposed flag it
+    /// checks after its awaits and filters lifecycle failures through
+    /// SUIInterop (or swallows them all, for courtesy-only scripts), so a
+    /// component removed mid-setup never ends the circuit. Behaviour is covered
+    /// by <see cref="DisposeSafeInteropTests"/>; this keeps new components honest.
+    /// </summary>
+    [Fact]
+    public void EveryModuleImporter_IsDisposeSafe()
+    {
+        var offenders = RepositoryLayout.Files(Path.Combine(RepositoryLayout.Src, "Components"), "*.razor", "*.cs")
+            .Where(file => File.ReadAllText(file).Contains("\"import\"", StringComparison.Ordinal))
+            .Select(file => (file, source: string.Concat(Directory
+                .GetFiles(Path.GetDirectoryName(file)!, Path.GetFileName(file).Split('.')[0] + ".*")
+                .Where(part => part.EndsWith(".cs", StringComparison.Ordinal) || part.EndsWith(".razor", StringComparison.Ordinal))
+                .Select(File.ReadAllText))))
+            .Where(entry => !entry.source.Contains("_disposed", StringComparison.Ordinal)
+                || !(entry.source.Contains("SUIInterop.IsTeardown", StringComparison.Ordinal)
+                    || entry.source.Contains("catch (Exception)", StringComparison.Ordinal)))
+            .Select(entry => RepositoryLayout.Relative(entry.file))
+            .ToArray();
+
+        Assert.True(offenders.Length == 0,
+            "Guard the module import with a disposed flag and SUIInterop.IsTeardown:\n" + string.Join("\n", offenders));
     }
 
     [Fact]

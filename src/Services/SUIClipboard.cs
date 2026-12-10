@@ -17,8 +17,10 @@ public sealed class SUIClipboard : ISUIClipboard, IAsyncDisposable, IDisposable
     {
         ArgumentNullException.ThrowIfNull(text);
         _module ??= _js.InvokeAsync<IJSObjectReference>(
-            "import", cancellationToken, SUIInterop.Module("Components/Actions/SUICopyToClipboard.razor.js")).AsTask();
-        var module = await _module;
+            "import", SUIInterop.Module("Components/Actions/SUICopyToClipboard.razor.js")).AsTask();
+        // The cached import is shared by every later call, so it never takes one
+        // caller's token: a cancelled first call would cancel all the next ones.
+        var module = await _module.WaitAsync(cancellationToken);
         await module.InvokeVoidAsync("copyText", cancellationToken, text);
     }
 
@@ -45,8 +47,10 @@ public sealed class SUIClipboard : ISUIClipboard, IAsyncDisposable, IDisposable
     /// <inheritdoc />
     public async ValueTask DisposeAsync()
     {
-        if (_module is null) return;
-        try { await (await _module).DisposeAsync(); }
-        catch (Exception ex) when (SUIInterop.IsBrowserGone(ex) || ex is JSException) { }
+        var module = _module;
+        _module = null;
+        if (module is null) return;
+        try { await (await module).DisposeAsync(); }
+        catch (Exception ex) when (SUIInterop.IsDisposalNoise(ex)) { }
     }
 }

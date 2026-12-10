@@ -166,10 +166,12 @@
     private IJSObjectReference? _module;
     private ElementReference _anchorElement;
     private bool _connected;
+    private bool _disposed;
 
+    /// <summary>Connects the anchor to the browser helper on first render; a tooltip removed while the module loads releases it.</summary>
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (!firstRender)
+        if (!firstRender || _disposed)
         {
             return;
         }
@@ -179,16 +181,38 @@
             _module = await JS.InvokeAsync<IJSObjectReference>(
                 "import",
                 SUIInterop.Module("Components/Overlays/SUITooltip.razor.js"));
-            await _module.InvokeVoidAsync("connectTooltip", _anchorElement);
+            if (_disposed)
+            {
+                await ReleaseAsync();
+                return;
+            }
             _connected = true;
+            await _module.InvokeVoidAsync("connectTooltip", _anchorElement);
+            if (_disposed)
+            {
+                await ReleaseAsync();
+            }
         }
-        catch (Exception ex) when (SUIInterop.IsBrowserGone(ex)) { }
+        catch (Exception ex) when (SUIInterop.IsTeardown(ex, _disposed)) { }
     }
 
     /// <inheritdoc />
     public async ValueTask DisposeAsync()
     {
-        if (_module is null)
+        if (_disposed)
+        {
+            return;
+        }
+        _disposed = true;
+        await ReleaseAsync();
+    }
+
+    // From DisposeAsync, or from a first render that finished after disposal.
+    private async Task ReleaseAsync()
+    {
+        var module = _module;
+        _module = null;
+        if (module is null)
         {
             return;
         }
@@ -197,13 +221,13 @@
         {
             if (_connected)
             {
-                await _module.InvokeVoidAsync("disconnectTooltip", _anchorElement);
+                await module.InvokeVoidAsync("disconnectTooltip", _anchorElement);
             }
-            await _module.DisposeAsync();
         }
-        catch (JSDisconnectedException)
+        catch (Exception ex) when (SUIInterop.IsDisposalNoise(ex))
         {
             // The browser document owns the delegated listeners and is already gone.
         }
+        await SUIInterop.DisposeQuietlyAsync(module);
     }
 }

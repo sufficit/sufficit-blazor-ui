@@ -37,7 +37,7 @@
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
-    /// <summary>Attaches or detaches the scroll watcher when <see cref="HideOnScroll"/> changes.</summary>
+    /// <summary>Attaches or detaches the scroll watcher when <see cref="HideOnScroll"/> changes; a bar removed while the module loads releases it.</summary>
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (_disposed || HideOnScroll == (_interop is not null))
@@ -48,39 +48,46 @@
             if (HideOnScroll)
             {
                 _module ??= await JS.InvokeAsync<IJSObjectReference>("import", SUIInterop.Module("Components/Layout/SUIAppBar.razor.js"));
-                _interop = await _module.InvokeAsync<IJSObjectReference>("hideOnScroll", _element);
+                if (_disposed) { await ReleaseAllAsync(); return; }
+                var interop = await _module.InvokeAsync<IJSObjectReference>("hideOnScroll", _element);
+                if (_disposed || _interop is not null)
+                {
+                    await SUIInterop.ReleaseHandleAsync(interop);
+                    if (_disposed) await ReleaseAllAsync();
+                    return;
+                }
+                _interop = interop;
             }
             else
             {
                 await ReleaseInteropAsync();
             }
         }
-        catch (Exception ex) when (SUIInterop.IsBrowserGone(ex)) { }
+        catch (Exception ex) when (SUIInterop.IsTeardown(ex, _disposed)) { }
     }
 
-    private async Task ReleaseInteropAsync()
+    private Task ReleaseInteropAsync()
     {
         var interop = _interop;
         _interop = null;
-        if (interop is null)
-            return;
-        await interop.InvokeVoidAsync("dispose");
-        await interop.DisposeAsync();
+        return SUIInterop.ReleaseHandleAsync(interop).AsTask();
     }
 
-    /// <summary>Detaches the scroll watcher; safe when the circuit is already gone.</summary>
+    private async Task ReleaseAllAsync()
+    {
+        await ReleaseInteropAsync();
+        var module = _module;
+        _module = null;
+        await SUIInterop.DisposeQuietlyAsync(module);
+    }
+
+    /// <summary>Detaches the scroll watcher; safe when the circuit is already gone or the module is still loading.</summary>
     public async ValueTask DisposeAsync()
     {
         if (_disposed)
             return;
         _disposed = true;
-        try
-        {
-            await ReleaseInteropAsync();
-            if (_module is not null)
-                await _module.DisposeAsync();
-        }
-        catch (Exception ex) when (SUIInterop.IsBrowserGone(ex) || ex is JSException) { }
+        await ReleaseAllAsync();
     }
 
     private string Classname

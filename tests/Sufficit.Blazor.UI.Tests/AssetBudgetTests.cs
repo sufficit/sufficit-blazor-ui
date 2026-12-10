@@ -32,7 +32,9 @@ public sealed class AssetBudgetTests
     // raised minimally to the next 256 B (see scripts/build-css.mjs).
     // 2026-12-10 (release C): breadcrumbs, slider, scroll area, app bar hide on scroll,
     // drawer rail, fact hint, pressed icon button; next 256 B (see scripts/build-css.mjs).
-    private const int BundleRawBudget = 74_240;               // measured 74,034 B
+    // 2026-12-10 (release C follow-up): rail pre-script width and drawer FullScreenOnPhone;
+    // next 256 B (see scripts/build-css.mjs).
+    private const int BundleRawBudget = 74_496;               // measured 74,364 B
     private const int BundleGzipBudget = 13_568;              // measured 13,338 B (2026-12-10)
     private const int BundleBrotliBudget = 11_776;            // measured 11,605 B (2026-12-10)
     private const int JsModuleRawBudget = 12 * 1024;

@@ -1,3 +1,4 @@
+using Microsoft.JSInterop;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using Sufficit.Blazor.UI.Utilities;
@@ -239,7 +240,10 @@ public partial class SUIAutocomplete<TValue>
         _searchError = null;
         await ValueChanged.InvokeAsync(default);
         _field.Notify();
-        await _inputElement.FocusAsync(preventScroll: true);
+        // The parent may remove the field in ValueChanged; a focus call on a
+        // removed element must not escape the click handler and end the circuit.
+        try { await _inputElement.FocusAsync(preventScroll: true); }
+        catch (Exception ex) when (ex is JSException || SUIInterop.IsBrowserGone(ex)) { }
     }
 
     private string ToDisplayString(TValue item)
@@ -262,6 +266,7 @@ public partial class SUIAutocomplete<TValue>
     /// <summary>Releases the form binding, cancels a pending search and disconnects the browser module.</summary>
     public async ValueTask DisposeAsync()
     {
+        if (_disposed) return;
         _field.Dispose();
         _disposed = true;
         CancelPendingSearch();

@@ -1,5 +1,6 @@
 using Microsoft.JSInterop;
 using System;
+using System.Threading.Tasks;
 
 namespace Sufficit.Blazor.UI.Utilities;
 
@@ -18,6 +19,48 @@ internal static class SUIInterop
     /// </summary>
     public static bool IsBrowserGone(Exception exception)
         => exception is JSDisconnectedException or ObjectDisposedException or OperationCanceledException;
+
+    /// <summary>
+    /// True for the failures a lifecycle method may swallow: the browser is
+    /// gone (<see cref="IsBrowserGone"/>) or, once the component is disposed,
+    /// a script error or invalid call caused by its element or module being
+    /// torn down underneath an awaited call.
+    /// </summary>
+    public static bool IsTeardown(Exception exception, bool disposed)
+        => IsBrowserGone(exception) || (disposed && exception is JSException or InvalidOperationException);
+
+    /// <summary>
+    /// True for the failures <c>DisposeAsync</c> may swallow: during disposal
+    /// every browser call is best effort, including one that meets a removed
+    /// element or an already disposed module.
+    /// </summary>
+    public static bool IsDisposalNoise(Exception exception)
+        => IsTeardown(exception, disposed: true);
+
+    /// <summary>Disposes a browser object reference, ignoring <see cref="IsDisposalNoise"/> failures.</summary>
+    public static async ValueTask DisposeQuietlyAsync(IAsyncDisposable? reference)
+    {
+        if (reference is null)
+            return;
+
+        try { await reference.DisposeAsync(); }
+        catch (Exception ex) when (IsDisposalNoise(ex)) { }
+    }
+
+    /// <summary>
+    /// Releases a browser handle returned by a module entry point: calls its
+    /// <c>dispose()</c>, then the reference itself, ignoring
+    /// <see cref="IsDisposalNoise"/> failures.
+    /// </summary>
+    public static async ValueTask ReleaseHandleAsync(IJSObjectReference? handle)
+    {
+        if (handle is null)
+            return;
+
+        try { await handle.InvokeVoidAsync("dispose"); }
+        catch (Exception ex) when (IsDisposalNoise(ex)) { }
+        await DisposeQuietlyAsync(handle);
+    }
 
     private static readonly string ModuleVersion =
         typeof(SUIInterop).Assembly.GetName().Version?.ToString() ?? "0";

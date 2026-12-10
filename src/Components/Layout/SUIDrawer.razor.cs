@@ -41,6 +41,14 @@ public partial class SUIDrawer
     /// <summary>Expands a compact responsive drawer to the complete dynamic viewport.</summary>
     [Parameter] public bool FullScreenOnCompact { get; set; }
 
+    /// <summary>
+    /// Expands a compact (modal) drawer to the complete dynamic viewport only on phones
+    /// (viewport narrower than 600px); on tablets it stays a <see cref="Width"/>-wide sheet
+    /// with its backdrop. Like <see cref="FullScreenOnCompact"/>, the full-screen sheet
+    /// locks the page scroll. <see cref="FullScreenOnCompact"/> wins when both are set.
+    /// </summary>
+    [Parameter] public bool FullScreenOnPhone { get; set; }
+
     /// <summary>Opens on wide viewports and closes on compact viewports automatically.</summary>
     [Parameter] public bool AutoManageResponsiveOpen { get; set; }
 
@@ -88,19 +96,31 @@ public partial class SUIDrawer
             {
                 _module = await JS.InvokeAsync<IJSObjectReference>(
                     "import", SUIInterop.Module("Components/Layout/SUIDrawer.razor.js"));
+                if (_disposed)
+                {
+                    await ReleaseInteropAsync();
+                    return;
+                }
+
                 _dotNetReference = DotNetObjectReference.Create(this);
                 _interop = await _module.InvokeAsync<IJSObjectReference>(
                     "initialize", _drawerElement, _dotNetReference, ResponsiveBreakpoint, NormalizedVariant,
                     string.IsNullOrWhiteSpace(StateKey) ? null : StateKey);
+                if (_disposed)
+                {
+                    await ReleaseInteropAsync();
+                    return;
+                }
             }
 
             if (_interop is not null)
             {
                 await _interop.InvokeVoidAsync("setOpen", Open, _isCompact, FullScreenOnCompact, LockScroll, CloseOnBack);
-                await SaveStateAsync(_interop);
+                if (!_disposed)
+                    await SaveStateAsync(_interop);
             }
         }
-        catch (Exception ex) when (SUIInterop.IsBrowserGone(ex)) { }
+        catch (Exception ex) when (SUIInterop.IsTeardown(ex, _disposed)) { }
     }
 
     /// <summary>Called from JS when the viewport crosses the breakpoint; raises <see cref="CompactChanged"/> and, with <see cref="AutoManageResponsiveOpen"/>, opens or closes the drawer.</summary>
@@ -150,7 +170,7 @@ public partial class SUIDrawer
         _ = InvokeAsync(() => SetOpenAsync(false));
     }
 
-    /// <summary>Unsubscribes from navigation and releases the JS interop; safe when the circuit is already gone.</summary>
+    /// <summary>Unsubscribes from navigation and releases the JS interop; safe when the circuit is already gone or a first render is still loading the module.</summary>
     public async ValueTask DisposeAsync()
     {
         if (_disposed)
@@ -158,21 +178,24 @@ public partial class SUIDrawer
 
         _disposed = true;
         Navigation.LocationChanged -= OnLocationChanged;
-
-        try
-        {
-            if (_interop is not null)
-                await _interop.InvokeVoidAsync("dispose");
-            if (_module is not null)
-                await _module.DisposeAsync();
-        }
-        catch (Exception exception) when (exception is JSException or JSDisconnectedException or InvalidOperationException)
-        {
-            // The browser may already be unavailable during teardown or prerendering.
-        }
-
-        _dotNetReference?.Dispose();
+        await ReleaseInteropAsync();
         GC.SuppressFinalize(this);
+    }
+
+    // Runs from DisposeAsync and, when disposal won the race, from the first render
+    // once its pending import or initialize returns: whichever holds a reference
+    // releases it, exactly once.
+    private async Task ReleaseInteropAsync()
+    {
+        var interop = _interop;
+        var module = _module;
+        _interop = null;
+        _module = null;
+
+        await SUIInterop.ReleaseHandleAsync(interop);
+
+        await SUIInterop.DisposeQuietlyAsync(module);
+        _dotNetReference?.Dispose();
     }
 
     private string NormalizedVariant
@@ -201,6 +224,7 @@ public partial class SUIDrawer
             .AddClass("sui-drawer--compact", _isCompact)
             .AddClass("sui-drawer--ready", _responsiveReady)
             .AddClass("sui-drawer--fullscreen-compact", FullScreenOnCompact)
+            .AddClass("sui-drawer--fullscreen-phone", FullScreenOnPhone && !FullScreenOnCompact)
             .AddClass("sui-drawer--rail", RailActive)
             .AddClass($"sui-drawer--e{(Elevation is > 0 and < 4 ? Elevation : 1)}")
             .AddClass(Class)

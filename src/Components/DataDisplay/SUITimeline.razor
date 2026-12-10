@@ -22,6 +22,7 @@ else
 @code {
     private ElementReference _viewport;
     private IJSObjectReference? _module;
+    private bool _disposed;
 
     /// <summary>"start" (default) or "end" — places markers on the left/right.</summary>
     [Parameter]
@@ -59,24 +60,31 @@ else
         catch (Exception ex) when (SUIInterop.IsBrowserGone(ex)) { }
     }
 
-    /// <summary>Loads the follow module on first render and keeps the newest entry in view after every render.</summary>
+    /// <summary>Loads the follow module on first render and keeps the newest entry in view after every render; a timeline removed while it loads releases the module.</summary>
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (!FollowLatest) return;
+        if (!FollowLatest || _disposed) return;
         try
         {
-            _module ??= await JS.InvokeAsync<IJSObjectReference>("import", SUIInterop.Module("Components/DataDisplay/SUITimeline.razor.js"));
-            await _module.InvokeVoidAsync("follow", _viewport);
+            var module = _module ?? await JS.InvokeAsync<IJSObjectReference>("import", SUIInterop.Module("Components/DataDisplay/SUITimeline.razor.js"));
+            if (_disposed || (_module is not null && !ReferenceEquals(_module, module)))
+            {
+                await SUIInterop.DisposeQuietlyAsync(module);
+                return;
+            }
+            _module = module;
+            await module.InvokeVoidAsync("follow", _viewport);
         }
-        catch (Exception ex) when (SUIInterop.IsBrowserGone(ex)) { }
+        catch (Exception ex) when (SUIInterop.IsTeardown(ex, _disposed)) { }
     }
 
-    /// <summary>Releases the JS module; safe when the circuit is already gone.</summary>
+    /// <summary>Releases the JS module; safe when the circuit is already gone or the module is still loading.</summary>
     public async ValueTask DisposeAsync()
     {
-        if (_module is null) return;
-        try { await _module.DisposeAsync(); }
-        catch (Exception ex) when (SUIInterop.IsBrowserGone(ex)) { }
+        _disposed = true;
+        var module = _module;
+        _module = null;
+        await SUIInterop.DisposeQuietlyAsync(module);
     }
 
     private string? ViewportStyle

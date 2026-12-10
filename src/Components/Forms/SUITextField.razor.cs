@@ -1,3 +1,4 @@
+using Microsoft.JSInterop;
 using System.Globalization;
 using System.Linq.Expressions;
 using Microsoft.AspNetCore.Components;
@@ -267,7 +268,10 @@ public partial class SUITextField<TValue>
     {
         await ValueChanged.InvokeAsync(default);
         _field.Notify();
-        await _inputElement.FocusAsync(preventScroll: true);
+        // The parent may remove the field in ValueChanged; a focus call on a
+        // removed element must not escape the click handler and end the circuit.
+        try { await _inputElement.FocusAsync(preventScroll: true); }
+        catch (Exception ex) when (ex is JSException || SUIInterop.IsBrowserGone(ex)) { }
     }
 
     private async Task SetValue(object? raw)

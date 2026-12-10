@@ -69,16 +69,13 @@
             await pending.InvokeVoidAsync("connect",_trigger,_panel);
             if(!_disposed) { _module=pending; pending=null; }
         }
-        catch(JSDisconnectedException) { }
+        catch(Exception ex) when(SUIInterop.IsTeardown(ex,_disposed)) { }
         finally { if(pending is not null) await ReleaseAsync(pending,connecting); }
     }
     private async ValueTask ReleaseAsync(IJSObjectReference module,bool disconnect) {
         try { if(disconnect) await module.InvokeVoidAsync("disconnect",_id); }
-        catch(JSDisconnectedException) { }
-        finally {
-            try { await module.DisposeAsync(); }
-            catch(JSDisconnectedException) { }
-        }
+        catch(Exception ex) when(SUIInterop.IsDisposalNoise(ex)) { }
+        finally { await SUIInterop.DisposeQuietlyAsync(module); }
     }
     /// <inheritdoc />
     public async ValueTask DisposeAsync() {

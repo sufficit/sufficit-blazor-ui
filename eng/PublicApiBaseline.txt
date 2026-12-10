@@ -1461,6 +1461,7 @@ Parameter|Sufficit.Blazor.UI.Components.SUIDrawer.CloseOnNavigate
 Parameter|Sufficit.Blazor.UI.Components.SUIDrawer.CompactChanged
 Parameter|Sufficit.Blazor.UI.Components.SUIDrawer.Elevation
 Parameter|Sufficit.Blazor.UI.Components.SUIDrawer.FullScreenOnCompact
+Parameter|Sufficit.Blazor.UI.Components.SUIDrawer.FullScreenOnPhone
 Parameter|Sufficit.Blazor.UI.Components.SUIDrawer.Id
 Parameter|Sufficit.Blazor.UI.Components.SUIDrawer.LockScroll
 Parameter|Sufficit.Blazor.UI.Components.SUIDrawer.Open
@@ -2348,6 +2349,7 @@ P|Sufficit.Blazor.UI.Components.SUIDrawer|System.Boolean|CloseOnBackdropClick|[]
 P|Sufficit.Blazor.UI.Components.SUIDrawer|System.Boolean|CloseOnBack|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIDrawer|System.Boolean|CloseOnNavigate|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIDrawer|System.Boolean|FullScreenOnCompact|[]|get;set;
+P|Sufficit.Blazor.UI.Components.SUIDrawer|System.Boolean|FullScreenOnPhone|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIDrawer|System.Boolean|IsCompact|[]|get;
 P|Sufficit.Blazor.UI.Components.SUIDrawer|System.Boolean|LockScroll|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIDrawer|System.Boolean|Open|[]|get;set;

@@ -70,10 +70,19 @@
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (_disposed || (!ChangeOnWheel && WheelStep is null && ChangeOnArrowKeys && ArrowKeyStep is null && SpinnerStep is null && _module is null)) return;
-        _module ??= await JS.InvokeAsync<IJSObjectReference>("import",
-            SUIInterop.Module("Components/Forms/SUINumericField.razor.js"));
-        if (_disposed) { await _module.DisposeAsync(); return; }
-        await _module.InvokeVoidAsync("configure", _inputElement, ChangeOnWheel, WheelStep, ChangeOnArrowKeys, ArrowKeyStep, SpinnerStep);
+        try
+        {
+            var module = _module;
+            if (module is null)
+            {
+                module = await JS.InvokeAsync<IJSObjectReference>("import",
+                    SUIInterop.Module("Components/Forms/SUINumericField.razor.js"));
+                if (_disposed || _module is not null) { await SUIInterop.DisposeQuietlyAsync(module); return; }
+                _module = module;
+            }
+            await module.InvokeVoidAsync("configure", _inputElement, ChangeOnWheel, WheelStep, ChangeOnArrowKeys, ArrowKeyStep, SpinnerStep);
+        }
+        catch (Exception ex) when (SUIInterop.IsTeardown(ex, _disposed)) { }
     }
 
     /// <inheritdoc />
@@ -83,13 +92,12 @@
     public async ValueTask DisposeAsync()
     {
         Dispose();
-        if (_module is null) return;
-        try
-        {
-            await _module.InvokeVoidAsync("disconnect", _inputElement);
-            await _module.DisposeAsync();
-        }
-        catch (JSDisconnectedException) { }
+        var module = _module;
+        _module = null;
+        if (module is null) return;
+        try { await module.InvokeVoidAsync("disconnect", _inputElement); }
+        catch (Exception ex) when (SUIInterop.IsDisposalNoise(ex)) { }
+        await SUIInterop.DisposeQuietlyAsync(module);
     }
 
     protected override void OnParametersSet()

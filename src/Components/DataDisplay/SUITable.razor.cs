@@ -202,6 +202,7 @@ public partial class SUITable<TItem>
     private IJSObjectReference? _module;
     private IJSObjectReference? _interop;
     private bool _interopInitialized;
+    private bool _disposed;
     // The row in the tab order (roving tabindex); follows focus.
     private int _activeRow;
 
@@ -218,32 +219,38 @@ public partial class SUITable<TItem>
         // must not start a second concurrent initialize, or the keydown
         // listener is attached twice and one Enter activates the row (and
         // any OnRowClick side effect) more than once.
-        if (_interopInitialized || !OnRowClick.HasDelegate)
+        if (_disposed || _interopInitialized || !OnRowClick.HasDelegate)
             return;
         _interopInitialized = true;
         try
         {
             _module = await JS.InvokeAsync<IJSObjectReference>(
                 "import", SUIInterop.Module("Components/DataDisplay/SUITable.razor.js"));
+            if (_disposed) { await ReleaseInteropAsync(); return; }
             _interop = await _module.InvokeAsync<IJSObjectReference>("initialize", _wrapperElement);
+            if (_disposed) await ReleaseInteropAsync();
         }
-        catch (Exception ex) when (SUIInterop.IsBrowserGone(ex)) { }
+        catch (Exception ex) when (SUIInterop.IsTeardown(ex, _disposed)) { }
     }
 
-    /// <summary>Detaches the keyboard module and disposes the JS import.</summary>
+    /// <summary>Detaches the keyboard module and disposes the JS import; safe while the module is still loading.</summary>
     public async ValueTask DisposeAsync()
     {
-        try
-        {
-            if (_interop is not null)
-                await _interop.InvokeVoidAsync("dispose");
-            if (_module is not null)
-                await _module.DisposeAsync();
-        }
-        catch (Exception ex) when (ex is JSException or JSDisconnectedException or InvalidOperationException)
-        {
-            // The browser circuit may already be gone during disposal.
-        }
+        if (_disposed)
+            return;
+        _disposed = true;
+        await ReleaseInteropAsync();
+    }
+
+    // From DisposeAsync, or from a first render that finished loading after disposal.
+    private async Task ReleaseInteropAsync()
+    {
+        var interop = _interop;
+        var module = _module;
+        _interop = null;
+        _module = null;
+        await SUIInterop.ReleaseHandleAsync(interop);
+        await SUIInterop.DisposeQuietlyAsync(module);
     }
 
     // 1000 is the maximum colspan the HTML spec allows, so an unset ColumnCount

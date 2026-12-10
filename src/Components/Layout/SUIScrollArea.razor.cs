@@ -58,7 +58,7 @@ public partial class SUIScrollArea
         return InvokeAsync(StateHasChanged);
     }
 
-    /// <summary>Loads the follow module on first use and keeps the bottom in view after every render.</summary>
+    /// <summary>Loads the follow module on first use and keeps the bottom in view after every render; a region removed while the module loads releases it.</summary>
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (!FollowBottom || _disposed) return;
@@ -67,29 +67,33 @@ public partial class SUIScrollArea
             if (_interop is null)
             {
                 _module ??= await JS.InvokeAsync<IJSObjectReference>("import", SUIInterop.Module("Components/Layout/SUIScrollArea.razor.js"));
+                if (_disposed) { await ReleaseInteropAsync(); return; }
                 _reference ??= DotNetObjectReference.Create(this);
-                _interop = await _module.InvokeAsync<IJSObjectReference>("follow", _viewport, _reference);
+                _interop ??= await _module.InvokeAsync<IJSObjectReference>("follow", _viewport, _reference);
+                if (_disposed) { await ReleaseInteropAsync(); return; }
             }
             await _interop.InvokeVoidAsync("update");
         }
-        catch (Exception ex) when (SUIInterop.IsBrowserGone(ex)) { }
+        catch (Exception ex) when (SUIInterop.IsTeardown(ex, _disposed)) { }
     }
 
-    /// <summary>Releases the JS module; safe when the circuit is already gone.</summary>
+    /// <summary>Releases the JS module; safe when the circuit is already gone or the module is still loading.</summary>
     public async ValueTask DisposeAsync()
     {
         if (_disposed) return;
         _disposed = true;
-        try
-        {
-            if (_interop is not null)
-            {
-                await _interop.InvokeVoidAsync("dispose");
-                await _interop.DisposeAsync();
-            }
-            if (_module is not null) await _module.DisposeAsync();
-        }
-        catch (Exception ex) when (SUIInterop.IsBrowserGone(ex) || ex is JSException) { }
+        await ReleaseInteropAsync();
+    }
+
+    // From DisposeAsync, or from a first render that finished loading after disposal.
+    private async Task ReleaseInteropAsync()
+    {
+        var interop = _interop;
+        var module = _module;
+        _interop = null;
+        _module = null;
+        await SUIInterop.ReleaseHandleAsync(interop);
+        await SUIInterop.DisposeQuietlyAsync(module);
         _reference?.Dispose();
     }
 

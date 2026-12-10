@@ -37,7 +37,7 @@
   display: flex; flex-direction: column;
   background: var(--sui-surface); color: var(--sui-text-primary);
   border-inline-end: 1px solid var(--sui-border);
-  width: var(--sui-drawer-width, 256px); max-width: 100%; height: 100%;
+  width: var(--sui-drawer-width, var(--sui-drawer-fallback-width, 256px)); max-width: 100%; height: 100%;
   flex: 0 0 auto; overflow: hidden;
 }
 .sui-drawer__header {
@@ -85,10 +85,20 @@
 .sui-drawer--responsive:dir(rtl) { transform: translateX(100%); }
 .sui-drawer--temporary.sui-drawer--open:dir(rtl),
 .sui-drawer--responsive.sui-drawer--open:dir(rtl) { transform: translateX(0); }
+/* Before the style script sets --sui-drawer-width, a rail is already rail-wide. */
+:where(.sui-drawer--rail) { --sui-drawer-fallback-width: 64px; }
 .sui-drawer--compact.sui-drawer--fullscreen-compact {
   inset: 0; width: 100vw; width: 100dvw;
   max-width: none;
   height: 100vh; height: 100dvh; border: 0;
+}
+@media (max-width: 599.98px) {
+  .sui-drawer--compact.sui-drawer--fullscreen-phone {
+    inset: 0; width: 100vw; width: 100dvw;
+    max-width: none;
+    height: 100vh; height: 100dvh; border: 0;
+  }
+  :is(html, body):has(.sui-drawer--compact.sui-drawer--fullscreen-phone.sui-drawer--open) { overflow: hidden; }
 }
 .sui-drawer-backdrop {
   position: fixed; inset: 0;

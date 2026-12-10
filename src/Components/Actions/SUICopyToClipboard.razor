@@ -72,6 +72,8 @@ else
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    private bool _disposed;
+
     private string WrapperClassname
         => SUIClassBuilder.Default("sui-copy-clip")
             .AddClass("sui-copy-clip--full", FullWidth)
@@ -86,13 +88,23 @@ else
     {
         try
         {
-            _module ??= await JS.InvokeAsync<IJSObjectReference>(
+            var module = _module ??= await JS.InvokeAsync<IJSObjectReference>(
                 "import",
                 SUIInterop.Module("Components/Actions/SUICopyToClipboard.razor.js"));
-            await _module.InvokeVoidAsync("copyText", Text);
+            if (_disposed)
+            {
+                _module = null;
+                await SUIInterop.DisposeQuietlyAsync(module);
+                return;
+            }
+            await module.InvokeVoidAsync("copyText", Text);
             Snackbar.Success(SuccessMessage ?? (string.IsNullOrWhiteSpace(Title)
                 ? Texts.Copied
                 : string.Format(System.Globalization.CultureInfo.CurrentCulture, Texts.CopiedNamed, Title)));
+        }
+        catch (Exception ex) when (SUIInterop.IsTeardown(ex, _disposed))
+        {
+            // Removed or disconnected while copying: nobody is left to tell.
         }
         catch (Exception ex)
         {
@@ -110,16 +122,9 @@ else
     /// <inheritdoc />
     public async ValueTask DisposeAsync()
     {
-        if (_module is null)
-            return;
-
-        try
-        {
-            await _module.DisposeAsync();
-        }
-        catch (JSDisconnectedException)
-        {
-            // Circuit already gone; nothing left to release.
-        }
+        _disposed = true;
+        var module = _module;
+        _module = null;
+        await SUIInterop.DisposeQuietlyAsync(module);
     }
 }

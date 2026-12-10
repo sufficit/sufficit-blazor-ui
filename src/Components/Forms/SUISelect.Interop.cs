@@ -6,21 +6,47 @@ namespace Sufficit.Blazor.UI.Components;
 public partial class SUISelect<TValue>
 {
     private int _lastRevealedIndex = -1;
+    private bool _disposed;
     /// <summary>Once items exist: loads the browser module, connects key handling on the trigger, opens or closes the top-layer menu only on transitions and reveals the active option.</summary>
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (_items.Count == 0)
+        if (_disposed || _items.Count == 0)
         {
             return;
         }
 
-        _module ??= await JS.InvokeAsync<IJSObjectReference>(
-            "import",
-            SUIInterop.Module("Components/Forms/SUISelect.razor.js"));
+        try
+        {
+            await SyncBrowserAsync();
+        }
+        catch (Exception ex) when (SUIInterop.IsTeardown(ex, _disposed))
+        {
+            // Removed (or the circuit dropped) while a browser call was pending.
+        }
+    }
+
+    private async Task SyncBrowserAsync()
+    {
+        var module = _module;
+        if (module is null)
+        {
+            module = await JS.InvokeAsync<IJSObjectReference>(
+                "import",
+                SUIInterop.Module("Components/Forms/SUISelect.razor.js"));
+            if (_disposed || _module is not null)
+            {
+                // Removed meanwhile, or a concurrent render already holds a module.
+                await SUIInterop.DisposeQuietlyAsync(module);
+                if (_disposed || _module is null) return;
+                module = _module;
+            }
+            _module = module;
+        }
         if (!_keyboardInteropConnected)
         {
-            await _module.InvokeVoidAsync("connectSelectTrigger", _triggerElement);
             _keyboardInteropConnected = true;
+            await module.InvokeVoidAsync("connectSelectTrigger", _triggerElement);
+            if (_disposed) return;
         }
 
         // Only on the transition. openSelectMenu ends by realigning the list
@@ -34,7 +60,7 @@ public partial class SUISelect<TValue>
         if (_open && !_interopOpen)
         {
             _interopOpen = true;
-            await _module.InvokeVoidAsync(
+            await module.InvokeVoidAsync(
                 "openSelectMenu",
                 _triggerElement,
                 _menuElement,
@@ -44,23 +70,32 @@ public partial class SUISelect<TValue>
         else if (!_open && _interopOpen)
         {
             _interopOpen = false;
-            await _module.InvokeVoidAsync("closeSelectMenu", _menuElement);
+            await module.InvokeVoidAsync("closeSelectMenu", _menuElement);
         }
+        if (_disposed) return;
         if (_open && _lastRevealedIndex != _activeIndex)
         {
             // Record the dispatched state before yielding: a newer render can
             // run while JS is pending and must still reveal its own selection.
             _lastRevealedIndex = _activeIndex;
-            await _module.InvokeVoidAsync("revealActiveOption", _menuElement);
+            await module.InvokeVoidAsync("revealActiveOption", _menuElement);
         }
         if (!_open) _lastRevealedIndex = -1;
     }
 
-    /// <summary>Releases the form binding, the trigger key handling and the browser module.</summary>
+    /// <summary>Releases the form binding, the trigger key handling and the browser module; safe while a first render is still loading it.</summary>
     public async ValueTask DisposeAsync()
     {
+        if (_disposed)
+        {
+            return;
+        }
+
+        _disposed = true;
         _field.Dispose();
-        if (_module is null)
+        var module = _module;
+        _module = null;
+        if (module is null)
         {
             return;
         }
@@ -69,18 +104,19 @@ public partial class SUISelect<TValue>
         {
             if (_keyboardInteropConnected)
             {
-                await _module.InvokeVoidAsync("disconnectSelectTrigger", _triggerElement);
+                await module.InvokeVoidAsync("disconnectSelectTrigger", _triggerElement);
             }
             if (_interopOpen)
             {
-                await _module.InvokeVoidAsync("closeSelectMenu", _menuElement);
+                await module.InvokeVoidAsync("closeSelectMenu", _menuElement);
             }
-            await _module.DisposeAsync();
         }
-        catch (JSDisconnectedException)
+        catch (Exception ex) when (SUIInterop.IsDisposalNoise(ex))
         {
             // The circuit is already gone; browser-owned listeners disappear
             // with the document and there is no remote runtime left to notify.
         }
+
+        await SUIInterop.DisposeQuietlyAsync(module);
     }
 }

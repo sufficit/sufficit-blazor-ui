@@ -98,39 +98,64 @@
             .Add("--sui-popover-max-width", $"{Math.Clamp(MaxWidth, 120, 1_200)}px", MaxWidth != 340)
             .Build();
 
+    /// <summary>Connects the anchor and panel to the browser helper on first render; a popover removed while the module loads releases it.</summary>
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (!firstRender || Disabled || Content is null)
+        if (!firstRender || Disabled || Content is null || _disposed)
         {
             return;
         }
 
-        _module = await JS.InvokeAsync<IJSObjectReference>(
-            "import",
-            SUIInterop.Module("Components/Overlays/SUIPopover.razor.js"));
-        if (_disposed)
+        try
         {
-            return;
-        }
-        _connected = await _module.InvokeAsync<bool>(
-            "connectPopover",
-            _anchorElement,
-            _panelElement,
-            new
+            _module = await JS.InvokeAsync<IJSObjectReference>(
+                "import",
+                SUIInterop.Module("Components/Overlays/SUIPopover.razor.js"));
+            if (_disposed)
             {
-                placement = PlacementValue,
-                offset = Math.Clamp(Offset, 0, 80),
-                showDelay = Math.Clamp(ShowDelay, 0, 5_000),
-                hideDelay = Math.Clamp(HideDelay, 0, 5_000),
-                clickToToggle = ClickToToggle
-            });
+                await ReleaseAsync();
+                return;
+            }
+            _connected = await _module.InvokeAsync<bool>(
+                "connectPopover",
+                _anchorElement,
+                _panelElement,
+                new
+                {
+                    placement = PlacementValue,
+                    offset = Math.Clamp(Offset, 0, 80),
+                    showDelay = Math.Clamp(ShowDelay, 0, 5_000),
+                    hideDelay = Math.Clamp(HideDelay, 0, 5_000),
+                    clickToToggle = ClickToToggle
+                });
+            if (_disposed)
+            {
+                await ReleaseAsync();
+            }
+        }
+        catch (Exception ex) when (SUIInterop.IsTeardown(ex, _disposed))
+        {
+            // Removed (or the circuit dropped) while the browser call was pending.
+        }
     }
 
     /// <inheritdoc />
     public async ValueTask DisposeAsync()
     {
+        if (_disposed)
+        {
+            return;
+        }
         _disposed = true;
-        if (_module is null)
+        await ReleaseAsync();
+    }
+
+    // From DisposeAsync, or from a first render that finished after disposal.
+    private async Task ReleaseAsync()
+    {
+        var module = _module;
+        _module = null;
+        if (module is null)
         {
             return;
         }
@@ -139,13 +164,13 @@
         {
             if (_connected)
             {
-                await _module.InvokeVoidAsync("disconnectPopover", _anchorElement);
+                await module.InvokeVoidAsync("disconnectPopover", _anchorElement);
             }
-            await _module.DisposeAsync();
         }
-        catch (JSDisconnectedException)
+        catch (Exception ex) when (SUIInterop.IsDisposalNoise(ex))
         {
             // The browser document owns the delegated listeners and is already gone.
         }
+        await SUIInterop.DisposeQuietlyAsync(module);
     }
 }

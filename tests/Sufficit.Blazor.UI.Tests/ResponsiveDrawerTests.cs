@@ -99,6 +99,45 @@ public sealed class ResponsiveDrawerTests
         Assert.True(clicked);
     }
 
+    [Fact]
+    public async Task FullScreenOnPhone_MarksOnlyThePhoneVariant()
+    {
+        using var context = CreateContext();
+        var cut = context.Render<SUIDrawer>(parameters => parameters
+            .Add(component => component.Open, true)
+            .Add(component => component.Variant, "responsive")
+            .Add(component => component.FullScreenOnPhone, true));
+        await cut.InvokeAsync(() => cut.Instance.SetCompactStateAsync(true));
+
+        var drawer = cut.Find("aside.sui-drawer");
+        Assert.Contains("sui-drawer--fullscreen-phone", drawer.ClassList);
+        Assert.DoesNotContain("sui-drawer--fullscreen-compact", drawer.ClassList);
+
+        // Below 600px only: tablets keep the Width-wide sheet with its backdrop.
+        var css = RepositoryLayout.ReadStyles("sui-shared-app-shell-layout-appbar-drawer-container-main-content.css");
+        Assert.Matches(@"@media \(max-width: 599\.98px\) \{\s*\.sui-drawer--compact\.sui-drawer--fullscreen-phone \{[^}]*width: 100dvw", css);
+        Assert.DoesNotMatch(@"(?m)^\.sui-drawer--compact\.sui-drawer--fullscreen-phone", css);
+    }
+
+    [Fact]
+    public void RailDrawer_IsRailWideBeforeTheStyleScriptRuns()
+    {
+        using var context = CreateContext();
+        var cut = context.Render<SUIDrawer>(parameters => parameters
+            .Add(component => component.Open, true)
+            .Add(component => component.Rail, true));
+
+        var drawer = cut.Find("aside.sui-drawer");
+        Assert.Contains("sui-drawer--rail", drawer.ClassList);
+        Assert.False(drawer.HasAttribute("style"));
+
+        // No inline style under a strict CSP: until the data-sui-style script sets
+        // --sui-drawer-width, the rail class supplies the 64px fallback.
+        var css = RepositoryLayout.ReadStyles("sui-shared-app-shell-layout-appbar-drawer-container-main-content.css");
+        Assert.Contains("width: var(--sui-drawer-width, var(--sui-drawer-fallback-width, 256px))", css, StringComparison.Ordinal);
+        Assert.Matches(@":where\(\.sui-drawer--rail\) \{ --sui-drawer-fallback-width: 64px; \}", css);
+    }
+
     private static BunitContext CreateContext()
     {
         var context = new BunitContext();

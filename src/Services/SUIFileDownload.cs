@@ -19,8 +19,10 @@ public sealed class SUIFileDownload : ISUIFileDownload, IAsyncDisposable, IDispo
         ArgumentException.ThrowIfNullOrWhiteSpace(fileName);
         ArgumentNullException.ThrowIfNull(content);
         _module ??= _js.InvokeAsync<IJSObjectReference>(
-            "import", cancellationToken, SUIInterop.Module("sui-download.js")).AsTask();
-        var module = await _module;
+            "import", SUIInterop.Module("sui-download.js")).AsTask();
+        // The cached import is shared by every later call, so it never takes one
+        // caller's token: a cancelled first call would cancel all the next ones.
+        var module = await _module.WaitAsync(cancellationToken);
         using var reference = new DotNetStreamReference(content, leaveOpen: true);
         await module.InvokeVoidAsync("download", cancellationToken, fileName, contentType, reference);
     }
@@ -48,8 +50,10 @@ public sealed class SUIFileDownload : ISUIFileDownload, IAsyncDisposable, IDispo
     /// <inheritdoc />
     public async ValueTask DisposeAsync()
     {
-        if (_module is null) return;
-        try { await (await _module).DisposeAsync(); }
-        catch (Exception ex) when (SUIInterop.IsBrowserGone(ex) || ex is JSException) { }
+        var module = _module;
+        _module = null;
+        if (module is null) return;
+        try { await (await module).DisposeAsync(); }
+        catch (Exception ex) when (SUIInterop.IsDisposalNoise(ex)) { }
     }
 }

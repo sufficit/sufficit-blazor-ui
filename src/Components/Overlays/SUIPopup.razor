@@ -42,27 +42,31 @@
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (_disposed) return;
-        if (_module == null)
+        try
         {
-            if (_initializing) return;
-            _initializing = true;
-            try
+            if (_module == null)
             {
-                var module = await JS.InvokeAsync<IJSObjectReference>("import", SUIInterop.Module("Components/Overlays/SUIPopup.razor.js"));
-                if (_disposed) { if (module != null) await module.DisposeAsync(); return; }
-                _module = module;
-                _reference = DotNetObjectReference.Create(this);
+                if (_initializing) return;
+                _initializing = true;
+                try
+                {
+                    var module = await JS.InvokeAsync<IJSObjectReference>("import", SUIInterop.Module("Components/Overlays/SUIPopup.razor.js"));
+                    if (_disposed) { await SUIInterop.DisposeQuietlyAsync(module); return; }
+                    _module = module;
+                    _reference = DotNetObjectReference.Create(this);
+                }
+                finally { _initializing = false; }
             }
-            finally { _initializing = false; }
+            if (_module != null)
+            {
+                _sync = _module.InvokeVoidAsync("sync", _anchor, _panel, _reference, new {
+                    open = Open, placement = Placement.ToString().ToLowerInvariant(),
+                    offset = Math.Clamp(Offset, 0, 80), maxWidth = Math.Clamp(MaxWidth, 120, 1200)
+                }).AsTask();
+                await _sync;
+            }
         }
-        if (_module != null)
-        {
-            _sync = _module.InvokeVoidAsync("sync", _anchor, _panel, _reference, new {
-                open = Open, placement = Placement.ToString().ToLowerInvariant(),
-                offset = Math.Clamp(Offset, 0, 80), maxWidth = Math.Clamp(MaxWidth, 120, 1200)
-            }).AsTask();
-            await _sync;
-        }
+        catch (Exception ex) when (SUIInterop.IsTeardown(ex, _disposed)) { }
     }
 
     /// <summary>Called by the overlay runtime for outside-pointer or Escape dismissal.</summary>
@@ -79,20 +83,18 @@
     {
         if (_disposed) return;
         _disposed = true;
+        var module = _module;
+        _module = null;
         try
         {
             if (_sync != null) await _sync;
-            if (_module != null) await _module.InvokeVoidAsync("disconnect", _panel);
+            if (module != null) await module.InvokeVoidAsync("disconnect", _panel);
         }
-        catch (JSDisconnectedException) { }
+        catch (Exception ex) when (SUIInterop.IsDisposalNoise(ex)) { }
         finally
         {
             _reference?.Dispose();
-            if (_module != null)
-            {
-                try { await _module.DisposeAsync(); }
-                catch (JSDisconnectedException) { }
-            }
+            await SUIInterop.DisposeQuietlyAsync(module);
         }
     }
 }

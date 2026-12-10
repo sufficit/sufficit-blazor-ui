@@ -90,7 +90,11 @@ const budgets = {
   // SUIDrawer rail column, SUIFact hint line and the pressed SUIIconButton: +2,906 B raw /
   // +527 B gzip / +464 B brotli, all zero-specificity :where() defaults. Measured
   // 74,034 / 13,338 / 11,605 B; raised minimally to the next 256 B.
-  raw: 74_240,
+  // 2026-12-10 (release C follow-up): the rail's pre-script width (64px fallback) and
+  // SUIDrawer FullScreenOnPhone (full-screen sheet and page lock only below 600px):
+  // +330 B raw / +45 B gzip / +39 B brotli. Measured 74,364 / 13,383 / 11,644 B;
+  // raised minimally to the next 256 B, gzip and brotli unchanged.
+  raw: 74_496,
   gzip: 13_568,
   brotli: 11_776,
 };

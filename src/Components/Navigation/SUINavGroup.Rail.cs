@@ -144,16 +144,21 @@ namespace Sufficit.Blazor.UI.Components
         /// <summary>Closes the flyout after a 900 ms grace period unless the pointer returned to the rail or panel, or hover/focus is still inside according to the browser helper.</summary>
         protected void ScheduleCloseFlyout()
         {
+            if (_disposed)
+                return;
+
             _flyoutCloseCts?.Cancel();
+            _flyoutCloseCts?.Dispose();
             _flyoutCloseCts = new CancellationTokenSource();
             var token = _flyoutCloseCts.Token;
             _ = InvokeAsync(async () =>
             {
                 try { await Task.Delay(FlyoutCloseDelayMilliseconds, token); }
-                catch (TaskCanceledException) { return; }
-                if (token.IsCancellationRequested) return;
+                catch (OperationCanceledException) { return; }
+                if (_disposed || token.IsCancellationRequested) return;
                 if (_pointerWithinRail || _pointerWithinFlyout) return;
                 if (await IsRailInteractionActiveAsync()) return;
+                if (_disposed || token.IsCancellationRequested) return;
                 _flyoutOpen = false;
                 StateHasChanged();
             });
@@ -164,18 +169,22 @@ namespace Sufficit.Blazor.UI.Components
             try
             {
                 var module = await GetJsModuleAsync();
+                if (_disposed)
+                    return false;
                 return await module.InvokeAsync<bool>(
                     "isRailInteractionActive",
                     _flyoutElement);
             }
-            catch (Exception ex) when (ex is JSException or JSDisconnectedException or InvalidOperationException)
+            catch (Exception ex) when (ex is JSException || SUIInterop.IsDisposalNoise(ex))
             {
                 return false;
             }
         }
 
         private Task<IJSObjectReference> GetJsModuleAsync()
-            => _jsModuleTask ??= JS.InvokeAsync<IJSObjectReference>(
+            => _disposed
+                ? Task.FromException<IJSObjectReference>(new ObjectDisposedException(nameof(SUINavGroup)))
+                : _jsModuleTask ??= JS.InvokeAsync<IJSObjectReference>(
                 "import",
                 SUIInterop.Module("Components/Navigation/SUINavGroup.razor.js")).AsTask();
     }

@@ -8,7 +8,7 @@
     <SUILayout Class="shell-fixture" data-shell-ready data-interactive="@RendererInfo.IsInteractive.ToString().ToLowerInvariant()">
         <SUIDrawer @ref="_drawer" Variant="responsive" ResponsiveBreakpoint="1024" Width="260px"
                    @bind-Open="_open" @bind-Rail="_rail" StateKey="@StateKey" AutoManageResponsiveOpen
-                   CloseOnNavigate CloseOnBack LockScroll Title="Menu" CloseLabel="Fechar menu de navegação"
+                   CloseOnNavigate CloseOnBack LockScroll FullScreenOnPhone="@(Phone == "1")" Title="Menu" CloseLabel="Fechar menu de navegação"
                    AriaLabel="Menu de navegação">
             <nav class="sui-nav" aria-label="Navegação principal">
                 <SUINavLink Title="Início" Icon="@SUIIcons.Restart" Href="shell#home" Match="NavLinkMatch.All" />
@@ -21,6 +21,14 @@
                     <SUINavLink Title="Faturas" Href="shell#invoices" />
                     <SUINavLink Title="Pagamentos" Href="shell#payments" />
                 </SUINavGroup>
+                @* ?transient=1: a rail-only group that the restored state (or the flicker button)
+                   removes right after its first render, while it still loads its module. *@
+                @if (Transient && _rail && _transientShown)
+                {
+                    <SUINavGroup Title="Contexto" Icon="@SUIIcons.User" data-testid="shell-transient">
+                        <SUINavLink Title="Trocar cliente" Href="shell#context" />
+                    </SUINavGroup>
+                }
             </nav>
         </SUIDrawer>
         <div class="sui-layout__main">
@@ -40,6 +48,10 @@
                         }
                     </SUIScrollArea>
                     <SUIButton VariantValue="SUIVariant.Outlined" OnClick="AddLog" data-testid="shell-add-log">Registrar evento</SUIButton>
+                    @if (Transient)
+                    {
+                        <SUIButton VariantValue="SUIVariant.Outlined" OnClick="FlickerAsync" data-testid="shell-flicker">Alternar grupo temporário</SUIButton>
+                    }
                     @for (var index = 1; index <= 30; index++)
                     {
                         <p class="sui-text sui-text--body1">Parágrafo @index do conteúdo longo para rolar a página.</p>
@@ -71,6 +83,28 @@
     [SupplyParameterFromQuery(Name = "state")] public string? State { get; set; }
 
     private string? StateKey => State == "none" ? null : "sui-catalog-shell";
+
+    /// <summary>"1" makes the compact drawer full screen on phones only (FullScreenOnPhone).</summary>
+    [SupplyParameterFromQuery(Name = "phone")] public string? Phone { get; set; }
+
+    /// <summary>"1" adds a rail-only group that comes and goes (dispose-safety fixture).</summary>
+    [SupplyParameterFromQuery(Name = "transient")] public string? TransientQuery { get; set; }
+
+    private bool Transient => TransientQuery == "1";
+    private bool _transientShown = true;
+
+    // Adds and removes the rail group twenty times, each time before its first
+    // render finished loading the flyout module.
+    private async Task FlickerAsync()
+    {
+        for (var round = 0; round < 20; round++)
+        {
+            _transientShown = !_transientShown;
+            StateHasChanged();
+            await Task.Delay(1);
+        }
+        _transientShown = true;
+    }
 
     private Task ToggleMenuAsync() => _drawer?.ToggleAsync() ?? Task.CompletedTask;
 

@@ -12,50 +12,60 @@ public partial class SUILoadingButton
     private ElementReference _element;
     private bool _releasePending;
     private bool _awaitingParent;
+    private bool _disposed;
 
-    /// <summary>Clears an answered press and, on first render, loads the press-feedback script.</summary>
+    /// <summary>Clears an answered press and, on first render, loads the press-feedback script; a button removed while it loads releases the module.</summary>
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
+        if (_disposed)
+        {
+            return;
+        }
+
         if (_releasePending)
         {
             await ReleasePendingAsync();
         }
 
-        if (!firstRender || !InstantFeedback)
+        if (!firstRender || !InstantFeedback || _disposed)
         {
             return;
         }
 
         try
         {
-            _module ??= await JS.InvokeAsync<IJSObjectReference>(
+            var module = _module ?? await JS.InvokeAsync<IJSObjectReference>(
                 "import",
                 SUIInterop.Module("Components/Actions/SUILoadingButton.razor.js"));
-            await _module.InvokeVoidAsync("register");
+            if (_disposed || (_module is not null && !ReferenceEquals(_module, module)))
+            {
+                await SUIInterop.DisposeQuietlyAsync(module);
+                return;
+            }
+            _module = module;
+            await module.InvokeVoidAsync("register");
         }
-        catch (Exception exception) when (exception is not OperationCanceledException)
+        catch (Exception)
         {
             // The press feedback is a courtesy: a button that cannot load it —
-            // prerendering, a disconnected circuit, a test host without JS —
-            // still behaves exactly as it did before.
+            // prerendering, a disconnected circuit, a cancelled call, a button
+            // removed meanwhile, a test host without JS — still behaves exactly
+            // as it did before. Nothing may escape a lifecycle method.
         }
     }
 
-    /// <summary>Releases the press-feedback script module.</summary>
+    /// <summary>Releases the press-feedback script module; safe while it is still loading.</summary>
     public async ValueTask DisposeAsync()
     {
-        if (_module is null)
+        if (_disposed)
         {
             return;
         }
 
-        try
-        {
-            await _module.DisposeAsync();
-        }
-        catch (JSDisconnectedException)
-        {
-        }
+        _disposed = true;
+        var module = _module;
+        _module = null;
+        await SUIInterop.DisposeQuietlyAsync(module);
     }
 
     private async Task HandleClickAsync(MouseEventArgs args)
@@ -101,7 +111,7 @@ public partial class SUILoadingButton
         {
             await _module.InvokeVoidAsync("release", _element);
         }
-        catch (Exception exception) when (exception is not OperationCanceledException)
+        catch (Exception)
         {
             // Same courtesy as register: the timeout still clears the marker.
         }

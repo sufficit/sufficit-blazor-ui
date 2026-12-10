@@ -22,6 +22,7 @@ namespace Sufficit.Blazor.UI.Components
         private bool _lastExpandedParameter;
         private bool _railInteropConnected;
         private bool _navigationSubscribed;
+        private bool _disposed;
 
         /// <summary>Subscribes to the rail flyout coordinator and to navigation changes, and joins the parent accordion scope.</summary>
         protected override void OnInitialized()
@@ -56,25 +57,54 @@ namespace Sufficit.Blazor.UI.Components
         }
 
         /// <summary>Root rail groups only: connects the browser flyout helper on first use and re-clamps the panel to the viewport after every render.</summary>
+        /// <remarks>
+        /// A group can be removed while this method awaits the module (a drawer restoring its
+        /// rail state, a menu filtered on load): every await is followed by a disposed check,
+        /// and a failure caused by the teardown is swallowed, because an exception escaping a
+        /// lifecycle method ends the whole Blazor Server circuit.
+        /// </remarks>
         protected override async Task OnAfterRenderAsync(bool firstRender)
         {
-            if (!IsRootRail)
+            if (_disposed || !IsRootRail)
             {
                 return;
             }
 
-            var module = await GetJsModuleAsync();
-            if (!_railInteropConnected)
+            try
             {
-                await module.InvokeVoidAsync("connectRailFlyout", _flyoutElement);
-                _railInteropConnected = true;
+                var module = await GetJsModuleAsync();
+                if (_disposed)
+                {
+                    return;
+                }
+
+                if (!_railInteropConnected)
+                {
+                    _railInteropConnected = true;
+                    await module.InvokeVoidAsync("connectRailFlyout", _flyoutElement);
+                    if (_disposed)
+                    {
+                        return;
+                    }
+                }
+                await module.InvokeVoidAsync("updateRailFlyout", _flyoutElement);
             }
-            await module.InvokeVoidAsync("updateRailFlyout", _flyoutElement);
+            catch (Exception ex) when (SUIInterop.IsTeardown(ex, _disposed))
+            {
+                // The group or the circuit went away while the browser call was pending.
+            }
         }
 
-        /// <summary>Unsubscribes from the coordinator, navigation and accordion scope, cancels a pending flyout close and releases the browser module.</summary>
+        /// <summary>Unsubscribes from the coordinator, navigation and accordion scope, cancels a pending flyout close and releases the browser module; safe while a first render is still loading it.</summary>
         public async ValueTask DisposeAsync()
         {
+            if (_disposed)
+            {
+                return;
+            }
+
+            _disposed = true;
+
             if (_railCoordinator is not null)
             {
                 _railCoordinator.Opened -= OnAnotherRailFlyoutOpened;
@@ -89,24 +119,29 @@ namespace Sufficit.Blazor.UI.Components
 
             ParentAccordionScope?.Unregister(this);
 
-            _flyoutCloseCts?.Cancel();
-            _flyoutCloseCts?.Dispose();
+            var closeCts = _flyoutCloseCts;
+            _flyoutCloseCts = null;
+            closeCts?.Cancel();
+            closeCts?.Dispose();
 
             if (_jsModuleTask is { } moduleTask)
             {
+                _jsModuleTask = null;
+                IJSObjectReference? module = null;
                 try
                 {
-                    var module = await moduleTask;
+                    module = await moduleTask;
                     if (_railInteropConnected)
                     {
                         await module.InvokeVoidAsync("disconnectRailFlyout", _flyoutElement);
                     }
-                    await module.DisposeAsync();
                 }
-                catch (Exception ex) when (ex is JSException or JSDisconnectedException or InvalidOperationException)
+                catch (Exception ex) when (SUIInterop.IsDisposalNoise(ex))
                 {
                     // The browser circuit may already be gone during disposal.
                 }
+
+                await SUIInterop.DisposeQuietlyAsync(module);
             }
 
             GC.SuppressFinalize(this);

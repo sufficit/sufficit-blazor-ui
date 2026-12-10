@@ -100,6 +100,7 @@ public partial class SUIDateField
     private string? _lastCulture;
     private bool _initialized;
     private bool _connected;
+    private bool _disposed;
     private bool _open;
     private bool _interopOpen;
     private bool _focusPending;
@@ -198,38 +199,62 @@ public partial class SUIDateField
         _lastCulture = cultureName;
     }
 
-    /// <summary>Loads the browser module once, then opens or closes the top-layer popover and moves focus to the focused day.</summary>
+    /// <summary>Loads the browser module once, then opens or closes the top-layer popover and moves focus to the focused day; a field removed while a call is pending stops there.</summary>
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        _module ??= await JS.InvokeAsync<IJSObjectReference>(
-            "import",
-            SUIInterop.Module("Components/Forms/SUIDateField.razor.js"));
-        if (!_connected)
+        if (_disposed) return;
+        try
         {
-            _dotNetReference = DotNetObjectReference.Create(this);
-            await _module.InvokeVoidAsync(
-                "connectDateField", _rootElement, _triggerElement, _popoverElement, _dotNetReference);
-            _connected = true;
-            await RefreshBrowserTodayAsync();
-        }
-
-        if (_open)
-        {
-            if (!_interopOpen) await RefreshBrowserTodayAsync();
-            await _module.InvokeVoidAsync("openDateField", _triggerElement, _popoverElement);
-            _interopOpen = true;
-            if (_focusPending)
+            var module = _module;
+            if (module is null)
             {
-                _focusPending = false;
-                await _module.InvokeVoidAsync("focusDate", _popoverElement, IsoDate(_focusedDate));
+                module = await JS.InvokeAsync<IJSObjectReference>(
+                    "import",
+                    SUIInterop.Module("Components/Forms/SUIDateField.razor.js"));
+                if (_disposed || _module is not null)
+                {
+                    // Removed meanwhile, or a concurrent render already holds a module.
+                    await SUIInterop.DisposeQuietlyAsync(module);
+                    if (_disposed || _module is null) return;
+                    module = _module;
+                }
+                _module = module;
+            }
+            if (!_connected)
+            {
+                _dotNetReference ??= DotNetObjectReference.Create(this);
+                _connected = true;
+                await module.InvokeVoidAsync(
+                    "connectDateField", _rootElement, _triggerElement, _popoverElement, _dotNetReference);
+                if (_disposed) return;
+                await RefreshBrowserTodayAsync();
+            }
+
+            if (_disposed) return;
+            if (_open)
+            {
+                if (!_interopOpen) await RefreshBrowserTodayAsync();
+                if (_disposed) return;
+                _interopOpen = true;
+                await module.InvokeVoidAsync("openDateField", _triggerElement, _popoverElement);
+                if (_focusPending && !_disposed)
+                {
+                    _focusPending = false;
+                    await module.InvokeVoidAsync("focusDate", _popoverElement, IsoDate(_focusedDate));
+                }
+            }
+            else if (_interopOpen)
+            {
+                _interopOpen = false;
+                var restoreFocus = _restoreFocusPending;
+                _restoreFocusPending = false;
+                await module.InvokeVoidAsync(
+                    "closeDateField", _popoverElement, _triggerElement, restoreFocus);
             }
         }
-        else if (_interopOpen)
+        catch (Exception ex) when (SUIInterop.IsTeardown(ex, _disposed))
         {
-            await _module.InvokeVoidAsync(
-                "closeDateField", _popoverElement, _triggerElement, _restoreFocusPending);
-            _interopOpen = false;
-            _restoreFocusPending = false;
+            // Removed (or the circuit dropped) while a browser call was pending.
         }
     }
 
@@ -295,24 +320,28 @@ public partial class SUIDateField
         return InvokeAsync(StateHasChanged);
     }
 
-    /// <summary>Releases the form binding, the browser listeners and the .NET reference.</summary>
+    /// <summary>Releases the form binding, the browser listeners and the .NET reference; safe while a first render is still loading the module.</summary>
     public async ValueTask DisposeAsync()
     {
+        if (_disposed) return;
+        _disposed = true;
         _field.Dispose();
-        if (_module is not null)
+        var module = _module;
+        _module = null;
+        if (module is not null)
         {
             try
             {
                 if (_connected)
                 {
-                    await _module.InvokeVoidAsync("disconnectDateField", _rootElement, _popoverElement);
+                    await module.InvokeVoidAsync("disconnectDateField", _rootElement, _popoverElement);
                 }
-                await _module.DisposeAsync();
             }
-            catch (JSDisconnectedException)
+            catch (Exception ex) when (SUIInterop.IsDisposalNoise(ex))
             {
                 // Browser-owned listeners disappear with the disconnected circuit.
             }
+            await SUIInterop.DisposeQuietlyAsync(module);
         }
 
         _dotNetReference?.Dispose();

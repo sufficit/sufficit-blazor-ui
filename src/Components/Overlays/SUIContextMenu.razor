@@ -59,17 +59,17 @@
                 var loaded = await JS.InvokeAsync<IJSObjectReference>("import", SUIInterop.Module("Components/Overlays/SUIContextMenu.razor.js"));
                 if (_disposed || generation != _generation)
                 {
-                    if (loaded is not null) await loaded.DisposeAsync();
+                    await SUIInterop.DisposeQuietlyAsync(loaded);
                     return;
                 }
                 _module = loaded;
             }
-            if (_module is null) return;
+            if (_module is null || _disposed) return;
             _self ??= DotNetObjectReference.Create(this);
             _openedId = PanelId;
             await _module.InvokeVoidAsync("open", _panel, request.AnchorId, request.X, request.Y, _self, generation);
         }
-        catch (JSDisconnectedException) { }
+        catch (Exception ex) when (SUIInterop.IsTeardown(ex, _disposed)) { }
     }
 
     /// <summary>Closes a menu after a caller-owned action. Dismissal callbacks are for browser dismissal.</summary>
@@ -80,13 +80,15 @@
         var id = _openedId;
         _openedId = null;
         try { await _module.InvokeVoidAsync("close", id); }
-        catch (JSDisconnectedException) { }
+        catch (Exception ex) when (SUIInterop.IsTeardown(ex, _disposed)) { }
     }
 
     /// <summary>Moves keyboard focus to the first element of the open menu that matches <paramref name="selector"/>.</summary>
     public async Task FocusAsync(string selector)
     {
-        if (_module is not null) await _module.InvokeVoidAsync("focus", _panel, selector);
+        if (_module is null || _disposed) return;
+        try { await _module.InvokeVoidAsync("focus", _panel, selector); }
+        catch (Exception ex) when (SUIInterop.IsTeardown(ex, _disposed)) { }
     }
 
     /// <summary>Called by the browser module when the menu was dismissed; raises the dismiss callback unless a newer menu has opened since.</summary>
@@ -97,13 +99,19 @@
     /// <inheritdoc />
     public async ValueTask DisposeAsync()
     {
+        if (_disposed) return;
         _disposed = true;
         try
         {
             await CloseAsync();
-            if (_module is not null) await _module.DisposeAsync();
         }
-        catch (JSDisconnectedException) { }
-        finally { _self?.Dispose(); }
+        catch (Exception ex) when (SUIInterop.IsDisposalNoise(ex)) { }
+        finally
+        {
+            var module = _module;
+            _module = null;
+            await SUIInterop.DisposeQuietlyAsync(module);
+            _self?.Dispose();
+        }
     }
 }

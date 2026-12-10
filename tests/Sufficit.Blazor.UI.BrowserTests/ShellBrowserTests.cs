@@ -76,6 +76,78 @@ public sealed class ShellBrowserTests : PageTest
         await Page.EvaluateAsync("localStorage.removeItem('sui-catalog-shell')");
     }
 
+    /// <summary>
+    /// A rail group removed while its first render still loads the flyout module (the
+    /// stored full menu replacing the initial rail, then rapid add/remove) used to throw
+    /// ObjectDisposedException in OnAfterRenderAsync, which ended the circuit.
+    /// </summary>
+    [Test]
+    public async Task Desktop_RailGroupRemovedDuringItsFirstRenderKeepsTheCircuitAlive()
+    {
+        var failures = new List<string>();
+        Page.Console += (_, message) =>
+        {
+            if (message.Type == "error") failures.Add(message.Text);
+        };
+        await OpenAsync(1280, 800, "?transient=1");
+        await Page.EvaluateAsync("localStorage.setItem('sui-catalog-shell', JSON.stringify({ open: true, rail: false }))");
+        await Page.ReloadAsync(new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Expect(Page.Locator("[data-shell-ready]")).ToHaveAttributeAsync("data-interactive", "true");
+
+        // The restored state removed the rail-only group right after its first render.
+        await Expect(Drawer).Not.ToHaveClassAsync(new System.Text.RegularExpressions.Regex("sui-drawer--rail"));
+        await Expect(Page.Locator("[data-testid='shell-transient']")).ToHaveCountAsync(0);
+
+        await Menu.ClickAsync();
+        await Expect(Drawer).ToHaveClassAsync(new System.Text.RegularExpressions.Regex("sui-drawer--rail"));
+        for (var burst = 0; burst < 3; burst++)
+            await Page.Locator("[data-testid='shell-flicker']").ClickAsync();
+        await Expect(Page.Locator("[data-testid='shell-transient']")).ToHaveCountAsync(1);
+
+        // A dead circuit no longer answers: the menu button must still switch the drawer
+        // and the surviving group's flyout must still open.
+        await Menu.ClickAsync();
+        await Expect(Drawer).Not.ToHaveClassAsync(new System.Text.RegularExpressions.Regex("sui-drawer--rail"));
+        await Menu.ClickAsync();
+        await Expect(Drawer).ToHaveClassAsync(new System.Text.RegularExpressions.Regex("sui-drawer--rail"));
+        var transient = Page.Locator("[data-testid='shell-transient'] .sui-rail-trigger");
+        await transient.HoverAsync();
+        await Expect(Page.Locator("[data-testid='shell-transient'] .sui-rail-flyout")).ToBeVisibleAsync();
+        Assert.That(failures.Where(text => text.Contains("unhandled exception", StringComparison.OrdinalIgnoreCase)
+            || text.Contains("ObjectDisposed", StringComparison.Ordinal)), Is.Empty, string.Join(Environment.NewLine, failures));
+        await Page.EvaluateAsync("localStorage.removeItem('sui-catalog-shell')");
+    }
+
+    /// <summary>Before the style script applies <c>--sui-drawer-width</c>, a rail is already 64px wide.</summary>
+    [Test]
+    public async Task Desktop_RailIsRailWideBeforeTheStyleScript()
+    {
+        await Page.SetViewportSizeAsync(1280, 800);
+        await Page.SetContentAsync(
+            "<!doctype html><html><head><link rel=\"stylesheet\" href=\"" + ShellUrl().Replace("/shell", "/_content/Sufficit.Blazor.UI/sufficit-ui.css") + "\"></head>"
+            + "<body><aside class=\"sui-drawer sui-drawer--responsive sui-drawer--open sui-drawer--rail\">menu</aside></body></html>");
+        await Page.WaitForFunctionAsync("getComputedStyle(document.querySelector('aside')).display === 'flex'");
+        // 64px of content plus the 1px inline-end border.
+        Assert.That((await Page.Locator("aside").BoundingBoxAsync())!.Width, Is.EqualTo(65).Within(1));
+    }
+
+    /// <summary>FullScreenOnPhone: full screen below 600px, a Width-wide sheet on tablets.</summary>
+    [TestCase(390, 844, true)]
+    [TestCase(800, 1100, false)]
+    public async Task Compact_FullScreenOnPhoneCoversOnlyPhones(int width, int height, bool fullScreen)
+    {
+        await OpenAsync(width, height, "?state=none&phone=1");
+        await Menu.ClickAsync();
+        var dialog = Page.GetByRole(AriaRole.Dialog, new() { Name = "Menu de navegação" });
+        await Expect(dialog).ToBeVisibleAsync();
+        await Page.WaitForSettledStylesAsync();
+        var box = (await Drawer.BoundingBoxAsync())!;
+        if (fullScreen)
+            Assert.That(box.Width, Is.EqualTo(width).Within(1));
+        else
+            Assert.That(box.Width, Is.EqualTo(261).Within(1));
+    }
+
     [Test]
     public async Task Phone_DrawerLocksThePageAndDeviceBackClosesIt()
     {
