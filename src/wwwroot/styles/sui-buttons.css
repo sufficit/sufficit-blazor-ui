@@ -132,7 +132,7 @@
 /* Description: a secondary line under the label (menu actions, choices). */
 .sui-btn--described { justify-content: flex-start; text-align: start; padding-block: var(--sui-space-2); }
 :where(.sui-btn__text) { display: grid; gap: 2px; min-width: 0; }
-:where(.sui-btn__description) { font-size: var(--sui-fs-caption); font-weight: 400; opacity: .8; }
+:where(.sui-btn__description) { font-size: var(--sui-fs-caption); font-weight: 400; }
 
 /* Pressed, before the server answered. Set by SUILoadingButton.razor.js in the
    capture phase of the click, so the button reacts without waiting for the

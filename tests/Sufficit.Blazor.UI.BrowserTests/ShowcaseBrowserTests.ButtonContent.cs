@@ -33,7 +33,7 @@ public sealed partial class ShowcaseBrowserTests
                 return Math.max(current.left - previous.right, current.top - previous.bottom);
             })
             """);
-        Assert.That(gaps, Has.Length.EqualTo(6));
+        Assert.That(gaps, Has.Length.EqualTo(10));
         Assert.That(gaps.All(gap => gap >= 12 - .1), Is.True,
             "Adjacent actions need a real gap after wrapping and between example groups.");
         Assert.That(await Page.EvaluateAsync<bool>("document.documentElement.scrollWidth <= innerWidth"), Is.True);
