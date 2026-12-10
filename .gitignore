@@ -14,3 +14,4 @@ node_modules/
 
 # Python release tooling
 __pycache__/
+src/packages.lock.json
