@@ -161,6 +161,7 @@
         "resolved": "10.0.15",
         "contentHash": "mPbcHzcmIWGNKtZzxb6En97frT0f//rFjx0RQMXwkjxMnieiQ+qIp3hWHX95kklZHynOn4BY/FtRCIE9MfKTQQ=="
       }
-    }
+    },
+    "net10.0/win-x64": {}
   }
 }
