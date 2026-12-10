@@ -7,6 +7,7 @@ The project follows the `1.yy.MMdd.HHmm` Sufficit calendar in UTC, derived from 
 ## [Unreleased]
 
 ### Added
+- `SUIProgressSteps` `Icons` and `Captions` per step, `ReadOnly` milestone mode (static items, no buttons), `Disabled` (e.g. while saving) and `MarkCompleted` (set false for editors visited in any order).
 - `SUIPageHeader` `OnBack` (page-handled back, takes precedence over `BackHref`) and `BackDisabled`; `SUIDialogBody` `Gap` and `Element`; `ISUIDialogService.ConfirmAsync(title, message, description, confirmText, confirmColor, cancelText)`.
 - Wrapper-retirement pieces: `SUIConfirmDialog` `Description`, `ConfirmText`, `CancelText`, `ConfirmColor`; `SUIDialogBody`/`SUIDialogActions` for custom dialog content; `SUIPageHeader` `Status` (next to the title) and `BackHref`/`BackText`; `SUISection` `AvatarContent`/`HeaderContent`; `SUIProgressCircular.Caption` (visible status text); `SUIPendingChangesBar` `ChildContent` (e.g. a reason field), `Saving`/`SavingText` and `SaveDisabled`.
 - `SUIToastStack` groups application-owned `SUIToast` components in a scrollable viewport stack while their producers retain control of content and dismissal.

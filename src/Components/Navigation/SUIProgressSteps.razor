@@ -11,30 +11,56 @@
             var canSelect = CanSelect(stepIndex);
 
             <li class="sui-spacer sui-progress-steps__item is-@state">
-                <button class="sui-btn sui-btn--text sui-btn--small sui-btn--full-width sui-stack sui-stack--ai-center sui-progress-steps__step @ButtonColorClass(state)"
-                        type="button"
-                        disabled="@(!canSelect)"
-                        aria-current="@(stepIndex == EffectiveActiveIndex ? "step" : null)"
-                        aria-label="@AccessibleLabel(stepIndex, state)"
-                        @onclick="@(() => SelectAsync(stepIndex))">
-                    <span class="@MarkerClass(state)" aria-hidden="true">
-                        @if (state == "completed")
-                        {
-                            <SUIIcon Name="check" Size="16" />
-                        }
-                        else
-                        {
-                            @(stepIndex + 1)
-                        }
-                    </span>
-                    <span class="sui-text sui-text--caption">@Steps[stepIndex]</span>
-                </button>
+                @if (ReadOnly)
+                {
+                    <div class="sui-stack sui-stack--ai-center sui-progress-steps__step sui-progress-steps__step--static @TextColorClass(state)"
+                         aria-current="@(stepIndex == EffectiveActiveIndex ? "step" : null)"
+                         aria-label="@AccessibleLabel(stepIndex, state)" role="group">
+                        @Content(stepIndex, state)
+                    </div>
+                }
+                else
+                {
+                    <button class="sui-btn sui-btn--text sui-btn--small sui-btn--full-width sui-stack sui-stack--ai-center sui-progress-steps__step @ButtonColorClass(state)"
+                            type="button"
+                            disabled="@(!canSelect)"
+                            aria-current="@(stepIndex == EffectiveActiveIndex ? "step" : null)"
+                            aria-label="@AccessibleLabel(stepIndex, state)"
+                            @onclick="@(() => SelectAsync(stepIndex))">
+                        @Content(stepIndex, state)
+                    </button>
+                }
             </li>
         }
     </ol>
 </nav>
 
 @code {
+    private RenderFragment Content(int stepIndex, string state) => __builder =>
+    {
+        var icon = IconFor(stepIndex);
+        var caption = CaptionFor(stepIndex);
+        <span class="@MarkerClass(state)" aria-hidden="true">
+            @if (state == "completed")
+            {
+                <SUIIcon Name="check" Size="16" />
+            }
+            else if (icon is not null)
+            {
+                <SUIIcon Name="@icon" Size="16" />
+            }
+            else
+            {
+                @(stepIndex + 1)
+            }
+        </span>
+        <span class="sui-text sui-text--caption sui-progress-steps__label">@Steps[stepIndex]</span>
+        @if (caption is not null)
+        {
+            <span class="sui-text sui-text--caption sui-progress-steps__caption">@caption</span>
+        }
+    };
+
     /// <summary>Labels shown in workflow order.</summary>
     [Parameter, EditorRequired]
     public IReadOnlyList<string> Steps { get; set; } = Array.Empty<string>();
@@ -78,8 +104,34 @@
     [Parameter]
     public string PendingStatusLabel { get; set; } = "não iniciada";
 
+    /// <summary>
+    /// Optional icon name per step, shown in the marker instead of the step number. Shorter
+    /// lists and null or blank entries fall back to the number; completed steps show a check.
+    /// </summary>
+    [Parameter]
+    public IReadOnlyList<string?>? Icons { get; set; }
 
+    /// <summary>Optional supporting line per step under its label. Null or blank entries render none.</summary>
+    [Parameter]
+    public IReadOnlyList<string?>? Captions { get; set; }
 
+    /// <summary>
+    /// Read-only milestone mode: steps render as static items (no buttons), for progress that
+    /// the user follows but does not navigate. Defaults to false.
+    /// </summary>
+    [Parameter]
+    public bool ReadOnly { get; set; }
+
+    /// <summary>Disables every step button, for example while the form saves. Defaults to false.</summary>
+    [Parameter]
+    public bool Disabled { get; set; }
+
+    /// <summary>
+    /// When true (default) the steps before the current one are shown as completed. Set false
+    /// for editors whose sections are visited in any order, so only the current step stands out.
+    /// </summary>
+    [Parameter]
+    public bool MarkCompleted { get; set; } = true;
 
     private int EffectiveActiveIndex
         => Steps.Count == 0 ? 0 : Math.Clamp(ActiveIndex, 0, Steps.Count - 1);
@@ -97,7 +149,7 @@
 
     private string StateFor(int index)
         => index < EffectiveActiveIndex
-            ? "completed"
+            ? MarkCompleted ? "completed" : "pending"
             : index == EffectiveActiveIndex ? "active" : "pending";
 
     private static string ButtonColorClass(string state) => state switch
@@ -115,7 +167,20 @@
     };
 
     private bool CanSelect(int index)
-        => index <= EffectiveMaxReachableIndex && ActiveIndexChanged.HasDelegate;
+        => !ReadOnly && !Disabled && index <= EffectiveMaxReachableIndex && ActiveIndexChanged.HasDelegate;
+
+    private string? IconFor(int index)
+        => Icons is not null && index < Icons.Count && !string.IsNullOrWhiteSpace(Icons[index]) ? Icons[index] : null;
+
+    private string? CaptionFor(int index)
+        => Captions is not null && index < Captions.Count && !string.IsNullOrWhiteSpace(Captions[index]) ? Captions[index] : null;
+
+    private static string TextColorClass(string state) => state switch
+    {
+        "active" => "sui-color-primary",
+        "completed" => "sui-color-success",
+        _ => string.Empty
+    };
 
     private string AccessibleLabel(int index, string state)
     {

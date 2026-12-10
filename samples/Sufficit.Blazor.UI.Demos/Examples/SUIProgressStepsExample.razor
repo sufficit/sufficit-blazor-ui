@@ -1,3 +1,9 @@
 @inherits DemoBase
 
-<SUIProgressSteps Steps="Steps" @bind-ActiveIndex="Step" MaxReachableIndex="2" />
+<SUIStack Spacing="4">
+    <SUIProgressSteps Steps="Steps" @bind-ActiveIndex="Step" MaxReachableIndex="2" />
+
+    <SUIProgressSteps Steps="Steps" ActiveIndex="1" ReadOnly="true" AriaLabel="Andamento do pedido"
+                      Icons="@(new string?[] { SUIIcons.Settings, SUIIcons.Search, SUIIcons.Rocket })"
+                      Captions="@(new string?[] { "Feito em 08/12", "Em andamento", null })" />
+</SUIStack>

@@ -7822,7 +7822,7 @@
   {
     "name": "SUIProgressSteps",
     "family": "Navegação",
-    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIProgressSteps Steps=\"Steps\" @bind-ActiveIndex=\"Step\" MaxReachableIndex=\"2\" />\n\n@code {\n    protected int Step { get; set; } = 1;\n    protected string[] Steps { get; } = [\"Configurar\", \"Revisar\", \"Concluir\"];\n}\n",
+    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIStack Spacing=\"4\">\n    <SUIProgressSteps Steps=\"Steps\" @bind-ActiveIndex=\"Step\" MaxReachableIndex=\"2\" />\n\n    <SUIProgressSteps Steps=\"Steps\" ActiveIndex=\"1\" ReadOnly=\"true\" AriaLabel=\"Andamento do pedido\"\n                      Icons=\"@(new string?[] { SUIIcons.Settings, SUIIcons.Search, SUIIcons.Rocket })\"\n                      Captions=\"@(new string?[] { \"Feito em 08/12\", \"Em andamento\", null })\" />\n</SUIStack>\n\n@code {\n    protected int Step { get; set; } = 1;\n    protected string[] Steps { get; } = [\"Configurar\", \"Revisar\", \"Concluir\"];\n    protected string[] Cities { get; } = [\"São Paulo\", \"Rio de Janeiro\", \"Curitiba\", \"Porto Alegre\"];\n    protected async Task<IEnumerable<string>> Search(string text, CancellationToken token)\n    {\n        await Task.Delay(150, token);\n        return Cities.Where(city => city.Contains(text, StringComparison.OrdinalIgnoreCase));\n    }\n}\n",
     "parameters": [
       {
         "description": "Labels shown in workflow order.",
@@ -7893,6 +7893,46 @@
         "name": "PendingStatusLabel",
         "type": "string",
         "default": "\"não iniciada\"",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Optional icon name per step, shown in the marker instead of the step number. Shorter lists and null or blank entries fall back to the number; completed steps show a check.",
+        "name": "Icons",
+        "type": "IReadOnlyList<string?>?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Optional supporting line per step under its label. Null or blank entries render none.",
+        "name": "Captions",
+        "type": "IReadOnlyList<string?>?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Read-only milestone mode: steps render as static items (no buttons), for progress that the user follows but does not navigate. Defaults to false.",
+        "name": "ReadOnly",
+        "type": "bool",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Disables every step button, for example while the form saves. Defaults to false.",
+        "name": "Disabled",
+        "type": "bool",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "When true (default) the steps before the current one are shown as completed. Set false for editors whose sections are visited in any order, so only the current step stands out.",
+        "name": "MarkCompleted",
+        "type": "bool",
+        "default": "true",
         "required": false,
         "deprecated": false
       },

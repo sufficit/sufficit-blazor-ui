@@ -1665,10 +1665,15 @@ Parameter|Sufficit.Blazor.UI.Components.SUIProgressLinear.Value
 Parameter|Sufficit.Blazor.UI.Components.SUIProgressSteps.ActiveIndex
 Parameter|Sufficit.Blazor.UI.Components.SUIProgressSteps.ActiveIndexChanged
 Parameter|Sufficit.Blazor.UI.Components.SUIProgressSteps.AriaLabel
+Parameter|Sufficit.Blazor.UI.Components.SUIProgressSteps.Captions
 Parameter|Sufficit.Blazor.UI.Components.SUIProgressSteps.CompletedStatusLabel
 Parameter|Sufficit.Blazor.UI.Components.SUIProgressSteps.CurrentStatusLabel
+Parameter|Sufficit.Blazor.UI.Components.SUIProgressSteps.Disabled
+Parameter|Sufficit.Blazor.UI.Components.SUIProgressSteps.Icons
+Parameter|Sufficit.Blazor.UI.Components.SUIProgressSteps.MarkCompleted
 Parameter|Sufficit.Blazor.UI.Components.SUIProgressSteps.MaxReachableIndex
 Parameter|Sufficit.Blazor.UI.Components.SUIProgressSteps.PendingStatusLabel
+Parameter|Sufficit.Blazor.UI.Components.SUIProgressSteps.ReadOnly
 Parameter|Sufficit.Blazor.UI.Components.SUIProgressSteps.StepPositionLabel
 Parameter|Sufficit.Blazor.UI.Components.SUIProgressSteps.Steps
 Parameter|Sufficit.Blazor.UI.Components.SUIReasonConfirmDialog.CancelText
@@ -2488,6 +2493,11 @@ P|Sufficit.Blazor.UI.Components.SUIProgressLinear|System.Double|Value|[]|get;set
 P|Sufficit.Blazor.UI.Components.SUIProgressLinear|System.Nullable<Sufficit.Blazor.UI.Components.SUIColor>|ColorValue|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIProgressLinear|System.String|AriaLabel|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIProgressSteps|Microsoft.AspNetCore.Components.EventCallback<System.Int32>|ActiveIndexChanged|[]|get;set;
+P|Sufficit.Blazor.UI.Components.SUIProgressSteps|System.Boolean|Disabled|[]|get;set;
+P|Sufficit.Blazor.UI.Components.SUIProgressSteps|System.Boolean|MarkCompleted|[]|get;set;
+P|Sufficit.Blazor.UI.Components.SUIProgressSteps|System.Boolean|ReadOnly|[]|get;set;
+P|Sufficit.Blazor.UI.Components.SUIProgressSteps|System.Collections.Generic.IReadOnlyList<System.String>|Captions|[]|get;set;
+P|Sufficit.Blazor.UI.Components.SUIProgressSteps|System.Collections.Generic.IReadOnlyList<System.String>|Icons|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIProgressSteps|System.Collections.Generic.IReadOnlyList<System.String>|Steps|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIProgressSteps|System.Func<System.Int32,System.Int32,System.String>|StepPositionLabel|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIProgressSteps|System.Int32|ActiveIndex|[]|get;set;
