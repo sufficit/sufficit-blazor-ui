@@ -21,3 +21,5 @@
 @keyframes sui-spin {
   to { transform: rotate(360deg); }
 }
+/* Captioned loading state: spinner over a short visible caption, centred in its slot. */
+.sui-progress-circular-captioned { display: inline-flex; flex-direction: column; align-items: center; gap: var(--sui-space-2); color: var(--sui-text-secondary); font-size: var(--sui-fs-body2); }

@@ -25,7 +25,7 @@ else
 {
     <section class="@Classname" style="@Style" @attributes="AdditionalAttributes">
         <SUICard Elevation="@Elevation">
-            <SUICardHeader Icon="@Icon" Title="@Title" Description="@Description">
+            <SUICardHeader Icon="@Icon" Title="@Title" Description="@Description" CardHeaderAvatar="@AvatarContent" CardHeaderContent="@HeaderContent">
                 <Actions>@Actions</Actions>
             </SUICardHeader>
             @if (ChildContent is not null)
@@ -49,6 +49,10 @@ else
     [Parameter] public string? Description { get; set; }
     /// <summary>Controls placed in the header, in the card header's actions slot or on the same row as the title when <see cref="Flat"/> is set.</summary>
     [Parameter] public RenderFragment? Actions { get; set; }
+    /// <summary>Leading visual in the card header (avatar, logo) before the title. Not rendered when <see cref="Flat"/> is set.</summary>
+    [Parameter] public RenderFragment? AvatarContent { get; set; }
+    /// <summary>Extra header content under the title and description (badges, meta line). Not rendered when <see cref="Flat"/> is set.</summary>
+    [Parameter] public RenderFragment? HeaderContent { get; set; }
     /// <summary>Section body, stacked vertically with <see cref="ContentSpacing"/> between direct children. When null, only the header is rendered.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
 

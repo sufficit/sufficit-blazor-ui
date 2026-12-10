@@ -1,0 +1,14 @@
+@namespace Sufficit.Blazor.UI.Components
+@inherits SUIComponentBase
+
+@* Action row of a dialog shown through ISUIDialogService: buttons aligned to the end, full
+   width on phones, after the body. *@
+<div class="@Classname" style="@Style" @attributes="AdditionalAttributes">@ChildContent</div>
+
+@code {
+    /// <summary>Dialog buttons, usually a text or outlined cancel followed by the filled primary action.</summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    private string Classname => EffectiveClass("sui-dialog__actions");
+}

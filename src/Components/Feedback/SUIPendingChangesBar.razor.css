@@ -46,6 +46,9 @@
     line-height: 1.35;
 }
 
+.sui-pending-changes-bar:has(> .sui-pending-changes-bar__content) { grid-template-columns: auto minmax(0, 1fr) minmax(12rem, 18rem) auto; }
+.sui-pending-changes-bar__content { min-width: 0; }
+
 .sui-pending-changes-bar__actions {
     display: flex;
     align-items: center;
@@ -82,3 +85,4 @@
         width: 100%;
     }
 }
+@media (max-width: 599.98px) { .sui-pending-changes-bar__content { grid-column: 1 / -1; } }

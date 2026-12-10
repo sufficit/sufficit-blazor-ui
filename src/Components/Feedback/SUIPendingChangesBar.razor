@@ -19,6 +19,11 @@
         }
     </span>
 
+    @if (ChildContent is not null)
+    {
+        <span class="sui-pending-changes-bar__content">@ChildContent</span>
+    }
+
     <span class="sui-pending-changes-bar__actions">
         @if (OnCancel.HasDelegate)
         {
@@ -26,7 +31,7 @@
                        ColorValue="SUIColor.Default"
                        SizeValue="SUISize.Medium"
                        StartIcon="@SUIIcons.Restart"
-                       Disabled="@Disabled"
+                       Disabled="@(Disabled || Saving)"
                        OnClick="OnCancel">
                 @CancelText
             </SUIButton>
@@ -36,9 +41,10 @@
                    ColorValue="SUIColor.Primary"
                    SizeValue="SUISize.Medium"
                    StartIcon="@SUIIcons.Save"
-                   Disabled="@Disabled"
+                   Disabled="@(Disabled || Saving || SaveDisabled)"
+                   Loading="@Saving"
                    OnClick="OnSave">
-            @SaveText
+            @(Saving ? SavingText : SaveText)
         </SUIButton>
     </span>
 </section>
@@ -67,6 +73,22 @@
     /// <summary>Disables both the save and the cancel button, e.g. while a save is in progress.</summary>
     [Parameter]
     public bool Disabled { get; set; }
+
+    /// <summary>A save is in progress: both buttons are disabled and the save button shows its loading state and <see cref="SavingText"/>.</summary>
+    [Parameter]
+    public bool Saving { get; set; }
+
+    /// <summary>Text of the save button while <see cref="Saving"/>. Defaults to "Salvando…".</summary>
+    [Parameter]
+    public string SavingText { get; set; } = "Salvando…";
+
+    /// <summary>Disables only the save button (e.g. a required reason is still empty) while cancel stays available.</summary>
+    [Parameter]
+    public bool SaveDisabled { get; set; }
+
+    /// <summary>Extra content between the copy and the actions, e.g. the reason field a save requires.</summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
 
     /// <summary>Raised when the save button is clicked.</summary>
     [Parameter]

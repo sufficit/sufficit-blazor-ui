@@ -8,11 +8,26 @@
             <div class="sui-page-header__leading">@LeadingContent</div>
         }
         <div class="sui-page-header__copy">
+            @if (!string.IsNullOrWhiteSpace(BackHref))
+            {
+                <SUIButton VariantValue="SUIVariant.Text" ColorValue="SUIColor.Default" SizeValue="SUISize.Small"
+                           StartIcon="arrow-left" Href="@BackHref" Class="sui-page-header__back">@BackText</SUIButton>
+            }
             @if (!string.IsNullOrWhiteSpace(Eyebrow))
             {
                 <p class="sui-page-header__eyebrow">@Eyebrow</p>
             }
-            <h1 class="sui-page-header__title">@Title</h1>
+            @if (Status is null)
+            {
+                <h1 class="sui-page-header__title">@Title</h1>
+            }
+            else
+            {
+                <div class="sui-page-header__title-row">
+                    <h1 class="sui-page-header__title">@Title</h1>
+                    <span class="sui-page-header__status">@Status</span>
+                </div>
+            }
             @if (!string.IsNullOrWhiteSpace(Description))
             {
                 <p class="sui-page-header__description">@Description</p>
@@ -50,6 +65,18 @@
     /// </summary>
     [Parameter]
     public RenderFragment? LeadingContent { get; set; }
+
+    /// <summary>State shown next to the title, such as a status badge ("Ativo", "Suspenso"). Omitted when null.</summary>
+    [Parameter]
+    public RenderFragment? Status { get; set; }
+
+    /// <summary>Address of the parent screen; renders a "back" text button above the title. Omitted when null or blank.</summary>
+    [Parameter]
+    public string? BackHref { get; set; }
+
+    /// <summary>Text of the back button. Defaults to "Voltar".</summary>
+    [Parameter]
+    public string BackText { get; set; } = "Voltar";
 
     /// <summary>
     /// Uses the compact operational display ramp without changing the default

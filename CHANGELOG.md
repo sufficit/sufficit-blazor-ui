@@ -7,6 +7,7 @@ The project follows the `1.yy.MMdd.HHmm` Sufficit calendar in UTC, derived from 
 ## [Unreleased]
 
 ### Added
+- Wrapper-retirement pieces: `SUIConfirmDialog` `Description`, `ConfirmText`, `CancelText`, `ConfirmColor`; `SUIDialogBody`/`SUIDialogActions` for custom dialog content; `SUIPageHeader` `Status` (next to the title) and `BackHref`/`BackText`; `SUISection` `AvatarContent`/`HeaderContent`; `SUIProgressCircular.Caption` (visible status text); `SUIPendingChangesBar` `ChildContent` (e.g. a reason field), `Saving`/`SavingText` and `SaveDisabled`.
 - `SUIToastStack` groups application-owned `SUIToast` components in a scrollable viewport stack while their producers retain control of content and dismissal.
 - Consumer-migration pieces: `SUIChip.Selected` (filter toggle with `aria-pressed`) and `SUIChip.Accent` (any CSS colour, CSP-safe); `SUIFactList`/`SUIFact` for key/value facts; `SUIExpansionPanel.Dense` for inline "Ver detalhes" toggles; `SUITimelineItem.Appearance` (`Code`, `Note`, `Highlight`) and `SUITimeline` `Dense`, `FollowLatest` (own scroll area that stays on the newest entry unless the reader scrolled up, as a polite `role=log`), `MaxHeight`, `ScrollLabel` and `ScrollToLatestAsync()`.
 - `SUIReasonConfirmDialog` and `ISUIDialogService.ConfirmWithReasonAsync`: a confirmation that needs a written reason (audited or destructive writes), with an optional consequence alert next to the actions. It completes with the trimmed reason, or null when cancelled or dismissed.

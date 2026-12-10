@@ -5,39 +5,58 @@
 @* Built on the .sui-progress-circular rules that SUILoadingButton already
    renders inline, so both spin identically instead of drifting apart. The
    determinate mode adds a stroked arc, which the spinner glyph cannot express. *@
-<span class="@Classname"
-      role="progressbar"
-      aria-valuenow="@(Indeterminate ? null : ClampedValue.ToString("0", CultureInfo.InvariantCulture))"
-      aria-valuemin="@(Indeterminate ? null : "0")"
-      aria-valuemax="@(Indeterminate ? null : "100")"
-      aria-label="@AriaLabel"
-      style="@Style"
-      @attributes="AdditionalAttributes">
-    @if (Indeterminate)
-    {
-        @if (LoadingIcon is { Length: > 0 } custom)
-        {
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">@SUIIconMarkup.Render(custom)</svg>
-        }
-        else
-        {
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
-                <path d="M12 2.75A9.25 9.25 0 1 0 21.25 12" />
-            </svg>
-        }
-    }
-    else
-    {
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-opacity=".2" stroke-width="3" />
-            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" stroke-linecap="round"
-                    stroke-dasharray="@DashArray" stroke-dashoffset="@DashOffset"
-                    transform="rotate(-90 12 12)" />
-        </svg>
-    }
-</span>
+@if (string.IsNullOrWhiteSpace(Caption))
+{
+    @Spinner
+}
+else
+{
+    @* Captioned loading state ("Carregando agentes…"): the text is visible and names the region. *@
+    <span class="sui-progress-circular-captioned" role="status">
+        @Spinner
+        <span class="sui-progress-circular__caption">@Caption</span>
+    </span>
+}
 
 @code {
+    private RenderFragment Spinner => @<text>
+        <span class="@Classname"
+              role="progressbar"
+              aria-valuenow="@(Indeterminate ? null : ClampedValue.ToString("0", CultureInfo.InvariantCulture))"
+              aria-valuemin="@(Indeterminate ? null : "0")"
+              aria-valuemax="@(Indeterminate ? null : "100")"
+              aria-label="@AriaLabel"
+              style="@Style"
+              @attributes="AdditionalAttributes">
+            @if (Indeterminate)
+            {
+                @if (LoadingIcon is { Length: > 0 } custom)
+                {
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">@SUIIconMarkup.Render(custom)</svg>
+                }
+                else
+                {
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+                        <path d="M12 2.75A9.25 9.25 0 1 0 21.25 12" />
+                    </svg>
+                }
+            }
+            else
+            {
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-opacity=".2" stroke-width="3" />
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                            stroke-dasharray="@DashArray" stroke-dashoffset="@DashOffset"
+                            transform="rotate(-90 12 12)" />
+                </svg>
+            }
+        </span>
+    </text>;
+
+    /// <summary>Visible text under the spinner, e.g. "Carregando agentes…". Omitted when null or blank.</summary>
+    [Parameter]
+    public string? Caption { get; set; }
+
     /// <summary>Circumference of the r=10 circle used by the determinate arc.</summary>
     private const double Circumference = 2 * Math.PI * 10;
 

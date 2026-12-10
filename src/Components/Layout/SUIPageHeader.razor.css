@@ -95,3 +95,5 @@
 
   .sui-page-header--prominent { padding-block-start: var(--sui-space-2); }
 }
+.sui-page-header__title-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sui-space-2) var(--sui-space-3); }
+.sui-page-header__copy ::deep .sui-page-header__back { margin-inline-start: calc(-1 * var(--sui-space-2)); margin-block-end: var(--sui-space-1); }

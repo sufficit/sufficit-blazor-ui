@@ -3166,6 +3166,38 @@
         "deprecated": false
       },
       {
+        "description": "A save is in progress: both buttons are disabled and the save button shows its loading state and SavingText.",
+        "name": "Saving",
+        "type": "bool",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Text of the save button while Saving. Defaults to \"Salvando…\".",
+        "name": "SavingText",
+        "type": "string",
+        "default": "\"Salvando…\"",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Disables only the save button (e.g. a required reason is still empty) while cancel stays available.",
+        "name": "SaveDisabled",
+        "type": "bool",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Extra content between the copy and the actions, e.g. the reason field a save requires.",
+        "name": "ChildContent",
+        "type": "RenderFragment?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
         "description": "Raised when the save button is clicked.",
         "name": "OnSave",
         "type": "EventCallback<MouseEventArgs>",
@@ -3283,6 +3315,14 @@
     "family": "Feedback",
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIProgressCircular Indeterminate />\n",
     "parameters": [
+      {
+        "description": "Visible text under the spinner, e.g. \"Carregando agentes…\". Omitted when null or blank.",
+        "name": "Caption",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
       {
         "description": "Progress 0-100. Ignored when Indeterminate is true.",
         "name": "Value",
@@ -6890,6 +6930,30 @@
         "deprecated": false
       },
       {
+        "description": "State shown next to the title, such as a status badge (\"Ativo\", \"Suspenso\"). Omitted when null.",
+        "name": "Status",
+        "type": "RenderFragment?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Address of the parent screen; renders a \"back\" text button above the title. Omitted when null or blank.",
+        "name": "BackHref",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Text of the back button. Defaults to \"Voltar\".",
+        "name": "BackText",
+        "type": "string",
+        "default": "\"Voltar\"",
+        "required": false,
+        "deprecated": false
+      },
+      {
         "description": "Uses the compact operational display ramp without changing the default page-header scale used by existing consumers.",
         "name": "Prominent",
         "type": "bool",
@@ -7002,6 +7066,22 @@
       {
         "description": "Controls placed in the header, in the card header's actions slot or on the same row as the title when Flat is set.",
         "name": "Actions",
+        "type": "RenderFragment?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Leading visual in the card header (avatar, logo) before the title. Not rendered when Flat is set.",
+        "name": "AvatarContent",
+        "type": "RenderFragment?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Extra header content under the title and description (badges, meta line). Not rendered when Flat is set.",
+        "name": "HeaderContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
         "required": false,
@@ -8148,6 +8228,38 @@
         "deprecated": false
       },
       {
+        "description": "Optional supporting paragraph below Message, e.g. what the action affects. Omitted when null or blank.",
+        "name": "Description",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Text of the confirm button. Null (default) uses SUITexts.Confirm.",
+        "name": "ConfirmText",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Text of the cancel button. Null (default) uses SUITexts.Cancel.",
+        "name": "CancelText",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Color of the confirm button. Defaults to SUIColor.Error (destructive); use Primary for a neutral confirmation.",
+        "name": "ConfirmColor",
+        "type": "SUIColor",
+        "default": "SUIColor.Error",
+        "required": false,
+        "deprecated": false
+      },
+      {
         "description": "Optional user CSS classes appended to component-owned classes.",
         "name": "Class",
         "type": "string?",
@@ -8318,6 +8430,84 @@
         "name": "SecondaryColor",
         "type": "SUIColor",
         "default": "SUIColor.Default",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Optional user CSS classes appended to component-owned classes.",
+        "name": "Class",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Optional per-instance inline styles (consumer supplied), rendered as a style attribute. A Content-Security-Policy with style-src-attr 'none' (or a style-src without 'unsafe-inline') makes the browser ignore it: prefer Class with a stylesheet rule, or data-sui-style for --sui-* custom properties. SUI never puts its own computed values here.",
+        "name": "Style",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Unmatched HTML attributes. Components decide which element receives them via @attributes=\"AdditionalAttributes\".",
+        "name": "AdditionalAttributes",
+        "type": "Dictionary<string, object?>",
+        "default": "new()",
+        "required": false,
+        "deprecated": false
+      }
+    ]
+  },
+  {
+    "name": "SUIDialogActions",
+    "family": "Overlays",
+    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIDialogActions><SUIButton VariantValue=\"SUIVariant.Text\">Cancelar</SUIButton><SUIButton ColorValue=\"SUIColor.Primary\">Salvar</SUIButton></SUIDialogActions>\n\n@code {\n    protected string? Text { get; set; } = \"Operação Sudeste\";\n}\n",
+    "parameters": [
+      {
+        "description": "Dialog buttons, usually a text or outlined cancel followed by the filled primary action.",
+        "name": "ChildContent",
+        "type": "RenderFragment?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Optional user CSS classes appended to component-owned classes.",
+        "name": "Class",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Optional per-instance inline styles (consumer supplied), rendered as a style attribute. A Content-Security-Policy with style-src-attr 'none' (or a style-src without 'unsafe-inline') makes the browser ignore it: prefer Class with a stylesheet rule, or data-sui-style for --sui-* custom properties. SUI never puts its own computed values here.",
+        "name": "Style",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Unmatched HTML attributes. Components decide which element receives them via @attributes=\"AdditionalAttributes\".",
+        "name": "AdditionalAttributes",
+        "type": "Dictionary<string, object?>",
+        "default": "new()",
+        "required": false,
+        "deprecated": false
+      }
+    ]
+  },
+  {
+    "name": "SUIDialogBody",
+    "family": "Overlays",
+    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIDialogBody><SUIText>Conteúdo do diálogo.</SUIText></SUIDialogBody>\n",
+    "parameters": [
+      {
+        "description": "Dialog content.",
+        "name": "ChildContent",
+        "type": "RenderFragment?",
+        "default": "Padrão do tipo",
         "required": false,
         "deprecated": false
       },

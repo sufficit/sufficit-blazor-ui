@@ -88,6 +88,8 @@ public static partial class DemoCatalog
         "SUIConfirmDialog" => typeof(Examples.SUIConfirmDialogExample),
         "SUIContextMenu" => typeof(Examples.SUIContextMenuExample),
         "SUIDecisionDialog" => typeof(Examples.SUIDecisionDialogExample),
+        "SUIDialogActions" => typeof(Examples.SUIDialogActionsExample),
+        "SUIDialogBody" => typeof(Examples.SUIDialogBodyExample),
         "SUIDialogHost" => typeof(Examples.SUIDialogHostExample),
         "SUIMenu" => typeof(Examples.SUIMenuExample),
         "SUIPopover" => typeof(Examples.SUIPopoverExample),

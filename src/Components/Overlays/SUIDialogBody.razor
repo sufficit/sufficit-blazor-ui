@@ -1,0 +1,14 @@
+@namespace Sufficit.Blazor.UI.Components
+@inherits SUIComponentBase
+
+@* Body of a dialog shown through ISUIDialogService: the scrollable content area, with the
+   host's padding and the compact full-screen layout on phones. *@
+<div class="@Classname" style="@Style" @attributes="AdditionalAttributes">@ChildContent</div>
+
+@code {
+    /// <summary>Dialog content.</summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    private string Classname => EffectiveClass("sui-dialog__body");
+}

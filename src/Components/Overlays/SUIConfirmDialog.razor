@@ -5,16 +5,36 @@
 
 <div class="sui-dialog__body">
     <p class="sui-dialog__message">@Message</p>
+    @if (!string.IsNullOrWhiteSpace(Description))
+    {
+        <p class="sui-dialog__description">@Description</p>
+    }
 </div>
 <div class="sui-dialog__actions">
-    <SUIButton VariantValue="SUIVariant.Outlined" OnClick="Cancel">@Texts.Cancel</SUIButton>
-    <SUIButton VariantValue="SUIVariant.Filled" ColorValue="SUIColor.Error" OnClick="Confirm">@Texts.Confirm</SUIButton>
+    <SUIButton VariantValue="SUIVariant.Outlined" OnClick="Cancel">@(CancelText ?? Texts.Cancel)</SUIButton>
+    <SUIButton VariantValue="SUIVariant.Filled" ColorValue="@ConfirmColor" OnClick="Confirm">@(ConfirmText ?? Texts.Confirm)</SUIButton>
 </div>
 
 @code {
     /// <summary>Set by the dialog service when showing via ConfirmAsync.</summary>
     [Parameter]
     public string Message { get; set; } = string.Empty;
+
+    /// <summary>Optional supporting paragraph below <see cref="Message"/>, e.g. what the action affects. Omitted when null or blank.</summary>
+    [Parameter]
+    public string? Description { get; set; }
+
+    /// <summary>Text of the confirm button. Null (default) uses <c>SUITexts.Confirm</c>.</summary>
+    [Parameter]
+    public string? ConfirmText { get; set; }
+
+    /// <summary>Text of the cancel button. Null (default) uses <c>SUITexts.Cancel</c>.</summary>
+    [Parameter]
+    public string? CancelText { get; set; }
+
+    /// <summary>Color of the confirm button. Defaults to <c>SUIColor.Error</c> (destructive); use <c>Primary</c> for a neutral confirmation.</summary>
+    [Parameter]
+    public SUIColor ConfirmColor { get; set; } = SUIColor.Error;
 
     [CascadingParameter]
     internal SUIDialogReference? Dialog { get; set; }
