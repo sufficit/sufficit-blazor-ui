@@ -4,3 +4,4 @@
 .sui-menu__trigger:disabled {cursor:default;opacity:.6;}
 .sui-menu__panel { position:fixed; inset:auto; margin:0; padding:var(--sui-space-2); border:1px solid var(--sui-border); border-radius:var(--sui-radius); background:var(--sui-surface); color:var(--sui-text-primary); width:var(--sui-menu-panel-width,auto); min-width:12rem; max-width:calc(100vw - 1rem); max-height:calc(100dvh - 1rem); overflow:auto; box-shadow:var(--sui-shadow-2); }
 .sui-menu__panel ::deep .sui-btn {display:flex;width:100%;min-height:2.75rem;justify-content:flex-start;}
+@media (max-width:599.98px) { .sui-menu--full-width-mobile, .sui-menu--full-width-mobile .sui-menu__trigger { display:flex; width:100%; } }

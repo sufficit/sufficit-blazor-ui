@@ -16,6 +16,7 @@
         .AddClass($"sui-btn--edge-{SUIClassBuilder.Slug(EffectiveEdge)}")
         .AddClass("sui-btn--full-width", FullWidth)
         .AddClass("sui-btn--loading", ShowLoading)
+        .AddClass("is-pressed", Pressed == true)
         .AddClass(Class)
         .Build();
     bool isDisabled = Disabled || ShowLoading;
@@ -24,7 +25,7 @@
 @if (isAnchor)
 {
     <a @ref="_elementReference" class="@cls" style="@Style" href="@(isDisabled ? null : Href)" role="@(isDisabled ? "link" : null)" tabindex="@(isDisabled ? "-1" : null)" target="@Target" rel="@GetRel()"
-       aria-label="@Title" aria-disabled="@(isDisabled ? "true" : "false")" @onclick="OnClickHandler" @onclick:preventDefault="@(isDisabled || preventDefault)"
+       aria-label="@Title" aria-disabled="@(isDisabled ? "true" : "false")" @onclick="OnClickHandler" @onclick:preventDefault="@(isDisabled || preventDefault)" @onclick:stopPropagation="@StopPropagation"
        @attributes="AdditionalAttributes">
         @RenderBody()
     </a>
@@ -32,7 +33,7 @@
 else
 {
     <button @ref="_elementReference" type="@SUIClassBuilder.Slug(EffectiveButtonType)" class="@cls" style="@Style"
-            aria-label="@Title" disabled="@isDisabled" @onclick="OnClickHandler"
+            aria-label="@Title" aria-pressed="@PressedState" disabled="@isDisabled" @onclick="OnClickHandler" @onclick:stopPropagation="@StopPropagation"
             @attributes="AdditionalAttributes">
         @RenderBody()
     </button>
@@ -88,6 +89,18 @@ else
     /// submit a form; has no effect when <see cref="Href"/> renders an anchor.
     /// </summary>
     [Parameter] public SUIButtonType? ButtonTypeValue { get; set; }
+
+    /// <summary>
+    /// Toggle state of a button that switches something on and off (favourite, mute, pin):
+    /// <c>true</c>/<c>false</c> render <c>aria-pressed</c> and <c>true</c> the selected look;
+    /// null (default) is a plain action button. Ignored on links (<see cref="Href"/>).
+    /// </summary>
+    [Parameter] public bool? Pressed { get; set; }
+
+    /// <summary>Stops the click from reaching parent handlers (a clickable row or card that hosts the button). Off by default.</summary>
+    [Parameter] public bool StopPropagation { get; set; }
+
+    private string? PressedState => Pressed is bool pressed ? (pressed ? "true" : "false") : null;
 
     /// <summary>Stretches the button to 100% of its container's width. Off by default.</summary>
     [Parameter]

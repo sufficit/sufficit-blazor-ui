@@ -12,13 +12,13 @@
     @* Action mode: the card is a link or a button ("pick and go"), not a radio. *@
     @if (!string.IsNullOrWhiteSpace(Href) && !Disabled)
     {
-        <a class="@ClassName" style="@Style" href="@Href" @onclick="ActivateAsync" @attributes="AdditionalAttributes">
+        <a class="@ClassName" style="@Style" href="@Href" aria-current="@(Current ? "page" : null)" @onclick="ActivateAsync" @attributes="AdditionalAttributes">
             @Body
         </a>
     }
     else
     {
-        <button type="button" class="@ClassName" style="@Style" disabled="@Disabled" @onclick="ActivateAsync" @attributes="AdditionalAttributes">
+        <button type="button" class="@ClassName" style="@Style" disabled="@Disabled" aria-current="@(Current ? "true" : null)" @onclick="ActivateAsync" @attributes="AdditionalAttributes">
             @Body
         </button>
     }
@@ -29,14 +29,14 @@ else
         <input class="sui-choice-card__input"
                id="@InputId"
                name="@Name"
-               type="radio"
+               type="@(Multiple ? "checkbox" : "radio")"
                value="@FormValue"
                checked="@IsSelected"
                disabled="@Disabled"
                aria-label="@AriaLabel"
                aria-invalid="@(EffectiveErrorText is null ? null : "true")"
                aria-describedby="@(EffectiveErrorText is null ? null : ErrorId)"
-               @onchange="SelectAsync" />
+               @onchange="OnInputChangedAsync" />
         @Body
     </label>
 }
@@ -193,40 +193,13 @@ else
     }
     else if (ShowSelectionIndicator)
     {
-        <span class="sui-choice-card__indicator" aria-hidden="true"></span>
+        <span class="sui-choice-card__indicator" aria-hidden="true">@if (Multiple && IsSelected) { <SUIIcon Name="@SUIIcons.Check" Size="14" /> }</span>
     }
     };
 
-    private bool IsSelected
-        => EqualityComparer<TValue>.Default.Equals(SelectedValue, Value);
 
     private string InputId
         => string.IsNullOrWhiteSpace(Id) ? _generatedInputId : Id!;
-
-    private string ClassName
-        => SUIClassBuilder.Default("sui-choice-card")
-            .AddClass("is-selected", IsSelected && !IsAction)
-            .AddClass("sui-choice-card--action", IsAction)
-            .AddClass("is-disabled", Disabled)
-            .AddClass("sui-choice-card--has-leading", IconContent is not null)
-            .AddClass("sui-choice-card--has-description", !string.IsNullOrWhiteSpace(Description))
-            .AddClass("sui-choice-card--has-trailing", HasTrailing)
-            .AddClass("sui-choice-card--has-custom-trailing", TrailingContent is not null)
-            .AddClass(Class)
-            .Build();
-
-    private bool HasTrailing => TrailingContent is not null || ShowSelectionIndicator;
-
-    private string TrailingClassName
-        => SUIClassBuilder.Default("sui-choice-card__trailing")
-            .AddClass("sui-choice-card__trailing--custom", TrailingContent is not null)
-            .Build();
-
-    private string IconClassName
-        => SUIClassBuilder.Default("sui-choice-card__leading")
-            .AddClass($"sui-choice-card__leading--{SUIClassBuilder.Slug(LeadingTone)}")
-            .AddClass(LeadingClass)
-            .Build();
 
     private async Task SelectAsync(ChangeEventArgs _)
     {

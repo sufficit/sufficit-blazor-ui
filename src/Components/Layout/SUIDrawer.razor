@@ -40,6 +40,10 @@
     }
 
     <div class="sui-drawer__content">
-        @ChildContent
+        @* Top-level SUINavGroup/SUINavLink read this cascade: true turns groups into
+           rail icons with flyouts and links into icon-only items with tooltips. *@
+        <CascadingValue Value="@RailActive" Name="@RailModeCascadeName">
+            @ChildContent
+        </CascadingValue>
     </div>
 </aside>

@@ -106,6 +106,28 @@ namespace Sufficit.Blazor.UI.Components
             _ = InvokeAsync(StateHasChanged);
         }
 
+        private readonly string _flyoutId = $"sui-rail-{Guid.NewGuid():N}";
+
+        /// <summary>
+        /// Keyboard on the rail group: Escape closes the flyout (the browser helper returns
+        /// focus to the trigger first), ArrowDown on the trigger opens it (the helper then
+        /// focuses the first entry; arrows, Home and End move between entries).
+        /// </summary>
+        protected void OnRailKeyDown(Microsoft.AspNetCore.Components.Web.KeyboardEventArgs args)
+        {
+            if (args.Key == "Escape" && _flyoutOpen)
+            {
+                _flyoutCloseCts?.Cancel();
+                _pointerWithinRail = false;
+                _pointerWithinFlyout = false;
+                _flyoutOpen = false;
+            }
+            else if (args.Key == "ArrowDown" && !_flyoutOpen)
+            {
+                OpenFlyout();
+            }
+        }
+
         /// <summary>Click on the rail trigger: closes an open flyout at once, otherwise opens it.</summary>
         protected void ToggleFlyout()
         {

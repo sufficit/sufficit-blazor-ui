@@ -11,6 +11,10 @@
     {
         @(string.IsNullOrWhiteSpace(Value) ? Empty : Value)
     }
+    @if (!string.IsNullOrWhiteSpace(Hint))
+    {
+        <span class="sui-facts__hint">@Hint</span>
+    }
 </dd>
 
 @code {
@@ -25,6 +29,10 @@
     /// <summary>Rich value (link, badge, time). Takes precedence over <see cref="Value"/>.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Secondary line under the value, in smaller muted text (e.g. "vence em 3 dias" under a date). Part of the same <c>dd</c>, so it is read with the value.</summary>
+    [Parameter]
+    public string? Hint { get; set; }
 
     /// <summary>Shows the value in the monospace font, for ids, images and paths. Off by default.</summary>
     [Parameter]

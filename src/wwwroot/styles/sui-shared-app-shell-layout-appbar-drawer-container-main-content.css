@@ -29,6 +29,9 @@
 .sui-appbar--primary { background: var(--sui-color-primary); color: var(--sui-color-primary-contrast); border-bottom-color: transparent; }
 .sui-appbar--dark { background: var(--sui-color-dark); color: #fff; border-bottom-color: transparent; }
 .sui-appbar--inherit { background: inherit; color: inherit; }
+/* HideOnScroll: slides up (shadow included) while the page scrolls down. */
+:where(.sui-appbar--hide-on-scroll) { transition: transform var(--sui-transition); }
+.sui-appbar[data-sui-scroll-hidden] { transform: translateY(calc(-100% - 8px)); }
 
 .sui-drawer {
   display: flex; flex-direction: column;
@@ -94,6 +97,8 @@
 }
 html:has(.sui-drawer--compact.sui-drawer--fullscreen-compact.sui-drawer--open),
 body:has(.sui-drawer--compact.sui-drawer--fullscreen-compact.sui-drawer--open) { overflow: hidden; }
+/* Rail: icons only; flyouts are fixed, so the column scrolls without a bar. */
+:where(.sui-drawer--rail) .sui-drawer__content { overflow-x: hidden; scrollbar-width: none; }
 .sui-drawer--e1 { box-shadow: var(--sui-shadow-1); }
 .sui-drawer--e2 { box-shadow: var(--sui-shadow-2); }
 .sui-drawer--e3 { box-shadow: var(--sui-shadow-3); }

@@ -46,6 +46,41 @@ function placeFlyout(flyout) {
     flyout.style.top = `${Math.round(top)}px`;
 }
 
+function entries(flyout) {
+    return [...flyout.querySelectorAll('a[href], button:not([disabled]), [tabindex="0"]')]
+        .filter(element => element.getClientRects().length > 0);
+}
+
+// Escape returns focus to the trigger (the component closes the flyout);
+// ArrowDown on the trigger enters the flyout once the component shows it;
+// arrows, Home and End move between its entries.
+function railKeyDown(flyout, event) {
+    const trigger = triggerFor(flyout);
+    if (event.key === 'Escape') {
+        if (!flyout.hidden && flyout.contains(document.activeElement)) trigger?.focus();
+        return;
+    }
+    if (event.target === trigger && event.key === 'ArrowDown') {
+        event.preventDefault();
+        let frames = 0;
+        const enter = () => {
+            if (flyout.hidden && frames++ < 30) { requestAnimationFrame(enter); return; }
+            entries(flyout)[0]?.focus();
+        };
+        enter();
+        return;
+    }
+    if (!flyout.contains(event.target) || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+    const items = entries(flyout);
+    if (!items.length) return;
+    event.preventDefault();
+    const index = items.indexOf(document.activeElement);
+    const next = event.key === 'Home' ? 0
+        : event.key === 'End' ? items.length - 1
+        : (index + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+    items[next].focus();
+}
+
 export function connectRailFlyout(flyout) {
     if (!flyout || flyoutControllers.has(flyout)) {
         return;
@@ -75,6 +110,9 @@ export function connectRailFlyout(flyout) {
     }
     window.addEventListener('resize', controller.schedule, { passive: true });
     window.addEventListener('scroll', controller.schedule, { passive: true, capture: true });
+    controller.group = flyout.parentElement;
+    controller.keydown = event => railKeyDown(flyout, event);
+    controller.group?.addEventListener('keydown', controller.keydown);
     flyoutControllers.set(flyout, controller);
     controller.schedule();
 }
@@ -94,6 +132,7 @@ export function disconnectRailFlyout(flyout) {
         return;
     }
 
+    controller.group?.removeEventListener('keydown', controller.keydown);
     window.removeEventListener('resize', controller.schedule);
     window.removeEventListener('scroll', controller.schedule, true);
     controller.resizeObserver?.disconnect();

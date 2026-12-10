@@ -1,0 +1,18 @@
+@inherits DemoBase
+
+<SUIStack Spacing="3">
+    <SUIScrollArea FollowBottom Live Label="Mensagens da conversa" MaxHeight="12rem">
+        <SUIStack Spacing="2">
+            @foreach (var message in _messages)
+            {
+                <SUIText Typo="SUITypo.body2">@message</SUIText>
+            }
+        </SUIStack>
+    </SUIScrollArea>
+    <SUIButton VariantValue="SUIVariant.Outlined" OnClick="Add">Receber mensagem</SUIButton>
+</SUIStack>
+
+@code {
+    private readonly List<string> _messages = Enumerable.Range(1, 8).Select(n => $"Mensagem {n} do atendimento.").ToList();
+    private void Add() => _messages.Add($"Mensagem {_messages.Count + 1} do atendimento.");
+}

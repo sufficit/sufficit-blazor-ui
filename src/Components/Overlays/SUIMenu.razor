@@ -14,7 +14,7 @@
             .Build()
         : "sui-menu__trigger";
 }
-<div class="sui-menu @Class" style="@Style" @attributes="AdditionalAttributes">
+<div class="sui-menu@(FullWidthOnMobile ? " sui-menu--full-width-mobile" : null) @Class" style="@Style" @attributes="AdditionalAttributes">
     <button @ref="_trigger" type="button" class="@triggerClass" popovertarget="@_id" aria-haspopup="menu" aria-label="@Label" disabled="@Disabled">
         @if(VariantValue is not null)
         {
@@ -48,6 +48,8 @@
     /// </summary>
     [Parameter] public string? PanelWidth {get;set;}
     private string? PanelCssomStyle => SUIStyleBuilder.Default().Add("--sui-menu-panel-width", PanelWidth, !string.IsNullOrWhiteSpace(PanelWidth)).Build();
+    /// <summary>On phones (below 600px) the trigger takes the full width of its container, like <c>SUIButton.FullWidthOnMobile</c>. Off by default.</summary>
+    [Parameter] public bool FullWidthOnMobile {get;set;}
     /// <summary>Menu items rendered inside the popover panel.</summary>
     [Parameter] public RenderFragment? ChildContent {get;set;}
     private readonly string _id="sui-menu-"+Guid.NewGuid().ToString("N");

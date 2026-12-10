@@ -11,7 +11,7 @@ namespace Sufficit.Blazor.UI;
 public static class ServiceCollectionExtensions
 {
     /// <summary>
-    /// Registers the SUI theme, snackbar and dialog services. Pass a
+    /// Registers the SUI theme, snackbar, toast, dialog, clipboard and file download services. Pass a
     /// configuration callback to supply the consuming application's
     /// <see cref="ISUITheme"/>; without one, <see cref="DefaultSUITheme"/>
     /// (light, blue) is used.
@@ -35,6 +35,8 @@ public static class ServiceCollectionExtensions
         services.AddScoped<ISUISnackbar, SUISnackbarService>();
         services.AddScoped<ISUIToast, SUIToastService>();
         services.AddScoped<ISUIDialogService, SUIDialogService>();
+        services.AddScoped<ISUIClipboard, SUIClipboard>();
+        services.AddScoped<ISUIFileDownload, SUIFileDownload>();
         return services;
     }
 }

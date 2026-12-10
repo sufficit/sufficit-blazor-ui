@@ -11,7 +11,14 @@
             <SUIIcon Name="@StartIcon" CssClass="sui-expansion__icon" />
         }
         <span class="sui-expansion__titles">
-            <span class="sui-expansion__title">@Title</span>
+            @if (TitleContent is not null)
+            {
+                <span class="sui-expansion__title">@TitleContent</span>
+            }
+            else if (!string.IsNullOrEmpty(Title))
+            {
+                <span class="sui-expansion__title">@Title</span>
+            }
             @if (!string.IsNullOrWhiteSpace(Subtitle))
             {
                 <span class="sui-expansion__subtitle">@Subtitle</span>
@@ -43,9 +50,17 @@
     /// <summary>Local state used when the caller does not bind <see cref="Expanded"/>.</summary>
     private bool? _localExpanded;
 
-    /// <summary>Title rendered in the always-visible header.</summary>
-    [Parameter, EditorRequired]
+    /// <summary>Title rendered in the always-visible header. Optional when <see cref="TitleContent"/> is set.</summary>
+    [Parameter]
     public string Title { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Rich header title (a chip, a status, text with an icon) shown instead of <see cref="Title"/>;
+    /// it is the content of the header button, so keep it phrasing content (text, spans, chips)
+    /// without links or buttons.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? TitleContent { get; set; }
 
     /// <summary>Optional secondary line rendered under the title.</summary>
     [Parameter]

@@ -14,6 +14,13 @@ namespace Sufficit.Blazor.UI.Components;
 /// <typeparam name="TItem">Row model type.</typeparam>
 public partial class SUITable<TItem>
 {
+    /// <summary>
+    /// The element that wraps the table (and scrolls it), for the page's own focus or scroll
+    /// handling, e.g. returning focus to the table after a page change. With
+    /// <see cref="ScrollRegion"/> it is focusable (<c>tabindex="0"</c>), so <c>WrapperElement.FocusAsync()</c> works.
+    /// </summary>
+    public ElementReference WrapperElement => _wrapperElement;
+
     /// <summary>Stable identity retained when rows are sorted or paged.</summary>
     [Parameter] public Func<TItem, object>? RowKey { get; set; }
 

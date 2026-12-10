@@ -1,5 +1,6 @@
 @inherits DemoBase
 
+<SUIStack Spacing="4">
 <SUIDrawer Open Width="15rem">
     <SUIList>
         <SUINavLink Title="Visão geral" Href="#overview" />
@@ -18,7 +19,21 @@
         <SUITextField TValue="string" Label="Último campo da navegação" @bind-Value="_lastField" />
     </SUIStack>
 </SUIDrawer>
+<SUIStack Row Spacing="3">
+    <SUIDrawer Open @bind-Rail="_rail" Width="15rem" AriaLabel="Navegação em trilho" StateKey="sui-demo-drawer">
+        <nav class="sui-nav" aria-label="Seções do trilho">
+            <SUINavGroup Title="Telefonia" Icon="@SUIIcons.Info">
+                <SUINavLink Title="Ramais" Href="#extensions" />
+                <SUINavLink Title="Filas" Href="#queues" />
+            </SUINavGroup>
+            <SUINavLink Title="Início" Icon="@SUIIcons.Restart" Href="#home" />
+        </nav>
+    </SUIDrawer>
+    <SUIButton VariantValue="SUIVariant.Outlined" OnClick="() => _rail = !_rail">@(_rail ? "Expandir menu" : "Recolher em trilho")</SUIButton>
+</SUIStack>
+</SUIStack>
 @code {
+    private bool _rail = true;
     private bool _temporaryOpen;
     private bool _searchPopup;
     private string? _navigationSearch;

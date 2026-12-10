@@ -406,7 +406,7 @@
   {
     "name": "SUIIconButton",
     "family": "Ações",
-    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIIconButton VariantValue=\"SUIVariant.Soft\" Icon=\"@SUIIcons.Restart\" Title=\"Atualizar exemplo\" OnClick=\"Notify\" />\n\n<SUIStack Row Wrap Spacing=\"3\">\n    <SUIIconButton Href=\"#native-link-target\" Icon=\"@SUIIcons.Info\" Title=\"Referência do exemplo\" Disabled=\"@_linksDisabled\" />\n    <SUIButton Href=\"#native-link-target\" Disabled=\"@_linksDisabled\">Abrir registro de exemplo</SUIButton>\n    <SUIButton VariantValue=\"SUIVariant.Outlined\" OnClick=\"() => _linksDisabled = !_linksDisabled\">Alternar links do exemplo</SUIButton>\n</SUIStack>\n\n<SUIStack Row Wrap Spacing=\"3\">\n    <SUIIconButton Icon=\"@SUIIcons.Info\" Title=\"Ícone pequeno em botão médio\" IconSizeValue=\"SUISize.Small\" />\n    <SUIIconButton Icon=\"@SUIIcons.Info\" Title=\"Ícone padrão\" />\n</SUIStack>\n@code { private bool _linksDisabled = true; }\n\n@code {\n    [Inject] protected ISUISnackbar Snackbar { get; set; } = default!;\n    protected void Notify() => Snackbar.Success(\"Exemplo executado com sucesso.\");\n}\n",
+    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIIconButton VariantValue=\"SUIVariant.Soft\" Icon=\"@SUIIcons.Restart\" Title=\"Atualizar exemplo\" OnClick=\"Notify\" />\n\n<SUIStack Row Wrap Spacing=\"3\">\n    <SUIIconButton Href=\"#native-link-target\" Icon=\"@SUIIcons.Info\" Title=\"Referência do exemplo\" Disabled=\"@_linksDisabled\" />\n    <SUIButton Href=\"#native-link-target\" Disabled=\"@_linksDisabled\">Abrir registro de exemplo</SUIButton>\n    <SUIButton VariantValue=\"SUIVariant.Outlined\" OnClick=\"() => _linksDisabled = !_linksDisabled\">Alternar links do exemplo</SUIButton>\n</SUIStack>\n\n<SUIStack Row Wrap Spacing=\"3\">\n    <SUIIconButton Icon=\"@SUIIcons.Info\" Title=\"Ícone pequeno em botão médio\" IconSizeValue=\"SUISize.Small\" />\n    <SUIIconButton Icon=\"@SUIIcons.Info\" Title=\"Ícone padrão\" />\n    <SUIIconButton Icon=\"@SUIIcons.Check\" Title=\"Favorito\" Pressed=\"@_favorite\" OnClick=\"() => _favorite = !_favorite\" />\n    <SUIIconButton Icon=\"@SUIIcons.Info\" Title=\"Detalhes sem acionar a linha\" StopPropagation OnClick=\"Notify\" />\n</SUIStack>\n@code { private bool _linksDisabled = true; private bool _favorite = true; }\n\n@code {\n    [Inject] protected ISUISnackbar Snackbar { get; set; } = default!;\n    protected void Notify() => Snackbar.Success(\"Exemplo executado com sucesso.\");\n}\n",
     "parameters": [
       {
         "description": "Content shown inside the button when Icon is null or empty; ignored when an icon is set.",
@@ -484,6 +484,22 @@
         "description": "HTML type of the rendered <button>. Null uses SUIButtonType.Button, which does not submit a form; has no effect when Href renders an anchor.",
         "name": "ButtonTypeValue",
         "type": "SUIButtonType?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Toggle state of a button that switches something on and off (favourite, mute, pin): true/false render aria-pressed and true the selected look; null (default) is a plain action button. Ignored on links (Href).",
+        "name": "Pressed",
+        "type": "bool?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Stops the click from reaching parent handlers (a clickable row or card that hosts the button). Off by default.",
+        "name": "StopPropagation",
+        "type": "bool",
         "default": "Padrão do tipo",
         "required": false,
         "deprecated": false
@@ -1438,7 +1454,7 @@
   {
     "name": "SUIFact",
     "family": "Dados",
-    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIFactList Inline=\"true\">\n<SUIFact Label=\"Imagem\" Value=\"ghcr.io/sufficit/genius:0.72.3\" Monospace=\"true\" />\n<SUIFact Label=\"Rótulos\" />\n</SUIFactList>\n",
+    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIFactList Inline=\"true\">\n<SUIFact Label=\"Imagem\" Value=\"ghcr.io/sufficit/genius:0.72.3\" Monospace=\"true\" />\n<SUIFact Label=\"Rótulos\" />\n<SUIFact Label=\"Vencimento\" Value=\"15/12/2026\" Hint=\"vence em 5 dias\" />\n</SUIFactList>\n",
     "parameters": [
       {
         "description": "What the fact is (\"Nó\", \"Memória\"). Required.",
@@ -1460,6 +1476,14 @@
         "description": "Rich value (link, badge, time). Takes precedence over Value.",
         "name": "ChildContent",
         "type": "RenderFragment?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Secondary line under the value, in smaller muted text (e.g. \"vence em 3 dias\" under a date). Part of the same dd, so it is read with the value.",
+        "name": "Hint",
+        "type": "string?",
         "default": "Padrão do tipo",
         "required": false,
         "deprecated": false
@@ -3132,14 +3156,22 @@
   {
     "name": "SUIExpansionPanel",
     "family": "Feedback",
-    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIStack Spacing=\"2\">\n    <SUIExpansionPanel Title=\"Adapter advanced\"\n                       Subtitle=\"Provider-specific fields, collapsed by default\">\n        <SUITextField T=\"string\" Label=\"Base URL\" Value=@(\"https://api.example.com\") />\n    </SUIExpansionPanel>\n    <SUIExpansionPanel Title=\"Session credentials\"\n                       Subtitle=\"Stored encrypted, never rendered back in full\"\n                       StartIcon=\"key\"\n                       Expanded=\"true\">\n        <SUIText Typo=\"SUITypo.body2\">Collapsible body content stays mounted only while expanded.</SUIText>\n    </SUIExpansionPanel>\n    <SUIExpansionPanel Title=\"Bound usage\"\n                       Subtitle=\"@($\"Expanded is bound to a field: {BoundExpanded}\")\"\n                       Expanded=\"@BoundExpanded\"\n                       ExpandedChanged=\"(bool v) => BoundExpanded = v\">\n        <SUIText Typo=\"SUITypo.body2\">Toggle from code: <SUIButton SizeValue=\"SUISize.Small\" OnClick=\"@(() => BoundExpanded = !BoundExpanded)\">Toggle</SUIButton></SUIText>\n    </SUIExpansionPanel>\n</SUIStack>\n\n@code {\n    private bool BoundExpanded;\n}\n",
+    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIStack Spacing=\"2\">\n    <SUIExpansionPanel Title=\"Adapter advanced\"\n                       Subtitle=\"Provider-specific fields, collapsed by default\">\n        <SUITextField T=\"string\" Label=\"Base URL\" Value=@(\"https://api.example.com\") />\n    </SUIExpansionPanel>\n    <SUIExpansionPanel Title=\"Session credentials\"\n                       Subtitle=\"Stored encrypted, never rendered back in full\"\n                       StartIcon=\"key\"\n                       Expanded=\"true\">\n        <SUIText Typo=\"SUITypo.body2\">Collapsible body content stays mounted only while expanded.</SUIText>\n    </SUIExpansionPanel>\n    <SUIExpansionPanel Title=\"Bound usage\"\n                       Subtitle=\"@($\"Expanded is bound to a field: {BoundExpanded}\")\"\n                       Expanded=\"@BoundExpanded\"\n                       ExpandedChanged=\"(bool v) => BoundExpanded = v\">\n        <SUIText Typo=\"SUITypo.body2\">Toggle from code: <SUIButton SizeValue=\"SUISize.Small\" OnClick=\"@(() => BoundExpanded = !BoundExpanded)\">Toggle</SUIButton></SUIText>\n    </SUIExpansionPanel>\n    <SUIExpansionPanel>\n        <TitleContent><SUIChip ColorValue=\"SUIColor.Warning\">Pendente</SUIChip></TitleContent>\n        <ChildContent><SUIText Typo=\"SUITypo.body2\">Header made only of a chip, no Title needed.</SUIText></ChildContent>\n    </SUIExpansionPanel>\n</SUIStack>\n\n@code {\n    private bool BoundExpanded;\n}\n",
     "parameters": [
       {
-        "description": "Title rendered in the always-visible header.",
+        "description": "Title rendered in the always-visible header. Optional when TitleContent is set.",
         "name": "Title",
         "type": "string",
         "default": "string.Empty",
-        "required": true,
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Rich header title (a chip, a status, text with an icon) shown instead of Title; it is the content of the header button, so keep it phrasing content (text, spans, chips) without links or buttons.",
+        "name": "TitleContent",
+        "type": "RenderFragment?",
+        "default": "Padrão do tipo",
+        "required": false,
         "deprecated": false
       },
       {
@@ -4438,7 +4470,7 @@
   {
     "name": "SUIChoiceCard",
     "family": "Formulários",
-    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIChoiceCard TValue=\"string\" Value='@(\"sul\")' @bind-SelectedValue=\"Region\" Name=\"region\" Title=\"Região Sul\" Description=\"Selecionar esta região de atendimento.\" />\n\n@code {\n    protected string? Region { get; set; } = \"sul\";\n}\n",
+    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIStack Spacing=\"3\">\n    <SUIChoiceCard TValue=\"string\" Value='@(\"sul\")' @bind-SelectedValue=\"Region\" Name=\"region\" Title=\"Região Sul\" Description=\"Selecionar esta região de atendimento.\" />\n    <SUIChoiceCard TValue=\"string\" Value='@(\"voz\")' Multiple @bind-SelectedValues=\"_modules\" Name=\"modules\" Title=\"Voz\" Description=\"Marque quantos módulos quiser.\" />\n    <SUIChoiceCard TValue=\"string\" Value='@(\"chat\")' Multiple @bind-SelectedValues=\"_modules\" Name=\"modules\" Title=\"Chat\" />\n    <SUIChoiceCard TValue=\"string\" Value='@(\"basico\")' Current Title=\"Plano básico\" Description=\"Plano em uso.\" OnClick=\"_ => Notify()\" />\n</SUIStack>\n\n@code {\n    private IReadOnlyCollection<string> _modules = [\"voz\"];\n}\n\n@code {\n    [Inject] protected ISUISnackbar Snackbar { get; set; } = default!;\n    protected string? Region { get; set; } = \"sul\";\n    protected void Notify() => Snackbar.Success(\"Exemplo executado com sucesso.\");\n}\n",
     "parameters": [
       {
         "description": "Expression identifying the bound model field (supplied by @bind-SelectedValue). Inside an EditForm it is used to show that field's validation message below the card.",
@@ -4579,6 +4611,38 @@
       {
         "description": "Disables the option (or the action in action mode).",
         "name": "Disabled",
+        "type": "bool",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Multiple choice: the card is a checkbox that adds or removes Value from SelectedValues (bindable through SelectedValuesChanged); the indicator becomes a check box. SelectedValue is ignored.",
+        "name": "Multiple",
+        "type": "bool",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Selected values of a Multiple group.",
+        "name": "SelectedValues",
+        "type": "IReadOnlyCollection<TValue>?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Raised with the new selection when a Multiple card is toggled.",
+        "name": "SelectedValuesChanged",
+        "type": "EventCallback<IReadOnlyCollection<TValue>>",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Action mode: marks this card as the current item (e.g. the plan in use or the open page) with the selected look and aria-current. Ignored by radio and checkbox cards, whose selection comes from SelectedValue/SelectedValues.",
+        "name": "Current",
         "type": "bool",
         "default": "Padrão do tipo",
         "required": false,
@@ -5700,6 +5764,157 @@
     ]
   },
   {
+    "name": "SUISlider",
+    "family": "Formulários",
+    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIStack Spacing=\"4\" Style=\"max-width:28rem\">\n    <SUISlider TValue=\"int\" Label=\"Canais simultâneos\" @bind-Value=\"_channels\" Min=\"1\" Max=\"30\"\n               HelperText=\"Arraste ou use as setas do teclado.\" ValueFormat=\"@(v => $\"{v} canais\")\" />\n    <SUISlider TValue=\"decimal\" Label=\"Armazenamento\" @bind-Value=\"_storage\" Min=\"0.5m\" Max=\"10m\" Step=\"0.5m\"\n               Immediate=\"false\" ValueFormat=\"@(v => $\"{v:0.0} GB\")\" />\n</SUIStack>\n\n@code {\n    private int _channels = 4;\n    private decimal _storage = 2.5m;\n}\n\n@code {\n    protected int Step { get; set; } = 1;\n}\n",
+    "parameters": [
+      {
+        "description": "Current value. Bindable through ValueChanged (@bind-Value).",
+        "name": "Value",
+        "type": "TValue",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Raised with the new value: while dragging when Immediate (default), otherwise on release.",
+        "name": "ValueChanged",
+        "type": "EventCallback<TValue>",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Bound field (supplied by @bind-Value); inside an EditForm its validation message is shown.",
+        "name": "ValueExpression",
+        "type": "Expression<Func<TValue>>?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Lowest value. Default 0.",
+        "name": "Min",
+        "type": "TValue",
+        "default": "TValue.Zero",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Highest value. Default 100.",
+        "name": "Max",
+        "type": "TValue",
+        "default": "TValue.CreateChecked(100)",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Distance between selectable values. Default 1.",
+        "name": "Step",
+        "type": "TValue",
+        "default": "TValue.One",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Visible label, linked to the input.",
+        "name": "Label",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Supporting text under the slider, linked through aria-describedby.",
+        "name": "HelperText",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Validation message; outside an EditForm it is shown as is.",
+        "name": "ErrorText",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Shows the current value next to the label. Default true.",
+        "name": "ShowValue",
+        "type": "bool",
+        "default": "true",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Formats the value for display and for aria-valuetext (e.g. v => $\"{v} GB\"). Null uses the current culture.",
+        "name": "ValueFormat",
+        "type": "Func<TValue, string>?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Raises ValueChanged while dragging (default); false raises it only when the thumb is released.",
+        "name": "Immediate",
+        "type": "bool",
+        "default": "true",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Disables the slider.",
+        "name": "Disabled",
+        "type": "bool",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Input id; generated when omitted.",
+        "name": "Id",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Form field name submitted with a plain HTML form.",
+        "name": "Name",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Optional user CSS classes appended to component-owned classes.",
+        "name": "Class",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Optional per-instance inline styles (consumer supplied), rendered as a style attribute. A Content-Security-Policy with style-src-attr 'none' (or a style-src without 'unsafe-inline') makes the browser ignore it: prefer Class with a stylesheet rule, or data-sui-style for --sui-* custom properties. SUI never puts its own computed values here.",
+        "name": "Style",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Unmatched HTML attributes. Components decide which element receives them via @attributes=\"AdditionalAttributes\".",
+        "name": "AdditionalAttributes",
+        "type": "Dictionary<string, object?>",
+        "default": "new()",
+        "required": false,
+        "deprecated": false
+      }
+    ]
+  },
+  {
     "name": "SUISwitch",
     "family": "Formulários",
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUISwitch Label=\"Ativar notificações\" HelperText=\"Receber avisos sobre operações e alterações de estado.\" @bind-Value=\"Enabled\" />\n\n@code {\n    protected bool Enabled { get; set; } = true;\n}\n",
@@ -6242,7 +6457,7 @@
   {
     "name": "SUIAppBar",
     "family": "Layout",
-    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIAppBar Dense Color=\"surface\">Central de atendimento<SUISpacer />\n<SUIIconButton Title=\"Atualizar\" Icon=\"@SUIIcons.Restart\" OnClick=\"Notify\" />\n</SUIAppBar>\n\n@code {\n    [Inject] protected ISUISnackbar Snackbar { get; set; } = default!;\n    protected void Notify() => Snackbar.Success(\"Exemplo executado com sucesso.\");\n}\n",
+    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIAppBar Dense Color=\"surface\" HideOnScroll>Central de atendimento<SUISpacer />\n<SUIIconButton Title=\"Atualizar\" Icon=\"@SUIIcons.Restart\" OnClick=\"Notify\" />\n</SUIAppBar>\n\n@code {\n    [Inject] protected ISUISnackbar Snackbar { get; set; } = default!;\n    protected void Notify() => Snackbar.Success(\"Exemplo executado com sucesso.\");\n}\n",
     "parameters": [
       {
         "description": "Uses the compact bar height (56px). Defaults to false.",
@@ -6264,6 +6479,14 @@
         "description": "Background color: \"primary\", \"dark\", \"surface\" (default), \"inherit\".",
         "name": "Color",
         "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Slides the bar out of view while the page scrolls down and back in as soon as it scrolls up (or focus enters the bar), so long pages get the whole screen. Without motion when the reader prefers reduced motion. Off by default.",
+        "name": "HideOnScroll",
+        "type": "bool",
         "default": "Padrão do tipo",
         "required": false,
         "deprecated": false
@@ -6643,7 +6866,7 @@
   {
     "name": "SUIDrawer",
     "family": "Layout",
-    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIDrawer Open Width=\"15rem\">\n    <SUIList>\n        <SUINavLink Title=\"Visão geral\" Href=\"#overview\" />\n        <SUINavLink Title=\"Configurações\" Href=\"#settings\" />\n    </SUIList>\n</SUIDrawer>\n<SUIButton OnClick=\"() => _temporaryOpen = true\">Abrir navegação temporária</SUIButton>\n<SUIDrawer @bind-Open=\"_temporaryOpen\" Variant=\"temporary\" Width=\"20rem\" Title=\"Navegação de demonstração\" AriaLabel=\"Navegação de demonstração\">\n    <SUIStack Spacing=\"3\" Class=\"pa-4\">\n        <SUITextField TValue=\"string\" Label=\"Buscar na navegação\" @bind-Value=\"_navigationSearch\" />\n        <SUIButton OnClick=\"OpenNestedDialog\">Confirmar no diálogo</SUIButton>\n        <SUIPopup Label=\"Pesquisa sobre a navegação\" @bind-Open=\"_searchPopup\">\n            <ChildContent><SUIButton OnClick=\"() => _searchPopup = true\">Abrir pesquisa sobre o menu</SUIButton></ChildContent>\n            <Content><SUITextField TValue=\"string\" Label=\"Pesquisar em destaque\" @bind-Value=\"_navigationSearch\" /></Content>\n        </SUIPopup>\n        <SUITextField TValue=\"string\" Label=\"Último campo da navegação\" @bind-Value=\"_lastField\" />\n    </SUIStack>\n</SUIDrawer>\n@code {\n    private bool _temporaryOpen;\n    private bool _searchPopup;\n    private string? _navigationSearch;\n    private string? _lastField;\n    private async Task OpenNestedDialog() => await Dialogs.ConfirmAsync(\"Confirmação sobre a navegação\", \"Fechar este diálogo deve preservar o menu aberto.\");\n}\n\n@code {\n    [Inject] protected ISUIDialogService Dialogs { get; set; } = default!;\n    protected bool Open { get; set; } = true;\n}\n",
+    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIStack Spacing=\"4\">\n<SUIDrawer Open Width=\"15rem\">\n    <SUIList>\n        <SUINavLink Title=\"Visão geral\" Href=\"#overview\" />\n        <SUINavLink Title=\"Configurações\" Href=\"#settings\" />\n    </SUIList>\n</SUIDrawer>\n<SUIButton OnClick=\"() => _temporaryOpen = true\">Abrir navegação temporária</SUIButton>\n<SUIDrawer @bind-Open=\"_temporaryOpen\" Variant=\"temporary\" Width=\"20rem\" Title=\"Navegação de demonstração\" AriaLabel=\"Navegação de demonstração\">\n    <SUIStack Spacing=\"3\" Class=\"pa-4\">\n        <SUITextField TValue=\"string\" Label=\"Buscar na navegação\" @bind-Value=\"_navigationSearch\" />\n        <SUIButton OnClick=\"OpenNestedDialog\">Confirmar no diálogo</SUIButton>\n        <SUIPopup Label=\"Pesquisa sobre a navegação\" @bind-Open=\"_searchPopup\">\n            <ChildContent><SUIButton OnClick=\"() => _searchPopup = true\">Abrir pesquisa sobre o menu</SUIButton></ChildContent>\n            <Content><SUITextField TValue=\"string\" Label=\"Pesquisar em destaque\" @bind-Value=\"_navigationSearch\" /></Content>\n        </SUIPopup>\n        <SUITextField TValue=\"string\" Label=\"Último campo da navegação\" @bind-Value=\"_lastField\" />\n    </SUIStack>\n</SUIDrawer>\n<SUIStack Row Spacing=\"3\">\n    <SUIDrawer Open @bind-Rail=\"_rail\" Width=\"15rem\" AriaLabel=\"Navegação em trilho\" StateKey=\"sui-demo-drawer\">\n        <nav class=\"sui-nav\" aria-label=\"Seções do trilho\">\n            <SUINavGroup Title=\"Telefonia\" Icon=\"@SUIIcons.Info\">\n                <SUINavLink Title=\"Ramais\" Href=\"#extensions\" />\n                <SUINavLink Title=\"Filas\" Href=\"#queues\" />\n            </SUINavGroup>\n            <SUINavLink Title=\"Início\" Icon=\"@SUIIcons.Restart\" Href=\"#home\" />\n        </nav>\n    </SUIDrawer>\n    <SUIButton VariantValue=\"SUIVariant.Outlined\" OnClick=\"() => _rail = !_rail\">@(_rail ? \"Expandir menu\" : \"Recolher em trilho\")</SUIButton>\n</SUIStack>\n</SUIStack>\n@code {\n    private bool _rail = true;\n    private bool _temporaryOpen;\n    private bool _searchPopup;\n    private string? _navigationSearch;\n    private string? _lastField;\n    private async Task OpenNestedDialog() => await Dialogs.ConfirmAsync(\"Confirmação sobre a navegação\", \"Fechar este diálogo deve preservar o menu aberto.\");\n}\n\n@code {\n    [Inject] protected ISUIDialogService Dialogs { get; set; } = default!;\n    protected bool Open { get; set; } = true;\n}\n",
     "parameters": [
       {
         "description": "Whether the drawer is open (adds sui-drawer--open). Bindable through OpenChanged.",
@@ -6785,6 +7008,54 @@
         "description": "Drawer body, rendered inside sui-drawer__content.",
         "name": "ChildContent",
         "type": "RenderFragment?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Shows the drawer as a narrow rail (RailWidth) on wide viewports: top-level nav groups become icons whose children open in a flyout on hover, focus or click, and links show only their icon with a tooltip. A compact (modal) drawer always shows the full menu. Bindable through RailChanged.",
+        "name": "Rail",
+        "type": "bool",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Raised when the drawer changes Rail itself (ToggleAsync or a restored StateKey).",
+        "name": "RailChanged",
+        "type": "EventCallback<bool>",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Width of the rail as a CSS length. Default 64px (a 48px item plus its margins).",
+        "name": "RailWidth",
+        "type": "string",
+        "default": "\"64px\"",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Opt-in browser storage key (localStorage). When set, the drawer remembers Open and Rail chosen on wide viewports and restores them on the next visit, raising OpenChanged/RailChanged. Compact drawers are transient and always start closed. Null (default) stores nothing.",
+        "name": "StateKey",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Stops the page behind an open compact (modal) drawer from scrolling (phones and tablets), paying the lost scrollbar back as padding so nothing shifts. A full-screen compact drawer always locks. Off by default.",
+        "name": "LockScroll",
+        "type": "bool",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "While a compact drawer is open, the device Back button (or back swipe) closes it instead of leaving the page: opening adds a history entry that closing removes. A navigation from inside the drawer keeps the new page. Off by default.",
+        "name": "CloseOnBack",
+        "type": "bool",
         "default": "Padrão do tipo",
         "required": false,
         "deprecated": false
@@ -7171,6 +7442,93 @@
     ]
   },
   {
+    "name": "SUIScrollArea",
+    "family": "Layout",
+    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIStack Spacing=\"3\">\n    <SUIScrollArea FollowBottom Live Label=\"Mensagens da conversa\" MaxHeight=\"12rem\">\n        <SUIStack Spacing=\"2\">\n            @foreach (var message in _messages)\n            {\n                <SUIText Typo=\"SUITypo.body2\">@message</SUIText>\n            }\n        </SUIStack>\n    </SUIScrollArea>\n    <SUIButton VariantValue=\"SUIVariant.Outlined\" OnClick=\"Add\">Receber mensagem</SUIButton>\n</SUIStack>\n\n@code {\n    private readonly List<string> _messages = Enumerable.Range(1, 8).Select(n => $\"Mensagem {n} do atendimento.\").ToList();\n    private void Add() => _messages.Add($\"Mensagem {_messages.Count + 1} do atendimento.\");\n}\n\n@code {\n    protected int Count { get; set; } = 3;\n}\n",
+    "parameters": [
+      {
+        "description": "Region content.",
+        "name": "ChildContent",
+        "type": "RenderFragment?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Maximum height of the region as a CSS length. Default \"60vh\"; null or empty leaves it uncapped (e.g. inside a flex column).",
+        "name": "MaxHeight",
+        "type": "string?",
+        "default": "\"60vh\"",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Accessible name of the region (role=\"region\", or the log name with Live).",
+        "name": "Label",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Keeps the newest content (the bottom) in view as it arrives, unless the reader scrolled up. Off by default.",
+        "name": "FollowBottom",
+        "type": "bool",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Announces new content politely (role=\"log\", aria-live=\"polite\"), for chats and activity logs. Off by default.",
+        "name": "Live",
+        "type": "bool",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "With FollowBottom, shows JumpText when content arrived while the reader was scrolled up. Default true.",
+        "name": "ShowJumpButton",
+        "type": "bool",
+        "default": "true",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Text of the button that returns to the newest content. Default \"Novas mensagens\".",
+        "name": "JumpText",
+        "type": "string",
+        "default": "\"Novas mensagens\"",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Optional user CSS classes appended to component-owned classes.",
+        "name": "Class",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Optional per-instance inline styles (consumer supplied), rendered as a style attribute. A Content-Security-Policy with style-src-attr 'none' (or a style-src without 'unsafe-inline') makes the browser ignore it: prefer Class with a stylesheet rule, or data-sui-style for --sui-* custom properties. SUI never puts its own computed values here.",
+        "name": "Style",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Unmatched HTML attributes. Components decide which element receives them via @attributes=\"AdditionalAttributes\".",
+        "name": "AdditionalAttributes",
+        "type": "Dictionary<string, object?>",
+        "default": "new()",
+        "required": false,
+        "deprecated": false
+      }
+    ]
+  },
+  {
     "name": "SUISection",
     "family": "Layout",
     "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUISection Title=\"Preferências\" Description=\"Organize conteúdo e ações relacionados.\">\n<SUITextField TValue=\"string\" Label=\"Nome\" @bind-Value=\"Text\" />\n<SUICheckbox Label=\"Ativar notificações\" @bind-Value=\"Enabled\" />\n</SUISection>\n<SUISection Title=\"Excluir operação\" Description=\"Remove a operação e o histórico dela. Não pode ser desfeito.\" ToneValue=\"SUITone.Danger\">\n<Actions><SUIButton ColorValue=\"SUIColor.Error\">Excluir</SUIButton></Actions>\n</SUISection>\n<SUISection Title=\"Extrato\" Description=\"Cabeçalho e conteúdo compactos (Dense).\" Dense>\n<SUIText Typo=\"SUITypo.body2\">Seção densa para tabelas longas.</SUIText>\n</SUISection>\n\n@code {\n    protected string? Text { get; set; } = \"Operação Sudeste\";\n    protected bool Enabled { get; set; } = true;\n}\n",
@@ -7394,6 +7752,148 @@
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Optional user CSS classes appended to component-owned classes.",
+        "name": "Class",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Optional per-instance inline styles (consumer supplied), rendered as a style attribute. A Content-Security-Policy with style-src-attr 'none' (or a style-src without 'unsafe-inline') makes the browser ignore it: prefer Class with a stylesheet rule, or data-sui-style for --sui-* custom properties. SUI never puts its own computed values here.",
+        "name": "Style",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Unmatched HTML attributes. Components decide which element receives them via @attributes=\"AdditionalAttributes\".",
+        "name": "AdditionalAttributes",
+        "type": "Dictionary<string, object?>",
+        "default": "new()",
+        "required": false,
+        "deprecated": false
+      }
+    ]
+  },
+  {
+    "name": "SUIBreadcrumbItem",
+    "family": "Navegação",
+    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIBreadcrumbs AriaLabel=\"Caminho do cliente\">\n    <SUIBreadcrumbItem Text=\"Clientes\" Href=\"#customers\" />\n    <SUIBreadcrumbItem Text=\"Contratos\" Disabled />\n    <SUIBreadcrumbItem Text=\"Contrato 2026-118\" Current />\n</SUIBreadcrumbs>\n\n@code {\n    protected string? Text { get; set; } = \"Operação Sudeste\";\n}\n",
+    "parameters": [
+      {
+        "description": "Visible text. Ignored when ChildContent is set.",
+        "name": "Text",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Rich text of the entry; takes precedence over Text.",
+        "name": "ChildContent",
+        "type": "RenderFragment?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Link of the entry. Without it, or when Current or Disabled, the entry is plain text.",
+        "name": "Href",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Optional SUI icon name or inline SVG shown before the text (decorative).",
+        "name": "Icon",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Marks the entry as the current page: aria-current=\"page\", emphasised text and no link.",
+        "name": "Current",
+        "type": "bool",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Renders a linked entry as plain text (e.g. a section without its own page).",
+        "name": "Disabled",
+        "type": "bool",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Optional user CSS classes appended to component-owned classes.",
+        "name": "Class",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Optional per-instance inline styles (consumer supplied), rendered as a style attribute. A Content-Security-Policy with style-src-attr 'none' (or a style-src without 'unsafe-inline') makes the browser ignore it: prefer Class with a stylesheet rule, or data-sui-style for --sui-* custom properties. SUI never puts its own computed values here.",
+        "name": "Style",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Unmatched HTML attributes. Components decide which element receives them via @attributes=\"AdditionalAttributes\".",
+        "name": "AdditionalAttributes",
+        "type": "Dictionary<string, object?>",
+        "default": "new()",
+        "required": false,
+        "deprecated": false
+      }
+    ]
+  },
+  {
+    "name": "SUIBreadcrumbs",
+    "family": "Navegação",
+    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIBreadcrumbs Items=\"_trail\" />\n\n@code {\n    private readonly SUIBreadcrumb[] _trail =\n    [\n        new(\"Início\", \"#home\", SUIIcons.Restart),\n        new(\"Telefonia\", \"#telephony\"),\n        new(\"Filas\", \"#queues\"),\n        new(\"Fila de suporte técnico\"),\n    ];\n}\n",
+    "parameters": [
+      {
+        "description": "Accessible name of the navigation landmark. Default \"Navegação estrutural\".",
+        "name": "AriaLabel",
+        "type": "string",
+        "default": "\"Navegação estrutural\"",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Entries from the root to the current page; the last one is marked as the current page (aria-current=\"page\") and rendered as text. Rendered before ChildContent.",
+        "name": "Items",
+        "type": "IEnumerable<SUIBreadcrumb>?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Entries written as SUIBreadcrumbItem components; mark the last one Current.",
+        "name": "ChildContent",
+        "type": "RenderFragment?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "On phones (below 600px) shows only the first and the last entry, with an ellipsis between them, and truncates long text. Default true.",
+        "name": "CollapseOnMobile",
+        "type": "bool",
+        "default": "true",
         "required": false,
         "deprecated": false
       },
@@ -8779,7 +9279,7 @@
   {
     "name": "SUIMenu",
     "family": "Overlays",
-    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIMenu Label=\"Ações\"><SUIButton OnClick=\"Notify\">Editar</SUIButton><SUIButton OnClick=\"Notify\">Desativar</SUIButton></SUIMenu>\n<SUIMenu Label=\"Ações da gestão\" VariantValue=\"SUIVariant.Outlined\" PanelWidth=\"22rem\">\n    <SUIButton VariantValue=\"SUIVariant.Text\" StartIcon=\"@SUIIcons.Restart\" Description=\"Consultar novamente a lista deste cliente\" OnClick=\"Notify\">Atualizar serviços</SUIButton>\n    <SUIButton VariantValue=\"SUIVariant.Text\" StartIcon=\"@SUIIcons.Info\" Description=\"Consultar a classificação do cliente\" OnClick=\"Notify\">Situação comercial</SUIButton>\n</SUIMenu>\n\n@code {\n    [Inject] protected ISUISnackbar Snackbar { get; set; } = default!;\n    protected string? Text { get; set; } = \"Operação Sudeste\";\n    protected void Notify() => Snackbar.Success(\"Exemplo executado com sucesso.\");\n}\n",
+    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIMenu Label=\"Ações\"><SUIButton OnClick=\"Notify\">Editar</SUIButton><SUIButton OnClick=\"Notify\">Desativar</SUIButton></SUIMenu>\n<SUIMenu Label=\"Ações da gestão\" VariantValue=\"SUIVariant.Outlined\" PanelWidth=\"22rem\" FullWidthOnMobile>\n    <SUIButton VariantValue=\"SUIVariant.Text\" StartIcon=\"@SUIIcons.Restart\" Description=\"Consultar novamente a lista deste cliente\" OnClick=\"Notify\">Atualizar serviços</SUIButton>\n    <SUIButton VariantValue=\"SUIVariant.Text\" StartIcon=\"@SUIIcons.Info\" Description=\"Consultar a classificação do cliente\" OnClick=\"Notify\">Situação comercial</SUIButton>\n</SUIMenu>\n\n@code {\n    [Inject] protected ISUISnackbar Snackbar { get; set; } = default!;\n    protected string? Text { get; set; } = \"Operação Sudeste\";\n    protected void Notify() => Snackbar.Success(\"Exemplo executado com sucesso.\");\n}\n",
     "parameters": [
       {
         "description": "Accessible name of the trigger and the menu, also shown as the trigger text when no Trigger is given. Defaults to \"Ações\".",
@@ -8841,6 +9341,14 @@
         "description": "Width of the popover panel as a CSS length (e.g. \"22rem\"), for menus whose items carry a description line. Null keeps the content width (at least 12rem); the panel never exceeds the viewport. Applied through --sui-menu-panel-width (CSP-safe), which a stylesheet can also set.",
         "name": "PanelWidth",
         "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "On phones (below 600px) the trigger takes the full width of its container, like SUIButton.FullWidthOnMobile. Off by default.",
+        "name": "FullWidthOnMobile",
+        "type": "bool",
         "default": "Padrão do tipo",
         "required": false,
         "deprecated": false

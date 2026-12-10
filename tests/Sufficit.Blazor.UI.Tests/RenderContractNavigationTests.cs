@@ -91,12 +91,13 @@ public sealed class RenderContractNavigationTests
         Assert.Empty(cut.FindAll("nav"));
 
         var trigger = cut.Find("button.sui-rail-trigger");
-        Assert.Equal("menu", trigger.GetAttribute("aria-haspopup"));
+        Assert.False(trigger.HasAttribute("aria-haspopup"));
+        Assert.Equal(cut.Find(".sui-rail-flyout").Id, trigger.GetAttribute("aria-controls"));
         Assert.Equal("false", trigger.GetAttribute("aria-expanded"));
         Assert.Equal("Telefonia", trigger.GetAttribute("aria-label"));
 
         var flyout = cut.Find(".sui-rail-flyout");
-        Assert.Equal("menu", flyout.GetAttribute("role"));
+        Assert.Equal("group", flyout.GetAttribute("role"));
         Assert.Equal("Telefonia", flyout.GetAttribute("aria-label"));
         Assert.True(flyout.HasAttribute("hidden"));
         Assert.Equal("Telefonia", cut.Find(".sui-rail-flyout-title").TextContent);

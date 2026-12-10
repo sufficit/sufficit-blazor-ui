@@ -41,7 +41,10 @@ public sealed class PerformanceBudgetBrowserTests : PageTest
     // 2026-12-09 (sufficit-blazor adoption gaps: container-width table stacking,
     // interactive/dense SUIStat, quiet alert, plain/described button, truncate).
     // Chromium measured 150,759 B locally; raised minimally to the next KiB.
-    private const long CssTransferBudget = 148 * 1024; // measured 150,759 B
+    // 2026-12-10 (release C: breadcrumbs, slider, scroll area, hiding app bar, drawer rail,
+    // fact hint, pressed icon button, menu/choice card scoped rules). Chromium measured
+    // 154,158 B locally; raised minimally to the next KiB.
+    private const long CssTransferBudget = 151 * 1024; // measured 154,158 B
     private const long TotalTransferBudget = 900 * 1024;
     private const double LargestContentfulPaintBudgetMs = 2500;
     private const double CumulativeLayoutShiftBudget = 0.1;

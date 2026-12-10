@@ -1,0 +1,20 @@
+@namespace Sufficit.Blazor.UI.Components
+@inherits SUIComponentBase
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<div class="@Classname" style="@Style">
+    <div @ref="_viewport" class="sui-scroll-area__viewport" data-sui-style="@ViewportStyle"
+         role="@(Live ? "log" : string.IsNullOrWhiteSpace(Label) ? null : "region")"
+         aria-live="@(Live ? "polite" : null)" aria-label="@Label" tabindex="0"
+         @attributes="AdditionalAttributes">
+        @ChildContent
+    </div>
+    @if (FollowBottom && ShowJumpButton && _unseen)
+    {
+        <div class="sui-scroll-area__jump">
+            <SUIButton VariantValue="SUIVariant.Filled" SizeValue="SUISize.Small" EndIcon="chevron-down"
+                       OnClick="ScrollToBottomAsync">@JumpText</SUIButton>
+        </div>
+    }
+</div>

@@ -17,6 +17,10 @@
                        ExpandedChanged="(bool v) => BoundExpanded = v">
         <SUIText Typo="SUITypo.body2">Toggle from code: <SUIButton SizeValue="SUISize.Small" OnClick="@(() => BoundExpanded = !BoundExpanded)">Toggle</SUIButton></SUIText>
     </SUIExpansionPanel>
+    <SUIExpansionPanel>
+        <TitleContent><SUIChip ColorValue="SUIColor.Warning">Pendente</SUIChip></TitleContent>
+        <ChildContent><SUIText Typo="SUITypo.body2">Header made only of a chip, no Title needed.</SUIText></ChildContent>
+    </SUIExpansionPanel>
 </SUIStack>
 
 @code {

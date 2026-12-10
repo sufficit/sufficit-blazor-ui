@@ -1,0 +1,13 @@
+@inherits DemoBase
+
+<SUIStack Spacing="4" Style="max-width:28rem">
+    <SUISlider TValue="int" Label="Canais simultâneos" @bind-Value="_channels" Min="1" Max="30"
+               HelperText="Arraste ou use as setas do teclado." ValueFormat="@(v => $"{v} canais")" />
+    <SUISlider TValue="decimal" Label="Armazenamento" @bind-Value="_storage" Min="0.5m" Max="10m" Step="0.5m"
+               Immediate="false" ValueFormat="@(v => $"{v:0.0} GB")" />
+</SUIStack>
+
+@code {
+    private int _channels = 4;
+    private decimal _storage = 2.5m;
+}

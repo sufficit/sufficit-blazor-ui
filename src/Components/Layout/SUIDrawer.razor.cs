@@ -79,7 +79,7 @@ public partial class SUIDrawer
     /// <summary>For temporary/responsive drawers, loads the JS module on first render and syncs the open state with it.</summary>
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (_disposed || (!IsResponsive && !IsTemporary))
+        if (_disposed || (!IsResponsive && !IsTemporary && string.IsNullOrWhiteSpace(StateKey)))
             return;
 
         try
@@ -90,11 +90,15 @@ public partial class SUIDrawer
                     "import", SUIInterop.Module("Components/Layout/SUIDrawer.razor.js"));
                 _dotNetReference = DotNetObjectReference.Create(this);
                 _interop = await _module.InvokeAsync<IJSObjectReference>(
-                    "initialize", _drawerElement, _dotNetReference, ResponsiveBreakpoint, NormalizedVariant);
+                    "initialize", _drawerElement, _dotNetReference, ResponsiveBreakpoint, NormalizedVariant,
+                    string.IsNullOrWhiteSpace(StateKey) ? null : StateKey);
             }
 
             if (_interop is not null)
-                await _interop.InvokeVoidAsync("setOpen", Open, _isCompact, FullScreenOnCompact);
+            {
+                await _interop.InvokeVoidAsync("setOpen", Open, _isCompact, FullScreenOnCompact, LockScroll, CloseOnBack);
+                await SaveStateAsync(_interop);
+            }
         }
         catch (Exception ex) when (SUIInterop.IsBrowserGone(ex)) { }
     }
@@ -188,7 +192,7 @@ public partial class SUIDrawer
     // CSSOM via data-sui-style: a style attribute is ignored under style-src-attr 'none'.
     // The CSS fallback is 256px, so the default width needs no attribute.
     private string? CssomStyle
-        => SUIStyleBuilder.Default().Add("--sui-drawer-width", Width, Width != "256px").Build();
+        => SUIStyleBuilder.Default().Add("--sui-drawer-width", EffectiveWidth, EffectiveWidth != "256px").Build();
 
     private string Classname
         => SUIClassBuilder.Default("sui-drawer")
@@ -197,6 +201,7 @@ public partial class SUIDrawer
             .AddClass("sui-drawer--compact", _isCompact)
             .AddClass("sui-drawer--ready", _responsiveReady)
             .AddClass("sui-drawer--fullscreen-compact", FullScreenOnCompact)
+            .AddClass("sui-drawer--rail", RailActive)
             .AddClass($"sui-drawer--e{(Elevation is > 0 and < 4 ? Elevation : 1)}")
             .AddClass(Class)
             .Build();

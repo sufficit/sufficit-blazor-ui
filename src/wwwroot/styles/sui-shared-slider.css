@@ -1,0 +1,6 @@
+/* Range slider (SUISlider) over a native input: the browser owns the keyboard. */
+:where(.sui-slider__head) { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sui-space-2); }
+:where(.sui-slider__value) { color: var(--sui-text-primary); font-size: var(--sui-fs-body2); font-weight: 600; font-variant-numeric: tabular-nums; }
+:where(.sui-slider__input) { width: 100%; min-height: 2.75rem; margin: 0; accent-color: var(--sui-color-primary); cursor: pointer; }
+:where(.sui-slider__input:disabled) { cursor: default; opacity: .6; }
+:where(.sui-slider__input:focus-visible) { outline: var(--sui-focus-ring); outline-offset: 2px; }

@@ -1,0 +1,78 @@
+@page "/shell"
+
+<PageTitle>Shell SUI</PageTitle>
+
+@* Application shell fixture: responsive drawer with rail and flyouts, a hiding app bar,
+   breadcrumbs, a slider and a follow-to-bottom area. ?theme=dark switches the theme. *@
+<SUIThemeProvider Theme="@(Theme == "dark" ? SUITheme.Dark : SUITheme.Light)">
+    <SUILayout Class="shell-fixture" data-shell-ready data-interactive="@RendererInfo.IsInteractive.ToString().ToLowerInvariant()">
+        <SUIDrawer @ref="_drawer" Variant="responsive" ResponsiveBreakpoint="1024" Width="260px"
+                   @bind-Open="_open" @bind-Rail="_rail" StateKey="@StateKey" AutoManageResponsiveOpen
+                   CloseOnNavigate CloseOnBack LockScroll Title="Menu" CloseLabel="Fechar menu de navegação"
+                   AriaLabel="Menu de navegação">
+            <nav class="sui-nav" aria-label="Navegação principal">
+                <SUINavLink Title="Início" Icon="@SUIIcons.Restart" Href="shell#home" Match="NavLinkMatch.All" />
+                <SUINavGroup Title="Telefonia" Icon="@SUIIcons.Info">
+                    <SUINavLink Title="Ramais" Href="shell#extensions" />
+                    <SUINavLink Title="Filas" Href="shell#queues" />
+                    <SUINavLink Title="Gravações" Href="shell#recordings" />
+                </SUINavGroup>
+                <SUINavGroup Title="Financeiro" Icon="@SUIIcons.Check">
+                    <SUINavLink Title="Faturas" Href="shell#invoices" />
+                    <SUINavLink Title="Pagamentos" Href="shell#payments" />
+                </SUINavGroup>
+            </nav>
+        </SUIDrawer>
+        <div class="sui-layout__main">
+            <SUIAppBar HideOnScroll Elevation="1">
+                <SUIIconButton Icon="@SUIIcons.Menu" Title="Abrir menu de navegação" OnClick="ToggleMenuAsync" data-testid="shell-menu" />
+                <SUIBreadcrumbs Items="_trail" />
+            </SUIAppBar>
+            <SUIContainer MaxWidth="lg">
+                <h1 class="sui-text sui-text--h5">Fila de suporte técnico</h1>
+                <SUIStack Spacing="4">
+                    <SUISlider TValue="int" Label="Canais simultâneos" @bind-Value="_channels" Min="1" Max="30"
+                               HelperText="Arraste ou use as setas do teclado." ValueFormat="@(v => $"{v} canais")" />
+                    <SUIScrollArea FollowBottom Live Label="Registro da fila" MaxHeight="10rem">
+                        @foreach (var line in _log)
+                        {
+                            <p class="sui-text sui-text--body2">@line</p>
+                        }
+                    </SUIScrollArea>
+                    <SUIButton VariantValue="SUIVariant.Outlined" OnClick="AddLog" data-testid="shell-add-log">Registrar evento</SUIButton>
+                    @for (var index = 1; index <= 30; index++)
+                    {
+                        <p class="sui-text sui-text--body1">Parágrafo @index do conteúdo longo para rolar a página.</p>
+                    }
+                </SUIStack>
+            </SUIContainer>
+        </div>
+    </SUILayout>
+</SUIThemeProvider>
+
+@code {
+    private SUIDrawer? _drawer;
+    private bool _open;
+    private bool _rail = true;
+    private int _channels = 4;
+    private readonly List<string> _log = Enumerable.Range(1, 6).Select(n => $"Evento {n}: chamada distribuída.").ToList();
+    private readonly SUIBreadcrumb[] _trail =
+    [
+        new("Início", "shell#home", SUIIcons.Restart),
+        new("Telefonia", "shell#telephony"),
+        new("Filas", "shell#queues"),
+        new("Fila de suporte técnico"),
+    ];
+
+    /// <summary>"dark" switches the fixture to the dark theme.</summary>
+    [SupplyParameterFromQuery] public string? Theme { get; set; }
+
+    /// <summary>Storage key of the remembered drawer state; "none" disables it.</summary>
+    [SupplyParameterFromQuery(Name = "state")] public string? State { get; set; }
+
+    private string? StateKey => State == "none" ? null : "sui-catalog-shell";
+
+    private Task ToggleMenuAsync() => _drawer?.ToggleAsync() ?? Task.CompletedTask;
+
+    private void AddLog() => _log.Add($"Evento {_log.Count + 1}: chamada distribuída.");
+}

@@ -1,0 +1,36 @@
+@namespace Sufficit.Blazor.UI.Components
+@inherits SUIComponentBase
+@implements IDisposable
+@typeparam TValue where TValue : struct, System.Numerics.INumber<TValue>
+
+<div class="@Classname" style="@Style">
+    @if (!string.IsNullOrWhiteSpace(Label) || ShowValue)
+    {
+        <div class="sui-slider__head">
+            @if (!string.IsNullOrWhiteSpace(Label))
+            {
+                <label class="sui-field__label" for="@EffectiveId">@Label</label>
+            }
+            @if (ShowValue)
+            {
+                <output class="sui-slider__value" for="@EffectiveId" aria-hidden="true">@DisplayText</output>
+            }
+        </div>
+    }
+    <input class="sui-slider__input"
+           id="@EffectiveId"
+           name="@Name"
+           type="range"
+           min="@Format(Min)"
+           max="@Format(Max)"
+           step="@Format(Step)"
+           value="@Format(Value)"
+           disabled="@Disabled"
+           aria-valuetext="@DisplayText"
+           aria-describedby="@DescribedBy"
+           aria-invalid="@(EffectiveErrorText is null ? null : "true")"
+           @oninput="OnInputAsync"
+           @onchange="OnChangeAsync"
+           @attributes="AdditionalAttributes" />
+    @SUIFieldParts.Messages(HelperId, null, HelperText, null, null, ErrorId, EffectiveErrorText)
+</div>

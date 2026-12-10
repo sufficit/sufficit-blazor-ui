@@ -154,19 +154,11 @@
   overflow-wrap: anywhere;
 }
 
-.sui-choice-card__indicator {
-  display: grid;
-  width: 20px;
-  height: 20px;
-  place-items: center;
-  border: 1.5px solid var(--sui-control-border);
-  border-radius: 50%;
-}
-
-.sui-choice-card.is-selected .sui-choice-card__indicator {
-  border: 5px solid var(--_choice-accent);
-  background: var(--_choice-surface);
-}
+.sui-choice-card__indicator { display: grid; width: 20px; height: 20px; place-items: center; border: 1.5px solid var(--sui-control-border); border-radius: 50%; }
+.sui-choice-card.is-selected .sui-choice-card__indicator { border: 5px solid var(--_choice-accent); background: var(--_choice-surface); }
+/* Multiple: a checkbox square, filled with a check when selected. */
+.sui-choice-card--multiple .sui-choice-card__indicator { border-radius: 4px; color: var(--sui-color-primary-contrast, #fff); }
+.sui-choice-card--multiple.is-selected .sui-choice-card__indicator { border: 0; background: var(--_choice-accent); }
 
 @media (max-width: 599.98px) {
   .sui-choice-card__trailing--custom {

@@ -1,0 +1,13 @@
+@inherits DemoBase
+
+<SUIBreadcrumbs Items="_trail" />
+
+@code {
+    private readonly SUIBreadcrumb[] _trail =
+    [
+        new("Início", "#home", SUIIcons.Restart),
+        new("Telefonia", "#telephony"),
+        new("Filas", "#queues"),
+        new("Fila de suporte técnico"),
+    ];
+}

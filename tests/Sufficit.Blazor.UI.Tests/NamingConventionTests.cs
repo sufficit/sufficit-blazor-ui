@@ -245,11 +245,14 @@ public sealed class NamingConventionTests
         // hosts without Blazor initializers import it.
         // The shared modal module is imported only by its two component
         // modules, with the same version query as those imports.
+        // The file download module belongs to a service (ISUIFileDownload), which has
+        // no component to colocate it with; the service imports it on first use.
         string[] sharedAssets =
         [
             "src/wwwroot/Sufficit.Blazor.UI.lib.module.js",
             "src/wwwroot/sui-style.js",
             "src/wwwroot/sui-modal.js",
+            "src/wwwroot/sui-download.js",
         ];
         var offenders = RepositoryLayout.Files(RepositoryLayout.Src, "*.js")
             .Where(file => !file.EndsWith(".razor.js", StringComparison.Ordinal))

@@ -1,0 +1,46 @@
+@namespace Sufficit.Blazor.UI.Components
+@inherits SUIComponentBase
+
+@* A nav landmark with an ordered list; the separators are CSS, so assistive
+   technology reads only the entries and "current page" on the last one. *@
+<nav class="@Classname" style="@Style" aria-label="@AriaLabel" @attributes="AdditionalAttributes">
+    <ol class="sui-breadcrumbs__list">
+        @if (Items is not null)
+        {
+            var items = Items as IReadOnlyList<SUIBreadcrumb> ?? Items.ToArray();
+            for (var index = 0; index < items.Count; index++)
+            {
+                var item = items[index];
+                <SUIBreadcrumbItem @key="index" Text="@item.Text" Href="@item.Href" Icon="@item.Icon"
+                                   Current="@(index == items.Count - 1)" />
+            }
+        }
+        @ChildContent
+    </ol>
+</nav>
+
+@code {
+    /// <summary>Accessible name of the navigation landmark. Default "Navegação estrutural".</summary>
+    [Parameter] public string AriaLabel { get; set; } = "Navegação estrutural";
+
+    /// <summary>
+    /// Entries from the root to the current page; the last one is marked as the current
+    /// page (<c>aria-current="page"</c>) and rendered as text. Rendered before <see cref="ChildContent"/>.
+    /// </summary>
+    [Parameter] public IEnumerable<SUIBreadcrumb>? Items { get; set; }
+
+    /// <summary>Entries written as <see cref="SUIBreadcrumbItem"/> components; mark the last one <c>Current</c>.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>
+    /// On phones (below 600px) shows only the first and the last entry, with an ellipsis
+    /// between them, and truncates long text. Default <c>true</c>.
+    /// </summary>
+    [Parameter] public bool CollapseOnMobile { get; set; } = true;
+
+    private string Classname
+        => SUIClassBuilder.Default("sui-breadcrumbs")
+            .AddClass("sui-breadcrumbs--collapse", CollapseOnMobile)
+            .AddClass(Class)
+            .Build();
+}

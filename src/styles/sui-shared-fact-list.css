@@ -2,6 +2,7 @@
 .sui-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--sui-space-1) var(--sui-space-4); margin: 0; font-size: var(--sui-fs-body2); }
 .sui-facts__label { color: var(--sui-text-secondary); }
 .sui-facts__value { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+:where(.sui-facts__hint) { display: block; margin-block-start: 2px; color: var(--sui-text-secondary); font-family: var(--sui-font); font-size: var(--sui-fs-caption); }
 .sui-facts__value--mono { font-family: var(--sui-font-mono); font-size: var(--sui-fs-mono); }
 @media (max-width: 599.98px) {
   .sui-facts:not(.sui-facts--inline) { grid-template-columns: minmax(0, 1fr); gap: 0; }

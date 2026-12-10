@@ -1,0 +1,49 @@
+@namespace Sufficit.Blazor.UI.Components
+@inherits SUIComponentBase
+
+<li class="@Classname" style="@Style" @attributes="AdditionalAttributes">
+    @if (Current || Disabled || string.IsNullOrWhiteSpace(Href))
+    {
+        <span class="sui-breadcrumbs__text@(Current ? " sui-breadcrumbs__text--current" : null)" aria-current="@(Current ? "page" : null)">
+            @Body
+        </span>
+    }
+    else
+    {
+        <a class="sui-breadcrumbs__link" href="@Href">@Body</a>
+    }
+</li>
+
+@code {
+    /// <summary>Visible text. Ignored when <see cref="ChildContent"/> is set.</summary>
+    [Parameter] public string? Text { get; set; }
+
+    /// <summary>Rich text of the entry; takes precedence over <see cref="Text"/>.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Link of the entry. Without it, or when <see cref="Current"/> or <see cref="Disabled"/>, the entry is plain text.</summary>
+    [Parameter] public string? Href { get; set; }
+
+    /// <summary>Optional SUI icon name or inline SVG shown before the text (decorative).</summary>
+    [Parameter] public string? Icon { get; set; }
+
+    /// <summary>Marks the entry as the current page: <c>aria-current="page"</c>, emphasised text and no link.</summary>
+    [Parameter] public bool Current { get; set; }
+
+    /// <summary>Renders a linked entry as plain text (e.g. a section without its own page).</summary>
+    [Parameter] public bool Disabled { get; set; }
+
+    private RenderFragment Body => __builder =>
+    {
+        @if (!string.IsNullOrWhiteSpace(Icon))
+        {
+            <span class="sui-icon sui-icon--small sui-breadcrumbs__icon" aria-hidden="true">@SUIClickLoading.Glyph(Icon)</span>
+        }
+        <span class="sui-breadcrumbs__label">@(ChildContent ?? (RenderFragment)(b => b.AddContent(0, Text)))</span>
+    };
+
+    private string Classname
+        => SUIClassBuilder.Default("sui-breadcrumbs__item")
+            .AddClass(Class)
+            .Build();
+}

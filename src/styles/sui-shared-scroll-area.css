@@ -1,0 +1,6 @@
+/* Scroll area (SUIScrollArea): own scroll, optional jump-to-newest button. */
+:where(.sui-scroll-area) { position: relative; min-width: 0; min-height: 0; }
+:where(.sui-scroll-area__viewport) { max-height: var(--sui-scroll-area-max-height, 60vh); overflow: auto; overscroll-behavior: contain; }
+:where(.sui-scroll-area__viewport:focus-visible) { outline: var(--sui-focus-ring); outline-offset: 2px; }
+:where(.sui-scroll-area__jump) { position: absolute; inset-inline: 0; inset-block-end: var(--sui-space-3); display: flex; justify-content: center; pointer-events: none; }
+:where(.sui-scroll-area__jump > *) { pointer-events: auto; box-shadow: var(--sui-shadow-2); }

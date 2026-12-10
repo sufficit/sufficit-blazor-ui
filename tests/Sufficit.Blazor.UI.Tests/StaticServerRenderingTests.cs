@@ -21,9 +21,16 @@ public sealed class StaticServerRenderingTests
         foreach (var type in typeof(SUIButton).Assembly.GetExportedTypes()
                      .Where(type => typeof(IComponent).IsAssignableFrom(type) && !type.IsAbstract)
                      .OrderBy(type => type.FullName, StringComparer.Ordinal))
-            data.Add(type.IsGenericTypeDefinition ? type.MakeGenericType(typeof(string)) : type);
+            data.Add(type.IsGenericTypeDefinition ? type.MakeGenericType(TypeArgumentFor(type)) : type);
         return data;
     }
+
+    // string fits every unconstrained component; numeric-only ones (SUISlider) get int.
+    private static Type TypeArgumentFor(Type definition)
+        => definition.GetGenericArguments()[0].GetGenericParameterConstraints().Length == 0
+            && !definition.GetGenericArguments()[0].GenericParameterAttributes.HasFlag(System.Reflection.GenericParameterAttributes.NotNullableValueTypeConstraint)
+            ? typeof(string)
+            : typeof(int);
 
     [Theory]
     [MemberData(nameof(Components))]

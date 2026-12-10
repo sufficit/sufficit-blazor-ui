@@ -11,5 +11,7 @@
 <SUIStack Row Wrap Spacing="3">
     <SUIIconButton Icon="@SUIIcons.Info" Title="Ícone pequeno em botão médio" IconSizeValue="SUISize.Small" />
     <SUIIconButton Icon="@SUIIcons.Info" Title="Ícone padrão" />
+    <SUIIconButton Icon="@SUIIcons.Check" Title="Favorito" Pressed="@_favorite" OnClick="() => _favorite = !_favorite" />
+    <SUIIconButton Icon="@SUIIcons.Info" Title="Detalhes sem acionar a linha" StopPropagation OnClick="Notify" />
 </SUIStack>
-@code { private bool _linksDisabled = true; }
+@code { private bool _linksDisabled = true; private bool _favorite = true; }

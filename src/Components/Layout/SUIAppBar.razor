@@ -1,11 +1,18 @@
 @namespace Sufficit.Blazor.UI.Components
 @inherits SUIComponentBase
+@implements IAsyncDisposable
+@inject IJSRuntime JS
 
-<header class="@Classname" style="@Style" @attributes="AdditionalAttributes">
+<header @ref="_element" class="@Classname" style="@Style" @attributes="AdditionalAttributes">
     @ChildContent
 </header>
 
 @code {
+    private ElementReference _element;
+    private IJSObjectReference? _module;
+    private IJSObjectReference? _interop;
+    private bool _disposed;
+
     /// <summary>Uses the compact bar height (56px). Defaults to false.</summary>
     [Parameter]
     public bool Dense { get; set; }
@@ -18,15 +25,70 @@
     [Parameter]
     public string? Color { get; set; }
 
+    /// <summary>
+    /// Slides the bar out of view while the page scrolls down and back in as soon as it
+    /// scrolls up (or focus enters the bar), so long pages get the whole screen. Without
+    /// motion when the reader prefers reduced motion. Off by default.
+    /// </summary>
+    [Parameter]
+    public bool HideOnScroll { get; set; }
+
     /// <summary>Bar content, rendered inside the <c>&lt;header&gt;</c> element.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Attaches or detaches the scroll watcher when <see cref="HideOnScroll"/> changes.</summary>
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_disposed || HideOnScroll == (_interop is not null))
+            return;
+
+        try
+        {
+            if (HideOnScroll)
+            {
+                _module ??= await JS.InvokeAsync<IJSObjectReference>("import", SUIInterop.Module("Components/Layout/SUIAppBar.razor.js"));
+                _interop = await _module.InvokeAsync<IJSObjectReference>("hideOnScroll", _element);
+            }
+            else
+            {
+                await ReleaseInteropAsync();
+            }
+        }
+        catch (Exception ex) when (SUIInterop.IsBrowserGone(ex)) { }
+    }
+
+    private async Task ReleaseInteropAsync()
+    {
+        var interop = _interop;
+        _interop = null;
+        if (interop is null)
+            return;
+        await interop.InvokeVoidAsync("dispose");
+        await interop.DisposeAsync();
+    }
+
+    /// <summary>Detaches the scroll watcher; safe when the circuit is already gone.</summary>
+    public async ValueTask DisposeAsync()
+    {
+        if (_disposed)
+            return;
+        _disposed = true;
+        try
+        {
+            await ReleaseInteropAsync();
+            if (_module is not null)
+                await _module.DisposeAsync();
+        }
+        catch (Exception ex) when (SUIInterop.IsBrowserGone(ex) || ex is JSException) { }
+    }
 
     private string Classname
         => SUIClassBuilder.Default("sui-appbar")
             .AddClass("sui-appbar--dense", Dense)
             .AddClass($"sui-appbar--e{(Elevation is > 0 and < 4 ? Elevation : 1)}")
             .AddClass($"sui-appbar--{Color?.ToLowerInvariant()}", !string.IsNullOrWhiteSpace(Color))
+            .AddClass("sui-appbar--hide-on-scroll", HideOnScroll)
             .AddClass(Class)
             .Build();
 }

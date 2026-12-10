@@ -30,9 +30,11 @@ public sealed class AssetBudgetTests
     // 2026-12-09 (adoption gaps): container-width table stacking, quiet alert,
     // plain/described/phone-full-width button, text truncate, dense section;
     // raised minimally to the next 256 B (see scripts/build-css.mjs).
-    private const int BundleRawBudget = 71_168;               // measured 71,128 B
-    private const int BundleGzipBudget = 13_056;              // measured 12,811 B (2026-12-09)
-    private const int BundleBrotliBudget = 11_264;            // measured 10,741 B (2026-12-09)
+    // 2026-12-10 (release C): breadcrumbs, slider, scroll area, app bar hide on scroll,
+    // drawer rail, fact hint, pressed icon button; next 256 B (see scripts/build-css.mjs).
+    private const int BundleRawBudget = 74_240;               // measured 74,034 B
+    private const int BundleGzipBudget = 13_568;              // measured 13,338 B (2026-12-10)
+    private const int BundleBrotliBudget = 11_776;            // measured 11,605 B (2026-12-10)
     private const int JsModuleRawBudget = 12 * 1024;
     // Every colocated module together, Brotli. Numeric interop remains opt-in;
     // this ceiling measures all of them at once. Raised 2026-09-13 for the
@@ -56,7 +58,10 @@ public sealed class AssetBudgetTests
     // null guards and the browser's own "today": measured 18,105 B; x1.03 -> 18,688 B.
     // The shared modal module counts toward the same budget. It is loaded
     // once for both hosts and detaches browser handlers on DOM removal.
-    private const int JsTotalBrotliBudget = 19_456;
+    // 2026-12-10 (release C): SUIAppBar hide-on-scroll, SUIScrollArea follow-to-bottom,
+    // SUIDrawer device Back and remembered state, rail flyout keyboard (Escape, arrows) and
+    // the ISUIFileDownload module (now counted here too): measured 21,251 B; next 256 B.
+    private const int JsTotalBrotliBudget = 21_504;
     // Raw bytes of every .razor.css (source/parse cost of CSS isolation).
     // Raised 2026-09-13 for SUISlidingTabs (pill track + sliding indicator,
     // micro-interactions, responsive collapse, reduced-motion) — measured
@@ -81,7 +86,9 @@ public sealed class AssetBudgetTests
     // 2026-12-09 (adoption gaps): interactive/dense SUIStat and its Soft contrast
     // fix, tab panel inset, menu panel width, table clip wrapper and cell-layer
     // hover; raised minimally to the next 256 B.
-    private const int IsolatedCssRawBudget = 59_136; // measured 59,097 B
+    // 2026-12-10 (release C): SUIMenu FullWidthOnMobile and the multiple-choice
+    // SUIChoiceCard check box (indicator rules compacted); next 256 B.
+    private const int IsolatedCssRawBudget = 59_648; // measured 59,534 B
 
     [Fact]
     public void GlobalStylesheet_FitsTheTransferBudget()
@@ -120,7 +127,8 @@ public sealed class AssetBudgetTests
 
     private static IEnumerable<string> ComponentModules() =>
         RepositoryLayout.Files(RepositoryLayout.Src, "*.razor.js")
-            .Append(Path.Combine(RepositoryLayout.WebRoot, "sui-modal.js"));
+            .Append(Path.Combine(RepositoryLayout.WebRoot, "sui-modal.js"))
+            .Append(Path.Combine(RepositoryLayout.WebRoot, "sui-download.js"));
 
     [Fact]
     public void ScopedComponentCss_StaysSmall()

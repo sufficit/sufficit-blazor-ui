@@ -1,3 +1,12 @@
 @inherits DemoBase
 
-<SUIChoiceCard TValue="string" Value='@("sul")' @bind-SelectedValue="Region" Name="region" Title="Região Sul" Description="Selecionar esta região de atendimento." />
+<SUIStack Spacing="3">
+    <SUIChoiceCard TValue="string" Value='@("sul")' @bind-SelectedValue="Region" Name="region" Title="Região Sul" Description="Selecionar esta região de atendimento." />
+    <SUIChoiceCard TValue="string" Value='@("voz")' Multiple @bind-SelectedValues="_modules" Name="modules" Title="Voz" Description="Marque quantos módulos quiser." />
+    <SUIChoiceCard TValue="string" Value='@("chat")' Multiple @bind-SelectedValues="_modules" Name="modules" Title="Chat" />
+    <SUIChoiceCard TValue="string" Value='@("basico")' Current Title="Plano básico" Description="Plano em uso." OnClick="_ => Notify()" />
+</SUIStack>
+
+@code {
+    private IReadOnlyCollection<string> _modules = ["voz"];
+}

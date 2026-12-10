@@ -171,6 +171,8 @@
   gap: 0;
 }
 .sui-btn--icon .sui-icon { max-width: 1.5em; max-height: 1.5em; }
+/* Pressed toggle (aria-pressed="true"): the selected tint in the primary colour. */
+.sui-btn--icon.is-pressed:not(.sui-btn--filled) { --_btn-color: var(--sui-color-primary); background: var(--sui-state-selected); }
 .sui-btn--edge-true, .sui-btn--edge-center { border-radius: var(--sui-radius-full); }
 .sui-btn--edge-center {
   /* fab-like: rounded on one axis only */

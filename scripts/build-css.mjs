@@ -85,9 +85,14 @@ const budgets = {
   // described and phone-full-width SUIButton, SUIText truncate/nowrap and dense
   // SUISection: +2,606 B raw / +367 B gzip. Measured 71,128 / 12,811 / 11,145 B;
   // raised minimally to the next 256 B, brotli unchanged.
-  raw: 71_168,
-  gzip: 13_056,
-  brotli: 11_264,
+  // 2026-12-10 (release C, sufficit-blazor shell and helpers): SUIBreadcrumbs (trail,
+  // CSS separators, phone collapse), SUISlider, SUIScrollArea, SUIAppBar HideOnScroll,
+  // SUIDrawer rail column, SUIFact hint line and the pressed SUIIconButton: +2,906 B raw /
+  // +527 B gzip / +464 B brotli, all zero-specificity :where() defaults. Measured
+  // 74,034 / 13,338 / 11,605 B; raised minimally to the next 256 B.
+  raw: 74_240,
+  gzip: 13_568,
+  brotli: 11_776,
 };
 
 const result = bundle({

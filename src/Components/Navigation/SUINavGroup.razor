@@ -3,15 +3,19 @@
 
 @if (IsRootRail)
 {
-    @* Rail mode: top-level group = icon trigger + floating glass flyout. *@
+    @* Rail mode: top-level group = icon trigger + floating glass flyout. A disclosure
+       (aria-expanded/aria-controls) over a labelled group of links: a role="menu"
+       would require menuitem children, which navigation links are not. *@
     <div class="@Classname sui-rail-group"
          style="@Style"
          @attributes="AdditionalAttributes"
          @onpointerenter="EnterRail"
-         @onpointerleave="LeaveRail">
+         @onpointerleave="LeaveRail"
+         @onkeydown="OnRailKeyDown"
+         @onfocusout="ScheduleCloseFlyout">
         <button type="button"
                 class="sui-rail-trigger @(_flyoutOpen ? "is-open" : "")"
-                aria-haspopup="menu"
+                aria-controls="@_flyoutId"
                 aria-expanded="@_flyoutOpen.ToString().ToLowerInvariant()"
                 aria-label="@Title"
                 disabled="@_navigationContext.Disabled"
@@ -21,7 +25,8 @@
         </button>
         <div class="sui-popover sui-popover--rail sui-rail-flyout @(_flyoutOpen ? "is-open" : "")"
              @ref="_flyoutElement"
-             role="menu"
+             id="@_flyoutId"
+             role="group"
              aria-label="@Title"
              hidden="@(!_flyoutOpen)"
              @onpointerenter="EnterFlyout"
