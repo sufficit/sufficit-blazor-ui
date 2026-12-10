@@ -85,4 +85,4 @@
         width: 100%;
     }
 }
-@media (max-width: 599.98px) { .sui-pending-changes-bar__content { grid-column: 1 / -1; } }
+@media (max-width: 599.98px) { .sui-pending-changes-bar:has(> .sui-pending-changes-bar__content) { grid-template-columns: auto minmax(0, 1fr); } .sui-pending-changes-bar__content { grid-column: 1 / -1; } }

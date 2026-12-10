@@ -1,14 +1,26 @@
 @namespace Sufficit.Blazor.UI.Components
 @inherits SUIComponentBase
+@using Sufficit.Blazor.UI.Utilities
 
 @* Body of a dialog shown through ISUIDialogService: the scrollable content area, with the
    host's padding and the compact full-screen layout on phones. *@
-<div class="@Classname" style="@Style" @attributes="AdditionalAttributes">@ChildContent</div>
+<div @ref="Element" class="@Classname" style="@Style" data-sui-style="@CssomStyle" @attributes="AdditionalAttributes">@ChildContent</div>
 
 @code {
     /// <summary>Dialog content.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
-    private string Classname => EffectiveClass("sui-dialog__body");
+    /// <summary>Vertical gap between direct children on the spacing scale (1-6). Null (default) keeps the body's own flow.</summary>
+    [Parameter]
+    public int? Gap { get; set; }
+
+    /// <summary>The body element, for focus or scrolling from JS interop.</summary>
+    public ElementReference Element { get; private set; }
+
+    private string? CssomStyle
+        => Gap is { } gap and >= 0 and <= 6 ? SUIStyleBuilder.Default().Add("--sui-dialog-body-gap", $"var(--sui-space-{gap})").Build() : null;
+
+    private string Classname
+        => SUIClassBuilder.Default("sui-dialog__body").AddClass("sui-dialog__body--gap", Gap is not null).AddClass(Class).Build();
 }

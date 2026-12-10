@@ -7,6 +7,7 @@ The project follows the `1.yy.MMdd.HHmm` Sufficit calendar in UTC, derived from 
 ## [Unreleased]
 
 ### Added
+- `SUIPageHeader` `OnBack` (page-handled back, takes precedence over `BackHref`) and `BackDisabled`; `SUIDialogBody` `Gap` and `Element`; `ISUIDialogService.ConfirmAsync(title, message, description, confirmText, confirmColor, cancelText)`.
 - Wrapper-retirement pieces: `SUIConfirmDialog` `Description`, `ConfirmText`, `CancelText`, `ConfirmColor`; `SUIDialogBody`/`SUIDialogActions` for custom dialog content; `SUIPageHeader` `Status` (next to the title) and `BackHref`/`BackText`; `SUISection` `AvatarContent`/`HeaderContent`; `SUIProgressCircular.Caption` (visible status text); `SUIPendingChangesBar` `ChildContent` (e.g. a reason field), `Saving`/`SavingText` and `SaveDisabled`.
 - `SUIToastStack` groups application-owned `SUIToast` components in a scrollable viewport stack while their producers retain control of content and dismissal.
 - Consumer-migration pieces: `SUIChip.Selected` (filter toggle with `aria-pressed`) and `SUIChip.Accent` (any CSS colour, CSP-safe); `SUIFactList`/`SUIFact` for key/value facts; `SUIExpansionPanel.Dense` for inline "Ver detalhes" toggles; `SUITimelineItem.Appearance` (`Code`, `Note`, `Highlight`) and `SUITimeline` `Dense`, `FollowLatest` (own scroll area that stays on the newest entry unless the reader scrolled up, as a polite `role=log`), `MaxHeight`, `ScrollLabel` and `ScrollToLatestAsync()`.
@@ -25,6 +26,7 @@ The project follows the `1.yy.MMdd.HHmm` Sufficit calendar in UTC, derived from 
 - `SUIVariant.Glass` and `SUICard.VariantValue`: a translucent, blurred card surface for cards placed over `SUIArtwork`.
 
 ### Fixed
+- `SUIPendingChangesBar` with `ChildContent` no longer squeezes its text into one character per line on phones, and the `SUIProgressCircular` caption centres itself in the space it is given.
 - `SUIProgressSteps` on narrow screens: one row of markers where only the current step keeps its visible label (the others stay in the accessible name), instead of wrapping into a tall two-column grid.
 - Toasts inside `SUIToastHost` fill the stack width on desktop and mobile and fade in without moving into adjacent rows.
 - `SUIDrawer Variant="responsive"`: before its script reports the viewport (prerender, slow or dropped circuit) the open drawer was a fixed overlay with no backdrop, covering the page. It now follows the default 900px breakpoint in CSS until the script is ready: beside the content on wide screens, hidden on narrow ones.

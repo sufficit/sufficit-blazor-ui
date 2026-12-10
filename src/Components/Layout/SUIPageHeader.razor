@@ -8,10 +8,11 @@
             <div class="sui-page-header__leading">@LeadingContent</div>
         }
         <div class="sui-page-header__copy">
-            @if (!string.IsNullOrWhiteSpace(BackHref))
+            @if (!string.IsNullOrWhiteSpace(BackHref) || OnBack.HasDelegate)
             {
                 <SUIButton VariantValue="SUIVariant.Text" ColorValue="SUIColor.Default" SizeValue="SUISize.Small"
-                           StartIcon="arrow-left" Href="@BackHref" Class="sui-page-header__back">@BackText</SUIButton>
+                           StartIcon="arrow-left" Href="@(OnBack.HasDelegate ? null : BackHref)" Disabled="@BackDisabled"
+                           OnClick="@BackClicked" Class="sui-page-header__back">@BackText</SUIButton>
             }
             @if (!string.IsNullOrWhiteSpace(Eyebrow))
             {
@@ -74,6 +75,14 @@
     [Parameter]
     public string? BackHref { get; set; }
 
+    /// <summary>Back action handled by the page (e.g. an editor asking to discard changes); takes precedence over <see cref="BackHref"/>.</summary>
+    [Parameter]
+    public EventCallback OnBack { get; set; }
+
+    /// <summary>Disables the back button, e.g. while a save is in progress.</summary>
+    [Parameter]
+    public bool BackDisabled { get; set; }
+
     /// <summary>Text of the back button. Defaults to "Voltar".</summary>
     [Parameter]
     public string BackText { get; set; } = "Voltar";
@@ -84,6 +93,8 @@
     /// </summary>
     [Parameter]
     public bool Prominent { get; set; }
+
+    private Task BackClicked() => OnBack.HasDelegate ? OnBack.InvokeAsync() : Task.CompletedTask;
 
     private string Classname
         => SUIClassBuilder.Default("sui-page-header")

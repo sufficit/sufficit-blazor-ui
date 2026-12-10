@@ -125,6 +125,7 @@ B|Sufficit.Blazor.UI.Components.SUIValidatedField<`0:TValue>|Microsoft.AspNetCor
 B|Sufficit.Blazor.UI.Components.SUIVariant|System.Enum
 B|Sufficit.Blazor.UI.ServiceCollectionExtensions|System.Object
 B|Sufficit.Blazor.UI.Services.SUIAnimationPolicy|System.Object
+B|Sufficit.Blazor.UI.Services.SUIConfirmExtensions|System.Object
 B|Sufficit.Blazor.UI.Services.SUIDialogOptions|System.Object
 B|Sufficit.Blazor.UI.Services.SUIDialogReference|System.Object
 B|Sufficit.Blazor.UI.Services.SUIDialogRequest|System.Object
@@ -1067,6 +1068,7 @@ M|Sufficit.Blazor.UI.Services.ISUIToast|System.Void|Info|(System.String)
 M|Sufficit.Blazor.UI.Services.ISUIToast|System.Void|Success|(System.String)
 M|Sufficit.Blazor.UI.Services.ISUIToast|System.Void|Warning|(System.String)
 M|Sufficit.Blazor.UI.Services.SUIAnimationPolicy|Sufficit.Blazor.UI.Components.SUIAnimation|Resolve|(System.Nullable<Sufficit.Blazor.UI.Components.SUIAnimation>,Sufficit.Blazor.UI.Services.SUIAnimationPolicy)
+M|Sufficit.Blazor.UI.Services.SUIConfirmExtensions|System.Threading.Tasks.Task<System.Boolean>|ConfirmAsync|(Sufficit.Blazor.UI.Services.ISUIDialogService,System.String,System.String,System.String,System.String,Sufficit.Blazor.UI.Components.SUIColor,System.String)
 M|Sufficit.Blazor.UI.Services.SUIDialogOptions|Sufficit.Blazor.UI.Services.SUIDialogOptions|<Clone>$|()
 M|Sufficit.Blazor.UI.Services.SUIDialogOptions|System.Boolean|Equals|(Sufficit.Blazor.UI.Services.SUIDialogOptions)
 M|Sufficit.Blazor.UI.Services.SUIDialogOptions|System.Boolean|Equals|(System.Object)
@@ -1362,6 +1364,7 @@ Parameter|Sufficit.Blazor.UI.Components.SUIDecisionDialog.SecondaryColor
 Parameter|Sufficit.Blazor.UI.Components.SUIDecisionDialog.SecondaryText
 Parameter|Sufficit.Blazor.UI.Components.SUIDialogActions.ChildContent
 Parameter|Sufficit.Blazor.UI.Components.SUIDialogBody.ChildContent
+Parameter|Sufficit.Blazor.UI.Components.SUIDialogBody.Gap
 Parameter|Sufficit.Blazor.UI.Components.SUIDialogHost.CloseLabel
 Parameter|Sufficit.Blazor.UI.Components.SUIDivider.Vertical
 Parameter|Sufficit.Blazor.UI.Components.SUIDrawer.AriaLabel
@@ -1584,11 +1587,13 @@ Parameter|Sufficit.Blazor.UI.Components.SUINumericField<`0:TValue>.ValueExpressi
 Parameter|Sufficit.Blazor.UI.Components.SUINumericField<`0:TValue>.WarningText
 Parameter|Sufficit.Blazor.UI.Components.SUINumericField<`0:TValue>.WheelStep
 Parameter|Sufficit.Blazor.UI.Components.SUIPageHeader.Actions
+Parameter|Sufficit.Blazor.UI.Components.SUIPageHeader.BackDisabled
 Parameter|Sufficit.Blazor.UI.Components.SUIPageHeader.BackHref
 Parameter|Sufficit.Blazor.UI.Components.SUIPageHeader.BackText
 Parameter|Sufficit.Blazor.UI.Components.SUIPageHeader.Description
 Parameter|Sufficit.Blazor.UI.Components.SUIPageHeader.Eyebrow
 Parameter|Sufficit.Blazor.UI.Components.SUIPageHeader.LeadingContent
+Parameter|Sufficit.Blazor.UI.Components.SUIPageHeader.OnBack
 Parameter|Sufficit.Blazor.UI.Components.SUIPageHeader.Prominent
 Parameter|Sufficit.Blazor.UI.Components.SUIPageHeader.Status
 Parameter|Sufficit.Blazor.UI.Components.SUIPageHeader.Title
@@ -2171,7 +2176,9 @@ P|Sufficit.Blazor.UI.Components.SUIDecisionDialog|System.String|Message|[]|get;s
 P|Sufficit.Blazor.UI.Components.SUIDecisionDialog|System.String|PrimaryText|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIDecisionDialog|System.String|SecondaryText|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIDialogActions|Microsoft.AspNetCore.Components.RenderFragment|ChildContent|[]|get;set;
+P|Sufficit.Blazor.UI.Components.SUIDialogBody|Microsoft.AspNetCore.Components.ElementReference|Element|[]|get;
 P|Sufficit.Blazor.UI.Components.SUIDialogBody|Microsoft.AspNetCore.Components.RenderFragment|ChildContent|[]|get;set;
+P|Sufficit.Blazor.UI.Components.SUIDialogBody|System.Nullable<System.Int32>|Gap|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIDialogHost|System.String|CloseLabel|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIDivider|System.Boolean|Vertical|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIDrawer|Microsoft.AspNetCore.Components.EventCallback<System.Boolean>|CompactChanged|[]|get;set;
@@ -2402,9 +2409,11 @@ P|Sufficit.Blazor.UI.Components.SUINumericField<`0:TValue>|System.String|Warning
 P|Sufficit.Blazor.UI.Components.SUINumericField<`0:TValue>|`0:TValue|Max|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUINumericField<`0:TValue>|`0:TValue|Min|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUINumericField<`0:TValue>|`0:TValue|Value|[]|get;set;
+P|Sufficit.Blazor.UI.Components.SUIPageHeader|Microsoft.AspNetCore.Components.EventCallback|OnBack|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIPageHeader|Microsoft.AspNetCore.Components.RenderFragment|Actions|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIPageHeader|Microsoft.AspNetCore.Components.RenderFragment|LeadingContent|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIPageHeader|Microsoft.AspNetCore.Components.RenderFragment|Status|[]|get;set;
+P|Sufficit.Blazor.UI.Components.SUIPageHeader|System.Boolean|BackDisabled|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIPageHeader|System.Boolean|Prominent|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIPageHeader|System.String|BackHref|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIPageHeader|System.String|BackText|[]|get;set;
@@ -3022,6 +3031,7 @@ T|class|Sufficit.Blazor.UI.Components.SUITooltip
 T|class|Sufficit.Blazor.UI.Components.SUIValidatedField<`0:TValue>
 T|class|Sufficit.Blazor.UI.ServiceCollectionExtensions
 T|class|Sufficit.Blazor.UI.Services.SUIAnimationPolicy
+T|class|Sufficit.Blazor.UI.Services.SUIConfirmExtensions
 T|class|Sufficit.Blazor.UI.Services.SUIDialogOptions
 T|class|Sufficit.Blazor.UI.Services.SUIDialogReference
 T|class|Sufficit.Blazor.UI.Services.SUIDialogRequest

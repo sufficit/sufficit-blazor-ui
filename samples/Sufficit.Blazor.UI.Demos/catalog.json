@@ -6946,6 +6946,22 @@
         "deprecated": false
       },
       {
+        "description": "Back action handled by the page (e.g. an editor asking to discard changes); takes precedence over BackHref.",
+        "name": "OnBack",
+        "type": "EventCallback",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Disables the back button, e.g. while a save is in progress.",
+        "name": "BackDisabled",
+        "type": "bool",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
         "description": "Text of the back button. Defaults to \"Voltar\".",
         "name": "BackText",
         "type": "string",
@@ -8507,6 +8523,14 @@
         "description": "Dialog content.",
         "name": "ChildContent",
         "type": "RenderFragment?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Vertical gap between direct children on the spacing scale (1-6). Null (default) keeps the body's own flow.",
+        "name": "Gap",
+        "type": "int?",
         "default": "Padrão do tipo",
         "required": false,
         "deprecated": false
