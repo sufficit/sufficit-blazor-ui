@@ -12,6 +12,9 @@
         .AddClass($"sui-btn--color-{SUIClassBuilder.Slug(EffectiveColor)}")
         .AddClass($"sui-btn--{SUIClassBuilder.Slug(EffectiveSize)}")
         .AddClass("sui-btn--full-width", FullWidth)
+        .AddClass("sui-btn--full-width-mobile", FullWidthOnMobile && !FullWidth)
+        .AddClass("sui-btn--plain", Plain)
+        .AddClass("sui-btn--described", HasDescription)
         .AddClass("sui-btn--loading", ShowLoading)
         .AddClass(Class)
         .Build();
@@ -189,7 +192,17 @@ else
                     @SUIClickLoading.Glyph(StartIcon)
                 </span>
             }
-            @ChildContent
+            @if (HasDescription)
+            {
+                <span class="sui-btn__text">
+                    <span class="sui-btn__title">@ChildContent</span>
+                    <span class="sui-btn__description">@Description</span>
+                </span>
+            }
+            else
+            {
+                @ChildContent
+            }
             @if (!string.IsNullOrWhiteSpace(EndIcon))
             {
                 <span class="sui-icon @iconSizeClass sui-btn__icon sui-color-@iconColorSlug">

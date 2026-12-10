@@ -71,6 +71,36 @@ public partial class SUITable<TItem>
     [Parameter]
     public bool StackOnMobile { get; set; }
 
+    /// <summary>
+    /// Presents each body row as a labelled card when the table's own container
+    /// is narrower than <see cref="StackContainerWidth"/> (default 40rem), not the
+    /// screen: for tables in side panels, split views and resizable layouts.
+    /// Works with or without <see cref="StackOnMobile"/>; cells should provide
+    /// <see cref="SUITd.DataLabel"/>. The wrapper becomes an inline-size query
+    /// container, so it must get its width from its parent (block or stretched).
+    /// </summary>
+    [Parameter]
+    public bool StackOnNarrowContainer { get; set; }
+
+    /// <summary>
+    /// Container width below which <see cref="StackOnNarrowContainer"/> stacks the
+    /// rows, as an absolute CSS length (e.g. "58rem", "920px"). Null uses 40rem.
+    /// Applied through <c>--sui-table-stack-below</c> (CSP-safe), which a
+    /// stylesheet can also set on the table or an ancestor.
+    /// </summary>
+    [Parameter]
+    public string? StackContainerWidth { get; set; }
+
+    /// <summary>
+    /// When true (default) the wrapper scrolls wide tables sideways. False clips
+    /// the overflow instead (<c>overflow: clip</c>), so the wrapper is not a
+    /// scroll container and <c>position: sticky</c> headers inside or around the
+    /// table stick to the page. Use it only when the columns fit (fixed layout,
+    /// stacking). Ignored with <see cref="Virtualize"/>, which needs its scroller.
+    /// </summary>
+    [Parameter]
+    public bool HorizontalScroll { get; set; } = true;
+
     /// <summary>Shows an indeterminate progress indicator and exposes aria-busy.</summary>
     [Parameter]
     public bool Loading { get; set; }
@@ -135,6 +165,14 @@ public partial class SUITable<TItem>
         => SUIClassBuilder.Default("sui-table-wrapper")
             .AddClass("sui-table-wrapper--stack-mobile", StackOnMobile)
             .AddClass("sui-table-wrapper--virtual", Virtualize)
+            .AddClass("sui-table-wrapper--stack-container", StackOnNarrowContainer)
+            .AddClass("sui-table-wrapper--clip", !HorizontalScroll && !Virtualize)
+            .Build();
+
+    // CSSOM (data-sui-style): a style attribute is ignored under style-src-attr 'none'.
+    private string? WrapperCssomStyle
+        => SUIStyleBuilder.Default()
+            .Add("--sui-table-stack-below", StackContainerWidth, StackOnNarrowContainer && !string.IsNullOrWhiteSpace(StackContainerWidth))
             .Build();
 
     private string Classname
@@ -142,6 +180,7 @@ public partial class SUITable<TItem>
             .AddClass("sui-table--hover", Hover)
             .AddClass("sui-table--dense", Dense)
             .AddClass("sui-table--stack-mobile", StackOnMobile)
+            .AddClass("sui-table--stack-container", StackOnNarrowContainer)
             .AddClass(Class)
             .Build();
 

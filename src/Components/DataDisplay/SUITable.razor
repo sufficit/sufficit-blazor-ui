@@ -24,7 +24,7 @@
     </tr>;
 }
 
-<div @ref="_wrapperElement" class="@WrapperClass" aria-busy="@(Loading ? "true" : "false")"
+<div @ref="_wrapperElement" class="@WrapperClass" data-sui-style="@WrapperCssomStyle" aria-busy="@(Loading ? "true" : "false")"
      role="@(EffectiveScrollRegion ? "region" : null)"
      aria-label="@(EffectiveScrollRegion ? ScrollLabel : null)"
      tabindex="@(EffectiveScrollRegion ? 0 : null)">

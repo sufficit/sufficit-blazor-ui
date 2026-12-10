@@ -20,7 +20,9 @@
 .sui-stat__spark-line{fill:none;stroke:var(--_stat);stroke-width:1.6;vector-effect:non-scaling-stroke}
 .sui-stat__spark-area{fill:color-mix(in srgb,var(--_stat) 16%,transparent)}
 .sui-stat--soft{background:linear-gradient(160deg,color-mix(in srgb,var(--_stat) 14%,var(--sui-surface)),color-mix(in srgb,var(--_stat) 5%,var(--sui-surface)));border-color:color-mix(in srgb,var(--_stat) 30%,var(--sui-border))}
-.sui-stat--soft ::deep .sui-stat__value{color:var(--_stat)}
+/* 20% body text in the tone: >=5.2:1 on the tint in both themes (tone alone: Secondary 4.0:1). */
+.sui-stat--soft ::deep .sui-stat__value{color:color-mix(in srgb,var(--_stat) 80%,var(--sui-text-primary))}
+[data-sui-theme="dark"] .sui-stat--soft.sui-stat--dark ::deep .sui-stat__value{color:var(--sui-text-primary)}
 .sui-stat--gradient,.sui-stat--image{--_g1:var(--_stat);--_g2:var(--_stat-2);color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--_g1),var(--_g2));box-shadow:0 8px 22px -12px var(--_g1)}
 [data-sui-theme="dark"] :is(.sui-stat--gradient,.sui-stat--image){--_g1:color-mix(in srgb,var(--_stat) 58%,#000);--_g2:color-mix(in srgb,var(--_stat-2) 45%,#000)}
 .sui-stat--image{background:linear-gradient(135deg,color-mix(in srgb,var(--_g1) 88%,transparent),color-mix(in srgb,var(--_g2) 74%,transparent)),var(--sui-stat-image,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.5'%3E%3Cpath d='M0 90q30-30 60 0t60 0 60 0 60 0M0 70q30-30 60 0t60 0 60 0 60 0M0 50q30-30 60 0t60 0 60 0 60 0M0 30q30-30 60 0t60 0 60 0 60 0'/%3E%3C/g%3E%3C/svg%3E")) center/cover,var(--_g1)}
@@ -54,3 +56,10 @@
 .sui-stat--load-pulse{--_lp:.45}
 .sui-stat--anim-loading .sui-stat__skeleton{animation:sui-stat-load 1.2s linear infinite}
 @keyframes sui-stat-load{50%{opacity:var(--_lp,1)}to{background-position:-200% 0}}
+.sui-stat--dense{min-block-size:0;padding:var(--sui-space-3);gap:var(--sui-space-2)}
+.sui-stat--dense ::deep .sui-stat__value{font-size:var(--sui-fs-h6)}
+/* Href/OnClick: resets in :where() so gradient text colour still wins. */
+:where(.sui-stat--interactive){appearance:none;inline-size:100%;margin:0;font:inherit;color:inherit;text-align:start;text-decoration:none;cursor:pointer;transition:border-color var(--sui-transition),box-shadow var(--sui-transition),transform var(--sui-transition)}
+.sui-stat--interactive:not(.is-disabled):hover{border-color:color-mix(in srgb,var(--_stat) 45%,var(--sui-border));box-shadow:0 6px 18px -12px color-mix(in srgb,var(--_stat) 70%,transparent)}
+.sui-stat--interactive:focus-visible{outline:var(--sui-focus-ring);outline-offset:var(--sui-focus-offset)}
+.sui-stat--interactive.is-disabled{cursor:not-allowed;opacity:.6}

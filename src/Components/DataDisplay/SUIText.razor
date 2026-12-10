@@ -23,6 +23,18 @@
     [Parameter]
     public SUITextTag Tag { get; set; } = SUITextTag.Auto;
 
+    /// <summary>
+    /// Keeps the text on one line and cuts the overflow with an ellipsis (also
+    /// sets <c>min-width: 0</c> so it can shrink inside flex and grid rows).
+    /// Add a <c>title</c> attribute when the full text must stay reachable.
+    /// </summary>
+    [Parameter]
+    public bool Truncate { get; set; }
+
+    /// <summary>Keeps the text on one line without cutting it (<c>white-space: nowrap</c>).</summary>
+    [Parameter]
+    public bool NoWrap { get; set; }
+
     /// <summary>Text or markup rendered inside the element.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
@@ -30,6 +42,8 @@
     private string Classname
         => SUIClassBuilder.Default($"sui-text sui-text--{Typo.ToString()}")
             .AddClass(ColorClass)
+            .AddClass("sui-text--truncate", Truncate)
+            .AddClass("sui-text--nowrap", NoWrap && !Truncate)
             .AddClass(Class)
             .Build();
 

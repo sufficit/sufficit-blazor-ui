@@ -99,6 +99,12 @@ else
     /// </summary>
     [Parameter] public SUITone? ToneValue { get; set; }
 
+    /// <summary>
+    /// Tighter header and content padding (8px above and below instead of 16px)
+    /// for dense operational sections such as long tables. Not applied when <see cref="Flat"/> is set.
+    /// </summary>
+    [Parameter] public bool Dense { get; set; }
+
     private readonly string _titleId = $"sui-section-{Guid.NewGuid():N}";
     private string TitleId => _titleId;
 
@@ -106,6 +112,7 @@ else
         => SUIClassBuilder.Default("sui-section")
             .AddClass("sui-stack sui-section--flat", Flat)
             .AddClass("sui-section--attached", Attached && !Flat)
+            .AddClass("sui-section--dense", Dense && !Flat)
             .AddClass($"sui-section--gap-{EffectiveGap}", EffectiveGap is not null)
             .AddClass($"sui-section--tone sui-section--{SUIClassBuilder.Slug(ToneValue)}", ToneValue is SUITone.Danger or SUITone.Warning)
             .AddClass(Class)

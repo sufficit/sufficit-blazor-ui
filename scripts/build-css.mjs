@@ -79,8 +79,14 @@ const budgets = {
   // hover drift) and the SUICard Glass surface add 1,108 B raw / 186 B gzip /
   // 188 B Brotli. Measured 64,849 / 11,826 / 10,327 B; documented 3% rule
   // rounded up to 256 B.
-  raw: 69_888,
-  gzip: 12_800,
+  // 2026-12-09 (second wave, sufficit-blazor adoption gaps): SUITable stacking by
+  // container width (the stacked rules repeated under @container: a container
+  // query cannot share the @media block), quiet/neutral SUIAlert, plain,
+  // described and phone-full-width SUIButton, SUIText truncate/nowrap and dense
+  // SUISection: +2,606 B raw / +367 B gzip. Measured 71,128 / 12,811 / 11,145 B;
+  // raised minimally to the next 256 B, brotli unchanged.
+  raw: 71_168,
+  gzip: 13_056,
   brotli: 11_264,
 };
 

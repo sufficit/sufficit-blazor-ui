@@ -76,3 +76,8 @@
 .sui-text.sui-color-error     { color: var(--sui-color-error); }
 .sui-text.sui-color-info      { color: var(--sui-color-info); }
 .sui-text.sui-color-inherit   { color: inherit; }
+
+/* Truncate / NoWrap. A span is lifted to inline-block so the ellipsis can apply. */
+.sui-text--nowrap { white-space: nowrap; }
+.sui-text--truncate { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+span.sui-text--truncate { display: inline-block; vertical-align: bottom; }

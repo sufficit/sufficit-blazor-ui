@@ -38,7 +38,10 @@ public sealed class PerformanceBudgetBrowserTests : PageTest
     // 2026-12-09: consumer-migration wave (form rhythm, responsive drawer before its script,
     // SUIFactList, selectable/accent SUIChip, timeline appearances and live log, dense
     // expansion panel). Chromium measured 143,387 B locally; ×1.03 = 147,689 B -> 145 KiB.
-    private const long CssTransferBudget = 145 * 1024; // measured 143,387 B
+    // 2026-12-09 (sufficit-blazor adoption gaps: container-width table stacking,
+    // interactive/dense SUIStat, quiet alert, plain/described button, truncate).
+    // Chromium measured 150,759 B locally; raised minimally to the next KiB.
+    private const long CssTransferBudget = 148 * 1024; // measured 150,759 B
     private const long TotalTransferBudget = 900 * 1024;
     private const double LargestContentfulPaintBudgetMs = 2500;
     private const double CumulativeLayoutShiftBudget = 0.1;

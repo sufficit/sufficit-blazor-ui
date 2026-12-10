@@ -33,3 +33,15 @@
 .sui-alert--success { --_alert-fg: var(--sui-color-success); --_alert-bg: color-mix(in srgb,var(--sui-color-success) 8%,var(--sui-surface)); --_alert-bd: var(--sui-color-success); }
 .sui-alert--warning { --_alert-fg: var(--sui-color-warning); --_alert-bg: color-mix(in srgb,var(--sui-color-warning) 8%,var(--sui-surface)); --_alert-bd: var(--sui-color-warning); }
 .sui-alert--danger  { --_alert-fg: var(--sui-color-error);   --_alert-bg: color-mix(in srgb,var(--sui-color-error)   8%,var(--sui-surface)); --_alert-bd: var(--sui-color-error); }
+.sui-alert--neutral { --_alert-fg: var(--sui-text-secondary); --_alert-bg: var(--sui-surface-2); --_alert-bd: var(--sui-border-strong); }
+
+/* Quiet: guides and notes. Muted neutral surface and secondary text; the tone
+   survives only in the icon and a thin start stripe. SUIText children without
+   an explicit colour follow the muted text. */
+.sui-alert--quiet {
+  background: var(--sui-surface-2);
+  border-color: var(--sui-border);
+  border-inline-start: 3px solid var(--_alert-bd);
+  color: var(--sui-text-secondary);
+}
+.sui-alert--quiet .sui-alert__content .sui-text:not([class*="sui-color-"]) { color: inherit; }

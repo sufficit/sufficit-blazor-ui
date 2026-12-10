@@ -1,2 +1,6 @@
 @inherits DemoBase
 <SUIMenu Label="Ações"><SUIButton OnClick="Notify">Editar</SUIButton><SUIButton OnClick="Notify">Desativar</SUIButton></SUIMenu>
+<SUIMenu Label="Ações da gestão" VariantValue="SUIVariant.Outlined" PanelWidth="22rem">
+    <SUIButton VariantValue="SUIVariant.Text" StartIcon="@SUIIcons.Restart" Description="Consultar novamente a lista deste cliente" OnClick="Notify">Atualizar serviços</SUIButton>
+    <SUIButton VariantValue="SUIVariant.Text" StartIcon="@SUIIcons.Info" Description="Consultar a classificação do cliente" OnClick="Notify">Situação comercial</SUIButton>
+</SUIMenu>

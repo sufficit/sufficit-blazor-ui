@@ -28,7 +28,7 @@
    2. Promover tudo não promove nada. Reserve para o que interrompe o
       trabalho de quem lê: reinicia, derruba a sessão, apaga, cobra. *@
 @code {
-    /// <summary>Semantic tone that selects the alert color (<c>sui-alert--*</c>). Null uses <c>SUITone.Info</c>.</summary>
+    /// <summary>Semantic tone that selects the alert color (<c>sui-alert--*</c>). Null uses <c>SUITone.Info</c>; <c>SUITone.Neutral</c> is a grey, non-semantic note.</summary>
     [Parameter]
     public SUITone? ToneValue { get; set; }
 
@@ -45,6 +45,15 @@
     [Parameter]
     public string? Icon { get; set; }
 
+    /// <summary>
+    /// Low-emphasis presentation for guides and notes that support the task rather
+    /// than interrupt it: a neutral muted surface, secondary text and only a thin
+    /// accent stripe in the tone colour. Combine with <see cref="SUITone.Neutral"/>
+    /// for a fully grey note.
+    /// </summary>
+    [Parameter]
+    public bool Quiet { get; set; }
+
     /// <summary>Alert message content.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
@@ -55,6 +64,7 @@
         {
             var tone = SUIClassBuilder.Slug(ToneValue ?? SUITone.Info);
             return SUIClassBuilder.Default($"sui-alert sui-alert--{tone}")
+                .AddClass("sui-alert--quiet", Quiet)
                 .AddClass(Class)
                 .Build();
         }

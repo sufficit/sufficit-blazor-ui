@@ -4,57 +4,21 @@
 @using Sufficit.Blazor.UI.Services
 @inject IServiceProvider Services
 
-<div class="@Classname" style="@Style" data-sui-style="@CssomStyle" @attributes="AdditionalAttributes">
-    @if (Decorated)
-    {
-        @* Decorative watermark: the same icon, large and faint, gives each tone its own texture. *@
-        <span class="sui-stat__mark" aria-hidden="true"><SUIIcon Name="@Icon" Size="96" /></span>
-    }
-    @if (_changes > 0 && Has(SUIAnimation.ValueFlash))
-    { <span @key="_changes" class="sui-stat__flash" aria-hidden="true"></span> }
-    <div class="sui-stat__copy" aria-busy="@(Loading ? "true" : null)">
-        @if (Loading)
-        {
-            @* Skeleton keeps the card's shape so the layout does not jump when data arrives. *@
-            <span class="sui-stat__skeleton sui-stat__skeleton--value"></span>
-            <span class="sui-stat__skeleton sui-stat__skeleton--label">@Label</span>
-        }
-        else
-        {
-        <SUIText Typo="SUITypo.h5" Tag="SUITextTag.Div" Class="sui-stat__value">@if (ValueContent is not null)
-            { @ValueContent }
-            else
-            { <span @key="_changes" class="@(_changes > 0 && (Has(SUIAnimation.ValueChange) || Has(SUIAnimation.ValueGlow)) ? "sui-stat__number sui-stat__number--changed" : "sui-stat__number")">@_shown</span> }@if (!string.IsNullOrWhiteSpace(Unit)) { <span class="sui-stat__unit">@Unit</span> }</SUIText>
-        <SUIText Typo="SUITypo.caption" Color="@(Bold ? SUIColor.Inherit : SUIColor.Default)" Class="sui-stat__label">@Label</SUIText>
-        @if (!string.IsNullOrWhiteSpace(Delta) || !string.IsNullOrWhiteSpace(Caption))
-        {
-            <div class="sui-stat__meta">
-                @if (!string.IsNullOrWhiteSpace(Delta))
-                {
-                    <span class="sui-stat__delta sui-stat__delta--@DeltaTone" aria-label="@DeltaLabel">
-                        <span aria-hidden="true">@TrendArrow</span>@Delta
-                    </span>
-                }
-                @if (!string.IsNullOrWhiteSpace(Caption)) { <span class="sui-stat__caption">@Caption</span> }
-            </div>
-        }
-        @ChildContent
-        }
-    </div>
-    @if (!string.IsNullOrWhiteSpace(Icon))
-    {
-        <SUIAvatar SizeValue="SUISize.Small" ColorValue="@ColorValue" Class="sui-stat__icon">
-            <SUIIcon Name="@Icon" Size="20" />
-        </SUIAvatar>
-    }
-    @if (!Loading && SparkPoints is { } points)
-    {
-        <svg class="sui-stat__spark" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <polygon class="sui-stat__spark-area" points="0,24 @points 100,24" />
-            <polyline class="sui-stat__spark-line" points="@points" />
-        </svg>
-    }
-</div>
+@if (IsLink)
+{
+    <a class="@Classname" style="@Style" data-sui-style="@CssomStyle" href="@(Disabled ? null : Href)" target="@Target"
+       rel="@LinkRel" role="@(Disabled ? "link" : null)" aria-disabled="@(Disabled ? "true" : null)" @onclick="HandleClickAsync" @onclick:preventDefault="@Disabled"
+       @attributes="AdditionalAttributes">@Body</a>
+}
+else if (IsButton)
+{
+    <button type="button" class="@Classname" style="@Style" data-sui-style="@CssomStyle" disabled="@Disabled"
+            @onclick="HandleClickAsync" @attributes="AdditionalAttributes">@Body</button>
+}
+else
+{
+    <div class="@Classname" style="@Style" data-sui-style="@CssomStyle" @attributes="AdditionalAttributes">@Body</div>
+}
 
 @code {
     /// <summary>Headline number, already formatted (e.g. "1,2 mil", "15 s").</summary>
@@ -147,6 +111,9 @@
         .AddClass($"sui-stat--{SUIClassBuilder.Slug(ColorValue)}")
         .AddClass($"sui-stat--{SUIClassBuilder.Slug(Appearance)}", Appearance != SUIStatAppearance.Plain)
         .AddClass("sui-stat--spark", SparkPoints is not null && !Loading)
+        .AddClass("sui-stat--dense", Dense)
+        .AddClass("sui-stat--interactive", IsInteractive)
+        .AddClass("is-disabled", IsInteractive && Disabled)
         .AddClass("sui-stat--anim-enter", EnterFade || EnterRise || Has(SUIAnimation.EnterZoom))
         .AddClass("sui-stat--enter-fade", EnterFade)
         .AddClass("sui-stat--enter-rise", EnterRise)
@@ -188,4 +155,58 @@
                 $"{i * step:0.##},{(span <= 0 ? 12 : 22 - (v - min) / span * 18):0.##}")));
         }
     }
+
+    // Interactive cards render inside <a>/<button>: phrasing elements only (spans), so the markup stays valid.
+    private RenderFragment Body => __builder =>
+    {
+    @if (Decorated)
+    {
+        @* Decorative watermark: the same icon, large and faint, gives each tone its own texture. *@
+        <span class="sui-stat__mark" aria-hidden="true"><SUIIcon Name="@Icon" Size="96" /></span>
+    }
+    @if (_changes > 0 && Has(SUIAnimation.ValueFlash))
+    { <span @key="_changes" class="sui-stat__flash" aria-hidden="true"></span> }
+    <span class="sui-stat__copy" aria-busy="@(Loading ? "true" : null)">
+        @if (Loading)
+        {
+            @* Skeleton keeps the card's shape so the layout does not jump when data arrives. *@
+            <span class="sui-stat__skeleton sui-stat__skeleton--value"></span>
+            <span class="sui-stat__skeleton sui-stat__skeleton--label">@Label</span>
+        }
+        else
+        {
+        <SUIText Typo="SUITypo.h5" Tag="@(IsInteractive ? SUITextTag.Span : SUITextTag.Div)" Class="sui-stat__value">@if (ValueContent is not null)
+            { @ValueContent }
+            else
+            { <span @key="_changes" class="@(_changes > 0 && (Has(SUIAnimation.ValueChange) || Has(SUIAnimation.ValueGlow)) ? "sui-stat__number sui-stat__number--changed" : "sui-stat__number")">@_shown</span> }@if (!string.IsNullOrWhiteSpace(Unit)) { <span class="sui-stat__unit">@Unit</span> }</SUIText>
+        <SUIText Typo="SUITypo.caption" Tag="@(IsInteractive ? SUITextTag.Span : SUITextTag.Auto)" Color="@(Bold ? SUIColor.Inherit : SUIColor.Default)" Class="sui-stat__label">@Label</SUIText>
+        @if (!string.IsNullOrWhiteSpace(Delta) || !string.IsNullOrWhiteSpace(Caption))
+        {
+            <span class="sui-stat__meta">
+                @if (!string.IsNullOrWhiteSpace(Delta))
+                {
+                    <span class="sui-stat__delta sui-stat__delta--@DeltaTone" aria-label="@DeltaLabel">
+                        <span aria-hidden="true">@TrendArrow</span>@Delta
+                    </span>
+                }
+                @if (!string.IsNullOrWhiteSpace(Caption)) { <span class="sui-stat__caption">@Caption</span> }
+            </span>
+        }
+        @ChildContent
+        }
+    </span>
+    @if (!string.IsNullOrWhiteSpace(Icon))
+    {
+        <SUIAvatar SizeValue="SUISize.Small" ColorValue="@ColorValue" Class="sui-stat__icon">
+            <SUIIcon Name="@Icon" Size="20" />
+        </SUIAvatar>
+    }
+    @if (!Loading && SparkPoints is { } points)
+    {
+        <svg class="sui-stat__spark" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <polygon class="sui-stat__spark-area" points="0,24 @points 100,24" />
+            <polyline class="sui-stat__spark-line" points="@points" />
+        </svg>
+    }
+    };
 }

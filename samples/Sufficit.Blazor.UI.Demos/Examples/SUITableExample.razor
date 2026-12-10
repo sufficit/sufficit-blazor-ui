@@ -29,6 +29,15 @@
         <RowTemplate Context="row"><td>@row</td></RowTemplate>
     </SUITable>
 </SUISection>
+<SUISection Title="Empilha pela largura do contêiner" Dense>
+    <div style="max-width:420px">
+        <SUITable TItem="string" Items="@(Rows.Take(2))" StackOnNarrowContainer StackContainerWidth="30rem" Hover HorizontalScroll="false"
+                  RowStyleFunc="@((row, index) => index == 0 ? "background-color:color-mix(in srgb,var(--sui-color-warning) 14%,transparent)" : null)" data-testid="container-stack-table">
+            <HeaderContent><SUITh>Serviço</SUITh><SUITh>Situação</SUITh></HeaderContent>
+            <RowTemplate Context="row"><SUITd DataLabel="Serviço">@row</SUITd><SUITd DataLabel="Situação"><SUIText Truncate>Ativo desde o início do contrato</SUIText></SUITd></RowTemplate>
+        </SUITable>
+    </div>
+</SUISection>
 @code {
     private readonly string[] NestedRows = ["9934183e-8e27-11ea-a3dc-061589540433", "Referência adicional"];
 }

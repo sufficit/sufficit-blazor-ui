@@ -106,6 +106,33 @@
 /* modifiers */
 .sui-btn--full-width { width: 100%; }
 .sui-btn--loading { cursor: progress; }
+@media (max-width: 599.98px) { .sui-btn--full-width-mobile { width: 100%; } }
+
+/* Plain: inline link look for table cells and running text. Two classes beat the
+   44px touch minimum that sui-foundations.css applies after this file. */
+.sui-btn.sui-btn--plain {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--sui-radius-sm);
+  background: none;
+  box-shadow: none;
+  color: var(--_btn-color);
+  font: inherit;
+  text-align: start;
+  justify-content: flex-start;
+}
+.sui-btn--plain.sui-btn--color-default { color: inherit; }
+.sui-btn--plain:not(:disabled,[aria-disabled="true"]):is(:hover,:active) {
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+/* Description: a secondary line under the label (menu actions, choices). */
+.sui-btn--described { justify-content: flex-start; text-align: start; padding-block: var(--sui-space-2); }
+:where(.sui-btn__text) { display: grid; gap: 2px; min-width: 0; }
+:where(.sui-btn__description) { font-size: var(--sui-fs-caption); font-weight: 400; opacity: .8; }
 
 /* Pressed, before the server answered. Set by SUILoadingButton.razor.js in the
    capture phase of the click, so the button reacts without waiting for the

@@ -27,8 +27,11 @@ public sealed class AssetBudgetTests
     // Glass surface; 3%/256 B rule.
     // 2026-12-09: consumer-migration wave (form rhythm, responsive drawer before its
     // script, SUIFactList, selectable/accent SUIChip); 3% rule.
-    private const int BundleRawBudget = 69_888;               // measured 67,739 B
-    private const int BundleGzipBudget = 12_800;              // measured 12,310 B (2026-12-09)
+    // 2026-12-09 (adoption gaps): container-width table stacking, quiet alert,
+    // plain/described/phone-full-width button, text truncate, dense section;
+    // raised minimally to the next 256 B (see scripts/build-css.mjs).
+    private const int BundleRawBudget = 71_168;               // measured 71,128 B
+    private const int BundleGzipBudget = 13_056;              // measured 12,811 B (2026-12-09)
     private const int BundleBrotliBudget = 11_264;            // measured 10,741 B (2026-12-09)
     private const int JsModuleRawBudget = 12 * 1024;
     // Every colocated module together, Brotli. Numeric interop remains opt-in;
@@ -75,7 +78,10 @@ public sealed class AssetBudgetTests
     // 2026-12-09: timeline appearances, dense rows and live-log viewport; dense
     // expansion panel. Measured 55,457 B; 3% rule.
     // Safe-area placement and scrolling for application-owned toast stacks.
-    private const int IsolatedCssRawBudget = 58_368; // measured 56,636 B
+    // 2026-12-09 (adoption gaps): interactive/dense SUIStat and its Soft contrast
+    // fix, tab panel inset, menu panel width, table clip wrapper and cell-layer
+    // hover; raised minimally to the next 256 B.
+    private const int IsolatedCssRawBudget = 59_136; // measured 59,097 B
 
     [Fact]
     public void GlobalStylesheet_FitsTheTransferBudget()

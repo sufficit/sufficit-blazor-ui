@@ -120,7 +120,7 @@
   {
     "name": "SUIButton",
     "family": "Ações",
-    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIStack Spacing=\"4\">\n<SUIStack Row Wrap>\n<SUIButton StartIcon=\"@SUIIcons.Save\" EndIcon=\"@SUIIcons.ChevronRight\" OnClick=\"Notify\">Salvar alterações</SUIButton>\n<SUIButton VariantValue=\"SUIVariant.Soft\" OnClick=\"Notify\">Suave</SUIButton>\n<SUIButton VariantValue=\"SUIVariant.Outlined\" OnClick=\"Reset\">Cancelar</SUIButton>\n<SUIButton Disabled>Indisponível</SUIButton>\n</SUIStack>\n\n<SUIStack Style=\"max-width:320px\">\n    <SUIButton VariantValue=\"SUIVariant.Outlined\" FullWidth Style=\"justify-content:flex-start;text-align:start\">\n        Ação alinhada ao início\n    </SUIButton>\n    <SUIButton VariantValue=\"SUIVariant.Outlined\" FullWidth Style=\"justify-content:space-between;text-align:start\">\n        <span>Conferir resultado</span>\n        <SUIIcon Name=\"arrow-right\" Size=\"18\" />\n    </SUIButton>\n</SUIStack>\n\n<SUIButton VariantValue=\"SUIVariant.Outlined\" FullWidth Style=\"max-width:280px;justify-content:flex-start;text-align:start\" data-testid=\"button-long-content\">\n    relatorio_financeiro_e_reconciliacao_detalhada_das_notas_fiscais_de_todos_os_fornecedores\n</SUIButton>\n</SUIStack>\n\n@code {\n    [Inject] protected ISUISnackbar Snackbar { get; set; } = default!;\n    protected string? Text { get; set; } = \"Operação Sudeste\";\n    protected void Notify() => Snackbar.Success(\"Exemplo executado com sucesso.\");\n    protected void Reset() { Text = \"Operação Sudeste\"; Snackbar.Info(\"Alterações descartadas.\"); }\n}\n",
+    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIStack Spacing=\"4\">\n<SUIStack Row Wrap>\n<SUIButton StartIcon=\"@SUIIcons.Save\" EndIcon=\"@SUIIcons.ChevronRight\" OnClick=\"Notify\">Salvar alterações</SUIButton>\n<SUIButton VariantValue=\"SUIVariant.Soft\" OnClick=\"Notify\">Suave</SUIButton>\n<SUIButton VariantValue=\"SUIVariant.Outlined\" OnClick=\"Reset\">Cancelar</SUIButton>\n<SUIButton Disabled>Indisponível</SUIButton>\n</SUIStack>\n\n<SUIStack Style=\"max-width:320px\">\n    <SUIButton VariantValue=\"SUIVariant.Outlined\" FullWidth Style=\"justify-content:flex-start;text-align:start\">\n        Ação alinhada ao início\n    </SUIButton>\n    <SUIButton VariantValue=\"SUIVariant.Outlined\" FullWidth Style=\"justify-content:space-between;text-align:start\">\n        <span>Conferir resultado</span>\n        <SUIIcon Name=\"arrow-right\" Size=\"18\" />\n    </SUIButton>\n</SUIStack>\n\n<SUIButton VariantValue=\"SUIVariant.Outlined\" FullWidth Style=\"max-width:280px;justify-content:flex-start;text-align:start\" data-testid=\"button-long-content\">\n    relatorio_financeiro_e_reconciliacao_detalhada_das_notas_fiscais_de_todos_os_fornecedores\n</SUIButton>\n</SUIStack>\n\n<SUIStack Row Wrap>\n<SUIButton Plain OnClick=\"Notify\">Link simples (Plain)</SUIButton>\n<SUIButton Plain ColorValue=\"SUIColor.Default\" StartIcon=\"@SUIIcons.Info\" OnClick=\"Notify\">Cliente em célula de tabela</SUIButton>\n<SUIButton VariantValue=\"SUIVariant.Outlined\" FullWidthOnMobile OnClick=\"Notify\">Largura total só no celular</SUIButton>\n<SUIButton VariantValue=\"SUIVariant.Outlined\" StartIcon=\"@SUIIcons.Info\" Description=\"Fluxo guiado e recomendado\" OnClick=\"Notify\">Conectar via Meta</SUIButton>\n</SUIStack>\n\n@code {\n    [Inject] protected ISUISnackbar Snackbar { get; set; } = default!;\n    protected string? Text { get; set; } = \"Operação Sudeste\";\n    protected void Notify() => Snackbar.Success(\"Exemplo executado com sucesso.\");\n    protected void Reset() { Text = \"Operação Sudeste\"; Snackbar.Info(\"Alterações descartadas.\"); }\n}\n",
     "parameters": [
       {
         "description": "Button label, rendered between StartIcon and EndIcon.",
@@ -267,6 +267,30 @@
         "deprecated": false
       },
       {
+        "description": "Renders the button as plain inline content, for links inside table cells and running text: no padding, minimum height, border, fill or shadow, the surrounding font, start alignment and an underline on hover. Keyboard focus and the focus ring stay. Overrides the look of VariantValue; ColorValue still sets the text colour (Default follows the body text).",
+        "name": "Plain",
+        "type": "bool",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Stretches the button to the container's width on phones (below 600px) only; wider screens keep the natural width. FullWidth wins when both are set.",
+        "name": "FullWidthOnMobile",
+        "type": "bool",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Secondary line under the label (smaller, regular weight), e.g. what a menu action or a choice does. The button aligns its content to the start and lets both lines wrap.",
+        "name": "Description",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
         "description": "Optional user CSS classes appended to component-owned classes.",
         "name": "Class",
         "type": "string?",
@@ -382,7 +406,7 @@
   {
     "name": "SUIIconButton",
     "family": "Ações",
-    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIIconButton VariantValue=\"SUIVariant.Soft\" Icon=\"@SUIIcons.Restart\" Title=\"Atualizar exemplo\" OnClick=\"Notify\" />\n\n<SUIStack Row Wrap Spacing=\"3\">\n    <SUIIconButton Href=\"#native-link-target\" Icon=\"@SUIIcons.Info\" Title=\"Referência do exemplo\" Disabled=\"@_linksDisabled\" />\n    <SUIButton Href=\"#native-link-target\" Disabled=\"@_linksDisabled\">Abrir registro de exemplo</SUIButton>\n    <SUIButton VariantValue=\"SUIVariant.Outlined\" OnClick=\"() => _linksDisabled = !_linksDisabled\">Alternar links do exemplo</SUIButton>\n</SUIStack>\n@code { private bool _linksDisabled = true; }\n\n@code {\n    [Inject] protected ISUISnackbar Snackbar { get; set; } = default!;\n    protected void Notify() => Snackbar.Success(\"Exemplo executado com sucesso.\");\n}\n",
+    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIIconButton VariantValue=\"SUIVariant.Soft\" Icon=\"@SUIIcons.Restart\" Title=\"Atualizar exemplo\" OnClick=\"Notify\" />\n\n<SUIStack Row Wrap Spacing=\"3\">\n    <SUIIconButton Href=\"#native-link-target\" Icon=\"@SUIIcons.Info\" Title=\"Referência do exemplo\" Disabled=\"@_linksDisabled\" />\n    <SUIButton Href=\"#native-link-target\" Disabled=\"@_linksDisabled\">Abrir registro de exemplo</SUIButton>\n    <SUIButton VariantValue=\"SUIVariant.Outlined\" OnClick=\"() => _linksDisabled = !_linksDisabled\">Alternar links do exemplo</SUIButton>\n</SUIStack>\n\n<SUIStack Row Wrap Spacing=\"3\">\n    <SUIIconButton Icon=\"@SUIIcons.Info\" Title=\"Ícone pequeno em botão médio\" IconSizeValue=\"SUISize.Small\" />\n    <SUIIconButton Icon=\"@SUIIcons.Info\" Title=\"Ícone padrão\" />\n</SUIStack>\n@code { private bool _linksDisabled = true; }\n\n@code {\n    [Inject] protected ISUISnackbar Snackbar { get; set; } = default!;\n    protected void Notify() => Snackbar.Success(\"Exemplo executado com sucesso.\");\n}\n",
     "parameters": [
       {
         "description": "Content shown inside the button when Icon is null or empty; ignored when an icon is set.",
@@ -427,6 +451,14 @@
       {
         "description": "Size of the button and of its icon. Null uses SUISize.Medium.",
         "name": "SizeValue",
+        "type": "SUISize?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Size of the icon alone, independent of SizeValue (e.g. a small glyph in a medium hit area). Null follows SizeValue.",
+        "name": "IconSizeValue",
         "type": "SUISize?",
         "default": "Padrão do tipo",
         "required": false,
@@ -1951,7 +1983,7 @@
   {
     "name": "SUIStat",
     "family": "Dados",
-    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px\">\n    <SUIStat Value=\"12\" Label=\"Serviços no exemplo\" Icon=\"check\" />\n    <SUIStat Label=\"Carregando\" Icon=\"clock\" ColorValue=\"SUIColor.Secondary\" Loading=\"true\" />\n    <SUIStat Value=\"1248\" Label=\"Chamadas recebidas\" Animation=\"SUIAnimation.EnterFade | SUIAnimation.EnterZoom | SUIAnimation.CountUp | SUIAnimation.ValueFlash\" Icon=\"phone\" ColorValue=\"SUIColor.Info\" Appearance=\"SUIStatAppearance.Soft\"\n             Delta=\"+12%\" Trend=\"SUITrend.Up\" Caption=\"vs. ontem\" Sparkline=\"@(new double[] { 3, 5, 4, 7, 6, 9, 11 })\" />\n    <SUIStat Value=\"82\" Unit=\"%\" Label=\"Atendidas\" Icon=\"check\" ColorValue=\"SUIColor.Success\" Appearance=\"SUIStatAppearance.Gradient\"\n             Delta=\"+3 p.p.\" Trend=\"SUITrend.Up\" />\n    <SUIStat Value=\"9\" Label=\"Abandonadas\" Icon=\"close\" ColorValue=\"SUIColor.Error\" Appearance=\"SUIStatAppearance.Gradient\"\n             Delta=\"-2\" Trend=\"SUITrend.Down\" HigherIsBetter=\"false\" Caption=\"menor é melhor\" />\n    <SUIStat Value=\"15 s\" Label=\"Espera média\" Icon=\"schedule\" ColorValue=\"SUIColor.Warning\" Appearance=\"SUIStatAppearance.Image\"\n             Caption=\"imagem padrão (ondas)\" />\n</div>\n\n<SUIStat Label=\"Current status\" Icon=\"@SUIIcons.Check\" ColorValue=\"SUIColor.Success\">\n    <ValueContent><strong>Available</strong> <small>now</small></ValueContent>\n</SUIStat>\n",
+    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px\">\n    <SUIStat Value=\"12\" Label=\"Serviços no exemplo\" Icon=\"check\" />\n    <SUIStat Label=\"Carregando\" Icon=\"clock\" ColorValue=\"SUIColor.Secondary\" Loading=\"true\" />\n    <SUIStat Value=\"1248\" Label=\"Chamadas recebidas\" Animation=\"SUIAnimation.EnterFade | SUIAnimation.EnterZoom | SUIAnimation.CountUp | SUIAnimation.ValueFlash\" Icon=\"phone\" ColorValue=\"SUIColor.Info\" Appearance=\"SUIStatAppearance.Soft\"\n             Delta=\"+12%\" Trend=\"SUITrend.Up\" Caption=\"vs. ontem\" Sparkline=\"@(new double[] { 3, 5, 4, 7, 6, 9, 11 })\" />\n    <SUIStat Value=\"82\" Unit=\"%\" Label=\"Atendidas\" Icon=\"check\" ColorValue=\"SUIColor.Success\" Appearance=\"SUIStatAppearance.Gradient\"\n             Delta=\"+3 p.p.\" Trend=\"SUITrend.Up\" />\n    <SUIStat Value=\"9\" Label=\"Abandonadas\" Icon=\"close\" ColorValue=\"SUIColor.Error\" Appearance=\"SUIStatAppearance.Gradient\"\n             Delta=\"-2\" Trend=\"SUITrend.Down\" HigherIsBetter=\"false\" Caption=\"menor é melhor\" />\n    <SUIStat Value=\"15 s\" Label=\"Espera média\" Icon=\"schedule\" ColorValue=\"SUIColor.Warning\" Appearance=\"SUIStatAppearance.Image\"\n             Caption=\"imagem padrão (ondas)\" />\n</div>\n\n<SUIStat Label=\"Current status\" Icon=\"@SUIIcons.Check\" ColorValue=\"SUIColor.Success\">\n    <ValueContent><strong>Available</strong> <small>now</small></ValueContent>\n</SUIStat>\n\n<SUIText Typo=\"SUITypo.caption\" Style=\"margin-top:16px\">Compactos e clicáveis (Dense, OnClick, Href)</SUIText>\n<div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px\" data-testid=\"stat-dense-row\">\n    <SUIStat Dense Value=\"12\" Label=\"Serviços ativos\" Icon=\"check-circle\" OnClick=\"Notify\" data-testid=\"stat-button\" />\n    <SUIStat Dense Value=\"R$ 1.240,00\" Label=\"Saldo financeiro\" Icon=\"wallet\" Href=\"#stat-target\" />\n    <SUIStat Dense Value=\"3 / 4\" Label=\"Entradas / linhas\" Icon=\"phone\" Appearance=\"SUIStatAppearance.Soft\" ColorValue=\"SUIColor.Secondary\" OnClick=\"Notify\" />\n    <SUIStat Dense Value=\"—\" Label=\"Compromisso mensal\" Icon=\"payments\" OnClick=\"Notify\" Disabled />\n</div>\n\n@code {\n    [Inject] protected ISUISnackbar Snackbar { get; set; } = default!;\n    protected void Notify() => Snackbar.Success(\"Exemplo executado com sucesso.\");\n}\n",
     "parameters": [
       {
         "description": "Headline number, already formatted (e.g. \"1,2 mil\", \"15 s\").",
@@ -2082,6 +2114,46 @@
         "deprecated": false
       },
       {
+        "description": "Compact tile for inline summaries: drops the 6.4rem minimum height, tightens the padding and steps the value down to the h6 size.",
+        "name": "Dense",
+        "type": "bool",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Renders the whole card as a link to this URL (an <a> element), with hover, keyboard focus and the shared focus ring. OnClick still runs when both are set.",
+        "name": "Href",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Anchor target (e.g. _blank); only used with Href.",
+        "name": "Target",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Makes the card a button (or runs alongside Href): the card receives focus, activates with Enter/Space and shows the focus ring.",
+        "name": "OnClick",
+        "type": "EventCallback<MouseEventArgs>",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Disables an interactive card (Href or OnClick): the button gets disabled; the link loses its href and gets aria-disabled=\"true\". Ignored on a static card.",
+        "name": "Disabled",
+        "type": "bool",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
         "description": "Optional user CSS classes appended to component-owned classes.",
         "name": "Class",
         "type": "string?",
@@ -2110,7 +2182,7 @@
   {
     "name": "SUITable",
     "family": "Dados",
-    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUITable TItem=\"string\" Items=\"Rows\" RowKey=\"@(row => row)\" ColumnCount=\"1\">\n<HeaderContent>\n<SUITh>Serviço</SUITh>\n</HeaderContent>\n<RowTemplate Context=\"row\">\n<SUITd DataLabel=\"Serviço\">@row</SUITd>\n</RowTemplate>\n</SUITable>\n\n<SUISection Title=\"Detalhes dentro de uma tabela\">\n    <SUITable TItem=\"string\" Items=\"@(Rows.Take(1))\" StackOnMobile data-testid=\"nested-table-owner\">\n        <HeaderContent><th>Grupo</th><th>Referências</th></HeaderContent>\n        <RowTemplate Context=\"group\">\n            <td data-label=\"Grupo\">@group</td>\n            <td data-label=\"Referências\">\n                <SUITable TItem=\"string\" Items=\"NestedRows\" data-testid=\"nested-table-child\">\n                    <HeaderContent><th>Referência técnica</th></HeaderContent>\n                    <RowTemplate Context=\"reference\"><td>@reference</td></RowTemplate>\n                </SUITable>\n            </td>\n        </RowTemplate>\n    </SUITable>\n</SUISection>\n<SUISection Title=\"Tabela larga com acesso por teclado\">\n    <SUITable TItem=\"string\" Items=\"Rows\" ScrollRegion ScrollLabel=\"Serviços com rolagem horizontal\" Style=\"min-width:1500px\" data-testid=\"wide-scroll-table\">\n        <HeaderContent><th scope=\"col\">Serviço</th></HeaderContent>\n        <RowTemplate Context=\"row\"><td>@row</td></RowTemplate>\n    </SUITable>\n</SUISection>\n@code {\n    private readonly string[] NestedRows = [\"9934183e-8e27-11ea-a3dc-061589540433\", \"Referência adicional\"];\n}\n\n@code {\n    protected string[] Rows { get; } = [\"Telefonia\", \"Provisionamento\", \"Atendimento\"];\n}\n",
+    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUITable TItem=\"string\" Items=\"Rows\" RowKey=\"@(row => row)\" ColumnCount=\"1\">\n<HeaderContent>\n<SUITh>Serviço</SUITh>\n</HeaderContent>\n<RowTemplate Context=\"row\">\n<SUITd DataLabel=\"Serviço\">@row</SUITd>\n</RowTemplate>\n</SUITable>\n\n<SUISection Title=\"Detalhes dentro de uma tabela\">\n    <SUITable TItem=\"string\" Items=\"@(Rows.Take(1))\" StackOnMobile data-testid=\"nested-table-owner\">\n        <HeaderContent><th>Grupo</th><th>Referências</th></HeaderContent>\n        <RowTemplate Context=\"group\">\n            <td data-label=\"Grupo\">@group</td>\n            <td data-label=\"Referências\">\n                <SUITable TItem=\"string\" Items=\"NestedRows\" data-testid=\"nested-table-child\">\n                    <HeaderContent><th>Referência técnica</th></HeaderContent>\n                    <RowTemplate Context=\"reference\"><td>@reference</td></RowTemplate>\n                </SUITable>\n            </td>\n        </RowTemplate>\n    </SUITable>\n</SUISection>\n<SUISection Title=\"Tabela larga com acesso por teclado\">\n    <SUITable TItem=\"string\" Items=\"Rows\" ScrollRegion ScrollLabel=\"Serviços com rolagem horizontal\" Style=\"min-width:1500px\" data-testid=\"wide-scroll-table\">\n        <HeaderContent><th scope=\"col\">Serviço</th></HeaderContent>\n        <RowTemplate Context=\"row\"><td>@row</td></RowTemplate>\n    </SUITable>\n</SUISection>\n<SUISection Title=\"Empilha pela largura do contêiner\" Dense>\n    <div style=\"max-width:420px\">\n        <SUITable TItem=\"string\" Items=\"@(Rows.Take(2))\" StackOnNarrowContainer StackContainerWidth=\"30rem\" Hover HorizontalScroll=\"false\"\n                  RowStyleFunc=\"@((row, index) => index == 0 ? \"background-color:color-mix(in srgb,var(--sui-color-warning) 14%,transparent)\" : null)\" data-testid=\"container-stack-table\">\n            <HeaderContent><SUITh>Serviço</SUITh><SUITh>Situação</SUITh></HeaderContent>\n            <RowTemplate Context=\"row\"><SUITd DataLabel=\"Serviço\">@row</SUITd><SUITd DataLabel=\"Situação\"><SUIText Truncate>Ativo desde o início do contrato</SUIText></SUITd></RowTemplate>\n        </SUITable>\n    </div>\n</SUISection>\n@code {\n    private readonly string[] NestedRows = [\"9934183e-8e27-11ea-a3dc-061589540433\", \"Referência adicional\"];\n}\n\n@code {\n    protected string[] Rows { get; } = [\"Telefonia\", \"Provisionamento\", \"Atendimento\"];\n}\n",
     "parameters": [
       {
         "description": "Stable identity retained when rows are sorted or paged.",
@@ -2189,6 +2261,30 @@
         "name": "StackOnMobile",
         "type": "bool",
         "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Presents each body row as a labelled card when the table's own container is narrower than StackContainerWidth (default 40rem), not the screen: for tables in side panels, split views and resizable layouts. Works with or without StackOnMobile; cells should provide SUITd.DataLabel. The wrapper becomes an inline-size query container, so it must get its width from its parent (block or stretched).",
+        "name": "StackOnNarrowContainer",
+        "type": "bool",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Container width below which StackOnNarrowContainer stacks the rows, as an absolute CSS length (e.g. \"58rem\", \"920px\"). Null uses 40rem. Applied through --sui-table-stack-below (CSP-safe), which a stylesheet can also set on the table or an ancestor.",
+        "name": "StackContainerWidth",
+        "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "When true (default) the wrapper scrolls wide tables sideways. False clips the overflow instead (overflow: clip), so the wrapper is not a scroll container and position: sticky headers inside or around the table stick to the page. Use it only when the columns fit (fixed layout, stacking). Ignored with Virtualize, which needs its scroller.",
+        "name": "HorizontalScroll",
+        "type": "bool",
+        "default": "true",
         "required": false,
         "deprecated": false
       },
@@ -2538,7 +2634,7 @@
   {
     "name": "SUIText",
     "family": "Dados",
-    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIStack>\n<SUIText Typo=\"SUITypo.h2\">Tipografia SUI</SUIText>\n<SUIText>Texto de leitura e conteúdo da aplicação.</SUIText>\n<SUIText Typo=\"SUITypo.caption\">Informação complementar.</SUIText>\n</SUIStack>\n",
+    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIStack>\n<SUIText Typo=\"SUITypo.h2\">Tipografia SUI</SUIText>\n<SUIText>Texto de leitura e conteúdo da aplicação.</SUIText>\n<SUIText Typo=\"SUITypo.caption\">Informação complementar.</SUIText>\n</SUIStack>\n\n<div style=\"max-width:220px;display:flex;gap:8px\" data-testid=\"text-truncate\">\n<SUIText Truncate title=\"relatorio_financeiro_e_reconciliacao_detalhada\">relatorio_financeiro_e_reconciliacao_detalhada</SUIText>\n</div>\n<SUIText NoWrap Typo=\"SUITypo.caption\">Sem quebra de linha (NoWrap)</SUIText>\n",
     "parameters": [
       {
         "description": "Typography scale, applied as the sui-text--* class. Defaults to body1; h1-h6 also select the heading element while Tag is Auto.",
@@ -2569,6 +2665,22 @@
         "name": "Tag",
         "type": "SUITextTag",
         "default": "SUITextTag.Auto",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Keeps the text on one line and cuts the overflow with an ellipsis (also sets min-width: 0 so it can shrink inside flex and grid rows). Add a title attribute when the full text must stay reachable.",
+        "name": "Truncate",
+        "type": "bool",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Keeps the text on one line without cutting it (white-space: nowrap).",
+        "name": "NoWrap",
+        "type": "bool",
+        "default": "Padrão do tipo",
         "required": false,
         "deprecated": false
       },
@@ -2846,10 +2958,10 @@
   {
     "name": "SUIAlert",
     "family": "Feedback",
-    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIAlert ToneValue=\"SUITone.Info\">As alterações serão aplicadas após salvar.</SUIAlert>\n",
+    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIAlert ToneValue=\"SUITone.Info\">As alterações serão aplicadas após salvar.</SUIAlert>\n<SUIAlert Quiet ToneValue=\"SUITone.Info\" Icon=\"info\">\n    <SUIText Typo=\"SUITypo.body2\">Guia discreto: gere o token na própria empresa do cliente e cole abaixo. <strong>Nada muda até salvar.</strong></SUIText>\n</SUIAlert>\n<SUIAlert Quiet ToneValue=\"SUITone.Neutral\">Nota neutra, sem significado de alerta.</SUIAlert>\n",
     "parameters": [
       {
-        "description": "Semantic tone that selects the alert color (sui-alert--*). Null uses SUITone.Info.",
+        "description": "Semantic tone that selects the alert color (sui-alert--*). Null uses SUITone.Info; SUITone.Neutral is a grey, non-semantic note.",
         "name": "ToneValue",
         "type": "SUITone?",
         "default": "Padrão do tipo",
@@ -2876,6 +2988,14 @@
         "description": "Optional icon name (resolved by SUIIcon). When null, no icon is shown unless the tone implies one.",
         "name": "Icon",
         "type": "string?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Low-emphasis presentation for guides and notes that support the task rather than interrupt it: a neutral muted surface, secondary text and only a thin accent stripe in the tone colour. Combine with SUITone.Neutral for a fully grey note.",
+        "name": "Quiet",
+        "type": "bool",
         "default": "Padrão do tipo",
         "required": false,
         "deprecated": false
@@ -7053,7 +7173,7 @@
   {
     "name": "SUISection",
     "family": "Layout",
-    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUISection Title=\"Preferências\" Description=\"Organize conteúdo e ações relacionados.\">\n<SUITextField TValue=\"string\" Label=\"Nome\" @bind-Value=\"Text\" />\n<SUICheckbox Label=\"Ativar notificações\" @bind-Value=\"Enabled\" />\n</SUISection>\n<SUISection Title=\"Excluir operação\" Description=\"Remove a operação e o histórico dela. Não pode ser desfeito.\" ToneValue=\"SUITone.Danger\">\n<Actions><SUIButton ColorValue=\"SUIColor.Error\">Excluir</SUIButton></Actions>\n</SUISection>\n\n@code {\n    protected string? Text { get; set; } = \"Operação Sudeste\";\n    protected bool Enabled { get; set; } = true;\n}\n",
+    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUISection Title=\"Preferências\" Description=\"Organize conteúdo e ações relacionados.\">\n<SUITextField TValue=\"string\" Label=\"Nome\" @bind-Value=\"Text\" />\n<SUICheckbox Label=\"Ativar notificações\" @bind-Value=\"Enabled\" />\n</SUISection>\n<SUISection Title=\"Excluir operação\" Description=\"Remove a operação e o histórico dela. Não pode ser desfeito.\" ToneValue=\"SUITone.Danger\">\n<Actions><SUIButton ColorValue=\"SUIColor.Error\">Excluir</SUIButton></Actions>\n</SUISection>\n<SUISection Title=\"Extrato\" Description=\"Cabeçalho e conteúdo compactos (Dense).\" Dense>\n<SUIText Typo=\"SUITypo.body2\">Seção densa para tabelas longas.</SUIText>\n</SUISection>\n\n@code {\n    protected string? Text { get; set; } = \"Operação Sudeste\";\n    protected bool Enabled { get; set; } = true;\n}\n",
     "parameters": [
       {
         "description": "Icon forwarded to the card header next to the title. Not rendered when Flat is set.",
@@ -7155,6 +7275,14 @@
         "description": "Marks the section as consequential: SUITone.Danger for loss (delete, revoke) and SUITone.Warning for interruption. Only the border and the title take the tone color; the copy stays neutral and the section keeps its size and position, since color distinguishes but does not create hierarchy. Null (default) and the other tones render the plain section.",
         "name": "ToneValue",
         "type": "SUITone?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Tighter header and content padding (8px above and below instead of 16px) for dense operational sections such as long tables. Not applied when Flat is set.",
+        "name": "Dense",
+        "type": "bool",
         "default": "Padrão do tipo",
         "required": false,
         "deprecated": false
@@ -8186,7 +8314,7 @@
   {
     "name": "SUITabs",
     "family": "Navegação",
-    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUITabs>\n<SUITabPanel Text=\"Visão geral\">\n<SUIText>Informações principais.</SUIText>\n</SUITabPanel>\n<SUITabPanel Text=\"Detalhes\">\n<SUIText>Configurações complementares.</SUIText>\n</SUITabPanel>\n</SUITabs>\n\n@code {\n    protected string? Text { get; set; } = \"Operação Sudeste\";\n}\n",
+    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUITabs>\n<SUITabPanel Text=\"Visão geral\">\n<SUIText>Informações principais.</SUIText>\n</SUITabPanel>\n<SUITabPanel Text=\"Detalhes\">\n<SUIText>Configurações complementares.</SUIText>\n</SUITabPanel>\n</SUITabs>\n\n<SUICard>\n<SUITabs PanelInset AriaLabel=\"Diagnóstico\">\n<SUITabPanel Text=\"Resumo\"><SUIText>Painel com recuo em todos os lados (PanelInset).</SUIText></SUITabPanel>\n<SUITabPanel Text=\"Eventos\"><SUIText>Eventos recentes.</SUIText></SUITabPanel>\n</SUITabs>\n</SUICard>\n\n@code {\n    protected string? Text { get; set; } = \"Operação Sudeste\";\n}\n",
     "parameters": [
       {
         "description": "Place the tab list beside its panel; uses Up/Down keyboard navigation.",
@@ -8232,6 +8360,14 @@
         "description": "Raised with the new index when the user activates a tab (click or keyboard) or when the QueryKey value in the URL selects a panel.",
         "name": "ActiveIndexChanged",
         "type": "EventCallback<int>",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Pads the active panel on every side (16px) instead of only above and below, for tabs inside a card or a bordered area. Any other inset: set the --sui-tabs-panel-padding variable (a padding shorthand) on the tabs or an ancestor.",
+        "name": "PanelInset",
+        "type": "bool",
         "default": "Padrão do tipo",
         "required": false,
         "deprecated": false
@@ -8643,7 +8779,7 @@
   {
     "name": "SUIMenu",
     "family": "Overlays",
-    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIMenu Label=\"Ações\"><SUIButton OnClick=\"Notify\">Editar</SUIButton><SUIButton OnClick=\"Notify\">Desativar</SUIButton></SUIMenu>\n\n@code {\n    [Inject] protected ISUISnackbar Snackbar { get; set; } = default!;\n    protected void Notify() => Snackbar.Success(\"Exemplo executado com sucesso.\");\n}\n",
+    "source": "@using Sufficit.Blazor.UI.Components\n@using Sufficit.Blazor.UI.Services\n\n<SUIMenu Label=\"Ações\"><SUIButton OnClick=\"Notify\">Editar</SUIButton><SUIButton OnClick=\"Notify\">Desativar</SUIButton></SUIMenu>\n<SUIMenu Label=\"Ações da gestão\" VariantValue=\"SUIVariant.Outlined\" PanelWidth=\"22rem\">\n    <SUIButton VariantValue=\"SUIVariant.Text\" StartIcon=\"@SUIIcons.Restart\" Description=\"Consultar novamente a lista deste cliente\" OnClick=\"Notify\">Atualizar serviços</SUIButton>\n    <SUIButton VariantValue=\"SUIVariant.Text\" StartIcon=\"@SUIIcons.Info\" Description=\"Consultar a classificação do cliente\" OnClick=\"Notify\">Situação comercial</SUIButton>\n</SUIMenu>\n\n@code {\n    [Inject] protected ISUISnackbar Snackbar { get; set; } = default!;\n    protected string? Text { get; set; } = \"Operação Sudeste\";\n    protected void Notify() => Snackbar.Success(\"Exemplo executado com sucesso.\");\n}\n",
     "parameters": [
       {
         "description": "Accessible name of the trigger and the menu, also shown as the trigger text when no Trigger is given. Defaults to \"Ações\".",
@@ -8697,6 +8833,14 @@
         "description": "Custom trigger content, replacing the default icon and label inside the trigger button.",
         "name": "Trigger",
         "type": "RenderFragment?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Width of the popover panel as a CSS length (e.g. \"22rem\"), for menus whose items carry a description line. Null keeps the content width (at least 12rem); the panel never exceeds the viewport. Applied through --sui-menu-panel-width (CSP-safe), which a stylesheet can also set.",
+        "name": "PanelWidth",
+        "type": "string?",
         "default": "Padrão do tipo",
         "required": false,
         "deprecated": false

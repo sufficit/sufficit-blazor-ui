@@ -23,7 +23,7 @@
         else if(Trigger is not null) { @Trigger }
         else { <SUIIcon Name="@Icon" Size="18" /> @Label }
     </button>
-    <div @ref="_panel" id="@_id" popover="auto" role="menu" aria-label="@Label" class="sui-menu__panel">@ChildContent</div>
+    <div @ref="_panel" id="@_id" popover="auto" role="menu" aria-label="@Label" class="sui-menu__panel" data-sui-style="@PanelCssomStyle">@ChildContent</div>
 </div>
 @code {
     /// <summary>Accessible name of the trigger and the menu, also shown as the trigger text when no <see cref="Trigger"/> is given. Defaults to "Ações".</summary>
@@ -40,6 +40,14 @@
     [Parameter] public SUISize? SizeValue {get;set;}
     /// <summary>Custom trigger content, replacing the default icon and label inside the trigger button.</summary>
     [Parameter] public RenderFragment? Trigger {get;set;}
+    /// <summary>
+    /// Width of the popover panel as a CSS length (e.g. "22rem"), for menus whose
+    /// items carry a description line. Null keeps the content width (at least
+    /// 12rem); the panel never exceeds the viewport. Applied through
+    /// <c>--sui-menu-panel-width</c> (CSP-safe), which a stylesheet can also set.
+    /// </summary>
+    [Parameter] public string? PanelWidth {get;set;}
+    private string? PanelCssomStyle => SUIStyleBuilder.Default().Add("--sui-menu-panel-width", PanelWidth, !string.IsNullOrWhiteSpace(PanelWidth)).Build();
     /// <summary>Menu items rendered inside the popover panel.</summary>
     [Parameter] public RenderFragment? ChildContent {get;set;}
     private readonly string _id="sui-menu-"+Guid.NewGuid().ToString("N");

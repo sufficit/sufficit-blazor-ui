@@ -74,6 +74,8 @@ else
     [Parameter] public SUIColor? ColorValue { get; set; }
     /// <summary>Size of the button and of its icon. Null uses <c>SUISize.Medium</c>.</summary>
     [Parameter] public SUISize? SizeValue { get; set; }
+    /// <summary>Size of the icon alone, independent of <see cref="SizeValue"/> (e.g. a small glyph in a medium hit area). Null follows <see cref="SizeValue"/>.</summary>
+    [Parameter] public SUISize? IconSizeValue { get; set; }
     /// <summary>Visual style (text, outlined, filled, soft, glass). Null uses <c>SUIVariant.Text</c>.</summary>
     [Parameter] public SUIVariant? VariantValue { get; set; }
     /// <summary>
@@ -188,7 +190,7 @@ else
         }
         if (!string.IsNullOrEmpty(Icon))
         {
-            <span class="sui-icon sui-icon--@SUIClassBuilder.Slug(EffectiveSize)">
+            <span class="sui-icon sui-icon--@SUIClassBuilder.Slug(IconSizeValue ?? EffectiveSize)">
                 @SUIClickLoading.Glyph(Icon)
             </span>
         }

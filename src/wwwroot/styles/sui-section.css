@@ -82,3 +82,8 @@
 .sui-section--tone h2.sui-section__title {
   color: var(--_tone);
 }
+
+/* Dense: half the block padding in the card header and content. */
+.sui-section--dense > .sui-card > :is(.sui-card__header, .sui-card__content) {
+  padding-block: var(--sui-space-2);
+}

@@ -16,3 +16,11 @@
 <SUIStat Label="Current status" Icon="@SUIIcons.Check" ColorValue="SUIColor.Success">
     <ValueContent><strong>Available</strong> <small>now</small></ValueContent>
 </SUIStat>
+
+<SUIText Typo="SUITypo.caption" Style="margin-top:16px">Compactos e clicáveis (Dense, OnClick, Href)</SUIText>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px" data-testid="stat-dense-row">
+    <SUIStat Dense Value="12" Label="Serviços ativos" Icon="check-circle" OnClick="Notify" data-testid="stat-button" />
+    <SUIStat Dense Value="R$ 1.240,00" Label="Saldo financeiro" Icon="wallet" Href="#stat-target" />
+    <SUIStat Dense Value="3 / 4" Label="Entradas / linhas" Icon="phone" Appearance="SUIStatAppearance.Soft" ColorValue="SUIColor.Secondary" OnClick="Notify" />
+    <SUIStat Dense Value="—" Label="Compromisso mensal" Icon="payments" OnClick="Notify" Disabled />
+</div>

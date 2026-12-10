@@ -35,7 +35,9 @@
   outline-offset: var(--sui-focus-offset-inset);
 }
 .sui-tab.is-active { color: var(--sui-color-primary); border-bottom-color: var(--sui-color-primary); }
-.sui-tabs__panels { padding: var(--sui-space-4) 0; }
+/* --sui-tabs-panel-padding: panel inset (padding shorthand). */
+.sui-tabs__panels { padding: var(--sui-tabs-panel-padding, var(--sui-space-4) 0); }
+.sui-tabs--inset { --sui-tabs-panel-padding: var(--sui-space-4); }
 .sui-tab-panel { overflow-wrap: anywhere; }
 
 @media (pointer: coarse), (max-width: 599.98px) {
@@ -53,4 +55,4 @@
 }
 .sui-tabs--vertical > .sui-tabs__list > .sui-tab { text-align: start; white-space: normal; border-bottom: 0; border-inline-start: 3px solid transparent; }
 .sui-tabs--vertical > .sui-tabs__list > .sui-tab.is-active { color: var(--sui-text-primary); border-inline-start-color: var(--sui-color-primary); background: var(--sui-color-primary-soft); }
-.sui-tabs--vertical > .sui-tabs__panels { min-width: 0; padding-block: 0; }
+.sui-tabs--vertical > .sui-tabs__panels { min-width: 0; padding: var(--sui-tabs-panel-padding, 0); }

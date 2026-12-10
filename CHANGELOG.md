@@ -7,6 +7,7 @@ The project follows the `1.yy.MMdd.HHmm` Sufficit calendar in UTC, derived from 
 ## [Unreleased]
 
 ### Added
+- sufficit-blazor adoption gaps: `SUIStat` `Dense` (compact inline tile), `Href`/`Target`/`OnClick`/`Disabled` (the card itself is the link or button, with focus ring); `SUIButton` `Plain` (inline link look for table cells), `FullWidthOnMobile` and `Description` (secondary line, also for `SUIMenu` items); `SUIMenu.PanelWidth`; `SUIIconButton.IconSizeValue`; `SUITabs.PanelInset` and `--sui-tabs-panel-padding`; `SUIAlert.Quiet` (muted guide surface with a tone stripe) and a styled `SUITone.Neutral` alert; `SUITable` `StackOnNarrowContainer`/`StackContainerWidth` (stacks by its own container width, `--sui-table-stack-below`) and `HorizontalScroll` (false clips instead of scrolling, so sticky page headers work); `SUISection.Dense`; `SUIText` `Truncate` and `NoWrap`.
 - `SUIProgressSteps` `Icons` and `Captions` per step, `ReadOnly` milestone mode (static items, no buttons), `Disabled` (e.g. while saving) and `MarkCompleted` (set false for editors visited in any order).
 - `SUIPageHeader` `OnBack` (page-handled back, takes precedence over `BackHref`) and `BackDisabled`; `SUIDialogBody` `Gap` and `Element`; `ISUIDialogService.ConfirmAsync(title, message, description, confirmText, confirmColor, cancelText)`.
 - Wrapper-retirement pieces: `SUIConfirmDialog` `Description`, `ConfirmText`, `CancelText`, `ConfirmColor`; `SUIDialogBody`/`SUIDialogActions` for custom dialog content; `SUIPageHeader` `Status` (next to the title) and `BackHref`/`BackText`; `SUISection` `AvatarContent`/`HeaderContent`; `SUIProgressCircular.Caption` (visible status text); `SUIPendingChangesBar` `ChildContent` (e.g. a reason field), `Saving`/`SavingText` and `SaveDisabled`.
@@ -27,6 +28,8 @@ The project follows the `1.yy.MMdd.HHmm` Sufficit calendar in UTC, derived from 
 - `SUIVariant.Glass` and `SUICard.VariantValue`: a translucent, blurred card surface for cards placed over `SUIArtwork`.
 
 ### Fixed
+- `SUIStat` Soft value text reaches at least 5.2:1 on its tint in light and dark themes (Secondary was 4.0:1, Primary 4.25:1); the Dark tone stays readable in the dark theme.
+- `SUITable` hover is a translucent layer on the cells (`--sui-table-row-hover`), so rows tinted through `RowClassFunc`/`RowStyleFunc` keep their colour and still show the hover.
 - `SUIPendingChangesBar` with `ChildContent` no longer squeezes its text into one character per line on phones, and the `SUIProgressCircular` caption centres itself in the space it is given.
 - `SUIProgressSteps` on narrow screens: one row of markers where only the current step keeps its visible label (the others stay in the accessible name), instead of wrapping into a tall two-column grid.
 - Toasts inside `SUIToastHost` fill the stack width on desktop and mobile and fade in without moving into adjacent rows.

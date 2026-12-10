@@ -4,3 +4,6 @@
 @media (width <= 599.98px) {
   .sui-table--stack-mobile > tbody > tr > td > .sui-td__value { display: block; min-inline-size: 0; }
 }
+@container sui-table (width < 40em) {
+  .sui-table--stack-container > tbody > tr > td > .sui-td__value { display: block; min-inline-size: 0; }
+}

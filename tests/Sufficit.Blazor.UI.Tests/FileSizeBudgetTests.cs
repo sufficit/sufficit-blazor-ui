@@ -96,7 +96,8 @@ public sealed class FileSizeBudgetTests
         // measured×1.03/256 B rule → 65,792; compressed limits unchanged.
         // 2026-12-04: compact full-screen popups (dialogs and context menus open full screen on phones),
         // measured 66,637 B → same ceiling as AssetBudgetTests.BundleRawBudget (66,816).
-        const int budget = 69_888;
+        // 2026-12-09 (adoption gaps): measured 71,128 B → AssetBudgetTests.BundleRawBudget.
+        const int budget = 71_168;
         Assert.True(bytes <= budget,
             $"sufficit-ui.css is {bytes} bytes, budget is {budget}. See AssetBudgetTests for the compressed budgets.");
     }

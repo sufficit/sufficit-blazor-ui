@@ -6,6 +6,8 @@
 /* Virtualized body: the wrapper becomes the scroller (overflow-y plus a real
    max-height). Virtualize keys its spacers off the viewport; a tbody sized by
    rendered rows alone collapses the range and the whole list materializes. */
+/* Not a scroll container: sticky page headers keep working. */
+.sui-table-wrapper--clip { overflow-x: clip; }
 .sui-table-wrapper--virtual { max-height: min(30rem, 60vh); overflow-y: auto; }
 .sui-table-wrapper--virtual .sui-table { table-layout: fixed; }
 .sui-table-wrapper:focus-visible {
@@ -41,7 +43,10 @@
   text-align: center;
   vertical-align: middle;
 }
-.sui-table--hover .sui-table__row:hover { background: var(--sui-surface-2); }
+/* Hover is a layer on the cells, so tinted rows keep their colour under it. */
+.sui-table--hover .sui-table__row:hover ::deep > td {
+  background-image: linear-gradient(var(--sui-table-row-hover, color-mix(in srgb, var(--sui-text-primary) 6%, transparent)) 0 0);
+}
 .sui-table__row { cursor: inherit; }
 .sui-table__row--interactive { cursor: pointer; }
 .sui-table__row--interactive:focus-visible {

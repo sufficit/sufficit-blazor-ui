@@ -240,6 +240,7 @@
     private string Classname
         => SUIClassBuilder.Default("sui-tabs")
             .AddClass("sui-tabs--vertical", Vertical)
+            .AddClass("sui-tabs--inset", PanelInset)
             .AddClass(Class)
             .Build();
 }

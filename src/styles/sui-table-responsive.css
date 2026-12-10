@@ -47,3 +47,59 @@
   }
   .sui-table--stack-mobile > tbody > tr > td[colspan]::before { content: none; }
 }
+
+/* Same presentation driven by the table's own width (StackOnNarrowContainer).
+   A container query cannot read a custom property, so the wrapper's font-size
+   carries the threshold: 1em = --sui-table-stack-below / 40, and the query
+   tests 40em. The table resets its own font-size, so nothing visible scales. */
+.sui-table-wrapper--stack-container {
+  container: sui-table / inline-size;
+  font-size: calc(var(--sui-table-stack-below, 40rem) / 40);
+}
+@container sui-table (width < 40em) {
+  .sui-table--stack-container,
+  .sui-table--stack-container > tbody { display: block; }
+  .sui-table--stack-container > thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .sui-table--stack-container > tbody {
+    display: grid;
+    gap: var(--sui-space-3);
+  }
+  .sui-table--stack-container > tbody > tr {
+    display: block;
+    border: 1px solid var(--sui-border);
+    border-radius: var(--sui-radius);
+    background: var(--sui-surface);
+    overflow: hidden;
+  }
+  .sui-table--stack-container > tbody > tr > td {
+    display: grid;
+    grid-template-columns: minmax(6.5rem, 38%) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--sui-space-3);
+    padding: var(--sui-space-3);
+    overflow-wrap: anywhere;
+  }
+  .sui-table--stack-container > tbody > tr > td::before {
+    content: attr(data-label);
+    color: var(--sui-text-secondary);
+    font-size: var(--sui-fs-caption);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .sui-table--stack-container > tbody > tr > td:last-child { border-bottom: 0; }
+  .sui-table--stack-container > tbody > tr > td[colspan] {
+    display: block;
+    padding: 0;
+  }
+  .sui-table--stack-container > tbody > tr > td[colspan]::before { content: none; }
+}
