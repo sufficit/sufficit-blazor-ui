@@ -146,3 +146,35 @@ body:has(.sui-drawer--compact.sui-drawer--fullscreen-compact.sui-drawer--open) {
   .sui-layout__main { padding-top: 0; }
   .sui-appbar { position: sticky; top: 0; }
 }
+
+.sui-layout--full-width-appbar {
+  --sui-layout-appbar-height: 64px;
+  --sui-layout-appbar-offset: var(--sui-layout-appbar-height);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  min-height: 100dvh;
+}
+.sui-layout--full-width-appbar:has(> .sui-appbar--dense) { --sui-layout-appbar-height: 56px; }
+.sui-layout--full-width-appbar:has(> .sui-appbar[data-sui-scroll-hidden]) { --sui-layout-appbar-offset: 0px; }
+.sui-layout--full-width-appbar > .sui-appbar {
+  grid-area: 1 / 1 / 2 / -1;
+  box-sizing: border-box;
+  block-size: var(--sui-layout-appbar-height);
+}
+.sui-layout--full-width-appbar > .sui-layout__main { grid-area: 2 / 2; }
+.sui-layout--full-width-appbar > :is(.sui-drawer--permanent, .sui-drawer--responsive:not(.sui-drawer--compact)) {
+  grid-area: 2 / 1;
+  position: sticky;
+  inset: auto;
+  inset-block-start: var(--sui-layout-appbar-offset);
+  align-self: start;
+  block-size: calc(100vh - var(--sui-layout-appbar-offset));
+  block-size: calc(100dvh - var(--sui-layout-appbar-offset));
+}
+
+/* The CSS fallback knows the default breakpoint. A custom one needs the first viewport measurement. */
+.sui-layout--full-width-appbar > .sui-drawer--custom-breakpoint:not(.sui-drawer--ready) { display: none; }
+@media (max-width: 899.98px) {
+  .sui-layout--full-width-appbar > .sui-drawer--responsive:not(.sui-drawer--ready) { display: none; }
+}

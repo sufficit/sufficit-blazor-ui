@@ -1573,6 +1573,7 @@ Parameter|Sufficit.Blazor.UI.Components.SUIItem.Md
 Parameter|Sufficit.Blazor.UI.Components.SUIItem.Sm
 Parameter|Sufficit.Blazor.UI.Components.SUIItem.Xl
 Parameter|Sufficit.Blazor.UI.Components.SUIItem.Xs
+Parameter|Sufficit.Blazor.UI.Components.SUILayout.AppBar
 Parameter|Sufficit.Blazor.UI.Components.SUILayout.ChildContent
 Parameter|Sufficit.Blazor.UI.Components.SUILayout.DrawerOpen
 Parameter|Sufficit.Blazor.UI.Components.SUILayout.DrawerOpenChanged
@@ -2469,6 +2470,7 @@ P|Sufficit.Blazor.UI.Components.SUIItem|System.Nullable<System.Int32>|Md|[]|get;
 P|Sufficit.Blazor.UI.Components.SUIItem|System.Nullable<System.Int32>|Sm|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUIItem|System.Nullable<System.Int32>|Xl|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUILayout|Microsoft.AspNetCore.Components.EventCallback<System.Boolean>|DrawerOpenChanged|[]|get;set;
+P|Sufficit.Blazor.UI.Components.SUILayout|Microsoft.AspNetCore.Components.RenderFragment|AppBar|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUILayout|Microsoft.AspNetCore.Components.RenderFragment|ChildContent|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUILayout|System.Boolean|DrawerOpen|[]|get;set;
 P|Sufficit.Blazor.UI.Components.SUILink|Microsoft.AspNetCore.Components.RenderFragment|ChildContent|[]|get;set;

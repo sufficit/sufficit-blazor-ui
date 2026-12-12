@@ -100,7 +100,8 @@ public sealed class FileSizeBudgetTests
         // 2026-12-10 (release C): measured 74,034 B → AssetBudgetTests.BundleRawBudget.
         // 2026-12-10 (release C follow-up): rail pre-script width and FullScreenOnPhone,
         // measured 74,364 B → AssetBudgetTests.BundleRawBudget.
-        const int budget = 74_496;
+        // 2026-12-12: full-width app bar slot, measured 75,517 B.
+        const int budget = 77_824;
         Assert.True(bytes <= budget,
             $"sufficit-ui.css is {bytes} bytes, budget is {budget}. See AssetBudgetTests for the compressed budgets.");
     }

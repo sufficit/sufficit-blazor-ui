@@ -6901,10 +6901,10 @@
         "deprecated": false
       },
       {
-        "description": "Viewport width, in pixels, below which a responsive drawer is compact.",
+        "description": "Viewport width, in pixels, below which a responsive drawer is compact. Defaults to 900.",
         "name": "ResponsiveBreakpoint",
         "type": "int",
-        "default": "900",
+        "default": "DefaultResponsiveBreakpoint",
         "required": false,
         "deprecated": false
       },
@@ -7250,7 +7250,15 @@
         "deprecated": false
       },
       {
-        "description": "Layout content (app bar, drawer, main area), rendered inside the root element.",
+        "description": "Optional full-width SUIAppBar. With this slot, render the drawer and a sui-layout__main element as direct children of ChildContent.",
+        "name": "AppBar",
+        "type": "RenderFragment?",
+        "default": "Padrão do tipo",
+        "required": false,
+        "deprecated": false
+      },
+      {
+        "description": "Layout content, rendered inside the root element after the optional AppBar slot.",
         "name": "ChildContent",
         "type": "RenderFragment?",
         "default": "Padrão do tipo",

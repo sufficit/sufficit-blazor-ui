@@ -2,6 +2,7 @@
 @inherits SUIComponentBase
 
 <div class="@Classname" style="@Style" @attributes="AdditionalAttributes">
+    @AppBar
     @ChildContent
 </div>
 
@@ -14,13 +15,21 @@
     [Parameter]
     public EventCallback<bool> DrawerOpenChanged { get; set; }
 
-    /// <summary>Layout content (app bar, drawer, main area), rendered inside the root element.</summary>
+    /// <summary>
+    /// Optional full-width <see cref="SUIAppBar"/>. With this slot, render the drawer and a
+    /// <c>sui-layout__main</c> element as direct children of <see cref="ChildContent"/>.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? AppBar { get; set; }
+
+    /// <summary>Layout content, rendered inside the root element after the optional <see cref="AppBar"/> slot.</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
     private string Classname
         => SUIClassBuilder.Default("sui-layout")
             .AddClass("sui-layout--drawer-open", DrawerOpen)
+            .AddClass("sui-layout--full-width-appbar", AppBar is not null)
             .AddClass(Class)
             .Build();
 }

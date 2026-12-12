@@ -13,6 +13,7 @@ namespace Sufficit.Blazor.UI.Components;
 /// </summary>
 public partial class SUIDrawer
 {
+    private const int DefaultResponsiveBreakpoint = 900;
     private ElementReference _drawerElement;
     private DotNetObjectReference<SUIDrawer>? _dotNetReference;
     private IJSObjectReference? _module;
@@ -35,8 +36,8 @@ public partial class SUIDrawer
     /// <summary>Drawer width as a CSS length. Default 256px.</summary>
     [Parameter] public string Width { get; set; } = "256px";
 
-    /// <summary>Viewport width, in pixels, below which a responsive drawer is compact.</summary>
-    [Parameter] public int ResponsiveBreakpoint { get; set; } = 900;
+    /// <summary>Viewport width, in pixels, below which a responsive drawer is compact. Defaults to 900.</summary>
+    [Parameter] public int ResponsiveBreakpoint { get; set; } = DefaultResponsiveBreakpoint;
 
     /// <summary>Expands a compact responsive drawer to the complete dynamic viewport.</summary>
     [Parameter] public bool FullScreenOnCompact { get; set; }
@@ -137,8 +138,9 @@ public partial class SUIDrawer
         if (changed && CompactChanged.HasDelegate)
             await CompactChanged.InvokeAsync(compact);
 
-        if (changed && IsResponsive && AutoManageResponsiveOpen)
-            await SetOpenAsync(!compact);
+        var responsiveOpen = !compact;
+        if (changed && IsResponsive && AutoManageResponsiveOpen && Open != responsiveOpen)
+            await SetOpenAsync(responsiveOpen);
         else
             await InvokeAsync(StateHasChanged);
     }
@@ -223,6 +225,7 @@ public partial class SUIDrawer
             .AddClass("sui-drawer--open", Open)
             .AddClass("sui-drawer--compact", _isCompact)
             .AddClass("sui-drawer--ready", _responsiveReady)
+            .AddClass("sui-drawer--custom-breakpoint", IsResponsive && ResponsiveBreakpoint != DefaultResponsiveBreakpoint)
             .AddClass("sui-drawer--fullscreen-compact", FullScreenOnCompact)
             .AddClass("sui-drawer--fullscreen-phone", FullScreenOnPhone && !FullScreenOnCompact)
             .AddClass("sui-drawer--rail", RailActive)

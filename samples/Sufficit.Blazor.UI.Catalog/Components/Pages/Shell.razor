@@ -5,7 +5,8 @@
 @* Application shell fixture: responsive drawer with rail and flyouts, a hiding app bar,
    breadcrumbs, a slider and a follow-to-bottom area. ?theme=dark switches the theme. *@
 <SUIThemeProvider Theme="@(Theme == "dark" ? SUITheme.Dark : SUITheme.Light)">
-    <SUILayout Class="shell-fixture" data-shell-ready data-interactive="@RendererInfo.IsInteractive.ToString().ToLowerInvariant()">
+    <SUILayout Class="shell-fixture" AppBar="@(FullWidthAppBar ? ShellAppBar : null)" data-shell-ready data-interactive="@RendererInfo.IsInteractive.ToString().ToLowerInvariant()">
+      <ChildContent>
         <SUIDrawer @ref="_drawer" Variant="responsive" ResponsiveBreakpoint="1024" Width="260px"
                    @bind-Open="_open" @bind-Rail="_rail" StateKey="@StateKey" AutoManageResponsiveOpen
                    CloseOnNavigate CloseOnBack LockScroll FullScreenOnPhone="@(Phone == "1")" Title="Menu" CloseLabel="Fechar menu de navegação"
@@ -29,13 +30,20 @@
                         <SUINavLink Title="Trocar cliente" Href="shell#context" />
                     </SUINavGroup>
                 }
+                @if (FullWidthAppBar)
+                {
+                    @for (var index = 1; index <= 24; index++)
+                    {
+                        <SUINavLink Title="@($"Fila {index}")" Href="@($"shell#queue-{index}")" Icon="@SUIIcons.Info" />
+                    }
+                }
             </nav>
         </SUIDrawer>
         <div class="sui-layout__main">
-            <SUIAppBar HideOnScroll Elevation="1">
-                <SUIIconButton Icon="@SUIIcons.Menu" Title="Abrir menu de navegação" OnClick="ToggleMenuAsync" data-testid="shell-menu" />
-                <SUIBreadcrumbs Items="_trail" />
-            </SUIAppBar>
+            @if (!FullWidthAppBar)
+            {
+                @ShellAppBar
+            }
             <SUIContainer MaxWidth="lg">
                 <h1 class="sui-text sui-text--h5">Fila de suporte técnico</h1>
                 <SUIStack Spacing="4">
@@ -59,6 +67,7 @@
                 </SUIStack>
             </SUIContainer>
         </div>
+      </ChildContent>
     </SUILayout>
 </SUIThemeProvider>
 
@@ -89,6 +98,15 @@
 
     /// <summary>"1" adds a rail-only group that comes and goes (dispose-safety fixture).</summary>
     [SupplyParameterFromQuery(Name = "transient")] public string? TransientQuery { get; set; }
+
+    /// <summary>"1" places the app bar across both columns and adds enough links to scroll the drawer.</summary>
+    [SupplyParameterFromQuery(Name = "fullbar")] public string? FullBar { get; set; }
+
+    private bool FullWidthAppBar => FullBar == "1";
+    private RenderFragment ShellAppBar => @<SUIAppBar Dense="FullWidthAppBar" HideOnScroll Elevation="1">
+        <SUIIconButton Icon="@SUIIcons.Menu" Title="Abrir menu de navegação" OnClick="ToggleMenuAsync" data-testid="shell-menu" />
+        <SUIBreadcrumbs Items="_trail" />
+    </SUIAppBar>;
 
     private bool Transient => TransientQuery == "1";
     private bool _transientShown = true;

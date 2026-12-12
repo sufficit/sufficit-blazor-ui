@@ -34,9 +34,10 @@ public sealed class AssetBudgetTests
     // drawer rail, fact hint, pressed icon button; next 256 B (see scripts/build-css.mjs).
     // 2026-12-10 (release C follow-up): rail pre-script width and drawer FullScreenOnPhone;
     // next 256 B (see scripts/build-css.mjs).
-    private const int BundleRawBudget = 74_496;               // measured 74,364 B
-    private const int BundleGzipBudget = 13_568;              // measured 13,338 B (2026-12-10)
-    private const int BundleBrotliBudget = 11_776;            // measured 11,605 B (2026-12-10)
+    // 2026-12-12: the full-width app bar owns the drawer and content grid.
+    private const int BundleRawBudget = 77_824;               // measured 75,517 B
+    private const int BundleGzipBudget = 14_080;              // measured 13,571 B
+    private const int BundleBrotliBudget = 12_288;            // measured 11,821 B
     private const int JsModuleRawBudget = 12 * 1024;
     // Every colocated module together, Brotli. Numeric interop remains opt-in;
     // this ceiling measures all of them at once. Raised 2026-09-13 for the

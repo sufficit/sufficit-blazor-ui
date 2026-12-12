@@ -82,6 +82,32 @@ public sealed class ResponsiveDrawerTests
         Assert.True(open);
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task FirstViewportMeasurement_RendersReadyWhenOpenAlreadyMatches(bool compact)
+    {
+        using var context = CreateContext();
+        var openChanged = false;
+        var cut = context.Render<SUIDrawer>(parameters => parameters
+            .Add(component => component.Open, !compact)
+            .Add(component => component.OpenChanged, _ => openChanged = true)
+            .Add(component => component.Variant, "responsive")
+            .Add(component => component.ResponsiveBreakpoint, 960)
+            .Add(component => component.AutoManageResponsiveOpen, true));
+
+        Assert.Contains("sui-drawer--custom-breakpoint", cut.Find("aside").ClassList);
+        Assert.DoesNotContain("sui-drawer--ready", cut.Find("aside").ClassList);
+
+        await cut.InvokeAsync(() => cut.Instance.SetCompactStateAsync(compact));
+
+        var drawer = cut.Find("aside");
+        Assert.Contains("sui-drawer--ready", drawer.ClassList);
+        Assert.Equal(compact, drawer.ClassList.Contains("sui-drawer--compact"));
+        Assert.Equal(!compact, drawer.ClassList.Contains("sui-drawer--open"));
+        Assert.False(openChanged);
+    }
+
     [Fact]
     public void NavLink_WithHrefAndCallback_RemainsANavigableLink()
     {

@@ -27,6 +27,42 @@ public sealed class ShellBrowserTests : PageTest
     private ILocator Menu => Page.Locator("[data-testid='shell-menu']");
 
     [Test]
+    public async Task FullWidthAppBar_KeepsDrawerBelowTheHeaderAndScrollsIndependently()
+    {
+        await OpenAsync(1280, 650, "?state=none&fullbar=1");
+        await Expect(Drawer).ToHaveClassAsync(new System.Text.RegularExpressions.Regex("sui-drawer--ready"));
+        var shell = (await Page.Locator(".sui-layout--full-width-appbar").BoundingBoxAsync())!;
+        var bar = (await Page.Locator("header.sui-appbar").BoundingBoxAsync())!;
+        var drawer = (await Drawer.BoundingBoxAsync())!;
+        var main = (await Page.Locator(".sui-layout__main").BoundingBoxAsync())!;
+        Assert.That(bar.Width, Is.EqualTo(shell.Width).Within(1));
+        Assert.That(bar.Height, Is.EqualTo(56).Within(1));
+        Assert.That(drawer.Y, Is.EqualTo(bar.Y + bar.Height).Within(1));
+        Assert.That(drawer.Y + drawer.Height, Is.EqualTo(650).Within(1));
+        Assert.That(main.X, Is.EqualTo(drawer.X + drawer.Width).Within(1));
+
+        await Drawer.Locator(".sui-drawer__content").HoverAsync();
+        await Page.Mouse.WheelAsync(0, 500);
+        await Page.WaitForFunctionAsync("document.querySelector('.sui-drawer__content').scrollTop > 0");
+        Assert.That(await Page.EvaluateAsync<int>("window.scrollY"), Is.Zero);
+
+        await Page.EvaluateAsync("window.scrollTo(0, 500)");
+        await Expect(Page.Locator("header.sui-appbar")).ToHaveAttributeAsync("data-sui-scroll-hidden", "");
+        Assert.That((await Drawer.BoundingBoxAsync())!.Y, Is.EqualTo(0).Within(1));
+        await Page.EvaluateAsync("window.scrollTo(0, 0)");
+        await Expect(Page.Locator("header.sui-appbar")).Not.ToHaveAttributeAsync("data-sui-scroll-hidden", "");
+
+        await Page.SetViewportSizeAsync(1000, 650);
+        await Expect(Drawer).ToHaveAttributeAsync("aria-hidden", "true");
+        var compactMain = (await Page.Locator(".sui-layout__main").BoundingBoxAsync())!;
+        Assert.That(compactMain.X, Is.EqualTo(shell.X).Within(1));
+        await Menu.ClickAsync();
+        await Expect(Drawer).ToHaveAttributeAsync("aria-modal", "true");
+        await Page.Keyboard.PressAsync("Escape");
+        await Expect(Drawer).ToHaveAttributeAsync("aria-hidden", "true");
+    }
+
+    [Test]
     public async Task Desktop_RailFlyoutOpensOnHoverAndKeyboardAndEscapeReturnsToTheTrigger()
     {
         await OpenAsync(1280, 800);
