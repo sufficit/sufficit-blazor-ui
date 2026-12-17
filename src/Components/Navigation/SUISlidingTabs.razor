@@ -44,15 +44,22 @@
                 }
             </div>
         </div>
-        @if (selected >= 0)
+        @* Every tab has a target, but only the selected panel mounts its content. *@
+        @for (var i = 0; i < _panels.Count; i++)
         {
-            var activePanel = _panels[selected];
-            <div id="@PanelId(selected)"
-                 class="@PanelClass(activePanel)"
+            var panel = _panels[i];
+            var active = i == selected;
+            <div @key="panel"
+                 id="@PanelId(i)"
+                 class="@(active ? PanelClass(panel) : null)"
                  role="tabpanel"
-                 aria-labelledby="@TabId(selected)"
-                 tabindex="0">
-                @activePanel.ChildContent
+                 aria-labelledby="@TabId(i)"
+                 hidden="@(!active)"
+                 tabindex="@(active ? "0" : null)">
+                @if (active)
+                {
+                    @panel.ChildContent
+                }
             </div>
         }
         @* Instantiate the child SUISlidingTabPanel components so they can

@@ -182,7 +182,7 @@ public sealed class AccessibilityContractTests
         cut.WaitForAssertion(() => Assert.Equal(2, cut.FindAll("[role=tab]").Count));
         var tabList = cut.Find("[role=tablist]");
         var tabs = cut.FindAll("[role=tab]");
-        var panel = cut.Find("[role=tabpanel]");
+        var panel = TabPanelAssertions.ActivePanel(cut);
 
         Assert.Equal("Visões", tabList.GetAttribute("aria-label"));
         Assert.Equal("horizontal", tabList.GetAttribute("aria-orientation"));
@@ -197,7 +197,7 @@ public sealed class AccessibilityContractTests
             var updatedTabs = cut.FindAll("[role=tab]");
             Assert.Equal("-1", updatedTabs[0].GetAttribute("tabindex"));
             Assert.Equal("0", updatedTabs[1].GetAttribute("tabindex"));
-            Assert.Contains("Conteúdo detalhes", cut.Find("[role=tabpanel]").TextContent);
+            Assert.Contains("Conteúdo detalhes", TabPanelAssertions.ActivePanel(cut).TextContent);
         });
     }
 
@@ -226,7 +226,7 @@ public sealed class AccessibilityContractTests
         var tabs = cut.FindAll("[role=tab]");
         Assert.Equal("false", tabs[0].GetAttribute("aria-selected"));
         Assert.Equal("true", tabs[1].GetAttribute("aria-selected"));
-        Assert.Contains("Conteúdo selecionado", cut.Find("[role=tabpanel]").TextContent);
+        Assert.Contains("Conteúdo selecionado", TabPanelAssertions.ActivePanel(cut).TextContent);
     }
 
     [Fact]

@@ -150,13 +150,13 @@ public sealed class RenderContractNavigationTests
         Assert.True(tabs[2].HasAttribute("disabled"));
         Assert.NotNull(cut.Find("[role=tab] .sui-sliding-tab__icon svg"));
 
-        var panel = cut.Find("[role=tabpanel]");
+        var panel = TabPanelAssertions.ActivePanel(cut);
         Assert.Equal(panel.Id, tabs[0].GetAttribute("aria-controls"));
         Assert.Equal(tabs[0].Id, panel.GetAttribute("aria-labelledby"));
         Assert.Contains("Resumo", panel.TextContent);
 
         tabs[1].Click();
-        cut.WaitForAssertion(() => Assert.Contains("Resultados", cut.Find("[role=tabpanel]").TextContent));
+        cut.WaitForAssertion(() => Assert.Contains("Resultados", TabPanelAssertions.ActivePanel(cut).TextContent));
         Assert.True(cut.FindAll("[role=tab]")[1].ClassList.Contains("is-active"));
 
         // A disabled tab keeps the current selection: activation is a no-op.

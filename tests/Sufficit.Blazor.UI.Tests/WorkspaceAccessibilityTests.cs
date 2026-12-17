@@ -55,6 +55,6 @@ public sealed class WorkspaceAccessibilityTests
         cut.FindAll("[role=tab]")[2].KeyDown(new KeyboardEventArgs { Key = "ArrowDown" });
         cut.WaitForAssertion(() => Assert.Equal(0, cut.Instance.ActiveIndex));
         Assert.Equal("0", cut.FindAll("[role=tab]")[0].GetAttribute("tabindex"));
-        Assert.Contains("Resumo", cut.Find("[role=tabpanel]").TextContent);
+        Assert.Contains("Resumo", cut.Find("[role=tabpanel]:not([hidden])").TextContent);
     }
 }

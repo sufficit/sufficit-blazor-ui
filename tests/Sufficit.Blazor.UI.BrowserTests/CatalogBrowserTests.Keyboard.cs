@@ -161,7 +161,8 @@ public sealed partial class CatalogBrowserTests
         await Expect(second).ToHaveAttributeAsync("aria-selected", "true");
         await Expect(second).ToHaveAttributeAsync("tabindex", "0");
         await Expect(first).ToHaveAttributeAsync("tabindex", "-1");
-        await Expect(Page.Locator(".sui-tabs [role='tabpanel']")).ToContainTextAsync("Konfigurationseinstellungen");
+        await Expect(Page.Locator($"#{firstPanelId}")).ToBeHiddenAsync();
+        await Expect(Page.Locator(".sui-tabs [role='tabpanel']:visible")).ToContainTextAsync("Konfigurationseinstellungen");
 
         await Page.Keyboard.PressAsync("End");
         await Expect(tabs.Nth(2)).ToBeFocusedAsync();
