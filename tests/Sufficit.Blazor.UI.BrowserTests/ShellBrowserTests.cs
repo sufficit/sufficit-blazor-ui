@@ -218,6 +218,10 @@ public sealed class ShellBrowserTests : PageTest
         await Page.Mouse.MoveAsync(700, 400);
         await Page.Mouse.WheelAsync(0, 900);
         await Expect(bar).ToHaveAttributeAsync("data-sui-scroll-hidden", "");
+        // WebKit can hide the bar during the first wheel animation. Wait for
+        // the downward movement to finish before reversing direction.
+        await Page.WaitForFunctionAsync(
+            "scrollY >= Math.min(900, document.scrollingElement.scrollHeight - innerHeight) - 1");
         await Page.Mouse.WheelAsync(0, -300);
         await Expect(bar).Not.ToHaveAttributeAsync("data-sui-scroll-hidden", "");
     }

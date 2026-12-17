@@ -1,12 +1,7 @@
-/* ------------------------------------------------------------------ *
- * Table
- * ------------------------------------------------------------------ */
 
 .sui-table-wrapper { position: relative; width: 100%; overflow-x: auto; }
-/* Virtualized body: the wrapper becomes the scroller (overflow-y plus a real
-   max-height). Virtualize keys its spacers off the viewport; a tbody sized by
-   rendered rows alone collapses the range and the whole list materializes. */
-/* Not a scroll container: sticky page headers keep working. */
+/* Virtualize needs a bounded viewport to avoid rendering every row. */
+/* Sticky headers need a non-scrolling parent. */
 .sui-table-wrapper--clip { overflow-x: clip; }
 .sui-table-wrapper--virtual { max-height: min(30rem, 60vh); overflow-y: auto; }
 .sui-table-wrapper--virtual .sui-table { table-layout: fixed; }
@@ -36,14 +31,13 @@
 }
 .sui-table--dense ::deep thead th,
 .sui-table--dense ::deep tbody td { padding: var(--sui-space-2); }
-/* The empty state owns the whole row: it is centred on the table, never
-   squeezed into the width of the first column. */
+/* Center across the full row. */
 .sui-table__empty-cell {
   width: 100%;
   text-align: center;
   vertical-align: middle;
 }
-/* Hover is a layer on the cells, so tinted rows keep their colour under it. */
+/* Layer hover over row tints. */
 .sui-table--hover .sui-table__row:hover ::deep > td {
   background-image: linear-gradient(var(--sui-table-row-hover, color-mix(in srgb, var(--sui-text-primary) 6%, transparent)) 0 0);
 }

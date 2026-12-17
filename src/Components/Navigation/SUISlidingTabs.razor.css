@@ -1,14 +1,12 @@
 .sui-sliding-tabs { width: 100%; }
 
-/* Track container: scrolls horizontally only when the tabs overflow, keeping
-   the indicator shadow visible vertically. */
+/* Keep the indicator shadow visible while scrolling. */
 .sui-sliding-tabs__scroller {
   overflow-x: auto;
   scrollbar-width: none;
 }
 .sui-sliding-tabs__scroller::-webkit-scrollbar { display: none; }
 
-/* The pill-shaped track that hosts the tabs and the sliding indicator. */
 .sui-sliding-tabs__track {
   position: relative;
   display: flex;
@@ -24,7 +22,6 @@
 .sui-sliding-tabs--center .sui-sliding-tabs__track { margin-inline: auto; }
 .sui-sliding-tabs--full-width .sui-sliding-tabs__track { width: 100%; }
 
-/* Accent modifiers drive the active tab color. */
 .sui-sliding-tabs--primary { --sui-sliding-tabs-accent: var(--sui-color-primary); }
 .sui-sliding-tabs--secondary { --sui-sliding-tabs-accent: var(--sui-color-secondary); }
 .sui-sliding-tabs--info { --sui-sliding-tabs-accent: var(--sui-color-info); }
@@ -33,8 +30,7 @@
 .sui-sliding-tabs--error { --sui-sliding-tabs-accent: var(--sui-color-error); }
 .sui-sliding-tabs--dark { --sui-sliding-tabs-accent: var(--sui-color-dark); }
 
-/* Sliding indicator: positioned by the JS module (left/width), animated by
-   this transition. Overshoot bezier gives the springy "premium" feel. */
+/* JS sets the indicator position and width. */
 .sui-sliding-tabs__indicator {
   position: absolute;
   top: 5px;
@@ -110,7 +106,6 @@
 .sui-sliding-tabs--icon-only .sui-sliding-tab__label { display: none; }
 .sui-sliding-tabs--icon-only .sui-sliding-tab { padding-inline: var(--sui-space-3); }
 
-/* Panels slide in subtly every time the active tab changes. */
 .sui-sliding-tabs__panels { padding-top: var(--sui-space-4); }
 .sui-sliding-tab-panel {
   animation: sui-sliding-panel-in var(--sui-dur-slow) var(--sui-ease);
@@ -122,8 +117,7 @@
 }
 
 @media (max-width: 599.98px), (pointer: coarse) {
-  /* Touch and narrow screens collapse tabs with an icon to the icon alone
-     (44px target, label kept as aria-label); a tab without icon keeps text. */
+  /* Icon-only tabs retain their accessible label and 44px target. */
   .sui-sliding-tab--icon .sui-sliding-tab__label { display: none; }
   .sui-sliding-tab { min-height: 44px; padding-inline: var(--sui-space-3); }
 }
