@@ -58,6 +58,7 @@ public sealed class ShellBrowserTests : PageTest
         Assert.That(compactMain.X, Is.EqualTo(shell.X).Within(1));
         await Menu.ClickAsync();
         await Expect(Drawer).ToHaveAttributeAsync("aria-modal", "true");
+        await Expect(Drawer.Locator("[data-sui-drawer-close]")).ToBeFocusedAsync();
         await Page.Keyboard.PressAsync("Escape");
         await Expect(Drawer).ToHaveAttributeAsync("aria-hidden", "true");
     }
